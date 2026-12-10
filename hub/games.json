@@ -1,0 +1,18 @@
+[
+  {
+    "id": "rival-park",
+    "name": "Rival Park",
+    "blurb": "Eight party games of one phone against the couch. The phone is the secret screen; everyone else shares the TV.",
+    "players": "2-8 players",
+    "needs": "A big screen + phones",
+    "upstream": "http://rival-park:4600"
+  },
+  {
+    "id": "last-ember",
+    "name": "Last Ember",
+    "blurb": "Couch co-op zombie defense. Hold the camp through the night with phones as controllers.",
+    "players": "1-8 players",
+    "needs": "A big screen + phones",
+    "upstream": "http://last-ember:4500"
+  }
+]

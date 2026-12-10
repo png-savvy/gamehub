@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rival Park</title>
+<script>
+  // phones go to the controller, everything else to the big screen
+  var touch = (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820) || /Android|iPhone|iPod/i.test(navigator.userAgent);
+  location.replace((window.RP_BASE || '') + (touch ? '/pad' : '/screen'));
+</script></head>
+<body><p><a href="/screen">Big screen</a> · <a href="/pad">Phone</a></p></body></html>

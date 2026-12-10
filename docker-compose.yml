@@ -1,0 +1,87 @@
+# GameHub: every game on one address.   cp .env.example .env   then   docker compose up -d --build
+#   https://games.example.com/             the hub page (hub/)
+#   https://games.example.com/rival-park/  Rival Park   (rival-park/)
+#   https://games.example.com/last-ember/  Last Ember   (last-ember/)
+# Only the hub has a port. It passes each game's folder to that game's container, so the games cannot be reached any
+# other way (which is what lets them trust the visitor address the hub hands them).
+x-locked: &locked            # the games need nothing from the host
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 200
+
+services:
+  hub:
+    <<: *locked
+    build: ./hub
+    image: gamehub:latest
+    container_name: gamehub
+    ports:
+      - "${HUB_BIND:-127.0.0.1:8080}:8080"    # 127.0.0.1: only a tunnel / proxy on this machine can reach it. "8080" opens it to your network.
+    environment:
+      HUB_NAME: "${HUB_NAME:-GameHub}"
+      TRUST_PROXY: "${TRUST_PROXY:-}"         # 1 ONLY when a Cloudflare Tunnel / reverse proxy is the sole way in
+    mem_limit: 128m
+    cpus: "1.0"
+    depends_on:
+      - rival-park
+      - last-ember
+
+  rival-park:
+    <<: *locked
+    build: ./rival-park
+    image: rival-park:latest
+    container_name: rival-park
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"           # https://games.example.com (join links and QR codes)
+      BASE_PATH: /rival-park
+      TRUST_PROXY: "1"                        # the hub is the only way in
+      CREATE_KEY: "${CREATE_KEY:-}"           # if set, starting a party needs this password (joining only needs the code)
+      MAX_ROOMS: "8"
+      MAX_PLAYERS: "8"
+    mem_limit: 768m
+    cpus: "2.0"
+
+  last-ember:
+    <<: *locked
+    build: ./last-ember
+    image: last-ember:latest
+    container_name: last-ember
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      BASE_PATH: /last-ember
+      TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"
+      MAX_ROOMS: "6"
+      MAX_PLAYERS: "8"
+      ROOM_IDLE_MIN: "20"
+      ROOM_KEEP_DAYS: "30"
+    volumes:
+      - last-ember-data:/data
+    mem_limit: 768m
+    cpus: "2.0"
+
+  # Cloudflare Tunnel in this file (skip it if a tunnel already runs on this machine: point that one at http://localhost:8080):
+  #  1. Cloudflare dashboard > Zero Trust > Networks > Tunnels > create a tunnel, copy its token into .env as TUNNEL_TOKEN=...
+  #  2. Give the tunnel ONE public hostname:  games.example.com  ->  http://hub:8080   (no path rules needed)
+  #  3. In .env: PUBLIC_URL=https://games.example.com and TRUST_PROXY=1. Delete the hub's "ports:" lines above.
+  #  4. Uncomment, then:  docker compose up -d --build
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run
+  #   environment:
+  #     TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+  #   depends_on:
+  #     - hub
+
+volumes:
+  last-ember-data:
+    # Last Ember's saved runs. If it ran before from its own folder, its saves are in a volume named
+    # "last-ember_last-ember-data": keep using that one by setting EMBER_VOLUME in .env (docker volume ls shows the name).
+    name: "${EMBER_VOLUME:-gamehub_last-ember-data}"

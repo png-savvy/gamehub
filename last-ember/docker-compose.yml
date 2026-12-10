@@ -1,0 +1,51 @@
+# Last Ember on a homelab:   docker compose up -d --build   then open http://<this machine>:4500
+services:
+  last-ember:
+    build: .
+    image: last-ember:latest
+    container_name: last-ember
+    restart: unless-stopped
+    ports:
+      - "${EMBER_BIND:-4500}:4500"     # .env: EMBER_BIND=127.0.0.1:4500 when a tunnel / proxy on this host is the way in
+    environment:
+      # These three come from a file named .env next to this one (see .env.example), so this file never needs editing:
+      PUBLIC_URL: "${PUBLIC_URL:-}"      # the address players use, e.g. https://ember.example.com (join links, QR codes)
+      TRUST_PROXY: "${TRUST_PROXY:-}"    # 1 ONLY when a tunnel / reverse proxy is the sole way in
+      BASE_PATH: "${BASE_PATH:-}"        # e.g. /last-ember when it is one game on a shared site (games.example.com/last-ember)
+      CREATE_KEY: "${CREATE_KEY:-}"      # if set, starting a session needs this password (joining only needs the code)
+      CREATE_PER_10MIN: "${CREATE_PER_10MIN:-15}"   # sessions one address may start in ten minutes
+      MAX_ROOMS: "6"           # sessions running at once (each is a ~60 MB process)
+      MAX_PLAYERS: "8"         # survivors per session
+      ROOM_IDLE_MIN: "20"      # an empty session is saved and stopped after this many minutes
+      ROOM_KEEP_DAYS: "30"     # its code and saves stay usable this long
+    volumes:
+      - last-ember-data:/data
+    # the game needs nothing from the host: no extra privileges, a read-only image, bounded memory and processes
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    cpus: "2.0"
+    pids_limit: 200
+
+  # Publishing through a Cloudflare Tunnel (no port opened on your router, HTTPS done by Cloudflare):
+  #  1. Cloudflare dashboard > Zero Trust > Networks > Tunnels > create a tunnel, copy its token.
+  #  2. Add a public hostname to the tunnel:  ember.example.com  ->  http://last-ember:4500
+  #  3. Put the token in a file named .env next to this one:   TUNNEL_TOKEN=...
+  #  4. Above: set PUBLIC_URL to https://ember.example.com and TRUST_PROXY to "1", and DELETE the "ports:" lines, so
+  #     the only way in is the tunnel (otherwise anyone on your network can forge the visitor address).
+  #  5. Uncomment this service, then:  docker compose up -d --build
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run
+  #   environment:
+  #     TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+  #   depends_on:
+  #     - last-ember
+volumes:
+  last-ember-data:
