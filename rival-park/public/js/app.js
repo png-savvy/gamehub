@@ -31,7 +31,7 @@
       if (SCREEN) { send({ t: 'screen', spy: SPY }); for (const [slot, l] of locals) send({ t: 'local', slot, on: true, name: l.name }); }
       else if (joined) send({ t: 'hello', name: myName });
     };
-    ws.onclose = () => { $('#offline').hidden = false; setTimeout(connect, 800); };
+    ws.onclose = () => { SFX.music(null); $('#offline').hidden = false; setTimeout(connect, 800); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.t === 's') onSnap(m);
@@ -141,6 +141,17 @@
         (showKick ? '<button class="kick" data-kick="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">x</button>' : '') + '</div>';
     }).join('');
   }
+  const audioKey = 'rp_music_' + MODE;
+  const modes = SCREEN ? ['on', 'off'] : ['auto', 'on', 'off'];
+  let musicMode = store.get(audioKey);
+  if (!modes.includes(musicMode)) musicMode = modes[0];
+  function syncAudio() {
+    // One conductor even in crew games and two-Lookout rounds.
+    const lead = SCREEN || (!L.hasScreen && L.solo === myId);
+    const on = musicMode === 'on' || (musicMode === 'auto' && lead);
+    SFX.mix(on, lead || on ? 1 : .36);
+    SFX.music(L.phase === 'lobby' ? 'lobby' : L.phase === 'play' ? view.music : null);
+  }
   function renderLobby() {
     const G = RP.GAMES[L.game];
     const sig = JSON.stringify([L.players, L.game, L.opts, L.solo, joined, L.url, [...locals.keys()]]);
@@ -177,7 +188,8 @@
     side += '<div class="players">' + (chips(true) || '<p class="empty">Nobody is here yet</p>') + '</div><p class="fine">' + rivalNote + '</p>' + optsHtml +
       '<button class="big start"' + (can ? '' : ' disabled') + ' data-start="1">' + (can ? 'START' : G.phonesOnly && L.players.length ? 'Needs a phone' : 'Waiting for players') + '</button>';
     ui.innerHTML = '<div class="lobby"><header><h1 class="logo">RIVAL<span>PARK</span></h1></header><div class="games">' + games + '</div><div class="how' + (G.foeHow ? ' three' : '') + '"><div><h3>' + (G.crew ? 'On every phone: ' : 'On the phone: ') + G.solo + '</h3><ul>' + G.soloHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + soloCtl + '</p></div><div><h3>' + (G.phonesOnly ? 'On their own phones: ' : 'On the big screen: ') + G.team + '</h3><ul>' + G.teamHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + teamCtl(G.teamKeys[0]) + '</p></div>' + (G.foeHow ? '<div><h3>Also on the big screen: ' + G.foe + '</h3><ul>' + G.foeHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + teamCtl(G.foeKeys[0]) + '</p></div>' : '') + '</div><aside class="side">' + side + '</aside></div>' +
-      '<div class="corner"><button data-fs="1">Fullscreen</button>' + (SCREEN ? '<button data-mute="1">' + (SFX.musicOn ? 'Music on' : 'Music off') + '</button><span id="snd" hidden>Sound is off: click or press a key</span>' : '') + '</div>';
+      '<div class="corner"><button data-fs="1">Fullscreen</button><button data-mute="1">Music ' + musicMode + '</button>' +
+      (SCREEN ? '<span id="snd" hidden>Sound is off: click or press a key</span>' : '') + '</div>';
     drawFaces();
   }
   function drawFaces() {
@@ -200,7 +212,7 @@
     const sig = L.phase + L.round + (L.result ? L.result.reason : '') + joined + me.role;
     if (sig === cardSig) {                        // same card: only the countdown number changes, so the card does not re-animate
       const n = L.phase === 'intro' && ui.querySelector('.count'), v = String(Math.max(1, L.intro));
-      if (n && n.textContent !== v) { n.textContent = v; SFX.play('count'); }
+      if (n && n.textContent !== v) { n.textContent = v; SFX.play('count', 1, +v); }
       return;
     }
     cardSig = sig; lobbySig = '';
@@ -220,7 +232,7 @@
         : 'You are ' + (solo ? '<b style="color:#ffe14d">' + G.solo + '</b>' : 'one of the <b style="color:' + me.who(me.pid).col + '">' + G.team + '</b>');
       ui.innerHTML = '<div class="card intro"><h1>' + G.name + '</h1><p class="role">' + role + '</p>' +
         (solo && !SCREEN ? '<p class="secret">Keep this screen secret!</p>' : '') + '<div class="count">' + Math.max(1, L.intro) + '</div></div>';
-      SFX.play('count');
+      SFX.play('count', 1, L.intro);
       return;
     }
     const r = L.result, o = outcome(r), won = SCREEN ? null : G.guide ? (r.winner === 'foes') === !!me.foe : (r.winner === 'solo') === solo;
@@ -233,11 +245,14 @@
     SFX.play(won === false ? 'lose' : 'win');
   }
   function onLobby() {
+    const starting = L.phase === 'play' && document.body.dataset.phase === 'intro';
     syncCast();
     document.body.dataset.phase = L.phase;
     if (L.cast && L.cast.game) RP.applyTheme(L.cast.game);
-    if (L.phase === 'lobby') { renderLobby(); if (SCREEN) SFX.music('lobby'); }
-    else { renderCard(); SFX.music(L.phase === 'result' ? null : SCREEN || me.role === 'solo' ? view.music : null); }
+    syncAudio();
+    if (L.phase === 'lobby') renderLobby();
+    else renderCard();
+    if (starting && L.game !== 'chase') SFX.play('go');
   }
   function join(name) {
     myName = String(name || '').trim().slice(0, 12) || 'Player';
@@ -264,7 +279,13 @@
     else if (d.again) act('again');
     else if (d.menu || d.quit) act('menu');
     else if (d.fs) fullscreen();
-    else if (d.mute) { SFX.musicOn = !SFX.musicOn; b.textContent = SFX.musicOn ? 'Music on' : 'Music off'; }
+    else if (d.mute) {
+      musicMode = modes[(modes.indexOf(musicMode) + 1) % modes.length];
+      store.set(audioKey, musicMode);
+      b.textContent = 'Music ' + musicMode;
+      syncAudio();
+      SFX.play('ui');
+    }
     else if (d.pid && d.dev === 'phone' && L.phase === 'lobby') act('solo', d.pid);
   });
   addEventListener('pointerdown', () => SFX.unlock(), { passive: true });

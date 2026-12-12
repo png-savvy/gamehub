@@ -555,19 +555,19 @@
 
     function event(e, me) {
       switch (e.k) {
-        case 'fire': me.sfx('thud'); add({ k: 'splat', x: e.x, y: e.y, col: ORANGE, n: 7, s: 0.9, life: 0.28 }); break;
-        case 'boom': me.sfx('drop'); add({ k: 'burn', x: e.x, y: e.y, s: 0.24, life: 4 }); add({ k: 'blot', x: e.x, y: e.y, col: ORANGE, s: 0.7, life: 0.3 }); add({ k: 'splat', x: e.x, y: e.y, col: YELLOW, n: 10, s: 1.3, life: 0.4 }); parts.burst(e.x, e.y, 8, { col: [INK, ORANGE], v: 5, size: 0.1, life: 0.4 }); break;
-        case 'throw': if (e.id === me.pid || me.screen) me.sfx('pick'); break;
-        case 'clank': me.sfx('zap'); add({ k: 'splat', x: e.x, y: e.y, col: '#fff', n: 9, s: 1.1, life: 0.32 }); parts.burst(e.x, e.y, 6, { col: [YELLOW, '#fff'], v: 5, size: 0.09, life: 0.35 });
+        case 'fire': me.sfx('fire'); add({ k: 'splat', x: e.x, y: e.y, col: ORANGE, n: 7, s: 0.9, life: 0.28 }); break;
+        case 'boom': me.sfx('impact'); add({ k: 'burn', x: e.x, y: e.y, s: 0.24, life: 4 }); add({ k: 'blot', x: e.x, y: e.y, col: ORANGE, s: 0.7, life: 0.3 }); add({ k: 'splat', x: e.x, y: e.y, col: YELLOW, n: 10, s: 1.3, life: 0.4 }); parts.burst(e.x, e.y, 8, { col: [INK, ORANGE], v: 5, size: 0.1, life: 0.4 }); break;
+        case 'throw': if (e.id === me.pid || me.screen) me.sfx('bolt'); break;
+        case 'clank': me.sfx('clank'); add({ k: 'splat', x: e.x, y: e.y, col: '#fff', n: 9, s: 1.1, life: 0.32 }); parts.burst(e.x, e.y, 6, { col: [YELLOW, '#fff'], v: 5, size: 0.09, life: 0.35 });
           { const sa = Math.atan2(e.y - last.y, e.x - last.x), sd = K.TR * (0.5 + Math.random() * 0.22); scorch.push({ x: Math.cos(sa) * sd, y: Math.sin(sa) * sd, s: 0.09 + Math.random() * 0.06, seed: (Math.random() * 1e4) | 0, age: 0 }); if (scorch.length > 7) scorch.shift(); }
           shake = Math.max(shake, 0.12); if (me.role === 'solo') me.buzz(30); break;
-        case 'block': me.sfx('tick'); add({ k: 'compass', x: e.x, y: e.y, a: Math.atan2(e.y - last.y, e.x - last.x), life: 0.35 }); break;
+        case 'block': me.sfx('block'); add({ k: 'compass', x: e.x, y: e.y, a: Math.atan2(e.y - last.y, e.x - last.x), life: 0.35 }); break;
         case 'full': me.sfx('power'); break;
-        case 'windup': me.sfx('dive'); break;
-        case 'stomp': me.sfx('thunder'); shake = 0.6; flash = 1; add({ k: 'rings', x: e.x, y: e.y, life: 0.7 }); add({ k: 'ghost', x: e.x, y: e.y, life: 4 }); me.buzz(120); break;
+        case 'windup': me.sfx('windup'); break;
+        case 'stomp': me.sfx('stomp'); shake = 0.6; flash = 1; add({ k: 'rings', x: e.x, y: e.y, life: 0.7 }); add({ k: 'ghost', x: e.x, y: e.y, life: 4 }); me.buzz(120); break;
         case 'out': me.sfx('grab'); add({ k: 'stamp', x: e.x, y: e.y - 1.2, str: 'FLATTENED!', col: RED, s: 0.8, rot: -0.12 + Math.random() * 0.24, life: 1.2 }); add({ k: 'splat', x: e.x, y: e.y, col: RED, n: 12, s: 1.5, life: 0.45 }); if (e.id === me.pid) me.buzz(300); break;
         case 'back': me.sfx('revive'); add({ k: 'datum', x: e.x, y: e.y, life: 0.6 }); break;
-        case 'tick': me.sfx('tick'); break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); break;
       }
     }

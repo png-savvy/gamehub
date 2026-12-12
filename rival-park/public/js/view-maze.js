@@ -448,14 +448,14 @@
 
     function event(e, me) {
       switch (e.k) {
-        case 'slam': me.sfx('thud'); burst(e.x, e.y, 12, { col: ['#8d8073', '#4c443e', '#c4a26b'], v: 5, size: 0.15, life: 0.55 }); burst(e.x, e.y, 6, { col: '#c9b592', v: 1.6, size: 0.3, life: 0.7, type: 'dust' }); say(e.x, e.y - 0.6, 'SLAM!', P.goldHi, 0.7); shake = 0.3; if (me.role !== 'solo') me.buzz(60); break;
-        case 'open': me.sfx('drop'); burst(e.x, e.y, 5, { col: '#c9b592', v: 1.4, size: 0.26, life: 0.5, type: 'dust' }); break;
+        case 'slam': me.sfx('gate'); burst(e.x, e.y, 12, { col: ['#8d8073', '#4c443e', '#c4a26b'], v: 5, size: 0.15, life: 0.55 }); burst(e.x, e.y, 6, { col: '#c9b592', v: 1.6, size: 0.3, life: 0.7, type: 'dust' }); say(e.x, e.y - 0.6, 'SLAM!', P.goldHi, 0.7); shake = 0.3; if (me.role !== 'solo') me.buzz(60); break;
+        case 'open': me.sfx('open'); burst(e.x, e.y, 5, { col: '#c9b592', v: 1.4, size: 0.26, life: 0.5, type: 'dust' }); break;
         case 'nope': nope = 1; me.sfx('deny'); break;
         case 'pick': me.sfx('chime'); burst(e.x, e.y, 12, { col: [P.gold, P.goldHi], v: 4, type: 'spark', size: 0.16, life: 0.5 }); break;
         case 'key': me.sfx('power'); burst(e.x, e.y, 26, { col: [P.gold, P.turqHi, P.goldHi], v: 7, type: 'spark', size: 0.2, life: 0.8 }); add({ x: e.x, y: e.y, type: 'ring', col: P.turq, size: 2.2, life: 0.6 }); say(e.x, e.y - 1, 'KEY HOME!', P.goldHi, 0.9); break;
         case 'caught': me.sfx('grab'); burst(e.x, e.y, 22, { col: [P.cin, '#5a514b', P.cinHi], v: 6, size: 0.18 }); say(e.x, e.y - 1, 'CAUGHT!', P.cinHi, 0.9); shake = 0.4; if (e.id === me.pid) me.buzz(300); break;
         case 'back': me.sfx('revive'); add({ x: e.x, y: e.y, type: 'ring', col: P.turqHi, size: 2, life: 0.6 }); break;
-        case 'tick': me.sfx('tick'); break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); break;
       }
     }

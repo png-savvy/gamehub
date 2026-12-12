@@ -231,11 +231,14 @@ gun-sound styles to suit it. Going back to Classic restores the sound styles you
 ## Sound
 
 Audio button (big screen) or the gear menu (phone): volumes, plus a choice of **gun sounds** (Realistic, Arcade
-punch, Cinematic heavy, Retro 8-bit, Suppressed, Sci-fi laser, Old West, Cartoon, Cap gun) and **music** (Dark synth,
+punch, Cinematic heavy, Retro 8-bit, Suppressed, Sci-fi laser, Old West, Cartoon, Cap gun) and **music** (Afterglow, Dark synth,
 Dread drone, War drums, Horror strings, Chiptune, Synthwave, Creepy music box, Industrial, Dark choir, Requiem, Ritual,
 Cathedral, Abyss, Funeral march). Choices are
 kept per device. The **sound test page** (`/sounds`, no longer linked from the lobby: type the address) plays every gun
 one shot at a time and every soundtrack's day, night and boss music without changing your choice.
+Play individual game cues over a preview to check the balance. **Afterglow** is the default for new devices
+using Charcoal and ember. Its percussion builds with the horde, with extra parts for bosses and blood moons.
+Wind and campfire sounds follow the effects slider. Saved music choices stay in place.
 
 ## Saving
 

@@ -733,8 +733,8 @@
         case 'caught': me.sfx('whistle'); burst(e.x, e.y, 30, { col: [P.butter, P.paper, P.red], v: 8, type: 'flick', size: 0.2, life: 0.9 }); ring(e.x, e.y, P.paper, 3, 0.6); add({ x: e.x, y: e.y - 1.2, type: 'text', str: 'TAGGED!', col: P.red, size: 1, life: 1.1, vy: -1.4, drag: 1.5 }); shake = 0.5; me.buzz(e.id === me.pid ? 500 : 120); break;
         case 'back': ring(e.x, e.y, P.paper, 1.6, 0.5); me.sfx('revive'); break;
         case 'ripe': { const tr = G.TREES[e.i]; burst(tr.x, tr.y - 1.4, 8, { col: [P.butter, P.paper], v: 2, type: 'flick', size: 0.12 }); me.sfx('ripe', 0.4); break; }
-        case 'feast': me.sfx('win'); break;
-        case 'tick': me.sfx('tick'); break;
+        case 'feast': me.sfx('power'); break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); break;
       }
     }

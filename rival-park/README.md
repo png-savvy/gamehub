@@ -46,6 +46,12 @@ so the games are playable on phones alone. With no phone at all, a robot plays t
 Phantom Manor needs phones: keyboard and gamepad players sit that game out, and it will not start without a phone.
 iPhones cannot vibrate from a web page (the game tries an unofficial Safari haptic-tap trick instead, untested), so there the Phantom warning is the red rings on the TV, a red pulse on the phone and a heartbeat sound.
 
+## Sound
+
+[Listen to the 78-second stereo tour](docs/sound-tour.mp3). It opens in the lobby, then visits Dash Bandit, Orchard Raid, Copycat Carnival, Maze Warden, Sand Secrets, Phantom Manor, Comet Crash and Titan Trouble. The game synthesizes the music and effects live with Web Audio. The MP3 is only a preview.
+
+Click or press a key on the TV to enable audio. The lobby remembers the music setting on each device. Phones default to **Music auto**, so the TV carries the music when connected. In a phones-only session, the Rival phone takes over. Choose **Music on** to listen on a phone with headphones, or **Music off** to keep just the effects. Phantom Manor’s proximity heartbeat stays at full strength on the Seeker’s phone.
+
 ## Tests
 
 ```bash
@@ -54,6 +60,13 @@ npm test
 
 `test/sim.js` checks the rules headless; `test/smoke.js` plays through real sockets (takes up to two minutes because
 it waits for a full robot round). `node test/bal.js <chase|manor|orchard|parade|maze|comet|dig|titan> 30 [teamSize]` prints robot-vs-robot win rates.
+
+For the optional audio test, install Playwright Core and Chromium or point `PLAYWRIGHT_CORE` and `CHROME` at existing installations. Run `node test/audio.mjs` to check the charts, render the mix, exercise every cue and stress-test simultaneous effects. To regenerate the preview, run
+
+```bash
+node test/audio.mjs /tmp/rival-park.raw
+ffmpeg -f s16le -ar 44100 -ac 2 -i /tmp/rival-park.raw -b:a 224k docs/sound-tour.mp3
+```
 
 ## Eight players
 

@@ -489,13 +489,13 @@
     const confetti = (x, y, n, v) => parts.burst(x, y, n, { col: [P.magenta, P.teal, P.saffron, P.emerald, P.ivory], v, size: 0.13, life: 1.1, type: 'leaf', g: 5, drag: 1.6 });
     function event(e, me) {
       switch (e.k) {
-        case 'steal': me.sfx('deny'); me.sfx('chime'); alarm = 1; alarmAt = { x: e.x, y: e.y }; parts.ring(e.x, e.y, P.red, 3, 0.8); parts.burst(e.x, e.y - 0.5, 16, { col: [P.gold, '#fff', P.foil], v: 4, type: 'star', size: 0.14, life: 0.6 }); shake = 0.2; if (me.role === 'solo') me.buzz(90); break;
+        case 'steal': me.sfx('alarm'); alarm = 1; alarmAt = { x: e.x, y: e.y }; parts.ring(e.x, e.y, P.red, 3, 0.8); parts.burst(e.x, e.y - 0.5, 16, { col: [P.gold, '#fff', P.foil], v: 4, type: 'star', size: 0.14, life: 0.6 }); shake = 0.2; if (me.role === 'solo') me.buzz(90); break;
         case 'spook': say(e.x, e.y - 1, '!', P.red, 0.9); parts.burst(e.x, e.y, 5, { col: [P.saffron, P.ivory], v: 3, size: 0.1, life: 0.4, type: 'leaf' }); break;
         case 'whistle': me.sfx('whistle'); break;
         case 'swipe': me.sfx('dive'); parts.burst(e.x, e.y, 5, { col: P.foil, v: 2, size: 0.1, life: 0.3, type: 'star' }); break;
         case 'wrong': me.sfx('thud'); me.sfx('deny'); say(e.x, e.y - 1, 'INNOCENT!', P.ivory, 0.8); parts.burst(e.x, e.y, 16, { col: [P.ivory, P.magenta, P.saffron], v: 5, size: 0.14, type: 'leaf' }); shake = 0.3; if (e.id === me.pid) me.buzz(250); break;
         case 'unmask': me.sfx('catch'); parts.burst(e.x, e.y, 30, { col: [P.gold, '#fff', '#ff6a3d'], v: 9, size: 0.22, life: 1, type: 'star' }); confetti(e.x, e.y, 40, 10); parts.ring(e.x, e.y, P.foil, 3, 0.6); say(e.x, e.y - 1, 'UNMASKED!', P.gold, 1.1); shake = 0.5; me.buzz(200); break;
-        case 'tick': me.sfx('tick'); break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); break;
       }
     }

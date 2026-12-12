@@ -181,7 +181,7 @@ function lobbyMsg() {
   return JSON.stringify({
     t: 'L', phase, game: gameId, games: Object.keys(RP.GAMES), opts, build: BUILD, url: joinUrl().replace(/^https?:\/\//, ''), max: MAX_PLAYERS, solo: soloId, round,
     players: [...players.values()].map((p) => ({ id: p.id, name: p.name, slot: p.slot, dev: p.dev, wins: p.wins, away: p.away })),
-    cast, result, intro: Math.ceil(introLeft),
+    hasScreen: [...conns].some(c => c.screen), cast, result, intro: Math.ceil(introLeft),
   });
 }
 

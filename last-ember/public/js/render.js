@@ -62,7 +62,7 @@
   // sound: the music and gun-sound styles that suit the look (applied when "Sound follows the look" is on)
   const STYLES = [
     { id: 'classic', name: 'Classic', blurb: 'The painted look: moonlit grass, warm firelight, full colour.' },
-    { id: 'charcoal', name: 'Charcoal and ember', blurb: 'A charcoal drawing. Only fire, muzzle flash and blood have colour.', sound: { music: 'drone', guns: 'real' } },
+    { id: 'charcoal', name: 'Charcoal and ember', blurb: 'A charcoal drawing. Only fire, muzzle flash and blood have colour.', sound: { music: 'ember', guns: 'real' } },
     { id: 'woodcut', more: true, name: 'Woodcut print', blurb: 'Black ink cut with bone-white lines. Light is carved rays; red for blood and eyes.', sound: { music: 'cathedral', guns: 'western' } },
     { id: 'glass', name: 'Stained glass', blurb: 'A cathedral window: leaded panes in jewel colours, the campfire a gold sun. Damage cracks the glass.', sound: { music: 'requiem', guns: 'heavy' } },
     { id: 'watercolour', more: true, name: 'Bleeding watercolour', blurb: 'Pale washes and pencil on rough paper. Night is a white fog; blood is the one strong pigment.', sound: { music: 'strings', guns: 'suppressed' } },

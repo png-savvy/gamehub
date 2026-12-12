@@ -612,14 +612,14 @@
         case 'go': me.sfx('go'); break;
         case 'lunge': me.sfx('dive'); parts.burst(e.x, e.y, 8, { col: DUST, v: 3, size: 0.13, life: 0.45 }); break;
         case 'miss': me.sfx('thud'); parts.burst(e.x, e.y, 12, { col: DUST, v: 4, size: 0.14, life: 0.55 }); shake = 0.15; if (e.near) { parts.say(e.x, e.y - 1, 'SO CLOSE!', CREAM, 0.8); if (me.role === 'solo') me.buzz(60); } break;
-        case 'dash': me.sfx('dive'); parts.burst(e.x, e.y, 14, { col: PARTY, v: 4.5, size: 0.13, life: 0.6 }); break;
+        case 'dash': me.sfx('dash'); parts.burst(e.x, e.y, 14, { col: PARTY, v: 4.5, size: 0.13, life: 0.6 }); break;
         case 'catch': me.sfx('catch'); parts.burst(e.x, e.y, 30, { col: PARTY, v: 9, size: 0.16, life: 1.1 }); parts.burst(e.x, e.y, 14, { col: [MUST, WHITE, RUST], v: 7, size: 0.22, life: 1, type: 'star' }); parts.ring(e.x, e.y, WHITE, 3, 0.6); parts.say(e.x, e.y - 1, 'GOTCHA!', MUST, 1.0); shake = 0.5; me.buzz(200); break;
         case 'charmSpawn': me.sfx('chime'); parts.ring(e.x, e.y, MUST, 4, 0.9); break;
         case 'charmGet': me.sfx('power'); parts.burst(e.x, e.y, 30, { col: [MUST, WHITE], v: 8, type: 'star', size: 0.2, life: 0.8 }); parts.say(e.x, e.y - 1, 'CHARGED!', MUST, 0.85); if (me.role === 'solo') me.buzz(120); break;
         case 'charmDeny': me.sfx('deny'); parts.burst(e.x, e.y, 20, { col: [MUST, INK, KRAFT], v: 6, size: 0.14 }); parts.say(e.x, e.y - 1, 'SMASHED!', CREAM, 0.75); break;
         case 'charmEnd': me.sfx('deny'); break;
         case 'zap': me.sfx('zap'); parts.burst(e.x, e.y, 18, { col: [MUST, WHITE], v: 7, type: 'star', size: 0.18 }); shake = 0.3; if (e.id === me.pid) me.buzz(300); break;
-        case 'tick': me.sfx('tick'); break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); break;
       }
     }

@@ -590,16 +590,16 @@
 
     function event(e, me) {
       switch (e.k) {
-        case 'ping': me.sfx('whistle'); ring(e.x, e.y, FL[0].col, 2.2, 0.5); burst(e.x, e.y, 10, { col: [FL[0].col, INK], v: 8, type: 'ray', size: 0.5, life: 0.45 }); break;
+        case 'ping': me.sfx('flare'); ring(e.x, e.y, FL[0].col, 2.2, 0.5); burst(e.x, e.y, 10, { col: [FL[0].col, INK], v: 8, type: 'ray', size: 0.5, life: 0.45 }); break;
         case 'nope': if (me.role === 'solo') { nope = 1; me.sfx('deny'); } break;
-        case 'digging': if (e.id === me.pid) me.sfx('drop'); break;
-        case 'relic': me.sfx('power'); ring(e.x, e.y, '#9a5f08', 1.8, 0.6); burst(e.x, e.y, 16, { col: [GOLD, '#fff3c4', OCHRE], v: 7, type: 'star', size: 0.2, life: 0.8 }); burst(e.x, e.y, 10, { col: INK, v: 5, type: 'ray', size: 0.35, life: 0.5 }); say(e.x, e.y - 1, 'RELIC!', GOLD, 0.95, INK); if (e.id === me.pid) me.buzz(120); break;
-        case 'curse': me.sfx('zap'); ring(e.x, e.y, RED, 2, 0.6); burst(e.x, e.y, 22, { col: [RED, '#6e120e', RED], v: 6, size: 0.16 }); say(e.x, e.y - 1, 'CURSED!', RED, 0.9); shake = 0.3; if (e.id === me.pid) me.buzz([80, 40, 80, 40, 200]); break;
+        case 'digging': if (e.id === me.pid) me.sfx('sand'); break;
+        case 'relic': me.sfx('relic'); ring(e.x, e.y, '#9a5f08', 1.8, 0.6); burst(e.x, e.y, 16, { col: [GOLD, '#fff3c4', OCHRE], v: 7, type: 'star', size: 0.2, life: 0.8 }); burst(e.x, e.y, 10, { col: INK, v: 5, type: 'ray', size: 0.35, life: 0.5 }); say(e.x, e.y - 1, 'RELIC!', GOLD, 0.95, INK); if (e.id === me.pid) me.buzz(120); break;
+        case 'curse': me.sfx('curse'); ring(e.x, e.y, RED, 2, 0.6); burst(e.x, e.y, 22, { col: [RED, '#6e120e', RED], v: 6, size: 0.16 }); say(e.x, e.y - 1, 'CURSED!', RED, 0.9); shake = 0.3; if (e.id === me.pid) me.buzz([80, 40, 80, 40, 200]); break;
         case 'empty': me.sfx('thud'); burst(e.x, e.y, 10, { col: ['#7a5527', '#b98646'], v: 3, size: 0.09, life: 0.4 }); say(e.x, e.y - 0.8, 'nothing', INK, 0.5); break;
         case 'lunge': me.sfx('dive'); break;
         case 'wrap': me.sfx('grab'); burst(e.x, e.y, 16, { col: [LINEN, '#e6dcc0'], v: 6, type: 'strip', size: 0.2, life: 0.8 }); say(e.x, e.y - 1, 'WRAPPED!', RED, 0.95); shake = 0.4; if (e.id === me.pid) me.buzz(300); if (e.by === me.pid) me.buzz(80); break;
         case 'back': me.sfx('revive'); ring(e.x, e.y, '#2f6f68', 2, 0.6); break;
-        case 'tick': me.sfx('tick'); break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); break;
       }
     }

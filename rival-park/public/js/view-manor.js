@@ -658,8 +658,8 @@
         case 'revive': me.sfx('revive'); parts.burst(e.x, e.y, 16, { col: [AMBER_HI, PAPER_HI], v: 5, type: 'star', size: 0.19 }); parts.say(e.x, e.y - 1, 'BACK UP!', AMBER_HI, 0.7); break;
         case 'batt': me.sfx('pick'); parts.burst(e.x, e.y, 10, { col: [AMBER, AMBER_HI], v: 4, type: 'star', size: 0.15 }); break;
         case 'dead': me.sfx('deny'); parts.say(e.x, e.y - 1, 'NO BATTERY!', BLOOD_HI, 0.6); break;
-        case 'banish': me.sfx('win'); parts.burst(e.x, e.y, 40, { col: [GHOST, INK, PAPER_HI], v: 11, size: 0.14, life: 1.3 }); parts.burst(e.x, e.y, 20, { col: [AMBER, AMBER_HI], v: 8, type: 'ember', size: 0.18, life: 1.1 }); parts.ring(e.x, e.y, PAPER_HI, 4, 0.8); shake = 0.6; flash = 0.8; break;
-        case 'tick': me.sfx('tick'); break;
+        case 'banish': me.sfx('banish'); parts.burst(e.x, e.y, 40, { col: [GHOST, INK, PAPER_HI], v: 11, size: 0.14, life: 1.3 }); parts.burst(e.x, e.y, 20, { col: [AMBER, AMBER_HI], v: 8, type: 'ember', size: 0.18, life: 1.1 }); parts.ring(e.x, e.y, PAPER_HI, 4, 0.8); shake = 0.6; flash = 0.8; break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); flash = 1; break;
       }
     }

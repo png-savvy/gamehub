@@ -489,18 +489,18 @@
       switch (e.k) {
         case 'cast': if (me.role === 'solo') me.sfx('zap'); break;
         case 'nope': if (me.role === 'solo') { nope = 1; me.sfx('deny'); } break;
-        case 'shadow': me.sfx('dive'); if (e.big) me.sfx('whistle'); break;
-        case 'boom': me.sfx(e.big ? 'thunder' : 'thud'); shake = e.big ? 0.7 : 0.3; flash = e.big ? 1 : 0.35;
+        case 'shadow': me.sfx(e.big ? 'bigFall' : 'fall'); break;
+        case 'boom': me.sfx(e.big ? 'crash' : 'impact'); shake = e.big ? 0.7 : 0.3; flash = e.big ? 1 : 0.35;
           add({ k: 'burst', x: e.x, y: e.y, size: e.r * 1.35, life: e.big ? 0.6 : 0.45, big: e.big, rot: Math.random() });
           add({ k: 'rings', x: e.x, y: e.y, size: e.r * 2, life: 0.5, col: INK.cream });
           spray(e.x, e.y, e.big ? 40 : 16, { col: [INK.coral, INK.cream, INK.teal], sh: 'tri', v: e.big ? 12 : 8, size: 0.22, life: 0.7 });
           if (me.role !== 'solo') me.buzz(e.big ? 120 : 40); break;
         case 'hit': me.sfx('grab'); add({ k: 'word', x: e.x, y: e.y - 0.6, str: 'SPLAT!', col: INK.coral, size: 0.8, life: 1.0 }); spray(e.x, e.y, 12, { col: INK.cream, v: 5, sh: 'star', size: 0.15 }); if (e.id === me.pid) me.buzz(300); break;
         case 'roll': me.sfx('drop'); break;
-        case 'shard': me.sfx('chime'); spray(e.x, e.y, 10, { col: [INK.cream, INK.teal], v: 5, sh: 'star', size: 0.15, life: 0.5 }); add({ k: 'rings', x: e.x, y: e.y, size: 1.1, life: 0.35, col: INK.cream }); break;
+        case 'shard': me.sfx('shard'); spray(e.x, e.y, 10, { col: [INK.cream, INK.teal], v: 5, sh: 'star', size: 0.15, life: 0.5 }); add({ k: 'rings', x: e.x, y: e.y, size: 1.1, life: 0.35, col: INK.cream }); break;
         case 'back': me.sfx('revive'); add({ k: 'rings', x: e.x, y: e.y, size: 2, life: 0.6, col: INK.teal }); break;
-        case 'frenzy': me.sfx('horn'); break;
-        case 'tick': me.sfx('tick'); break;
+        case 'frenzy': me.sfx('frenzy'); break;
+        case 'tick': me.sfx('tick', 1, e.n); break;
         case 'timeup': me.sfx('horn'); break;
       }
     }

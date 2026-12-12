@@ -1,10 +1,10 @@
 // Last Ember - sound + music, all synthesized (no audio files).
-// Effects are mostly tonal (thumps, knocks, in-key notes) with only tiny noise transients - no hiss beds.
+// Separate outdoor and hall spaces keep effects close and the score behind them.
 // The soundtrack is generated live in D minor and locked to the server's clock, so every device
 // in the room plays the same bar at the same time.
 (function (root) {
   'use strict';
-  let ac = null, sfx = null, mus = null, master = null, verb = null, echo = null, noiseBuf = null;
+  let ac = null, sfx = null, mus = null, master = null, verb = null, hall = null, duck = null, echo = null, noiseBuf = null;
   let muted = false, musicOn = true;
   const vol = { master: 1, music: 1, sfx: 1 };
   try { Object.assign(vol, JSON.parse(localStorage.getItem('le_vol') || '{}')); } catch (e) { /* defaults */ }
@@ -12,6 +12,39 @@
   const R = (a, b) => a + Math.random() * (b - a);
   const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
   let clock = () => Date.now();
+
+  // Keep both returns upstream of their own faders. The short outdoor
+  // reflections give position to impacts, the longer hall belongs to the score.
+  function space(bus, seconds, level) {
+    const room = ac.createConvolver(), gain = ac.createGain();
+    room.buffer = impulse(seconds);
+    gain.gain.value = level;
+    room.connect(gain); gain.connect(bus);
+    return room;
+  }
+  function mixer() {
+    master = ac.createGain();
+    const cut = ac.createBiquadFilter(), glue = ac.createDynamicsCompressor();
+    cut.type = 'highpass'; cut.frequency.value = 32; cut.Q.value = 0.7;
+    glue.threshold.value = -16; glue.knee.value = 12; glue.ratio.value = 3;
+    glue.attack.value = 0.008; glue.release.value = 0.19;
+    // Soft ceiling for coincident transients. Leave headroom for intersample peaks.
+    const ceiling = ac.createWaveShaper();
+    ceiling.oversample = '2x';
+    ceiling.curve = Float32Array.from({ length: 4097 }, (_, i) => Math.tanh((i / 2048 - 1) * 1.35));
+    cut.connect(glue); glue.connect(ceiling); ceiling.connect(master); master.connect(ac.destination);
+    sfx = ac.createGain(); sfx.connect(cut);
+    mus = ac.createGain(); duck = ac.createGain(); mus.connect(duck); duck.connect(cut);
+    verb = space(sfx, 0.84, 0.46); hall = space(mus, 2.85, 0.55);
+    applyGains(true);
+  }
+
+  // Pull the score back briefly for cues that demand a response.
+  function makeRoom(t) {
+    duck.gain.cancelScheduledValues(t);
+    duck.gain.setTargetAtTime(0.48, t, 0.022);
+    duck.gain.setTargetAtTime(1, t + 0.38, 0.32);
+  }
 
   function impulse(seconds) {
     const len = Math.floor(ac.sampleRate * seconds), buf = ac.createBuffer(2, len, ac.sampleRate);
@@ -32,22 +65,14 @@
     const AC = root.AudioContext || root.webkitAudioContext;
     if (!AC) return;
     ac = new AC();
-    const comp = ac.createDynamicsCompressor();
-    comp.threshold.value = -18; comp.knee.value = 10; comp.ratio.value = 3.5; comp.attack.value = 0.005; comp.release.value = 0.25;
-    master = ac.createGain();
-    comp.connect(master); master.connect(ac.destination);
-    sfx = ac.createGain(); sfx.connect(comp);
-    mus = ac.createGain(); mus.connect(comp);
-    applyGains();
-    verb = ac.createConvolver(); verb.buffer = impulse(2.2);
-    const vg = ac.createGain(); vg.gain.value = 0.35; verb.connect(vg); vg.connect(comp);
+    mixer();
     // tempo-free echo for melodies
     echo = ac.createDelay(1.5); echo.delayTime.value = 0.47;
     const fb = ac.createGain(); fb.gain.value = 0.38;
     const ef = ac.createBiquadFilter(); ef.type = 'lowpass'; ef.frequency.value = 2200;
     echo.connect(ef); ef.connect(fb); fb.connect(echo);
     const eg = ac.createGain(); eg.gain.value = 0.5; ef.connect(eg); eg.connect(mus);
-    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * 6, ac.sampleRate);
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     setInterval(schedule, 40);
@@ -66,7 +91,7 @@
       g.connect(p); node = p;
     }
     node.connect(bus);
-    if (wet) { const s = ac.createGain(); s.gain.value = wet; node.connect(s); s.connect(verb); }
+    if (wet) { const s = ac.createGain(); s.gain.value = wet; node.connect(s); s.connect(bus === mus ? hall : verb); }
     if (echoAmt) { const s = ac.createGain(); s.gain.value = echoAmt; node.connect(s); s.connect(echo); }
     return g;
   }
@@ -112,15 +137,94 @@
     const vib = ac.createOscillator(), vgn = ac.createGain();
     vib.frequency.value = o.vib || 5; vgn.gain.value = o.f0 * (o.vibAmt || 0.03);
     vib.connect(vgn); vgn.connect(osc.frequency);
-    const g = ac.createGain(); env(g, t, o.vol, o.attack || 0.1, o.dur);
+    const g = ac.createGain();
+    const attack = o.attack || 0.1;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(o.vol, t + attack);
+    g.gain.linearRampToValueAtTime(o.vol * 0.52, t + attack + o.dur * 0.42);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + o.dur);
+    // Air through the same moving vowels as the voiced component.
+    const breath = ac.createBufferSource(), air = ac.createGain();
+    breath.buffer = noiseBuf; breath.loop = true; air.gain.value = 0.36;
+    breath.connect(air); breath.start(t, R(0, 0.8));
+    const stop = t + attack + o.dur + 0.02;
+    breath.stop(stop);
     for (const [fa, fb, q, gain] of o.formants) {
       const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q;
       f.frequency.setValueAtTime(fa, t); f.frequency.linearRampToValueAtTime(fb, t + o.dur);
       const fg = ac.createGain(); fg.gain.value = gain;
-      osc.connect(f); f.connect(fg); fg.connect(g);
+      osc.connect(f); air.connect(f); f.connect(fg); fg.connect(g);
     }
     g.connect(d);
-    osc.start(t); vib.start(t); osc.stop(t + o.dur + 0.2); vib.stop(t + o.dur + 0.2);
+    osc.start(t); vib.start(t); osc.stop(stop); vib.stop(stop);
+  }
+
+  // Short recordings made in memory. Each grain excites a damped resonator.
+  // Render the little clusters once, so a busy wave costs one source per layer.
+  const textures = new Map();
+  function texture(d, kind, level, rate = 1, delay = 0) {
+    let buf = textures.get(kind);
+    if (!buf) {
+      const sr = 32000;
+      buf = ac.createBuffer(1, sr * (kind === 'rubble' ? 1.25 : 0.45), sr);
+      const a = buf.getChannelData(0);
+      function grain(time, freq, decay, amp, grit) {
+        let x = 0, y = 0, gain = amp;
+        const phase = 2 * Math.PI * freq / sr, k = 2 * Math.cos(phase);
+        const fall = Math.exp(-1 / (decay * sr)), bw = Math.exp(-grit * phase);
+        for (let i = Math.floor(time * sr); i < a.length && gain > 0.00005; i++) {
+          const next = k * bw * x - bw * bw * y + R(-1, 1) * Math.sin(phase) * Math.sqrt(1 - bw);
+          a[i] += gain * next;
+          y = x; x = next; gain *= fall;
+        }
+      }
+      if (kind === 'wood') {
+        grain(0, 214, 0.045, 1, 0.035);
+        grain(0.002, 542, 0.025, 0.65, 0.02);
+        grain(0.005, 1380, 0.014, 0.9, 0.32);
+        grain(0.037, 327, 0.024, 0.34, 0.08);
+      } else if (kind === 'steel') {
+        for (const t of [0, 0.014, 0.053]) {
+          grain(t, 870, 0.014, 0.8, 0.14);
+          grain(t, 3470, 0.009, 0.6, 0.23);
+          grain(t, 2090, 0.036, 0.18, 0.004);
+        }
+      } else if (kind === 'impact') {
+        grain(0, 175, 0.031, 1.2, 0.24);
+        grain(0, 1270, 0.008, 0.85, 0.44);
+        for (let i = 0; i < 13; i++) grain(R(0.004, 0.086), R(350, 2300), R(0.002, 0.009), 0.32, 0.09);
+      } else if (kind === 'rubble') {
+        grain(0, 116, 0.18, 1, 0.45);
+        grain(0, 630, 0.064, 0.86, 0.6);
+        for (let i = 0; i < 45; i++) {
+          const t = R(0.02, 0.94);
+          grain(t, R(245, 3260), R(0.005, 0.037), 0.28 * (1 - t), 0.055);
+        }
+      } else if (kind === 'skin') {
+        for (const [f, v] of [[93, 1], [147, 0.65], [205, 0.39], [310, 0.2]]) grain(0, f, 0.067, v, 0.009);
+        grain(0, 1120, 0.012, 0.6, 0.38);
+      }
+      let peak = 0.001;
+      for (const v of a) peak = Math.max(peak, Math.abs(v));
+      for (let i = 0; i < a.length; i++) a[i] /= peak;
+      textures.set(kind, buf);
+    }
+    const src = ac.createBufferSource(), g = ac.createGain();
+    src.buffer = buf; src.playbackRate.value = rate; g.gain.value = level;
+    src.connect(g); g.connect(d); src.start(ac.currentTime + delay);
+  }
+
+  // A struck tine with a soft fundamental, beating strings and a short inharmonic attack.
+  function tine(d, t, midi, level, length) {
+    const f = hz(midi);
+    tone(d, { f0: f, vol: level, attack: 0.009, dur: length }, t);
+    tone(d, { f0: f * 2.003, detune: -5, vol: level * 0.39, dur: length * 0.6 }, t);
+    tone(d, { f0: f * 3.98, vol: level * 0.14, dur: length * 0.19 }, t);
+    tone(d, { f0: f * 6.71, vol: level * 0.047, dur: 0.11 }, t);
+  }
+  function chime(d, notes, level, spacing) {
+    const t = ac.currentTime;
+    notes.forEach((n, i) => tine(d, t + spacing * i, n, level, 0.85 + i * 0.26));
   }
 
   // ---------------------------------------------------------------- effects
@@ -139,14 +243,17 @@
     g.gain.linearRampToValueAtTime(Math.max(0.0002, o.vol), t + a);
     g.gain.exponentialRampToValueAtTime(0.0001, t + a + o.dur);
     src.connect(f); f.connect(g); g.connect(d);
-    src.start(t, Math.random() * 0.9); src.stop(t + a + o.dur + 0.05);
+    src.start(t, Math.random() * noiseBuf.duration); src.stop(t + a + o.dur + 0.05);
   }
   function gunshot(d, o) {
-    const v = o.vol * R(0.86, 1.04), p = R(0.93, 1.07);
+    const v = o.vol * R(0.69, 0.86), p = R(0.93, 1.07);
     blast(d, { type: 'highpass', f0: 1800 * p, q: 0.5, dur: o.crackT || 0.014, vol: v * o.crack });                       // muzzle crack
     blast(d, { type: 'lowpass', f0: o.bright * p, f1: o.dark * p, sweep: o.len * 0.5, q: 0.6, dur: o.len, vol: v });     // the bang
     blast(d, { type: 'lowpass', f0: 320 * p, f1: 70, q: 0.9, dur: o.len * 1.7, vol: v * o.boom, attack: 0.002 });          // low boom
     tone(d, { f0: o.sub * p, f1: o.sub * 0.4, dur: o.len * 0.8, vol: v * o.boom * 0.55, attack: 0.001 });                   // chest thump
+    // A pitched midrange reflection carries the weight on smaller speakers.
+    texture(d, 'skin', v * 0.49, (0.67 + o.sub / 160) * p, 0.009);
+    if (o.len >= 0.1) texture(d, 'steel', v * 0.13, 0.95 * p, R(0.055, 0.09));
     if (o.snap) blast(d, { type: 'highpass', f0: 5000, q: 0.7, dur: 0.005, vol: v * o.snap });                            // supersonic snap
     if (o.tail) blast(d, { type: 'bandpass', f0: 1100 * p, f1: 350, q: 0.6, dur: o.tail, vol: v * 0.16, delay: 0.018, attack: 0.012 }); // echo off the surroundings
   }
@@ -325,16 +432,21 @@
   try { const g = localStorage.getItem('le_gunstyle'); if (GUN_STYLES[g]) gunStyle = g; } catch (e) { /* defaults */ }
   const gunFn = (name, style) => { const st = GUN_STYLES[style || gunStyle] || GUN_STYLES.real; return st.set[name] || GUNS[name]; };
   const SFX = {
-    hit: (d) => { tone(d, { f0: R(170, 210), f1: 70, dur: 0.06, vol: 0.16 }); tick(d, { f: 900, q: 2, dur: 0.012, vol: 0.05 }); },
-    die: (d) => { tone(d, { wave: 'triangle', f0: R(200, 250), f1: 55, dur: 0.18, vol: 0.22, lp: 900 }); tone(d, { f0: 90, f1: 40, dur: 0.15, vol: 0.25 }); },
+    hit: (d) => texture(d, 'impact', R(0.16, 0.24), R(0.94, 1.29)),
+    die: (d) => {
+      texture(d, 'impact', 0.28, R(0.54, 0.84));
+      texture(d, 'wood', 0.12, R(0.5, 0.8), R(0.048, 0.14));
+    },
     groan: (d) => {
       const f = R(70, 105), formants = Math.random() < 0.5 ? [[520, 420, 7, 1.3], [880, 720, 8, 0.6]] : [[400, 560, 7, 1.3], [700, 980, 8, 0.5]];
       voice(d, { f0: f * 1.1, f1: f * 0.85, dur: R(0.8, 1.3), vol: 0.045, attack: 0.25, vib: R(3, 6), vibAmt: 0.04, formants });
     },
-    explosion: (d) => { tone(d, { f0: 95, f1: 30, dur: 0.8, vol: 0.9 }); tone(d, { wave: 'triangle', f0: 220, f1: 60, dur: 0.3, vol: 0.35 });
+    explosion: (d) => {
+      texture(d, 'rubble', 0.81, R(0.73, 1.12));
+      tone(d, { f0: 95, f1: 30, dur: 0.8, vol: 0.9 }); tone(d, { wave: 'triangle', f0: 220, f1: 60, dur: 0.3, vol: 0.35 });
       tick(d, { f: 900, q: 0.4, type: 'lowpass', dur: 0.25, vol: 0.35 }); },
-    structHit: (d) => { const f = R(300, 360); tone(d, { f0: f, f1: f * 0.8, dur: 0.06, vol: 0.2 }); tone(d, { f0: f * 1.6, dur: 0.04, vol: 0.08 }); },
-    fireLow: (d) => { tone(d, { wave: 'square', f0: 520, f1: 390, dur: 0.5, vol: 0.2, lp: 1800 }); },
+    structHit: (d) => texture(d, 'wood', 0.32, R(0.75, 1.12)),
+    fireLow: (d) => chime(d, [74, 69, 62], 0.15, 0.21),
     fireHit: (d) => { const f = R(140, 190); tone(d, { wave: 'triangle', f0: f, f1: f * 0.6, dur: 0.12, vol: 0.28, lp: 900 });
       for (let i = 0; i < 3; i++) blast(d, { type: 'bandpass', f0: R(2500, 4000), q: 4, dur: 0.02, vol: 0.12, delay: R(0.02, 0.15) }); },
     fireOut: (d) => { blast(d, { type: 'bandpass', f0: 1800, f1: 400, q: 0.5, dur: 1.4, vol: 0.35, attack: 0.05 }); tone(d, { f0: 70, f1: 30, dur: 1.2, vol: 0.4 }); },
@@ -379,21 +491,31 @@
     spikes: (d) => { blast(d, { type: 'bandpass', f0: 3200, q: 3, dur: 0.06, vol: 0.18 }); tone(d, { wave: 'triangle', f0: 1700, f1: 1300, dur: 0.12, vol: 0.05 }); tone(d, { f0: 120, f1: 60, dur: 0.08, vol: 0.2 }); },
     crit: (d) => { tone(d, { wave: 'triangle', f0: 1568, dur: 0.08, vol: 0.06 }); tone(d, { wave: 'triangle', f0: 2093, dur: 0.12, vol: 0.05, delay: 0.05 }); },
     ricochet: (d) => tone(d, { wave: 'triangle', f0: R(2500, 3200), f1: R(1300, 1700), dur: 0.15, vol: 0.05 }),
-    structDie: (d) => { for (let i = 0; i < 4; i++) tone(d, { f0: R(220, 420), f1: 120, dur: 0.07, vol: 0.18, delay: i * R(0.04, 0.07) }); tone(d, { f0: 80, f1: 40, dur: 0.25, vol: 0.3 }); },
-    build: (d) => { tone(d, { f0: 784, f1: 760, dur: 0.07, vol: 0.14 }); tone(d, { f0: 1175, dur: 0.06, vol: 0.06 }); tone(d, { f0: 587, dur: 0.08, vol: 0.12, delay: 0.1 }); },
-    sell: (d) => { tone(d, { wave: 'triangle', f0: 880, dur: 0.12, vol: 0.08 }); tone(d, { wave: 'triangle', f0: 659, dur: 0.16, vol: 0.08, delay: 0.08 }); },
-    buy: (d) => { tone(d, { wave: 'triangle', f0: hz(74), dur: 0.15, vol: 0.09 }); tone(d, { wave: 'triangle', f0: hz(81), dur: 0.25, vol: 0.09, delay: 0.08 }); tone(d, { f0: hz(93), dur: 0.2, vol: 0.03, delay: 0.08 }); },
+    structDie: (d) => {
+      texture(d, 'wood', 0.44, 0.68);
+      texture(d, 'rubble', 0.45, 1.32, 0.052);
+    },
+    build: (d) => {
+      texture(d, 'wood', 0.33, 1.2);
+      texture(d, 'steel', 0.16, 1.16, 0.09);
+      tine(d, ac.currentTime + 0.1, 74, 0.066, 0.55);
+    },
+    sell: (d) => chime(d, [81, 76], 0.078, 0.074),
+    buy: (d) => chime(d, [74, 81, 86], 0.076, 0.066),
     deny: (d) => tone(d, { wave: 'triangle', f0: 110, f1: 95, dur: 0.16, vol: 0.18, lp: 600 }),
     hurt: (d) => { tone(d, { f0: 140, f1: 55, dur: 0.14, vol: 0.4 }); tone(d, { wave: 'triangle', f0: 330, f1: 200, dur: 0.08, vol: 0.08 }); },
     down: (d) => { for (let i = 0; i < 3; i++) { tone(d, { f0: 60, f1: 45, dur: 0.12, vol: 0.5, delay: i * 0.8 }); tone(d, { f0: 55, f1: 42, dur: 0.1, vol: 0.32, delay: i * 0.8 + 0.22 }); }
       tone(d, { wave: 'triangle', f0: hz(50), dur: 2.2, vol: 0.08, attack: 0.6, lp: 400 }); },
-    revive: (d) => { [62, 65, 69, 74].forEach((m, i) => tone(d, { wave: 'triangle', f0: hz(m), dur: 0.6, vol: 0.07, delay: i * 0.07, lp: 2500 })); },
-    heal: () => {},
-    reload: (d) => { tone(d, { wave: 'square', f0: 1400, dur: 0.012, vol: 0.05, lp: 3000 }); tone(d, { wave: 'square', f0: 950, dur: 0.015, vol: 0.06, lp: 3000, delay: 0.15 }); },
-    swap: (d) => tone(d, { wave: 'triangle', f0: 600, f1: 500, dur: 0.04, vol: 0.06 }),
-    dry: (d) => tone(d, { wave: 'square', f0: 1200, dur: 0.01, vol: 0.05, lp: 2500 }),
-    join: (d) => { tone(d, { wave: 'triangle', f0: hz(69), dur: 0.2, vol: 0.08 }); tone(d, { wave: 'triangle', f0: hz(74), dur: 0.35, vol: 0.08, delay: 0.1 }); },
-    slam: (d) => { tone(d, { f0: 75, f1: 24, dur: 0.9, vol: 1.0 }); tone(d, { wave: 'triangle', f0: 160, f1: 50, dur: 0.4, vol: 0.4 }); },
+    revive: (d) => chime(d, [62, 65, 69, 74], 0.11, 0.092),
+    heal: (d) => chime(d, [69, 74], 0.054, 0.09),
+    reload: (d) => {
+      texture(d, 'steel', 0.23, R(0.72, 0.86));
+      texture(d, 'steel', 0.27, R(1.06, 1.22), 0.17);
+    },
+    swap: (d) => texture(d, 'steel', 0.12, 0.72),
+    dry: (d) => texture(d, 'steel', 0.14, 1.46),
+    join: (d) => chime(d, [69, 74], 0.09, 0.12),
+    slam: (d) => { texture(d, 'rubble', 0.54, 0.68); tone(d, { f0: 75, f1: 24, dur: 0.9, vol: 1.0 }); tone(d, { wave: 'triangle', f0: 160, f1: 50, dur: 0.4, vol: 0.4 }); },
     boss: (d) => { voice(d, { f0: 52, f1: 40, dur: 2.2, vol: 0.35, attack: 0.35, vib: 7, vibAmt: 0.06, formants: [[340, 270, 5, 1.5], [680, 500, 6, 0.8]] }); tone(d, { f0: 41, dur: 2, vol: 0.3, attack: 0.4 }); },
     // Bonewyrm: a rattling, clicking shriek (hundreds of bone legs), then a deep groan
     wyrm: (d) => {
@@ -423,24 +545,35 @@
     brood: (d) => tone(d, { wave: 'triangle', f0: 180, f1: 90, dur: 0.25, vol: 0.15, lp: 700 }),
     acid: (d) => tone(d, { wave: 'triangle', f0: 260, f1: 120, dur: 0.15, vol: 0.12 }),
     nightStart: (d) => { [26, 38, 45].forEach((m, i) => tone(d, { wave: 'sawtooth', f0: hz(m), detune: i * 6, dur: 3, vol: 0.12, attack: 0.4, lp: 140, lp1: 1100, lpT: 1.5, q: 2 })); },
-    dawn: (d) => { [55, 62, 65, 69, 74].forEach((m, i) => tone(d, { wave: 'triangle', f0: hz(m), dur: 2.4, vol: 0.05, attack: 0.5 + i * 0.12, lp: 1800 })); },
+    dawn: (d) => { chime(d, [69, 65, 64, 62, 74], 0.09, 0.19); [55, 62, 65, 69, 74].forEach((m, i) => tone(d, { wave: 'triangle', f0: hz(m), dur: 2.4, vol: 0.05, attack: 0.5 + i * 0.12, lp: 1800 })); },
     over: (d) => { [50, 53, 57].forEach((m) => tone(d, { wave: 'sawtooth', f0: hz(m), dur: 3.5, vol: 0.06, attack: 0.5, lp: 500, lp1: 160 })); },
   };
   const WET = { hellStart: 0.4, raise: 0.6, fireOut: 0.6, fireHit: 0.2, smg: 0.1, minigun: 0.06, turret: 0.08, explosion: 0.4, boss: 0.6, elite: 0.5, scream: 0.5, nightStart: 0.6, dawn: 0.5, over: 0.6, down: 0.4, revive: 0.4, slam: 0.5,
     surface: 0.4, charge: 0.5, groan: 0.5, sniper: 0.5, shotgun: 0.3, pistol: 0.15, rifle: 0.15, launcher: 0.2, cannon: 0.3, die: 0.15 };
-  const MIN_GAP = { spikes: 0.08, crit: 0.06, ricochet: 0.1, saw: 0.1, cryo: 0.06, shrug: 0.25, tarFire: 0.18, fireHit: 0.2, pistol: 0.04, smg: 0.06, rifle: 0.05, minigun: 0.055, flame: 0.12, turret: 0.08, hit: 0.05, die: 0.05, groan: 0.7,
-    structHit: 0.1, arc: 0.08, explosion: 0.08, hurt: 0.15, build: 0.06, deny: 0.2, acid: 0.1, scream: 0.4, leap: 0.12, land: 0.12,
+  const MIN_GAP = { shotgun: 0.085, sniper: 0.1, leviathan: 0.14, cannon: 0.095, spikes: 0.08, crit: 0.06, ricochet: 0.1, saw: 0.1, cryo: 0.06, shrug: 0.25, tarFire: 0.18, fireHit: 0.2, pistol: 0.04, smg: 0.06, rifle: 0.05, minigun: 0.055, flame: 0.12, turret: 0.08, hit: 0.05, die: 0.05, groan: 0.7,
+    structHit: 0.1, arc: 0.08, explosion: 0.12, hurt: 0.15, build: 0.06, deny: 0.2, acid: 0.1, scream: 0.4, leap: 0.12, land: 0.12,
     split: 0.1, brood: 0.3, surface: 0.15, reload: 0.08, swap: 0.08 };
 
   const KEY_SFX = { gorewyrm: 1, nova: 1, supply: 1, sunOn: 1, stomp: 1, emp: 1, hellStart: 1, raise: 1, fireOut: 1, fireHit: 1, fireLow: 1, nightStart: 1, dawn: 1, boss: 1, over: 1, down: 1, revive: 1, elite: 1, explosion: 1, deny: 1, buy: 1, wyrm: 1, sever: 1, wyrmDie: 1 };
   const VOICE_CAP = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '') ? 6 : 10;   // per 0.1 s
   const burst = { t: 0, n: 0 };
+  const focus = new Set(['down', 'revive', 'fireLow', 'boss', 'wyrm', 'gorewyrm', 'nightStart', 'dawn', 'over']);
+  // Estimate overlapping energy continuously, including across voice-cap windows.
+  // A single impact keeps its full weight. A barrage recedes behind urgent cues.
+  const weight = { shotgun: 3, sniper: 3, cannon: 3, leviathan: 5, explosion: 5, hit: 0.3, die: 0.5 };
+  let density = 0, updated = 0;
+  function crowdGain(name, t) {
+    density *= Math.exp((updated - t) / 0.24);
+    updated = t;
+    const gain = 1 / Math.sqrt(1 + 0.29 * density);
+    density += weight[name] || 1;
+    return gain;
+  }
   function play(name, x, key) {
     dbg.plays++;
     if (!ac || muted || ac.state !== 'running') return;
-    dbg.played++;
     const k = key || name, now = ac.currentTime;
-    if (last[k] && now - last[k] < (MIN_GAP[k] || 0.02)) return;
+    if (last[k] !== undefined && now - last[k] < (MIN_GAP[k] || 0.02)) return;
     // overall cap: in a huge fight, drop routine sounds instead of choking slower devices
     if (now - burst.t > 0.1) { burst.t = now; burst.n = 0; }
     if (!KEY_SFX[name] && ++burst.n > VOICE_CAP) return;
@@ -448,8 +581,13 @@
     const pan = typeof x === 'number' ? (x / 1920 - 0.5) * 1.2 : 0;
     try {
       const fn = SFX[name] || gunFn(name);
-      if (fn) fn(dest(sfx, pan, WET[name] || 0.08));
-    } catch (e) { /* never let audio break the game */ }
+      if (!fn) return;
+      dbg.played++;
+      if (vol.sfx && focus.has(name)) makeRoom(now);
+      const d = dest(sfx, pan, WET[name] || 0.08);
+      if (!KEY_SFX[name] || name === 'explosion') d.gain.value = crowdGain(name, now);
+      fn(d);
+    } catch (e) { dbg.err = String(e); }
   }
   function shot(wid, x) {
     const w = (root.GD && root.GD.WEAPONS[wid]) ? root.GD.WEAPONS[wid].sfx : wid;
@@ -724,7 +862,104 @@
     if (night && I > 0.4 && s % 2 === 1) tom(D(0.15), t, 260, 0.05, 0.08);                    // snare-like rattle
     if (night && m.boss) warTaiko(D(0.3), t, s, I, true);
   }
+  // Afterglow. The same falling third comes back in different registers at
+  // camp, in the siege ostinato and in the final, unresolved cadence.
+  const emberChords = [
+    [38, 53, 57, 64], [34, 53, 57, 62], [41, 52, 57, 60], [36, 52, 55, 62],
+    [38, 53, 57, 60], [34, 50, 53, 60], [31, 50, 57, 58], [33, 49, 55, 64],
+  ];
+  const emberTheme = [
+    { 0: 69, 6: 65, 10: 64, 12: 62 }, { 4: 57, 10: 60 },
+    { 0: 65, 6: 69, 8: 72, 14: 67 }, { 2: 64, 8: 62 },
+    { 0: 81, 6: 77, 10: 76, 12: 74 }, { 4: 69, 8: 65, 11: 62 },
+    { 0: 58, 6: 62, 12: 67 }, { 0: 64, 6: 61, 12: 57 },
+  ];
+  function swell(d, t, n, level, len, cents) {
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.type = 'triangle'; osc.frequency.value = hz(n);
+    osc.detune.setValueAtTime(cents - 7, t);
+    osc.detune.linearRampToValueAtTime(cents, t + len * 0.35);
+    osc.detune.linearRampToValueAtTime(cents + 3, t + len);
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(level, t + len * 0.27);
+    gain.gain.linearRampToValueAtTime(level * 0.72, t + len * 0.68);
+    gain.gain.linearRampToValueAtTime(0, t + len);
+    osc.connect(gain); gain.connect(d); osc.start(t); osc.stop(t + len);
+  }
+  function emberVoice(t, step, mode) {
+    const { bar, s, barLen, night, I, m } = ctx(step, mode);
+    const b = bar % 8, chord = emberChords[b], bass = chord[0];
+    const danger = night && (m.boss || m.blood);
+    const beat = barLen / 4, end = mode === 'over';
+    if (!s) {
+      swell(dest(mus, 0, 0.12), t, bass, night ? 0.14 : 0.1, barLen * 1.12, 0);
+      for (let i = 1; i < 4; i++) {
+        const pan = [-0.52, 0.42, -0.18][i - 1];
+        swell(dest(mus, pan, 0.62), t + i * 0.023, chord[i], 0.044, barLen * 1.26, pan * 11);
+      }
+      if (danger) bow(dest(mus, 0.15, 0.35), t, bass + 12, barLen, 0.055, 950, 0.31);
+    }
+    const note = emberTheme[b][s];
+    if (note && (!night || s % 4 === 0) && (!end || s < 7)) {
+      tine(dest(mus, 0.17, 0.76, 0.26), t, note - (end ? 12 : 0), 0.105, beat * 4.8);
+    }
+    if (!night) {
+      if (!end && (s === 2 || s === 8 || s === 14) && hash(bar * 17 + s) > 0.26) {
+        tine(dest(mus, -0.36, 0.5), t + 0.018, chord[s === 2 ? 1 : 2], 0.046, beat * 2.8);
+      }
+      return;
+    }
+    // Accents in groups of 3 + 3 + 2, with a second drum answering from the right.
+    if ([0, 6, 12].includes(s) || (I > 0.52 && s === 10) || (danger && (s === 3 || s === 14))) {
+      const v = (s === 0 ? 0.36 : 0.21) * (0.64 + I * 0.5);
+      const drum = dest(mus, s === 0 ? 0 : 0.24, 0.38);
+      texture(drum, 'skin', v, s === 0 ? 0.85 : 1.21, at0(t));
+      tom(drum, t, s === 0 ? 89 : 124, v * 0.61, 0.48);
+    }
+    if (!(s % 4) || (s % 2 === 0 && (danger || I > 0.32))) {
+      const n = [bass, bass + 12, chord[1], bass + 12, bass, chord[2], chord[1], bass + 12][s / 2];
+      tone(dest(mus, -0.23, 0.26), { wave: 'sawtooth', f0: hz(n), lp: 460 + I * 1080,
+        lp1: 145, lpT: 0.17, vol: s % 4 ? 0.064 : 0.115, attack: 0.011, dur: beat * 1.18 }, t);
+    }
+    if ((b % 4 === 3 || danger) && s >= 12) {
+      texture(dest(mus, -0.4, 0.45), 'wood', (s - 11) * 0.023, 0.75 + s * 0.03, at0(t));
+    }
+  }
+
+  // Independent of the score so the fire still sounds alive with music off.
+  let nextPop = 0, nextGust = 0, ambience = null;
+  function landscape() {
+    const active = !muted && vol.sfx && !music.paused && !preview && music.mode !== 'over';
+    if (!active) {
+      if (ambience) ambience.gain.setTargetAtTime(0, ac.currentTime, 0.09);
+      ambience = null;
+      return;
+    }
+    if (!ambience) {
+      ambience = ac.createGain(); ambience.connect(sfx);
+      nextPop = nextGust = 0;
+    }
+    const now = ac.currentTime, night = music.mode === 'night';
+    if (now >= nextPop) {
+      nextPop = now + R(0.31, 1.8);
+      const d = dest(ambience, R(-0.16, 0.16), 0);
+      for (let i = 0; i < 3; i++) blast(d, { type: 'bandpass', f0: R(900, 3900), f1: 560,
+        q: 1.3, dur: R(0.022, 0.09), vol: R(0.012, 0.042), delay: i * R(0.02, 0.1) });
+    }
+    if (now >= nextGust) {
+      nextGust = now + R(2.3, 4.2);
+      const d = dest(ambience, R(-0.7, 0.7), 0);
+      blast(d, { type: 'bandpass', f0: night ? 195 : 380, f1: R(400, 760), sweep: 4.2,
+        q: 1.6, dur: 5.7, vol: night ? 0.082 : 0.046, attack: 1.9 });
+      if (music.mode === 'day' && Math.random() < 0.5) {
+        const f = R(1750, 2200);
+        for (const delay of [0.3, 0.48]) tone(d, { f0: f, f1: f * 1.35, dur: 0.18, attack: 0.04, vol: 0.009, delay });
+      }
+    }
+  }
+
   const MUSIC_STYLES = {
+    ember: { name: 'Afterglow', desc: 'Felt keys and bowed harmonies by the fire. Low drums and pulsing strings close in at night.', fn: emberVoice },
     synth: { name: 'Dark synth', desc: 'Moody synth pads by day; a driving bass and kick at night.', fn: synthVoice },
     drone: { name: 'Dread drone', desc: 'Near silence: deep drones, cold wind and a heartbeat that races as the fight gets worse.', fn: droneVoice },
     drums: { name: 'War drums', desc: 'Hand drums by day; pounding taiko and toms at night.', fn: drumVoice },
@@ -740,7 +975,7 @@
     abyss: { name: 'Abyss', desc: 'Almost nothing: a sub drone and far-off choir swells, the heartbeat at night, huge slow taiko for a boss.', fn: abyssVoice },
     funeral: { name: 'Funeral march', desc: 'A slow procession: war drums in a march, low choir and a bell, tightening as the night gets worse.', fn: funeralVoice },
   };
-  let musicStyle = 'synth';
+  let musicStyle = 'ember';
   try { const g = localStorage.getItem('le_musicstyle'); if (MUSIC_STYLES[g]) musicStyle = g; } catch (e) { /* defaults */ }
   function voiceAt(t, step, mode) { (MUSIC_STYLES[(preview && preview.style) || musicStyle] || MUSIC_STYLES.synth).fn(t, step, mode); }
   // preview: play a mode (day / night) for a few seconds, whatever the game is doing
@@ -750,6 +985,7 @@
   let heldWas = false;
   function schedule() {
     if (preview && Date.now() > preview.until) preview = null;
+    if (ac && ac.state === 'running') landscape();
     const held = musicHeld();
     if (held !== heldWas) { heldWas = held; applyGains(); }
     if (!ac || ac.state !== 'running' || !musicOn || muted || held) { music.nextStep = -1; return; }
@@ -757,14 +993,14 @@
     const now = clock();
     const key = mode + '|' + ((preview && preview.style) || musicStyle);
     if (key !== music.lastMode) { music.lastMode = key; music.nextStep = -1; }
-    if (music.nextStep < 0) music.nextStep = Math.floor(now / stepMs) + 1;
+    if (music.nextStep < 0 || Math.abs(music.nextStep * stepMs - now) > 500) music.nextStep = Math.floor(now / stepMs) + 1;
     const ahead = 220;
     while (music.nextStep * stepMs < now + ahead) {
       const at = ac.currentTime + (music.nextStep * stepMs - now) / 1000;
       if (at >= ac.currentTime - 0.01) {
         const keep = music.intensity;
         if (preview && mode === 'night') music.intensity = 0.7;              // preview the night at full tension
-        try { voiceAt(Math.max(at, ac.currentTime), music.nextStep, mode); } catch (e) { /* ignore */ }
+        try { voiceAt(Math.max(at, ac.currentTime), music.nextStep, mode); } catch (e) { dbg.err = String(e); }
         music.intensity = keep;
       }
       music.nextStep++;
@@ -779,13 +1015,16 @@
     if (p !== music.paused) { music.paused = p; heldWas = musicHeld(); applyGains(); }
   }
 
-  function applyGains() {
+  function applyGains(initial = false) {
     if (!master) return;
     const t = ac.currentTime;
-    master.gain.setTargetAtTime(muted ? 0 : 0.9 * vol.master, t, 0.03);
-    // paused: fade out over a fraction of a second (notes already playing die away instead of cutting off)
-    mus.gain.setTargetAtTime(musicOn && !musicHeld() ? 0.55 * vol.music : 0, t, musicHeld() ? 0.12 : 0.03);
-    sfx.gain.setTargetAtTime(vol.sfx, t, 0.03);
+    function fade(bus, value, duration = 0.03) {
+      if (initial) bus.gain.value = value;
+      else bus.gain.setTargetAtTime(value, t, duration);
+    }
+    fade(master, muted ? 0 : 0.84 * vol.master);
+    fade(mus, musicOn && !musicHeld() ? 0.55 * vol.music : 0, musicHeld() ? 0.12 : 0.03);
+    fade(sfx, vol.sfx);
   }
   function toggleMute() { muted = !muted; applyGains(); return muted; }
   function setMuted(v) { muted = !!v; applyGains(); }
@@ -801,7 +1040,7 @@
   function event(e) {
     switch (e.type) {
       case 'shot': shot(e.wid, e.x); break;
-      case 'fireHit': case 'fireOut': case 'fireLow':
+      case 'heal': case 'join': case 'fireHit': case 'fireOut': case 'fireLow':
       case 'hit': case 'die': case 'explosion': case 'acid': case 'structHit': case 'structDie': case 'hurt':
       case 'scream': case 'leap': case 'land': case 'surface': case 'charge': case 'split': case 'brood':
         play(e.type, e.x); break;
@@ -845,14 +1084,16 @@
     try { localStorage.setItem('le_musicstyle', id); } catch (e) { /* private mode */ }
   }
   // fire a short demo volley in a gun style: pistol, rifle, shotgun, sniper, an SMG burst and a turret burst
+  let volley = 0;
   function previewGuns(id) {
+    const token = ++volley;
     init();
     if (!ac) return;
     if (muted) setMuted(false);            // asking to hear it means you want sound on
     const seq = [['pistol', 0], ['pistol', 0.25], ['rifle', 0.7], ['rifle', 0.82], ['rifle', 0.94], ['shotgun', 1.4], ['sniper', 2.5]];
     for (let i = 0; i < 8; i++) seq.push(['smg', 3.7 + i * 0.075]);
     for (let i = 0; i < 6; i++) seq.push(['turret', 4.6 + i * 0.12]);
-    for (const [g, at] of seq) setTimeout(() => { try { gunFn(g, id)(dest(sfx, 0, WET[g] || 0.08)); } catch (e) { /* ignore */ } }, at * 1000);
+    for (const [g, at] of seq) setTimeout(() => { if (token !== volley) return; try { gunFn(g, id)(dest(sfx, 0, WET[g] || 0.08)); } catch (e) { /* ignore */ } }, at * 1000);
   }
   // hear a soundtrack style for a while. keep: also make it this device's choice (otherwise just an audition)
   function previewMusic(id, mode, keep, seconds) {
@@ -862,8 +1103,16 @@
     if (!musicOn) setMusicOn(true);
     if (muted) setMuted(false);
   }
-  // one shot of one gun in a style (sound test page)
+  async function previewCue(name) {
+    init();
+    if (!ac) return;
+    try {
+      if (ac.state !== 'running') await ac.resume();
+      play(name);
+    } catch (e) { dbg.resumeErr = String(e); }
+  }
   function previewGun(style, name) {
+    volley++;
     init();
     if (muted) setMuted(false);
     try { gunFn(name, style)(dest(sfx, 0, WET[name] || 0.08)); } catch (e) { /* ignore */ }
@@ -874,9 +1123,9 @@
   root.AudioFX = {
     state: audioState,
     gunStyles: list(GUN_STYLES), musicStyles: list(MUSIC_STYLES),
-    getGunStyle: () => gunStyle, getMusicStyle: () => musicStyle, setGunStyle, setMusicStyle, previewGuns, previewGun, previewMusic,
+    getGunStyle: () => gunStyle, getMusicStyle: () => musicStyle, setGunStyle, setMusicStyle, previewGuns, previewGun, previewCue, previewMusic,
     previewing: () => (preview && Date.now() < preview.until ? { style: preview.style, mode: preview.mode, left: (preview.until - Date.now()) / 1000 } : null),
-    stopPreview: () => { preview = null; },
+    stopPreview: () => { volley++; preview = null; },
     init, play, shot, event, setMusic, toggleMute, setMuted, setMusicOn, setVolumes, getVolumes: () => Object.assign({}, vol),
     setClock: (fn) => { clock = fn; },
     isMuted: () => muted, isMusicOn: () => musicOn,
