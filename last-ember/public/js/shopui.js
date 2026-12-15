@@ -116,12 +116,21 @@
     function buildHtml(st) {
       const eng = st.perks.engineer || 0;
       const locked = st.phase === 'night';
-      let h = locked
+      const pool = st.pool || 0;
+      const buildBudget = st.money + pool;
+      let h = `<div class="armbox" style="margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">` +
+        `<div style="flex:1;min-width:140px"><b style="color:#ffd260">Shared Camp Pool: $${GD.fmt(pool)}</b>` +
+        `<div class="cdesc" style="margin:2px 0 0">Spent first on walls, traps &amp; turrets so teammates can fund big builds together.</div></div>` +
+        `<button class="sbtn ${st.money < 100 ? 'cant' : ''}" data-act="pool" data-v="100" style="flex:none;padding:6px 10px">+$100</button>` +
+        `<button class="sbtn ${st.money < 500 ? 'cant' : ''}" data-act="pool" data-v="500" style="flex:none;padding:6px 10px">+$500</button>` +
+        (locked ? '' : `<button class="sbtn ${pool < 100 ? 'cant' : ''}" data-act="pool" data-v="-100" style="flex:none;padding:6px 10px">-$100</button>`) +
+        `</div>`;
+      h += locked
         ? '<div class="hint" style="color:#ffb54a;font-weight:700">Building is disabled during the night — survive until dawn to build or move defenses.</div>'
-        : '<div class="hint">Pick something, then place it on the grid between nights. You can walk through your turrets; zombies cannot. Everything is repaired for free at dawn.</div>';
+        : '<div class="hint">Build between nights. <b>Killbox bonuses:</b> turrets holding one lane lock in (+30% dmg/rate), overlapping turrets trigger <b>Crossfire (+25% dmg)</b>, Flood Lamps boost turret rate (+18%), Mud/Cryo + Electric deals +45%, and stationary turrets gain Veteran stacks (+8%/night, max +24%).</div>';
       const tile = (id, extra) => {
         const s = GD.STRUCTS[id], cost = GD.structCost(id, eng);
-        return `<button class="tile ${st.build === id ? 'on' : ''} ${locked || cost > st.money ? 'cant' : ''}" ${locked ? 'disabled' : ''} data-act="build" data-v="${id}">` +
+        return `<button class="tile ${st.build === id ? 'on' : ''} ${locked || cost > buildBudget ? 'cant' : ''}" ${locked ? 'disabled' : ''} data-act="build" data-v="${id}">` +
           `<b>${s.name}</b><span class="cost">$${GD.fmt(cost)}</span><small>${extra || s.desc}</small></button>`;
       };
       const turrets = new Set(GD.TURRET_IDS);
@@ -160,7 +169,7 @@
         h += `<div class="card tcard ${st.build === id ? 'cur' : ''}"><div class="ctop"><b>${sd.name}</b>` +
           (st.build === id ? '<span class="badge">SELECTED</span>' : '') + '</div>' +
           '<div class="stats">' + chips.map((c) => `<span>${c}</span>`).join('') + '</div>' +
-          `<div class="cdesc">${GD.TURRET_INFO[id] || sd.desc}</div><div class="crow">` + (locked ? done('Daytime only') : btn('build', id, 'Build', cost, st.money, 'primary')) + '</div></div>';
+          `<div class="cdesc">${GD.TURRET_INFO[id] || sd.desc}</div><div class="crow">` + (locked ? done('Daytime only') : btn('build', id, 'Build', cost, buildBudget, 'primary')) + '</div></div>';
       }
       return h + teaser(st, (id) => !!GD.STRUCTS[id]);
     }

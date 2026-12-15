@@ -87,6 +87,7 @@
       this.stats = { kills: 0, built: 0, nights: 0 };
       this.corpses = [];                // recent deaths a Gravecaller can raise
       this.cash = [];                   // money dropped by the dead, waiting to be picked up
+      this.pool = 0;                    // shared camp pool for team builds & turrets
       this.fireMax = FIRE_HP; this.fireHp = FIRE_HP; this.fireHitAt = -9;
       this.totalThisNight = 0;
       this.flow.fill(Infinity);
@@ -277,7 +278,7 @@
         v: 1, phase: this.phase, night: this.night, time: this.time, difficulty: this.difficulty, fortress: this.fortress, dev: this.dev,
         stats: this.stats, nextId: this.nextId, queue: this.queue, spawnT: this.spawnT, spawnGap: this.spawnGap,
         forecast: this.forecast, totalThisNight: this.totalThisNight, activeCount: this.active().length,
-        fireHp: this.fireHp, fireMax: this.fireMax, runId: this.runId, cash: this.cash,
+        fireHp: this.fireHp, fireMax: this.fireMax, runId: this.runId, cash: this.cash, pool: Math.floor(this.pool || 0),
         players, structs, zombies: this.zombies.filter((z) => !z.dead).map((z) => Object.assign({}, z, { aggro: null, sq: null, sqz: false })),
       }));
     }
@@ -301,6 +302,7 @@
       this.runId = typeof d.runId === 'string' && /^[a-z0-9]{1,24}$/.test(d.runId) ? d.runId : newRunId();
       this.fireMax = Math.max(1, num(d.fireMax, fireMaxFor(this.night)));
       this.fireHp = clamp(num(d.fireHp, this.fireMax), 1, this.fireMax);
+      this.pool = Math.max(0, num(d.pool, 0));
       this.cash = (d.cash || []).filter((c) => c && isFinite(c.x) && isFinite(c.y) && c.v > 0).map((c) => ({ id: this.nextId++, x: c.x, y: c.y, v: c.v | 0, t: num(c.t, GD.DROP.life) }));
       this.queue = (d.queue || []).filter((t) => GD.ZOMBIES[t]);
       this.forecast = GD.cleanForecast(d.forecast || null);
@@ -507,6 +509,7 @@
       for (const p of this.players) {
         p.undo = [];      // undo only works within the current day/night
         p.ready = false;
+        p.shockUsed = false;
         if (p.carry) this.cancelCarry(p);
         if (p.aimLev) this.lockAim(p);
         p.build = null; p.quick = false;
@@ -532,7 +535,10 @@
       for (const st of this.structs) if (GD.STRUCTS[st.id].husk) this.removeStruct(st, true);
       this.tar = []; this.smoke = []; this.emit('tarClear', {});
       this.structs = this.structs.filter((st) => !st.dead);
-      for (const st of this.structs) st.hp = st.maxhp;
+      for (const st of this.structs) {
+        st.hp = st.maxhp;
+        if (TURRET_SET.has(st.id)) st.vet = Math.min(3, (st.vet || 0) + 1);
+      }
       this.fireHp = this.fireMax;
       for (const p of this.players) if (p.carry) p.carry.hp = p.carry.maxhp;
       this.flowDirty = true;
@@ -583,6 +589,39 @@
       if (p.money < cost) return false;
       p.money -= cost;
       return true;
+    }
+    // Pay for a team build/turret: draws from the Shared Camp Pool first, then the builder's wallet.
+    payBuild(p, cost) {
+      const avail = (this.pool || 0) + p.money;
+      if (avail < cost) return null;
+      const fromPool = Math.min(this.pool || 0, cost);
+      const fromSelf = cost - fromPool;
+      this.pool = (this.pool || 0) - fromPool;
+      p.money -= fromSelf;
+      return { fromPool, fromSelf };
+    }
+    // Contribute cash to the Shared Camp Pool (or withdraw during daytime if amt < 0).
+    poolCash(pid, amt) {
+      const p = this.getPlayer(pid);
+      if (!this.canShop(p)) return false;
+      const n = Math.round(+amt || 0);
+      if (n > 0) {
+        const give = Math.min(Math.floor(p.money), n);
+        if (give <= 0) return this.fail(p, 'Not enough cash');
+        p.money -= give;
+        this.pool = (this.pool || 0) + give;
+        this.emit('pool', { pid, name: p.name, delta: give, pool: Math.floor(this.pool) });
+        return true;
+      }
+      if (n < 0 && this.phase === 'day') {
+        const take = Math.min(Math.floor(this.pool || 0), -n);
+        if (take <= 0) return this.fail(p, 'Camp pool is empty');
+        this.pool -= take;
+        p.money += take;
+        this.emit('pool', { pid, name: p.name, delta: -take, pool: Math.floor(this.pool) });
+        return true;
+      }
+      return false;
     }
     // supply drops: is this gear available yet? (dev mode / terminal "unlock on" opens everything)
     isUnlocked(id) { return GD.unlocked(id, this.night, this.dev.unlockAll || this.dev.money); }
@@ -763,11 +802,14 @@
       if (p.build === 'camp' && GD.live.camps >= GD.FORT.max) return this.fail(p, GD.FORT.max + ' campfires is the limit');
       if (!this.canPlace(cx, cy)) return this.fail(p, "Can't build there");
       const eng = p.perks.engineer || 0;
-      if (!this.pay(p, GD.structCost(p.build, eng))) return this.fail(p, 'Not enough cash');
+      const cost = GD.structCost(p.build, eng);
+      const paid = this.payBuild(p, cost);
+      if (!paid) return this.fail(p, 'Not enough cash');
       const hp = Math.round(def.hp * (1 + 0.12 * eng));
       const s = {
         uid: this.nextId++, id: p.build, cx, cy, x: cx * CELL + CELL / 2, y: cy * CELL + CELL / 2,
         hp, maxhp: hp, owner: pid, cd: rand(0, 0.3), ang: p.aim, tgt: null, scanT: 0, flash: 0, hitT: 0, born: this.time,
+        vet: 0, focus: 0, focusAng: p.aim,
       };
       if (def.gun) { s.gun = def.gun; s.mag = GD.WEAPONS[def.gun].mag; s.reloadT = 0; }
       this.grid[cy * GW + cx] = s;
@@ -775,7 +817,7 @@
       if (s.id === 'camp') this.syncLive();
       this.shoveOut(s);
       this.stats.built++;
-      this.pushUndo(p, { k: 'place', s, cost: GD.structCost(s.id, eng) });
+      this.pushUndo(p, { k: 'place', s, cost, fromPool: paid.fromPool, fromSelf: paid.fromSelf });
       this.flowDirty = true;
       this.emit('build', { pid, x: s.x, y: s.y, id: s.id });
       if (def.aimed) this.startAim(p, s);
@@ -862,9 +904,13 @@
         const s = e.s;
         if (s.dead || this.grid[s.cy * GW + s.cx] !== s) continue;     // already gone or picked up since
         if (e.k === 'place') {
-          const refund = Math.round(e.cost * Math.max(0, Math.min(1, s.hp / s.maxhp)));
+          const frac = Math.max(0, Math.min(1, s.hp / s.maxhp));
+          const refund = Math.round(e.cost * frac);
+          const toPool = Math.min(refund, Math.round((e.fromPool || 0) * frac));
+          const toSelf = refund - toPool;
           this.removeStruct(s, true);
-          p.money += refund;
+          this.pool = (this.pool || 0) + toPool;
+          p.money += toSelf;
           this.emit('undo', { pid, x: s.x, y: s.y, what: 'Removed ' + GD.STRUCTS[s.id].name + ' (+$' + GD.fmt(refund) + ')' });
           return true;
         }
@@ -892,7 +938,7 @@
         if (!Array.isArray(c)) continue;
         const cx = c[0] | 0, cy = c[1] | 0;
         if (!this.canPlace(cx, cy)) continue;
-        if (p.money < GD.structCost(id, p.perks.engineer || 0)) { this.fail(p, n ? 'Ran out of cash after ' + n : 'Not enough cash'); break; }
+        if ((this.pool || 0) + p.money < GD.structCost(id, p.perks.engineer || 0)) { this.fail(p, n ? 'Ran out of cash after ' + n : 'Not enough cash'); break; }
         if (this.placeAt(pid, cx * CELL + CELL / 2, cy * CELL + CELL / 2)) n++;
       }
       p.build = keep;
@@ -922,7 +968,7 @@
       if (this.grid[s.cy * GW + s.cx] === s) this.grid[s.cy * GW + s.cx] = null;
       const i = this.structs.indexOf(s);
       if (i >= 0) this.structs.splice(i, 1);
-      s.tgt = null;
+      s.tgt = null; s.vet = 0; s.focus = 0;
       this.flowDirty = true;
     }
     dropStruct(s, cx, cy) {
@@ -1119,11 +1165,20 @@
     damageZombie(z, dmg, by, kx, ky, raw) {
       if (z.dead || z.burrowed) return;
       const def = GD.ZOMBIES[z.type];
-      const armor = (def.armor || 0) + (z.xArmor || 0);
+      const armor = Math.max(0, (def.armor || 0) + (z.xArmor || 0) - (z.shred || 0));
       if (armor && !raw) dmg = Math.max(dmg * 0.25, dmg - armor);
       if (def.hide && this.srcTurret) dmg *= def.hide;  // thick hide: turrets and mines barely bother it
+      // Killbox Crossfire: hit by 2+ distinct turrets (or a turret while slowed/trapped/lit) -> +25% dmg from all sources
+      if (this.srcTurretUid) {
+        const slowed = z.inMud > 0 || z.chill > 0 || z.napalmSlow > 0 || z.stun > 0 || z.lit > 0;
+        if ((z.lastTurretUid && z.lastTurretUid !== this.srcTurretUid && this.time - (z.lastTurretAt || -9) < 1.8) || slowed) {
+          z.xfireT = 2.0;
+        }
+        z.lastTurretUid = this.srcTurretUid; z.lastTurretAt = this.time;
+      }
       if (z.lit > 0) dmg *= 1.3;                      // caught in a Flood Lamp's light
       if (z.brittle > 0) dmg *= 1.3;                  // frozen brittle by an upgraded Frostbite
+      if (z.xfireT > 0) dmg *= 1.25;                  // caught in killbox crossfire
       z.hp -= dmg;
       z.hurtAt = this.time;
       z.hitT = 0.1;
@@ -1262,11 +1317,20 @@
         if (this.corpses.length > 80) this.corpses.shift();
       }
       const killer = z.lastBy ? this.getPlayer(z.lastBy) : null;
+      const act = this.active();
       if (killer && !killer.away) {
-        const amt = Math.round(base);
-        killer.money += amt; killer.earned += amt; killer.kills++;
+        killer.kills++;
+        if (act.length > 1) {
+          // 20% Team Assist Split: keeps support/builder players funded without inflating total economy
+          const selfAmt = Math.round(base * 0.8);
+          const assistEach = Math.round((base * 0.2) / (act.length - 1));
+          killer.money += selfAmt; killer.earned += selfAmt;
+          for (const p of act) if (p !== killer) { p.money += assistEach; p.earned += assistEach; }
+        } else {
+          const amt = Math.round(base);
+          killer.money += amt; killer.earned += amt;
+        }
       } else {
-        const act = this.active();
         const amt = Math.round(base / Math.max(1, act.length));
         for (const p of act) { p.money += amt; p.earned += amt; }
       }
@@ -1304,7 +1368,8 @@
           if (d > radius + z.r) continue;
           const f = 1 - 0.6 * clamp(d / radius, 0, 1);
           const k = d > 1 ? 260 * f / d : 0;
-          this.damageZombie(z, dmg * f, by, dx * k, dy * k);
+          const slowed = (z.inMud > 0 || z.chill > 0 || z.napalmSlow > 0 || z.stun > 0) ? 1.25 : 1;
+          this.damageZombie(z, dmg * f * slowed, by, dx * k, dy * k);
         }
       }
       if (pdmg > 0) {
@@ -1322,7 +1387,7 @@
       }
     }
     hurt(p, dmg, fx, fy) {
-      if (p.away || p.down || this.phase !== 'night') return;
+      if (p.away || p.down || this.phase !== 'night' || (p.invulnT || 0) > 0) return;
       p.hp -= dmg * this.diff().dmg;
       p.hurtT = 0.35;
       if (fx !== undefined) {
@@ -1330,6 +1395,19 @@
         p.kvx += (p.x - fx) / d * 120; p.kvy += (p.y - fy) / d * 120;
       }
       this.emit('hurt', { pid: p.id, x: p.x, y: p.y });
+      // Thick Skin Lv 3 Capstone: dropping below 25% HP triggers a knockback shockwave + brief invulnerability (1/night)
+      if (p.hp > 0 && p.hp <= p.maxhp * 0.25 && (p.perks.vitality || 0) >= 3 && !p.shockUsed) {
+        p.shockUsed = true; p.invulnT = 1.2;
+        this.emit('explosion', { x: p.x, y: p.y, r: 150, look: 'shock' });
+        this.forNear(p.x, p.y, 155, (z) => {
+          const dx = z.x - p.x, dy = z.y - p.y, d = Math.hypot(dx, dy) || 1;
+          if (d < 155) {
+            const m = GD.ZOMBIES[z.type].knock === undefined ? 1 : GD.ZOMBIES[z.type].knock;
+            z.kvx += dx / d * 420 * Math.max(0.25, m); z.kvy += dy / d * 420 * Math.max(0.25, m);
+            this.stunZombie(z, 0.7);
+          }
+        });
+      }
       if (p.hp <= 0) {
         this.cancelCarry(p);
         p.hp = 0; p.down = true; p.reviveT = 0; p.build = null; p.reloadT = 0;
@@ -1635,7 +1713,11 @@
         if (z.dead) return;
       }
       if (z.climb) slow *= 0.4;                      // clambering over a Wyrm Husk
-      if (here && here.id === 'mud' && !z.charge) slow *= z.r > 25 ? 0.8 : 0.5;     // Mud Pit
+      if (here && here.id === 'mud' && !z.charge) { slow *= z.r > 25 ? 0.8 : 0.5; z.inMud = 0.25; }     // Mud Pit
+      else if (z.inMud > 0) z.inMud -= dt;
+      if (z.napalmSlow > 0) { z.napalmSlow -= dt; if (!z.charge) slow *= GD.STRUCTS.napalm.slow || 0.75; }
+      if (z.shredT > 0) { z.shredT -= dt; if (z.shredT <= 0) z.shred = 0; }
+      if (z.xfireT > 0) z.xfireT -= dt;
       if (z.sq) {                                    // squeezing through a diagonal gap: slow, and it claws both walls
         if (z.sq.a.dead || z.sq.b.dead || ((z.sq.t -= dt) <= 0 && !z.sqz)) { z.sq = null; z.sqz = false; }
         else if (z.sqz) {
@@ -1740,10 +1822,13 @@
           this.damageStruct(hitS, Math.max(def.dmg, 8) * (def.wreck || 1) * wm);
           this.emit('structHit', { x: hitS.x, y: hitS.y, gore: !!GD.STRUCTS[hitS.id].husk });
           const zap = GD.STRUCTS[hitS.id].zap;
-          if (zap && !z.dead) {                       // Shock Fence: it bites back
+          if (zap && !z.dead) {                       // Shock Fence: it bites back (+45% dmg & 1.5x stun if wet/chilled!)
+            const wet = z.inMud > 0 || z.chill > 0;
             this.emit('arc', { pts: [{ x: hitS.x, y: hitS.y }, { x: z.x, y: z.y }] });
-            this.stunZombie(z, 0.35);
-            this.srcTurret = true; this.damageZombie(z, zap * (1 + 0.06 * (n - 1)), hitS.owner, 0, 0); this.srcTurret = false;
+            this.stunZombie(z, wet ? 0.52 : 0.35);
+            this.srcTurret = true; this.srcTurretUid = hitS.uid;
+            this.damageZombie(z, zap * (1 + 0.06 * (n - 1)) * (wet ? 1.45 : 1), hitS.owner, 0, 0);
+            this.srcTurret = false; this.srcTurretUid = 0;
             if (z.dead) return;
           }
         }
@@ -1863,9 +1948,10 @@
       while (cur && pts.length <= count) {
         hit.add(cur);
         pts.push({ x: cur.x, y: cur.y });
-        this.stunZombie(cur, stun);
+        const wet = cur.inMud > 0 || cur.chill > 0;
+        this.stunZombie(cur, stun * (wet ? 1.5 : 1));
         const from = cur;
-        this.damageZombie(cur, d, by, 0, 0);
+        this.damageZombie(cur, d * (wet ? 1.45 : 1), by, 0, 0);
         if (!keep) d *= 0.86;
         let next = null, nd = 160;
         this.forNear(from.x, from.y, 160, (o) => {
@@ -1878,7 +1964,7 @@
       this.emit('arc', { pts });
     }
     // Fire one shot of weapon `wid` from (x, y). Used by survivors and by gun turrets.
-    shoot(x, y, ang, wid, lvl, owner, dmgMul, assist, rangeCap, mounted) {
+    shoot(x, y, ang, wid, lvl, owner, dmgMul, assist, rangeCap, mounted, turretUid) {
       const w = GD.gunAt(wid, mounted ? 0 : lvl);           // a survivor's gun gains abilities at upgrade milestones (GD.GUN_PERKS)
       const sh = !mounted && owner ? this.getPlayer(owner) : null, nth = sh ? (sh.shotN = (sh.shotN || 0) + 1) : 0;
       const mx = x + Math.cos(ang) * 24, my = y + Math.sin(ang) * 24;
@@ -1886,7 +1972,11 @@
       const range = rangeCap ? Math.min(w.range, rangeCap) : w.range;
       if (w.kind === 'arc') {
         const t = this.findAimTarget(x, y, ang, range, 0.55);
-        if (t) this.chainLightning(mx, my, t, w.chain, dmg, owner, w.stunT || 0.3, w.keepChain);
+        if (t) {
+          this.srcTurret = !!mounted; this.srcTurretUid = turretUid || 0;
+          this.chainLightning(mx, my, t, w.chain, dmg, owner, w.stunT || 0.3, w.keepChain);
+          this.srcTurret = false; this.srcTurretUid = 0;
+        }
         else this.emit('arc', { pts: [{ x: mx, y: my }, { x: mx + Math.cos(ang) * 150 + rand(-20, 20), y: my + Math.sin(ang) * 150 + rand(-20, 20) }] });
       } else {
         if (assist && w.kind !== 'flame') {
@@ -1899,8 +1989,9 @@
           this.bullets.push({
             kind: w.kind, x: mx, y: my, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
             life: (w.travel || range) / sp, max: (w.travel || range) / sp, dmg, owner, pierce: w.pierce, knock: w.knock,      // travel: a blade flies on past its aiming range
-            blast: w.blast || 0, burn: w.burn || 0, hit: null, r: w.kind === 'flame' ? 5 : w.saw ? 9 : 2, wid, turret: !!mounted,
+            blast: w.blast || 0, burn: w.burn || 0, hit: null, r: w.kind === 'flame' ? 5 : w.saw ? 9 : 2, wid, turret: !!mounted, turretUid: turretUid || 0,
             chill: w.chill || 0, bounce: w.bounce || 0, saw: !!w.saw, rail: !!w.rail,
+            shred: w.shred || 0, bossMul: w.bossMul || 0,
             crit: w.crit || 0, raw: !!w.raw, keep: !!w.keep, momentum: w.momentum || 0, stunHit: w.stunHit || 0, burnK: w.burnK || 0, brittle: w.brittle || 0, freeze: w.freeze || 0,
             cluster: w.cluster || 0, mini: w.mini && (!w.blastEvery || nth % w.blastEvery === 0) ? w.mini : 0,
           });
@@ -1911,7 +2002,7 @@
     fireWeapon(p) {
       const own = p.weapons[p.cur], w = GD.gunAt(p.cur, own.lvl);
       own.mag--;
-      p.cd = w.cd;
+      p.cd = w.cd * ((p.adrenT || 0) > 0 ? 0.8 : 1);   // Quick Hands Lv 3: Adrenaline Reload (+25% fire rate)
       p.flash = 0.06;
       this.shoot(p.x, p.y, p.aim, p.cur, own.lvl, p.id, 1, p.input.assist, 0, false);
       if (own.mag <= 0) this.reload(p.id);
@@ -1922,6 +2013,9 @@
       if (p.away) return;
       if (p.hurtT > 0) p.hurtT -= dt;
       if (p.flash > 0) p.flash -= dt;
+      if (p.invulnT > 0) p.invulnT -= dt;
+      if (p.adrenT > 0) p.adrenT -= dt;
+      if (p.rushT > 0) p.rushT -= dt;
       if (p.down) {
         let near = 0;
         for (const q of this.players) {
@@ -1941,6 +2035,12 @@
       const own = p.weapons[p.cur], w = GD.gunAt(p.cur, own.lvl);
       const firing = inp.fire && !p.build;
       let speed = 190 * (1 + 0.07 * (p.perks.agility || 0));
+      if (w.moveMul) speed *= w.moveMul;                                // Buzzer SMG: +15% move speed while held
+      if ((p.perks.agility || 0) >= 3) {                                // Fleet Feet Lv 3: Slipstream sprint & cash-drop rush
+        p.moveT = (Math.abs(inp.mx) + Math.abs(inp.my) > 0.1) ? Math.min(2, (p.moveT || 0) + dt) : 0;
+        if (p.moveT >= 1.2) speed *= 1.12;
+        if ((p.rushT || 0) > 0) speed *= 1.25;
+      }
       if (this.tar.length && this.inTar(p.x, p.y)) speed *= 0.5;      // stuck in Tarborn tar
       if (firing && w.slowFire && own.mag > 0 && p.reloadT <= 0) speed *= w.slowFire;
       p.x += (inp.mx * speed + p.kvx) * dt;
@@ -1977,6 +2077,14 @@
       let heal = regen * 0.9;
       if (this.phase !== 'night' && Math.hypot(p.x - FIRE.x, p.y - FIRE.y) < 140) heal += 9;
       if (heal > 0 && p.hp < p.maxhp) p.hp = Math.min(p.maxhp, p.hp + heal * dt);
+      // Second Wind Lv 3 Capstone: Field Aura gently heals nearby allies within 140 px
+      if (regen >= 3) {
+        for (const q of this.players) {
+          if (q !== p && !q.away && !q.down && q.hp < q.maxhp && Math.hypot(q.x - p.x, q.y - p.y) < 140) {
+            q.hp = Math.min(q.maxhp, q.hp + regen * 0.65 * dt);
+          }
+        }
+      }
 
       // weapon
       if (p.cd > 0) p.cd -= dt;
@@ -1987,6 +2095,7 @@
           p.reloadT = 0;
           if (w.infinite) own.mag = w.mag;
           else { const take = Math.min(w.mag - own.mag, own.reserve); own.mag += take; own.reserve -= take; }
+          if ((p.perks.hands || 0) >= 3) p.adrenT = 2.5;   // Quick Hands Lv 3: Adrenaline Reload (+25% fire rate for 2.5s)
           this.emit('reloaded', { pid: p.id });
         }
       }
@@ -2068,12 +2177,24 @@
           const sp = Math.hypot(b.vx, b.vy) || 1;
           this.emit('hit', { x: z.x, y: z.y, ang: Math.atan2(b.vy, b.vx), ztype: z.type });
           // Deadeye: your own shots (not turrets') can crit for triple damage
-          let dmg = b.dmg;
+          let dmg = b.dmg, didCrit = false;
+          if (b.bossMul && (z.r >= 25 || z.champ)) dmg *= b.bossMul;   // Warden Rifle: +40% vs Bosses, Mini-Bosses & Champions
           if (!b.turret && b.owner) {
             const sh = this.getPlayer(b.owner), lv = sh && sh.perks && sh.perks.deadeye;
-            if ((lv || b.crit) && Math.random() < 0.06 * (lv || 0) + (b.crit || 0)) { dmg *= 3; this.emit('crit', { x: z.x, y: z.y - z.r }); }
+            if ((lv || b.crit) && Math.random() < 0.06 * (lv || 0) + (b.crit || 0)) {
+              dmg *= 3; didCrit = true; this.emit('crit', { x: z.x, y: z.y - z.r });
+              // Deadeye Lv 3 Capstone: crits pierce +1 zombie and refund 1 round to the magazine
+              if (lv >= 3) {
+                b.pierce++;
+                const own = sh.weapons[sh.cur], gw = own && GD.gunAt(sh.cur, own.lvl);
+                if (own && gw && own.mag < gw.mag) own.mag++;
+              }
+            }
           }
+          if (b.shred && !z.dead) { z.shred = Math.min(12, (z.shred || 0) + b.shred); z.shredT = 4.5; }   // Boomstick armor shred
+          this.srcTurretUid = b.turretUid || 0;
           this.damageZombie(z, dmg, b.owner, b.vx / sp * b.knock, b.vy / sp * b.knock, b.raw);
+          this.srcTurretUid = 0;
           if (b.chill && !z.dead) this.chillZombie(z, b.chill);
           // upgrade milestones (see GD.GUN_PERKS)
           if (b.brittle && !z.dead) z.brittle = b.brittle;
@@ -2099,6 +2220,43 @@
         return false;
       }
       return b.x > -300 && b.y > -300 && b.x < W + 300 && b.y < H + 300;       // far enough past the edge to reach anything there
+    }
+
+    // ---- Killbox turret synergies: Light-Grid (+18%), Veteran Dug-In (+8%/night up to +24%),
+    // Engineer Lv 3 Overclock (+25% nearby), and Directional Lane Focus (up to +30% when holding one corridor).
+    isTurretLit(s) {
+      if ((s.x - FIRE.x) ** 2 + (s.y - FIRE.y) ** 2 <= 260 * 260) return true;
+      for (const o of this.structs) {
+        if (o.dead || o.id !== 'lamp') continue;
+        const r = GD.STRUCTS.lamp.light || 300;
+        if ((s.x - o.x) ** 2 + (s.y - o.y) ** 2 <= r * r) return true;
+      }
+      return false;
+    }
+    turretRateMul(s) {
+      let m = 1;
+      if (this.isTurretLit(s)) m *= 1.18;
+      if (s.vet > 0) m *= 1 + 0.08 * Math.min(3, s.vet);
+      if (s.focus > 0) m *= 1 + 0.15 * s.focus;
+      for (const p of this.players) {
+        if (!p.away && !p.down && (p.perks.engineer || 0) >= 3 && (p.x - s.x) ** 2 + (p.y - s.y) ** 2 <= 105 * 105) {
+          m *= 1.25; break;
+        }
+      }
+      return m;
+    }
+    // Firing down a consistent killbox lane (±35°) locks in Focus (+15% dmg & +15% fire rate at full lock).
+    // Spinning 360° across wide open ground resets Focus.
+    turretFocus(s, ang) {
+      if (s.focusAng === undefined) s.focusAng = ang;
+      if (Math.abs(angDiff(ang, s.focusAng)) < 0.62) {
+        s.focus = Math.min(1, (s.focus || 0) + 0.25);
+        s.focusAng += angDiff(ang, s.focusAng) * 0.25;
+      } else {
+        s.focus = 0;
+        s.focusAng = ang;
+      }
+      return 1 + 0.15 * (s.focus || 0);
     }
 
     // ------------------------------------------------------------ structures
@@ -2180,12 +2338,15 @@
         });
         if (!near.length) { s.cd = 0.1; return; }
         near.sort((a, b) => a.d - b.d);
-        s.cd = def.cd; s.flash = 0.15;
+        s.cd = def.cd / this.turretRateMul(s); s.flash = 0.15;
         for (let i = 0; i < Math.min(4, near.length); i++) {
           const z = near[i].z;
+          const wet = z.inMud > 0 || z.chill > 0;
           this.emit('arc', { pts: [{ x: s.x, y: s.y - 6 }, { x: z.x, y: z.y }], quiet: i > 0 });
-          this.stunZombie(z, 0.55);
-          this.damageZombie(z, def.dmg, s.owner, 0, 0);
+          this.stunZombie(z, wet ? 0.82 : 0.55);
+          this.srcTurret = true; this.srcTurretUid = s.uid;
+          this.damageZombie(z, def.dmg * (wet ? 1.45 : 1), s.owner, 0, 0);
+          this.srcTurret = false; this.srcTurretUid = 0;
         }
         return;
       }
@@ -2196,17 +2357,18 @@
       const da = angDiff(want, s.ang);
       s.ang += clamp(da, -7 * dt, 7 * dt);
       if (s.cd > 0 || Math.abs(da) > 0.25) return;
-      s.cd = def.cd; s.flash = 0.06;
+      const fDmg = this.turretFocus(s, s.ang);
+      s.cd = def.cd / this.turretRateMul(s); s.flash = 0.06;
       const mx = s.x + Math.cos(s.ang) * 20, my = s.y + Math.sin(s.ang) * 20;
       if (s.id === 'cannon') {
         const d = Math.hypot(s.tgt.x - mx, s.tgt.y - my) || 1, sp = 520;
-        this.bullets.push({ turret: true, kind: 'shell', x: mx, y: my, px: mx, py: my, vx: (s.tgt.x - mx) / d * sp, vy: (s.tgt.y - my) / d * sp,
-          life: d / sp, max: d / sp, dmg: def.dmg, owner: s.owner, blast: def.blast, r: 4 });
+        this.bullets.push({ turret: true, turretUid: s.uid, kind: 'shell', x: mx, y: my, px: mx, py: my, vx: (s.tgt.x - mx) / d * sp, vy: (s.tgt.y - my) / d * sp,
+          life: d / sp, max: d / sp, dmg: def.dmg * fDmg, owner: s.owner, blast: def.blast, r: 4 });
         this.emit('shot', { x: mx, y: my, ang: s.ang, wid: 'cannon', turret: true });
       } else {
         const a = s.ang + rand(-0.05, 0.05), sp = 1000;
-        this.bullets.push({ turret: true, kind: 'bullet', x: mx, y: my, px: s.x, py: s.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-          life: (def.range + 60) / sp, max: 1, dmg: def.dmg, owner: s.owner, pierce: 0, knock: 20, blast: 0, hit: null, r: 2, wid: 'turret' });
+        this.bullets.push({ turret: true, turretUid: s.uid, kind: 'bullet', x: mx, y: my, px: s.x, py: s.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: (def.range + 60) / sp, max: 1, dmg: def.dmg * fDmg, owner: s.owner, pierce: 0, knock: 20, blast: 0, hit: null, r: 2, wid: 'turret' });
         this.emit('shot', { x: mx, y: my, ang: a, wid: 'turret', turret: true });
       }
     }
@@ -2408,6 +2570,7 @@
             if (z.burrowed || z.leap || z.fly) return;
             const rr = p.r + z.r * 0.5;
             if ((z.x - p.x) ** 2 + (z.y - p.y) ** 2 > rr * rr) return;
+            z.napalmSlow = 0.35;
             if (z.burn < 1.5) { z.burn = 1.5; z.burnBy = p.owner; z.burnTurret = true; }
           });
         }
@@ -2514,9 +2677,10 @@
       let guard = 0;
       while (s.cd <= 0 && guard++ < 4) {
         const carry = s.cd;
-        s.cd = w.cd * T.rate + carry;
+        const fDmg = this.turretFocus(s, s.ang);
+        s.cd = (w.cd * T.rate) / this.turretRateMul(s) + carry;
         s.flash = 0.06;
-        this.shoot(s.x, s.y, s.ang, s.gun, 0, s.owner, T.dmg * (T.mul[s.gun] || 1), false, w.range, true);
+        this.shoot(s.x, s.y, s.ang, s.gun, 0, s.owner, T.dmg * (T.mul[s.gun] || 1) * fDmg, false, w.range, true, s.uid);
       }
       if (s.cd < 0) s.cd = 0;
     }
@@ -2532,13 +2696,22 @@
 
       for (const p of this.players) this.updatePlayer(p, dt);
       if (this.cash.length) {             // dropped cash: walk over it to take it. It only rots while the night is on.
-        const R2 = GD.DROP.reach * GD.DROP.reach;
+        const R0 = GD.DROP.reach;
         let keep = 0;
         for (const c of this.cash) {
           if (this.phase === 'night') c.t -= dt;
           let got = null;
-          for (const p of this.players) if (!p.away && !p.down && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 < R2) { got = p; break; }
-          if (got) { got.money += c.v; got.earned += c.v; this.emit('cash', { pid: got.id, x: c.x, y: c.y, v: c.v }); continue; }
+          for (const p of this.players) {
+            if (p.away || p.down) continue;
+            const r = (p.perks.agility || 0) >= 3 ? R0 * 2 : R0;   // Fleet Feet Lv 3: 2x cash drop pickup reach
+            if ((p.x - c.x) ** 2 + (p.y - c.y) ** 2 < r * r) { got = p; break; }
+          }
+          if (got) {
+            got.money += c.v; got.earned += c.v;
+            if ((got.perks.agility || 0) >= 3) got.rushT = 2.0;    // Fleet Feet Lv 3: +25% burst speed on pickup
+            this.emit('cash', { pid: got.id, x: c.x, y: c.y, v: c.v });
+            continue;
+          }
           if (c.t > 0) this.cash[keep++] = c;
         }
         this.cash.length = keep;
@@ -2614,7 +2787,7 @@
       return {
         t: 'st', phase: this.phase, night: this.night,
         left: this.phase === 'night' ? this.remaining() : 0,
-        name: p.name, color: p.color, money: Math.floor(p.money), hp: Math.ceil(p.hp), maxhp: p.maxhp,
+        name: p.name, color: p.color, money: Math.floor(p.money), pool: Math.floor(this.pool || 0), hp: Math.ceil(p.hp), maxhp: p.maxhp,
         down: p.down, ready: p.ready, cur: p.cur, mag: own.mag, magMax: w.mag,
         reserve: w.infinite ? -1 : own.reserve, reloading: p.reloadT > 0,
         weapons, perks: p.perks, undo: p.undo.length, aimLev: !!p.aimLev, unlockAll: !!(this.dev.unlockAll || this.dev.money), dev: this.dev.money || this.dev.startNight > 1, build: p.build, carry: p.carry ? p.carry.id : null, diff: this.difficulty,

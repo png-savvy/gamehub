@@ -569,6 +569,7 @@ function act(c, pid, a, v) {
     case 'ammo': sim.buyAmmo(pid, v); break;
     case 'upg': sim.upgradeWeapon(pid, v); break;
     case 'perk': sim.buyPerk(pid, v); break;
+    case 'pool': sim.poolCash(pid, v); break;
     case 'equip': sim.selectWeapon(pid, v); break;
     case 'build': sim.selectBuild(pid, v || null); break;
     case 'place': sim.place(pid); break;
