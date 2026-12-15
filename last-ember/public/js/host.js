@@ -276,7 +276,7 @@
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && kbOn()) { e.preventDefault(); act(KB, 'undo'); return; }
     // ` key (by its physical position too: on US-International and many other layouts it is a "dead" key), or ~
-    if ((e.code === 'Backquote' || e.key === '`' || e.key === '~') && mirror.phase === 'lobby') { e.preventDefault(); toggleTerm(); return; }
+    if ((e.code === 'Backquote' || e.key === '`' || e.key === '~') && (mirror.phase === 'lobby' || !mirror.meta || mirror.meta.local !== false)) { e.preventDefault(); toggleTerm(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
     AudioFX.init();
@@ -335,23 +335,145 @@
   });
   window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 
-  // ------------------------------------------------------------ admin terminal (main menu only)
+  // ------------------------------------------------------------ live T3 Code & dev prompt window
   const termHist = []; let termAt = 0;
+  let termTab = 't3', t3Poll = null, t3Busy = false, t3PendingMsg = '';
   function termPrint(lines, cls) {
     const out = $('termOut');
     for (const l of lines) { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = l; out.appendChild(d); }
     while (out.childNodes.length > 200) out.removeChild(out.firstChild);
     out.scrollTop = out.scrollHeight;
   }
+  function setTermTab(tab) {
+    termTab = tab;
+    if ($('tabT3')) $('tabT3').classList.toggle('on', tab === 't3');
+    if ($('tabCmd')) $('tabCmd').classList.toggle('on', tab === 'cmd');
+    if ($('paneT3')) $('paneT3').classList.toggle('on', tab === 't3');
+    if ($('paneCmd')) $('paneCmd').classList.toggle('on', tab === 'cmd');
+    if ($('term').classList.contains('show')) {
+      setTimeout(() => (tab === 't3' ? $('t3In') : $('termIn')).focus(), 0);
+    }
+    if (tab === 't3') pollT3();
+  }
+  function renderT3Status(d) {
+    const st = $('t3Stat'), log = $('t3Log'), stop = $('t3Stop'), devBtn = $('devTermBtn');
+    if (!st || !log) return;
+    if (!d || !d.available) {
+      st.className = 'tstat off';
+      st.innerHTML = '<i></i><span>' + ((d && d.error) ? 'Offline' : 'Not linked') + '</span>';
+      if (stop) stop.classList.remove('show');
+      if (devBtn) devBtn.classList.remove('busy');
+      if (d && d.error) { log.innerHTML = ''; const m = document.createElement('div'); m.className = 'm sys'; m.textContent = d.error; log.appendChild(m); }
+      return;
+    }
+    const running = d.status === 'running' || d.status === 'queued' || d.status === 'starting' || d.status === 'preparing';
+    t3Busy = running;
+    st.className = 'tstat' + (running ? ' busy' : '');
+    st.innerHTML = '<i></i><span>' + (running ? 'Gemini editing live...' : (d.title || 'T3 Code')) + '</span>';
+    if (stop) stop.classList.toggle('show', running);
+    if (devBtn) devBtn.classList.toggle('busy', running);
+    if (d.items && d.items.length) {
+      const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 28;
+      log.innerHTML = '';
+      for (const it of d.items) {
+        const div = document.createElement('div');
+        div.className = 'm ' + (it.role === 'user' ? 'user' : 'assistant');
+        div.textContent = it.text;
+        log.appendChild(div);
+      }
+      if (t3PendingMsg && !d.items.some((it) => it.role === 'user' && it.text.includes(t3PendingMsg))) {
+        const div = document.createElement('div'); div.className = 'm user'; div.textContent = t3PendingMsg; log.appendChild(div);
+      } else if (t3PendingMsg) {
+        t3PendingMsg = '';
+      }
+      if (running) {
+        const div = document.createElement('div'); div.className = 'm sys'; div.textContent = 'Working on your update — game will hot-reload automatically when files change...';
+        log.appendChild(div);
+      }
+      if (atBottom) log.scrollTop = log.scrollHeight;
+    }
+  }
+  async function pollT3() {
+    try {
+      const r = await fetch((window.LE_BASE || '') + '/api/t3/status', { cache: 'no-store' });
+      const d = await r.json();
+      renderT3Status(d);
+    } catch (e) { /* server restarting on live edit */ }
+  }
+  function startT3Poll() {
+    if (t3Poll) return;
+    pollT3();
+    t3Poll = setInterval(() => {
+      if ($('term').classList.contains('show') || t3Busy) pollT3();
+      else { clearInterval(t3Poll); t3Poll = null; }
+    }, 2500);
+  }
+  async function sendT3Prompt() {
+    const inp = $('t3In'), btn = $('t3Send');
+    if (!inp) return;
+    const msg = inp.value.trim();
+    if (!msg) return;
+    inp.value = '';
+    t3PendingMsg = msg;
+    const log = $('t3Log');
+    if (log) {
+      const div = document.createElement('div'); div.className = 'm user'; div.textContent = msg; log.appendChild(div);
+      const sys = document.createElement('div'); sys.className = 'm sys'; sys.textContent = 'Sent to T3 Code...'; log.appendChild(sys);
+      log.scrollTop = log.scrollHeight;
+    }
+    if (btn) btn.disabled = true;
+    t3Busy = true;
+    startT3Poll();
+    try {
+      const r = await fetch((window.LE_BASE || '') + '/api/t3/send', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg }),
+      });
+      const d = await r.json();
+      if (!r.ok || d.error) {
+        const err = document.createElement('div'); err.className = 'm sys'; err.textContent = 'Error: ' + (d.error || r.status);
+        if (log) { log.appendChild(err); log.scrollTop = log.scrollHeight; }
+      } else {
+        setTimeout(pollT3, 600);
+      }
+    } catch (e) {
+      const err = document.createElement('div'); err.className = 'm sys'; err.textContent = 'Connection error: ' + e.message;
+      if (log) { log.appendChild(err); log.scrollTop = log.scrollHeight; }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  function canUseTerm() { return mirror.phase === 'lobby' || !mirror.meta || mirror.meta.local !== false; }
   function toggleTerm(on) {
     const show = on === undefined ? !$('term').classList.contains('show') : !!on;
-    $('term').classList.toggle('show', show && mirror.phase === 'lobby');
-    if (show && mirror.phase === 'lobby') {
-      if (!$('termOut').childNodes.length) termPrint(['LAST EMBER admin terminal. Type help.']);
-      setTimeout(() => $('termIn').focus(), 0);
+    const allow = show && canUseTerm();
+    $('term').classList.toggle('show', allow);
+    if (allow) {
+      keys.clear(); mouse.down = false;
+      if (!$('termOut').childNodes.length) termPrint(['LAST EMBER dev console. Type help (try: give 5000, spawn boss, heal, look ember, day, fight).']);
+      const useT3 = !mirror.meta || mirror.meta.t3 !== false;
+      if (termTab === 't3' && !useT3) setTermTab('cmd');
+      else setTermTab(termTab);
+      if (useT3) startT3Poll();
+    } else {
+      if ($('termIn')) $('termIn').blur();
+      if ($('t3In')) $('t3In').blur();
     }
   }
   $('termBtn').onclick = (e) => { toggleTerm(); e.currentTarget.blur(); };
+  if ($('devTermBtn')) $('devTermBtn').onclick = (e) => { toggleTerm(); e.currentTarget.blur(); };
+  if ($('termClose')) $('termClose').onclick = () => toggleTerm(false);
+  if ($('tabT3')) $('tabT3').onclick = () => setTermTab('t3');
+  if ($('tabCmd')) $('tabCmd').onclick = () => setTermTab('cmd');
+  if ($('t3Send')) $('t3Send').onclick = sendT3Prompt;
+  if ($('t3Stop')) $('t3Stop').onclick = async () => {
+    try { await fetch((window.LE_BASE || '') + '/api/t3/interrupt', { method: 'POST' }); pollT3(); } catch (e) {}
+  };
+  if ($('t3In')) $('t3In').addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.code === 'Backquote' || e.key === '`' || e.key === 'Escape') { e.preventDefault(); toggleTerm(false); return; }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendT3Prompt(); }
+  });
   $('termIn').addEventListener('keydown', (e) => {
     e.stopPropagation();                                  // typing here must not start the game, move or shoot
     if (e.code === 'Backquote' || e.key === '`' || e.key === 'Escape') { e.preventDefault(); toggleTerm(false); return; }
@@ -367,7 +489,22 @@
     if (!line) return;
     termHist.push(line); if (termHist.length > 50) termHist.shift(); termAt = termHist.length;
     termPrint(['> ' + line], 'cmd');
-    if (line.toLowerCase() === 'clear') { $('termOut').textContent = ''; return; }
+    const parts = line.toLowerCase().split(/\s+/);
+    if (parts[0] === 'clear') { $('termOut').textContent = ''; return; }
+    if (parts[0] === 'look') {
+      const id = parts[1];
+      if (!id || !Renderer.STYLES.some((o) => o.id === id)) {
+        termPrint(['Usage: look <id>. Styles: ' + Renderer.STYLES.map((o) => o.id).join(', ')]);
+      } else {
+        R.setStyle(id);
+        termPrint(['Switched graphics look to: ' + id]);
+      }
+      return;
+    }
+    if (parts[0] === 'dark' && parts[1] !== undefined && parts[1] !== 'on' && parts[1] !== 'off') {
+      const v = parseFloat(parts[1]);
+      if (isFinite(v)) { R.dark = Math.max(0, Math.min(1, v)); termPrint(['Ambient darkness set to ' + R.dark.toFixed(2)]); return; }
+    }
     if (!open) { termPrint(['Not connected to the game.']); return; }
     gact('term', line);
   });
@@ -599,9 +736,10 @@
       overView = false; stopReplay(); $('overBar').classList.remove('show');
       $('pauseBtn').style.display = inGame() ? 'block' : 'none';
       $('speedBtn').style.display = inGame() ? 'block' : 'none';
+      if ($('devTermBtn')) $('devTermBtn').style.display = (inGame() && (!mirror.meta || mirror.meta.local !== false)) ? 'block' : 'none';
       if (mirror.phase === 'over') { showOver(); closeShop(); AudioFX.setAmbient(false); }
       if (mirror.phase === 'lobby') { lobbySig = ''; seenIds = null; R.clearWorld(); AudioFX.setAmbient(false); closeShop(); }
-      else toggleTerm(false);
+      else if (!canUseTerm()) toggleTerm(false);
     }
     const pz = paused() && inGame();
     if (pz !== wasPaused) {

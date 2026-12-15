@@ -1,5 +1,12 @@
 /* Last Ember - menus follow the graphics style. render.js sets <html data-look="...">; Classic has no overrides.
    Each look only sets variables; one shared rule set below applies them to every menu on both pages. */
+html[data-look="ember"] {
+  --lk-veil: rgba(8,8,12,0.82); --lk-panel: rgba(16,15,18,0.82); --lk-btn: rgba(34,29,28,0.92); --lk-ink: #f4ead6; --lk-dim: #b4a690; --lk-line: rgba(255,165,70,0.42);
+  --lk-border: 1.5px solid rgba(255,156,64,0.36); --lk-radius: 12px;
+  --lk-accent: #e05a1e; --lk-accent-ink: #fff8ec; --lk-money: #ffd260; --lk-bad: #ff4a38;
+  --lk-font: "Segoe UI", system-ui, -apple-system, sans-serif; --lk-title: Georgia, "Palatino Linotype", "Times New Roman", serif;
+  --lk-shadow: 0 12px 36px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,205,130,0.12); --lk-tt: none; --lk-ls: 0.03em;
+}
 html[data-look="charcoal"] {
   --lk-veil: rgba(14,14,16,0.9); --lk-panel: #1d1d20; --lk-btn: #29292d; --lk-ink: #e9e5da; --lk-dim: #a5a199; --lk-line: #e9e5da;
   --lk-border: 2px dashed rgba(233,229,218,0.55); --lk-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
@@ -118,6 +125,23 @@ html[data-look="stitch"] :is(.btn, .pbtn, .seg button, .sbtn, .gfx-seg button, .
 html[data-look]:not([data-look="classic"]) #gfxBody .gfx-card.on :is(b, p, small) { color: var(--lk-accent-ink) !important; opacity: 1 !important; }
 html[data-look="puppet"] h1 { color: #f6cf86 !important; font-style: italic; text-shadow: 0 0 30px rgba(246,190,100,0.7) !important; }
 html[data-look="kid"] :is(#lobby, .cover, .panel, #kbshop, #audioPanel, #gfxPanel, #pause, #over) { background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(90,140,220,0.35) 27px 28px) !important; }
+html[data-look="ember"]:not([data-look="classic"]) #lobby, html[data-look="ember"]:not([data-look="classic"]) .cover {
+  background: linear-gradient(180deg, rgba(6,7,11,0.52) 0%, rgba(10,8,9,0.28) 46%, rgba(8,6,6,0.68) 100%), url('img/ember/lobby-bg.jpg') center/cover no-repeat !important;
+}
+html[data-look="ember"] :is(.panel, .shop .card, .shop .tile, #plist li, .gpmenu, .gphelp, .gfx-card) {
+  background: rgba(14,13,16,0.74) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+html[data-look="ember"]:not([data-look="classic"]) h1 {
+  color: #ffc56c !important;
+  text-shadow: 0 0 38px rgba(255,112,28,0.78), 0 4px 14px rgba(0,0,0,0.95), 0 2px 0 #5a2208 !important;
+  letter-spacing: 0.1em;
+}
+html[data-look="ember"]:not([data-look="classic"]) .btn.go {
+  background: linear-gradient(180deg, #ef6d24 0%, #b33812 100%) !important;
+  border-color: #ff9c48 !important;
+  box-shadow: 0 0 24px rgba(255,110,36,0.45), inset 0 1px 0 rgba(255,220,160,0.35) !important;
+}
 html[data-look="kid"] h1 { color: #d02a1e !important; transform: rotate(-2deg); -webkit-text-stroke: 2px #2a3a8a; }
 html[data-look="kid"] :is(.btn, .pbtn, .seg button, .sbtn, .gfx-seg button):nth-child(2n):not(.on):not(.primary) { background: #c9ecc0 !important; transform: rotate(0.6deg); }
 html[data-look="kid"] :is(.btn, .pbtn, .seg button, .sbtn, .gfx-seg button):nth-child(3n):not(.on):not(.primary) { background: #c6dcff !important; transform: rotate(-0.7deg); }

@@ -504,8 +504,13 @@
       if (this.phase !== 'day') return;
       this.cash = [];                   // whatever was not picked up by nightfall is gone
       this.phase = 'night';
-      for (const p of this.players) p.undo = [];      // undo only works within the current day/night
-      for (const p of this.players) p.ready = false;
+      for (const p of this.players) {
+        p.undo = [];      // undo only works within the current day/night
+        p.ready = false;
+        if (p.carry) this.cancelCarry(p);
+        if (p.aimLev) this.lockAim(p);
+        p.build = null; p.quick = false;
+      }
       this.buildQueue();
       this.fireMax = fireMaxFor(this.night); this.fireHp = this.fireMax;
       this.flowDirty = true;
@@ -573,6 +578,7 @@
     // ------------------------------------------------------------ shop actions
     fail(p, msg) { this.emit('deny', { pid: p.id, msg }); return false; }
     canShop(p) { return p && !p.away && (this.phase === 'day' || this.phase === 'night'); }
+    canBuild(p) { return p && !p.away && this.phase === 'day'; }
     pay(p, cost) {
       if (p.money < cost) return false;
       p.money -= cost;
@@ -677,7 +683,8 @@
       if (id && !GD.STRUCTS[id] && !GD.TOOLS[id]) return false;
       if (id && GD.STRUCTS[id] && GD.STRUCTS[id].husk) return false;      // carcasses are not for sale
       if (id && GD.STRUCTS[id] && !this.isUnlocked(id)) return this.fail(p, this.lockedMsg(id));
-      if (id && (!this.canShop(p) || p.down)) return false;
+      if (id && !this.canBuild(p)) return this.phase === 'night' ? this.fail(p, 'You can only build between nights') : false;
+      if (id && p.down) return false;
       if (p.carry && (!id || (GD.TOOLS[id] && id !== 'move'))) this.cancelCarry(p);
       if (p.aimLev) this.lockAim(p);                  // cancelling while aiming locks it where it points
       p.build = id || null;
@@ -705,7 +712,8 @@
     place(pid) {
       const p = this.getPlayer(pid);
       if (p && p.aimLev) { this.lockAim(p); return true; }        // aiming a Leviathan: this click locks it in
-      if (!this.canShop(p) || p.down || !p.build) return false;
+      if (!p || p.down || !p.build) return false;
+      if (!this.canBuild(p)) return this.phase === 'night' ? this.fail(p, 'You can only build between nights') : false;
       const { cx, cy } = this.buildCell(p);
       // carrying something: the next placement always puts it down, whatever is selected
       if (p.carry) {
@@ -819,7 +827,8 @@
     // One-step move: grab any structure at a world position without opening any menu. It stays its builder's.
     grab(pid, x, y) {
       const p = this.getPlayer(pid);
-      if (!this.canShop(p) || p.down || p.carry) return false;
+      if (!p || p.down || p.carry) return false;
+      if (!this.canBuild(p)) return this.phase === 'night' ? this.fail(p, 'You can only move builds between nights') : false;
       const s = this.structAt(Math.floor(x / CELL), Math.floor(y / CELL));
       if (!s) return false;
       if (GD.STRUCTS[s.id].husk) return this.fail(p, 'Far too heavy to move');
@@ -846,7 +855,7 @@
     // Undo your last build or move (this day/night only). Builds are refunded in full unless damaged.
     undo(pid) {
       const p = this.getPlayer(pid);
-      if (!this.canShop(p) || p.down) return false;
+      if (!this.canBuild(p) || p.down) return false;
       if (p.carry) { this.cancelCarry(p); this.emit('undo', { pid, what: 'Put it back' }); return true; }
       while (p.undo.length) {
         const e = p.undo.pop();
@@ -872,7 +881,8 @@
     // Place the same thing on several cells at once (phone line-drawing). Returns how many were built.
     placeMany(pid, id, cells) {
       const p = this.getPlayer(pid);
-      if (!this.canShop(p) || p.down || !GD.STRUCTS[id] || GD.STRUCTS[id].husk || !Array.isArray(cells)) return 0;
+      if (!p || p.down || !GD.STRUCTS[id] || GD.STRUCTS[id].husk || !Array.isArray(cells)) return 0;
+      if (!this.canBuild(p)) { if (this.phase === 'night') this.fail(p, 'You can only build between nights'); return 0; }
       if (!this.isUnlocked(id)) { this.fail(p, this.lockedMsg(id)); return 0; }
       if (p.carry) this.cancelCarry(p);
       const keep = p.build;
@@ -892,6 +902,7 @@
     toolAt(pid, tool, cx, cy) {
       const p = this.getPlayer(pid);
       if (!p || !GD.TOOLS[tool] || tool === 'move') return false;
+      if (!this.canBuild(p)) return this.phase === 'night' ? this.fail(p, 'You can only build between nights') : false;
       const keep = p.build;
       p.build = tool;
       const ok = this.placeAt(pid, (cx | 0) * CELL + CELL / 2, (cy | 0) * CELL + CELL / 2);

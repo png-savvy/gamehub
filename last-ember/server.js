@@ -5,6 +5,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const { execFile } = require('child_process');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
 // the game rules are reloaded live when their files change (see "live updates" below), so these can be swapped
@@ -85,8 +86,11 @@ const server = http.createServer(async (req, res) => {
   if (urlPath.indexOf('\0') >= 0) { res.writeHead(400); res.end('Bad request'); return; }      // (a NUL in a path made fs throw and took the server down)
   if (urlPath === '/info') {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    res.end(JSON.stringify({ joinUrl: joinUrl(), addresses: ROOM ? [] : lanAddresses(), port: PORT, room: ROOM || undefined }));
+    res.end(JSON.stringify({ joinUrl: joinUrl(), addresses: ROOM ? [] : lanAddresses(), port: PORT, room: ROOM || undefined, t3: t3Available() }));
     return;
+  }
+  if (!ROOM && urlPath.startsWith('/api/t3/')) {
+    return handleT3Route(req, res, urlPath);
   }
   if (urlPath === '/qr.svg') {
     try {
@@ -113,6 +117,87 @@ const server = http.createServer(async (req, res) => {
     res.end(data);
   });
 });
+
+// ---------------------------------------------------------------- local T3 Code live prompt bridge
+const T3_NODE = !ROOM ? (process.env.T3_ACP_MCP_NODE || '') : '';
+const T3_ENTRY = process.env.T3_ACP_MCP_ENTRYPOINT || '';
+let t3ThreadId = process.env.T3_THREAD_ID || '';
+const t3Available = () => !!T3_NODE;
+
+function callT3(tool, args) {
+  return new Promise((resolve, reject) => {
+    if (!T3_NODE) return reject(new Error('T3 Code bridge not available in this environment'));
+    const argv = (T3_ENTRY ? [T3_ENTRY] : []).concat(['acp-mcp-call', tool, JSON.stringify(args || {})]);
+    execFile(T3_NODE, argv, {
+      env: Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }),
+      timeout: 20000,
+      maxBuffer: 2 * 1024 * 1024,
+    }, (err, stdout, stderr) => {
+      if (err) return reject(new Error((stderr || err.message || 'T3 call failed').trim()));
+      try {
+        const parsed = JSON.parse(String(stdout || '').trim());
+        if (parsed.isError) return reject(new Error(parsed.content && parsed.content[0] && parsed.content[0].text || 'T3 error'));
+        resolve(parsed.structuredContent || parsed);
+      } catch (e) {
+        reject(new Error('Invalid T3 response: ' + String(stdout || '').slice(0, 160)));
+      }
+    });
+  });
+}
+
+async function resolveT3Thread() {
+  if (t3ThreadId) return t3ThreadId;
+  const r = await callT3('t3_thread_list', { limit: 1 });
+  t3ThreadId = (r && (r.currentThreadId || (r.threads && r.threads[0] && r.threads[0].threadId))) || '';
+  return t3ThreadId;
+}
+
+function readJsonBody(req, limit = 16384) {
+  return new Promise((resolve, reject) => {
+    let data = '';
+    req.on('data', (c) => { data += c; if (data.length > limit) { reject(new Error('Body too large')); req.destroy(); } });
+    req.on('end', () => { try { resolve(JSON.parse(data || '{}')); } catch (e) { reject(new Error('Invalid JSON')); } });
+    req.on('error', reject);
+  });
+}
+
+async function handleT3Route(req, res, urlPath) {
+  const sendJson = (code, obj) => {
+    res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(obj));
+  };
+  const addr = (req.socket && req.socket.remoteAddress) || '';
+  const isLocal = addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1' || addr.startsWith('192.168.') || addr.startsWith('::ffff:192.168.') || addr.startsWith('10.') || addr.startsWith('::ffff:10.');
+  if (!isLocal) return sendJson(403, { error: 'Local dev only' });
+  if (!t3Available()) return sendJson(200, { available: false, error: 'Start the server from T3 Code to connect the live prompt bridge.' });
+  try {
+    const threadId = await resolveT3Thread();
+    if (!threadId) return sendJson(200, { available: false, error: 'No active T3 Code thread found.' });
+    if (urlPath === '/api/t3/status' && req.method === 'GET') {
+      const r = await callT3('t3_thread_read', { threadId, view: 'messages', limit: 8, maxCharsPerItem: 1800 });
+      const th = r.thread || {};
+      const items = (r.items || [])
+        .filter((it) => it && (it.type === 'user_message' || it.type === 'assistant_message') && it.text)
+        .map((it) => ({ id: it.itemId, role: it.type === 'user_message' ? 'user' : 'assistant', text: String(it.text).trim(), at: it.updatedAt }))
+        .reverse();
+      return sendJson(200, { available: true, threadId, title: th.title || 'T3 Code', status: th.status || 'idle', items });
+    }
+    if (urlPath === '/api/t3/send' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const msg = String(body.message || '').trim();
+      if (!msg) return sendJson(400, { error: 'Empty prompt' });
+      const r = await callT3('t3_thread_send', { threadId, message: msg, mode: 'auto' });
+      return sendJson(200, { ok: true, threadId, runId: r.runId || null, status: r.status || 'running' });
+    }
+    if (urlPath === '/api/t3/interrupt' && req.method === 'POST') {
+      await callT3('t3_thread_interrupt', { threadId, reason: 'Stopped from Last Ember in-game prompt' });
+      return sendJson(200, { ok: true });
+    }
+    return sendJson(404, { error: 'Not found' });
+  } catch (e) {
+    return sendJson(500, { available: true, error: e.message || 'T3 bridge error' });
+  }
+}
 
 // ---------------------------------------------------------------- the game
 // A steady clock for everything that paces the game. The wall clock (Date.now) cannot be trusted for that: under WSL it
@@ -282,13 +367,21 @@ const TERM_HELP = [
   'diff easy|normal|hard',
   'status               what is switched on',
   'clear                clear the screen',
+  '  graveyard · resurrect [n]  list / revive a lost run (lobby)',
+  '  money on|off · give <n>    infinite funds / give everyone $n now',
+  '  unlock on|off · heal       unlock all gear / full heal camp & players',
+  '  night <n> · day · fight    set night / skip to dawn / start night now',
+  '  spawn <type> [n] · killall spawn zombies (boss, colossus, brute...) / clear',
+  '  speed <1|2|3|5|10>         change game speed live',
+  '  look <id> · dark <0..1>    switch graphics look / override darkness (client)',
+  '  wyrm on|off · diff <d> · fortress on|off · status · clear',
 ];
 function runTerminal(line) {
   const [cmd, ...args] = String(line || '').trim().toLowerCase().split(/\s+/);
-  const arg = args[0];
+  const arg = args[0], arg2 = args[1];
   const onOff = (v, cur) => (v === 'on' || v === '1' || v === 'true' ? true : v === 'off' || v === '0' || v === 'false' ? false : !cur);
   if (!cmd) return [];
-  if (sim.phase !== 'lobby') return ['The terminal only works from the main menu.'];
+  if (ROOM && sim.phase !== 'lobby') return ['The terminal only works from the main menu.'];
   switch (cmd) {
     case 'help': case '?': return TERM_HELP;
     case 'graveyard': case 'lost': {
@@ -298,6 +391,7 @@ function runTerminal(line) {
         ' · ' + (x.names || []).join(', ') + ' · ' + new Date(x.at).toLocaleString());
     }
     case 'resurrect': case 'lazarus': case 'undo-death': {
+      if (sim.phase !== 'lobby') return ['Only in the lobby.'];
       const L = lostList();
       if (!L.length) return ['Nothing to resurrect: no lost runs in the graveyard.'];
       const i = arg ? (parseInt(arg, 10) || 1) - 1 : 0;
@@ -308,24 +402,81 @@ function runTerminal(line) {
     }
     case 'fortress': if (sim.phase !== 'lobby') return ['Only in the lobby.']; sim.fortress = onOff(arg, sim.fortress); return ['Fortress mode ' + (sim.fortress ? 'ON' : 'OFF') + '.'];
     case 'dev': sim.dev.panel = onOff(arg, sim.dev.panel); return ['Dev mode button ' + (sim.dev.panel ? 'shown' : 'hidden') + '.'];
-    case 'money': sim.dev.money = onOff(arg, sim.dev.money); return ['Infinite funds ' + (sim.dev.money ? 'ON' : 'OFF') + '.'];
+    case 'money':
+      sim.dev.money = onOff(arg, sim.dev.money);
+      if (sim.dev.money) for (const p of sim.players) if (p.money < 99999) p.money = 99999;
+      return ['Infinite funds ' + (sim.dev.money ? 'ON' : 'OFF') + '.'];
+    case 'give': {
+      const n = Math.max(0, Math.min(1e7, parseInt(arg, 10) || 0));
+      if (!n) return ['Usage: give <amount>'];
+      for (const p of sim.players) p.money += n;
+      return ['Gave every survivor $' + GD.fmt(n) + '.'];
+    }
     case 'cash': {
       const n = Math.max(0, Math.min(1e6, parseInt(arg, 10) || 0));
       sim.dev.bonus = n; return [n ? 'Everyone starts the next game with $' + GD.fmt(n) + ' extra.' : 'Starting cash bonus cleared.'];
     }
+    case 'heal': {
+      for (const p of sim.players) { p.hp = p.maxhp; p.down = false; p.reviveT = 0; }
+      for (const st of sim.structs) if (!st.dead) st.hp = st.maxhp;
+      sim.fireHp = sim.fireMax;
+      return ['Full heal: all survivors, campfire, and structures restored.'];
+    }
+    case 'spawn': {
+      if (sim.phase === 'lobby') return ['Start a game first to spawn enemies.'];
+      if (!arg || !GD.ZOMBIES[arg]) return ['Usage: spawn <type> [count]. Types: ' + Object.keys(GD.ZOMBIES).filter((k) => !GD.ZOMBIES[k].seg).join(', ')];
+      const count = Math.max(1, Math.min(40, parseInt(arg2, 10) || 1));
+      for (let i = 0; i < count; i++) {
+        const edge = i % 4;
+        const x = edge === 0 ? GD.W - 24 : edge === 1 ? 24 : 200 + Math.random() * (GD.W - 400);
+        const y = edge === 2 ? 24 : edge === 3 ? GD.H - 24 : 140 + Math.random() * (GD.H - 280);
+        sim.spawnZombie(arg, x, y);
+      }
+      return ['Spawned ' + count + '× ' + GD.ZOMBIES[arg].name + '.'];
+    }
+    case 'killall': case 'clearz': {
+      const n = sim.zombies.length;
+      sim.zombies.length = 0;
+      sim.queue.length = 0;
+      return ['Cleared ' + n + ' zombie(s) and spawn queue.'];
+    }
+    case 'day': {
+      if (sim.phase !== 'night') return ['Already in ' + sim.phase + '.'];
+      sim.zombies.length = 0; sim.queue.length = 0;
+      sim.endNight();
+      return ['Skipped to dawn (Daytime · Night ' + sim.night + ' next).'];
+    }
+    case 'fight': case 'startnight': {
+      if (sim.phase !== 'day') return ['Not in daytime (currently ' + sim.phase + ').'];
+      sim.startNight();
+      return ['Night ' + sim.night + ' started!'];
+    }
+    case 'speed': {
+      const n = parseInt(arg, 10);
+      if (!SPEEDS.includes(n)) return ['Usage: speed ' + SPEEDS.join('|')];
+      speed = n;
+      return ['Game speed: ' + speed + '×.'];
+    }
     case 'night': {
       const n = parseInt(arg, 10);
       if (!(n >= 1)) return ['Usage: night <n>'];
-      sim.dev.startNight = Math.max(1, Math.min(99, n)); return ['The next game starts on night ' + sim.dev.startNight + '.'];
+      const clamped = Math.max(1, Math.min(99, n));
+      sim.dev.startNight = clamped;
+      if (sim.phase !== 'lobby') {
+        sim.night = clamped;
+        sim.forecast = sim.makeForecast ? sim.makeForecast(clamped) : sim.forecast;
+        return ['Set current night to ' + clamped + '.'];
+      }
+      return ['The next game starts on night ' + sim.dev.startNight + '.'];
     }
     case 'wyrm': sim.dev.wyrm = onOff(arg, sim.dev.wyrm); return ['Bonewyrm every night from 10: ' + (sim.dev.wyrm ? 'ON' : 'OFF') + '.'];
-    case 'unlock': sim.dev.unlockAll = onOff(arg, sim.dev.unlockAll); return ['All gear unlocked from the start: ' + (sim.dev.unlockAll ? 'ON' : 'OFF') + '.'];
+    case 'unlock': sim.dev.unlockAll = onOff(arg, sim.dev.unlockAll); return ['All gear unlocked: ' + (sim.dev.unlockAll ? 'ON' : 'OFF') + '.'];
     case 'dark': sim.dev.dark = onOff(arg, sim.dev.dark); return ['Pitch-black nights whenever possible (night 6+, not Blood Moon or boss nights): ' + (sim.dev.dark ? 'ON' : 'OFF') + '.'];
     case 'diff': case 'difficulty':
       if (!GD.DIFFICULTY[arg]) return ['Usage: diff easy|normal|hard'];
       sim.difficulty = arg; return ['Difficulty: ' + GD.DIFFICULTY[arg].name + '.'];
-    case 'status': return ['money ' + (sim.dev.money ? 'on' : 'off') + ' · cash +$' + GD.fmt(sim.dev.bonus | 0) + ' · night ' + sim.dev.startNight +
-      ' · wyrm ' + (sim.dev.wyrm ? 'on' : 'off') + ' · dark ' + (sim.dev.dark ? 'on' : 'off') + ' · ' + GD.DIFFICULTY[sim.difficulty].name + ' · ' + lostList().length + ' lost run(s)'];
+    case 'status': return ['phase ' + sim.phase + ' · night ' + sim.night + ' · money ' + (sim.dev.money ? 'on' : 'off') + ' · unlock ' + (sim.dev.unlockAll ? 'on' : 'off') +
+      ' · speed ' + speed + '× · ' + GD.DIFFICULTY[sim.difficulty].name + ' · zombies ' + sim.zombies.length];
     default: return ['Unknown command: ' + cmd + '. Type help.'];
   }
 }
@@ -503,7 +654,7 @@ function routeEvents() {
 }
 
 function meta() {
-  const m = { diff: sim.difficulty, fort: !!sim.fortress, dev: sim.dev, paused, speed, v: PROTO, build: BUILD, now: Math.round(steady()) };
+  const m = { diff: sim.difficulty, fort: !!sim.fortress, dev: sim.dev, paused, speed, local: !ROOM, t3: t3Available(), v: PROTO, build: BUILD, now: Math.round(steady()) };
   if (stalls.length) m.stalls = stalls.slice(-6);
   if (sim.phase === 'lobby') { m.saves = saveList; m.leader = leader(); m.roster = lobbyRoster(); }
   if (sim.phase === 'over') {

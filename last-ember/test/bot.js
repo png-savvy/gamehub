@@ -61,18 +61,20 @@ function run(nPlayers, difficulty, maxNights, cheat) {
         else if (r < 0.5) sim.upgradeWeapon(p.id, p.order[(Math.random() * p.order.length) | 0]);
         else if (r < 0.6) sim.buyPerk(p.id, GD.PERK_ORDER[(Math.random() * GD.PERK_ORDER.length) | 0]);
         else if (r < 0.65) sim.buyItem(p.id, 'medkit');
-        else if (r < 0.92) {
+        else if (r < 0.92 && sim.phase === 'day') {
           const all = GD.STRUCT_ORDER.concat(Object.keys(GD.TOOLS));
-          const id = all[(Math.random() * all.length) | 0];
-          sim.selectBuild(p.id, id);
-          if (sim.place(p.id)) builtKinds.add(id);
-          if (id === 'move' && p.carry) {          // carry it a few cells, then drop (or cancel)
-            p.aim += 1.5;
-            if (Math.random() < 0.7 && sim.place(p.id)) builtKinds.add('drop');
+          for (let tries = 0; tries < 6; tries++) {
+            const id = all[(Math.random() * all.length) | 0];
+            sim.selectBuild(p.id, id);
+            if (sim.place(p.id)) builtKinds.add(id);
+            if (id === 'move' && p.carry) {          // carry it a few cells, then drop (or cancel)
+              p.aim += 1.5;
+              if (Math.random() < 0.7 && sim.place(p.id)) builtKinds.add('drop');
+            }
+            sim.selectBuild(p.id, null);
           }
-          sim.selectBuild(p.id, null);
         } else sim.swap(p.id, Math.random() < 0.5 ? 1 : -1);
-        if (sim.phase === 'day') sim.setReady(p.id, true);
+        if (sim.phase === 'day' && ticks % 225 === 0) sim.setReady(p.id, true);
       }
     }
     if (ticks === 5000 && nPlayers > 1) sim.removePlayer('bot1');       // disconnect mid-game
@@ -172,9 +174,13 @@ for (const k of GD.STRUCT_ORDER.concat(Object.keys(GD.TOOLS), ['drop'])) if (!(G
   assert(fired > GD.WEAPONS.smg.mag * 2 && !reloaded, 'turret fired well past a magazine without ever reloading: ' + fired);
   assert(A.weapons.smg.reserve === r0, 'turret never touches the owner ammo');
   sim.zombies = sim.zombies.filter((z) => !z.dead);
+  // no building mid-night!
+  assert(!sim.selectBuild('a', 'wood') && !put(A, 'wood', 24, 15), 'building disabled during night');
   // Napalm Lobber: lobs at the crowd, the pool keeps them burning, damage is credited to the builder
   {
+    sim.phase = 'day';
     assert(put(A, 'napalm', 24, 15), 'Napalm Lobber placed');
+    sim.phase = 'night';
     const lob = sim.structAt(24, 15), crowd = [];
     for (let k = 0; k < 5; k++) { const z = sim.spawnZombie('walker', lob.x + 260 + k * 8, lob.y + (k % 2) * 10); z.hp = z.maxhp = 1e6; z.speed = 0; crowd.push(z); }
     const lone = sim.spawnZombie('walker', lob.x - 150, lob.y); lone.hp = lone.maxhp = 1e6; lone.speed = 0;
@@ -191,7 +197,9 @@ for (const k of GD.STRUCT_ORDER.concat(Object.keys(GD.TOOLS), ['drop'])) if (!(G
   }
   // Bunker Wall: the toughest wall, and no Repair tool any more (everything heals at dawn)
   assert(GD.STRUCTS.bunker.hp >= 3 * GD.STRUCTS.steel.hp && GD.STRUCTS.bunker.cost / GD.STRUCTS.bunker.hp > GD.STRUCTS.steel.cost / GD.STRUCTS.steel.hp, 'bunker: 3x steel, costs more per hp');
+  sim.phase = 'day';
   assert(put(A, 'bunker', 24, 17) && sim.structAt(24, 17).maxhp >= 3000, 'bunker built');
+  sim.phase = 'night';
   assert(!GD.TOOLS.repair && !sim.selectBuild('a', 'repair'), 'repair tool removed');
   // dawn heals everything
   wood.hp = 5; mount.hp = 10;
@@ -308,7 +316,7 @@ for (const k of GD.STRUCT_ORDER.concat(Object.keys(GD.TOOLS), ['drop'])) if (!(G
     return { sim, A };
   };
   const run = (sim, secs, fn) => { for (let i = 0; i < secs * 60; i++) { sim.getPlayer('aaaaaa').hp = 1e9; sim.update(1 / 60); if (fn && fn()) return true; } return false; };
-  const wall = (sim, id, cx, cy) => { const A = sim.getPlayer('aaaaaa'); A.build = id; sim.placeAt('aaaaaa', cx * 40 + 20, cy * 40 + 20); A.build = null; return sim.structAt(cx, cy); };
+  const wall = (sim, id, cx, cy) => { const ph = sim.phase; sim.phase = 'day'; const A = sim.getPlayer('aaaaaa'); A.build = id; sim.placeAt('aaaaaa', cx * 40 + 20, cy * 40 + 20); A.build = null; sim.phase = ph; return sim.structAt(cx, cy); };
   // Leaper vaults a single wall line
   { const { sim, A } = mk(); A.x = 20 * 40 + 20; A.y = 13 * 40 + 20;
     for (let y = 8; y <= 18; y++) wall(sim, 'steel', 15, y);
@@ -355,15 +363,14 @@ for (const k of GD.STRUCT_ORDER.concat(Object.keys(GD.TOOLS), ['drop'])) if (!(G
     assert(c.hp <= h, 'no regeneration within 1.5 s of being hit'); c.dead = true; sim.zombies = []; }
   // Sunlance: locks on to the biggest crowd and follows it as it moves, instead of wandering
   { const { sim, A } = mk(); A.x = 44 * 40; A.y = 24 * 40;
-    A.build = 'sunlance'; sim.placeAt('aaaaaa', 5 * 40 + 20, 5 * 40 + 20); A.build = null;
-    const L = sim.structs.find((s) => s.id === 'sunlance');
+    const L = wall(sim, 'sunlance', 5, 5);
     const big = []; for (let i = 0; i < 12; i++) { const z = sim.spawnZombie('walker', 30 * 40 + (i % 4) * 25, 18 * 40 + Math.floor(i / 4) * 25); z.hp = z.maxhp = 1e9; z.speed = 40; big.push(z); }
     for (let i = 0; i < 2; i++) { const z = sim.spawnZombie('walker', 8 * 40 + i * 25, 20 * 40); z.hp = z.maxhp = 1e9; z.speed = 0; }
     let on = 0, n = 0;
     for (let i = 0; i < 60 * 12; i++) { A.hp = 1e9; sim.update(1 / 60); if (i > 60 * 6 && L.beam) { n++; if (big.some((z) => Math.hypot(z.x - L.bx, z.y - L.by) < 110)) on++; } }
     assert(n > 0 && on / n > 0.8, 'Sunlance stays on the big moving crowd: ' + Math.round(100 * on / Math.max(1, n)) + '% of the time'); }
   // Supply drops: a small kit at the start, the next tier after every 5th night, with a crate at that dawn
-  { const sim = new Sim(); sim.addPlayer('aaaaaa', 'A'); sim.startGame();
+  { const sim = new Sim(); sim.addPlayer('aaaaaa', 'A'); sim.startGame(); sim.phase = 'day';
     const A = sim.getPlayer('aaaaaa'); A.money = 1e6;
     assert(!sim.buyWeapon('aaaaaa', 'rifle') && !sim.selectBuild('aaaaaa', 'bunker') && !sim.buyPerk('aaaaaa', 'deadeye'), 'night 1: later gear is locked');
     assert(sim.buyWeapon('aaaaaa', 'smg') && sim.selectBuild('aaaaaa', 'wood') && sim.buyPerk('aaaaaa', 'vitality'), 'night 1: the starting kit can be bought');

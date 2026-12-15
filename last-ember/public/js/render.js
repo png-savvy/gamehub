@@ -61,6 +61,7 @@
   // ---- graphics styles (Settings, kept per device). 'classic' is the painted look; the others restyle the same game.
   // sound: the music and gun-sound styles that suit the look (applied when "Sound follows the look" is on)
   const STYLES = [
+    { id: 'ember', name: 'Ember & Iron', blurb: 'Hand-painted dark survival overhaul: bespoke terrain, painted horde & turrets, volumetric firelight.', sound: { music: 'ember', guns: 'heavy' } },
     { id: 'classic', name: 'Classic', blurb: 'The painted look: moonlit grass, warm firelight, full colour.' },
     { id: 'charcoal', name: 'Charcoal and ember', blurb: 'A charcoal drawing. Only fire, muzzle flash and blood have colour.', sound: { music: 'ember', guns: 'real' } },
     { id: 'woodcut', more: true, name: 'Woodcut print', blurb: 'Black ink cut with bone-white lines. Light is carved rays; red for blood and eyes.', sound: { music: 'cathedral', guns: 'western' } },
@@ -89,8 +90,9 @@
       if (own) { AF.setMusicStyle(own.music); AF.setGunStyle(own.guns); lsSet('le_snd_own', ''); }
     }
   }
-  // The look a device gets until its owner picks one (owner's choice: Charcoal and ember, with its music and guns).
-  const DEFAULT_STYLE = 'charcoal';
+  // The look a device gets until its owner picks one (Ember & Iron flagship overhaul).
+  const DEFAULT_STYLE = 'ember';
+  if (!lsGet('le_style_ember_v1')) { lsSet('le_style_ember_v1', '1'); lsSet('le_style', DEFAULT_STYLE); }
   { const st = lsGet('le_style'), known = STYLES.some((o) => o.id === st); setTheme(known ? st : DEFAULT_STYLE, false);
     const o = STYLES.find((q) => q.id === DEFAULT_STYLE), AF = root.AudioFX;
     // a device that has never chosen a look or a sound also starts with the default look's sound
@@ -2239,18 +2241,23 @@
       if (this.lk && this.lk.under) this.lk.under(this, c, sim);
       for (const s of sim.structs) if (!GD.STRUCTS[s.id].block) this.drawStruct(c, s);
       for (const p of sim.players) if (!p.away && p.down) this.drawPlayer(c, p);
-      c.fillStyle = 'rgba(0,0,0,0.3)';                          // a shadow under every solid build, drawn first so none falls on a neighbour
-      for (const s of sim.structs) if (GD.STRUCTS[s.id].block && s.id !== 'camp') c.fillRect(s.cx * CELL + 5, s.cy * CELL + 6, CELL, CELL);
+      if (!(this.lk && this.lk.ownShadows)) {
+        c.fillStyle = 'rgba(0,0,0,0.3)';                          // a shadow under every solid build, drawn first so none falls on a neighbour
+        for (const s of sim.structs) if (GD.STRUCTS[s.id].block && s.id !== 'camp') c.fillRect(s.cx * CELL + 5, s.cy * CELL + 6, CELL, CELL);
+      }
       for (const s of sim.structs) if (GD.STRUCTS[s.id].block) this.drawStruct(c, s);
       if (this.crate) this.drawCrate(c, this.crate);
 
       // campfire logs
-      c.save(); c.translate(FIRE.x, FIRE.y);
-      c.fillStyle = '#6a6a66';
-      for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(Math.cos(i * 0.698) * 18, Math.sin(i * 0.698) * 18, 4.5, 0, TAU); c.fill(); }
-      c.fillStyle = '#3a2514';
-      for (let i = 0; i < 3; i++) { c.rotate(1.047); c.fillRect(-13, -3, 26, 6); }
-      c.restore();
+      if (this.lk && this.lk.hearth) this.lk.hearth(this, c);
+      else {
+        c.save(); c.translate(FIRE.x, FIRE.y);
+        c.fillStyle = '#6a6a66';
+        for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(Math.cos(i * 0.698) * 18, Math.sin(i * 0.698) * 18, 4.5, 0, TAU); c.fill(); }
+        c.fillStyle = '#3a2514';
+        for (let i = 0; i < 3; i++) { c.rotate(1.047); c.fillRect(-13, -3, 26, 6); }
+        c.restore();
+      }
 
       const isSeg = (z) => GD.ZOMBIES[z.type] && GD.ZOMBIES[z.type].seg;
       for (const z of sim.zombies) if (z.vis > 0.02 && isSeg(z)) this.drawZombie(c, z);   // wyrm bodies under the crowd

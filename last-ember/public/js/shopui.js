@@ -115,11 +115,13 @@
     }
     function buildHtml(st) {
       const eng = st.perks.engineer || 0;
-      let h = '<div class="hint">Pick something, then place it on the grid in front of you. You can build any time, even mid-fight. ' +
-        'You can walk through your turrets; zombies cannot. Everything is repaired for free at dawn.</div>';
+      const locked = st.phase === 'night';
+      let h = locked
+        ? '<div class="hint" style="color:#ffb54a;font-weight:700">Building is disabled during the night — survive until dawn to build or move defenses.</div>'
+        : '<div class="hint">Pick something, then place it on the grid between nights. You can walk through your turrets; zombies cannot. Everything is repaired for free at dawn.</div>';
       const tile = (id, extra) => {
         const s = GD.STRUCTS[id], cost = GD.structCost(id, eng);
-        return `<button class="tile ${st.build === id ? 'on' : ''} ${cost > st.money ? 'cant' : ''}" data-act="build" data-v="${id}">` +
+        return `<button class="tile ${st.build === id ? 'on' : ''} ${locked || cost > st.money ? 'cant' : ''}" ${locked ? 'disabled' : ''} data-act="build" data-v="${id}">` +
           `<b>${s.name}</b><span class="cost">$${GD.fmt(cost)}</span><small>${extra || s.desc}</small></button>`;
       };
       const turrets = new Set(GD.TURRET_IDS);
@@ -127,7 +129,7 @@
       for (const id of GD.STRUCT_ORDER) if (!turrets.has(id) && open(st, id)) h += tile(id);
       for (const id of Object.keys(GD.TOOLS)) {
         const t = GD.TOOLS[id];
-        h += `<button class="tile tool ${st.build === id ? 'on' : ''}" data-act="build" data-v="${id}"><b>${t.name}</b><span class="cost">tool</span><small>${t.desc}</small></button>`;
+        h += `<button class="tile tool ${st.build === id ? 'on' : ''} ${locked ? 'cant' : ''}" ${locked ? 'disabled' : ''} data-act="build" data-v="${id}"><b>${t.name}</b><span class="cost">tool</span><small>${t.desc}</small></button>`;
       }
       h += '</div>';
       // every turret in one place, with how it actually works
@@ -158,7 +160,7 @@
         h += `<div class="card tcard ${st.build === id ? 'cur' : ''}"><div class="ctop"><b>${sd.name}</b>` +
           (st.build === id ? '<span class="badge">SELECTED</span>' : '') + '</div>' +
           '<div class="stats">' + chips.map((c) => `<span>${c}</span>`).join('') + '</div>' +
-          `<div class="cdesc">${GD.TURRET_INFO[id] || sd.desc}</div><div class="crow">` + btn('build', id, 'Build', cost, st.money, 'primary') + '</div></div>';
+          `<div class="cdesc">${GD.TURRET_INFO[id] || sd.desc}</div><div class="crow">` + (locked ? done('Daytime only') : btn('build', id, 'Build', cost, st.money, 'primary')) + '</div></div>';
       }
       return h + teaser(st, (id) => !!GD.STRUCTS[id]);
     }

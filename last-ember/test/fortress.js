@@ -4,7 +4,7 @@ const { Sim } = require('../public/js/sim.js');
 function assert(c, msg) { if (!c) throw new Error('ASSERT: ' + msg); }
 const F = GD.FORT, C = GD.CELL;
 function game(fort) {
-  const s = new Sim(); s.fortress = fort; s.addPlayer('p0xxxx', 'P'); s.startGame(); s.syncLive();
+  const s = new Sim(); s.fortress = fort; s.addPlayer('p0xxxx', 'P'); s.startGame(); s.phase = 'day'; s.syncLive();
   return s;
 }
 function put(s, id, cx, cy) { const p = s.players[0]; s.selectBuild(p.id, id); p.buildAt = { x: cx * C + 20, y: cy * C + 20 }; const ok = s.place(p.id); return ok; }
