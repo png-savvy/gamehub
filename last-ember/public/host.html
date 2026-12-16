@@ -80,6 +80,8 @@
   .btn.go { flex: 1 1 100%; padding: 15px; font-size: clamp(17px, 2.8vh, 26px); background: #b3421e; border-color: #ff7a3c; color: #fff; }
   .btn.go:disabled { opacity: 0.45; cursor: default; }
   .keys { color: #8e98a5; font-size: clamp(10px, 1.45vh, 14px); text-align: center; max-width: 1200px; }
+  .sigil, .cinders, .controls summary { display: none; }
+  .controls { display: contents; }
   .keys b { color: #c2cad4; }
   #over { background: rgba(4,2,2,0.82); flex-direction: column; gap: 2vh; text-align: center; }
   #over .overbtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: stretch; }
@@ -203,20 +205,18 @@
 <canvas id="game"></canvas>
 
 <div id="lobby" class="overlay show">
-  <h1>LAST EMBER</h1>
+  <h1>LAST <span class="sigil" aria-hidden="true"></span> EMBER</h1>
   <p class="wsub">WAITING ROOM</p>
+  <div class="cinders" aria-hidden="true"></div>
   <div class="cols">
    <div class="left">
     <div class="panel join">
       <img id="qr" alt="QR code to join" src="/qr.svg">
       <div>
-        <h2>Grab your phone</h2>
-        <ol>
-          <li>Connect to the <b>same Wi-Fi</b> as this computer</li>
-          <li>Scan the code with your camera, or open</li>
-        </ol>
+        <h2>Join by phone</h2>
+        <p>On the same Wi-Fi, scan the code or open</p>
         <span class="url" id="url">...</span>
-        <ol start="3"><li>Type a name and join. Your phone shows the game too, so this screen is optional.</li></ol>
+        <p>Enter your name to join.</p>
       </div>
     </div>
     <div class="panel" id="saves"><h3>Saved games</h3><ul id="slist"></ul></div>
@@ -231,7 +231,7 @@
     <div class="grp"><input id="kbName" maxlength="14" placeholder="Your name" autocomplete="off" spellcheck="false"><button class="btn" id="kbBtn">Play on this keyboard</button></div>
     <div class="grp"><span class="lbl">DIFFICULTY</span><button class="btn" data-diff="easy">Easy</button><button class="btn" data-diff="normal">Normal</button><button class="btn" data-diff="hard">Hard</button></div>
     <div class="grp"><span class="lbl">MODE</span><button class="btn" data-mode="open" title="The horde comes from every side">Open field</button><button class="btn" data-mode="fortress" title="One front, a narrow strip, campfires that pay">Fortress</button></div>
-    <div class="grp"><button class="btn" id="audioBtn">Audio</button><button class="btn" id="gfxBtn">Graphics</button><button class="btn" id="devBtn">Dev mode</button><button class="btn" id="termBtn" title="Live T3 Code & Dev Prompt (` key)">&#10024; T3 / &gt;_</button></div>
+    <div class="grp"><button class="btn" id="audioBtn">Audio</button><button class="btn" id="gfxBtn">Graphics</button><button class="btn" id="devBtn">Dev mode</button><button class="btn" id="termBtn" title="Live T3 Code & Dev Prompt (` key)">T3 / &gt;_</button></div>
     <span class="sp"></span>
     <button class="btn go resume" id="resumeRunBtn" style="display:none"></button>
     <button class="btn go" id="startBtn" disabled>Waiting for survivors...</button>
@@ -243,8 +243,10 @@
       <button class="btn" id="devPlus">+1</button><button class="btn" id="devPlus5">+5</button>
     </div>
   </div>
+  <details class="controls" open><summary>Keyboard &amp; gamepad controls</summary>
   <div class="keys">Keyboard player: <b>WASD</b> move · <b>Mouse</b> aim &amp; shoot · <b>B</b> shop &amp; build · <b>hold + drag</b> to build a line · <b>Right-click</b> any build to move it · <b>R</b> reload · <b>Q / E</b> or wheel swap weapon · <b>Enter</b> ready up · <b>Z</b> undo · <b>N</b> force night start · <b>P</b> pause / quit · <b>M</b> mute · <b>F</b> fullscreen</div>
   <div class="keys">Gamepads (any number): press <b>A</b> to join · <b>Left stick</b> move · <b>Right stick</b> aim · <b>RT</b> fire · <b>Y</b> shop &amp; build · <b>A</b> place / grab your build · <b>B</b> cancel building, otherwise next weapon · <b>X</b> reload · <b>LB / RB</b> swap · <b>Start</b> ready · <b>Back</b> pause</div>
+  </details>
 </div>
 
 <div id="term">
@@ -311,7 +313,7 @@
 </div>
 <button id="pauseBtn" title="Pause">II</button>
 <button id="speedBtn" title="Game speed (T)">1×</button>
-<button id="devTermBtn" title="Live T3 Code & Dev Prompt (` key)">&#10024; T3 / &gt;_</button>
+<button id="devTermBtn" title="Live T3 Code & Dev Prompt (` key)">T3 / &gt;_</button>
 
 <div id="audioPanel" class="overlay">
   <div class="panel" style="display:flex;flex-direction:column;gap:14px;align-items:center;min-width:min(520px,92vw)">
@@ -335,7 +337,7 @@
 <div id="gfxPanel" class="overlay" style="z-index:26"><div class="panel" id="gfxBody"></div></div>
 <div id="fatal" class="overlay"><div id="fatalMsg"></div></div>
 <div id="toast"></div>
-<button id="soundHint">&#128263; Sound is off on this screen &middot; click here or press any key</button>
+<button id="soundHint">Enable sound</button>
 <div id="noServer" class="overlay"><div class="panel" style="text-align:center"><h2 style="margin:0 0 8px">Connecting to the game...</h2><p class="tag" style="margin:0">The game runs in the terminal window (npm start). Make sure it is still running.</p></div></div>
 
 <script src="/js/data.js"></script>

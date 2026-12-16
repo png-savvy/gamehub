@@ -233,7 +233,7 @@
     setupLayers() {
       this.layered = false;
       const doc = root.document, parent = this.canvas.parentNode;
-      if (!doc || !parent) return;
+      if (!doc || !parent) { this.applyStyle(); return; }
       this.layered = true;
       this.lastTf = '';
       const style = (el, w, h) => {
@@ -375,7 +375,13 @@
     }
     // The ground becomes a fixed image: fast to draw and it cannot be wiped by the browser.
     bakeGround() {
-      if (root.createImageBitmap) root.createImageBitmap(this.ground).then((b) => { this.groundImg = b; }).catch(() => {});
+      if (!root.createImageBitmap) return;
+      const revision = this.groundRevision = (this.groundRevision || 0) + 1;
+      root.createImageBitmap(this.ground).then((b) => {
+        if (revision !== this.groundRevision) { b.close(); return; }
+        if (this.groundImg) this.groundImg.close();
+        this.groundImg = b;
+      }).catch(() => {});
     }
     watchCanvases() {
       for (const cv of [this.decals, this.light]) {
@@ -1658,7 +1664,7 @@
       c.restore();
     }
     drawZombie(c, z) {
-      if (this.lk && this.lk.zombie) { this.lk.zombie(this, c, z); return; }
+      if (this.lk && this.lk.zombie && this.lk.zombie(this, c, z) !== false) return;
       const za = z.vis === undefined ? 1 : z.vis;
       c.globalAlpha = za;
       const L = ZLOOK[z.type] || ZLOOK.walker;
@@ -2623,6 +2629,7 @@
       for (const p of sim.players) {
         if (p.away) continue;
         c.font = 'bold 15px "Segoe UI", sans-serif';
+        if (this.lk && this.lk.nameplate) this.lk.nameplate(c, p);
         c.fillStyle = 'rgba(0,0,0,0.75)'; c.fillText(p.name, p.x + 1, p.y - 27);
         c.fillStyle = p.color; c.fillText(p.name, p.x, p.y - 28);
         if (p.down) {
@@ -2744,6 +2751,7 @@
           }
         }
       }
+      if (this.lk && this.lk.statusFrame) this.lk.statusFrame(c, sim);
       // top centre status
       c.textAlign = 'center';
       if (sim.phase === 'day') {
@@ -2813,7 +2821,8 @@
         const a = b.slow ? clamp(Math.min(el / 1.1, b.life / 1.0), 0, 1) : clamp(Math.min(t * 4, (1 - t) * 8), 0, 1);
         const h = b.detail ? 190 : 150;
         c.globalAlpha = a; c.textAlign = 'center';
-        c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(0, 300, W, h);
+        if (this.lk && this.lk.bannerFrame) this.lk.bannerFrame(c, h, b.color, a);
+        else { c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(0, 300, W, h); }
         c.font = (this.lk && this.lk.titleFont) ? this.lk.titleFont.replace('PX', '84') : '900 84px Impact, "Arial Black", sans-serif';
         const grow = b.slow ? 1 + 0.04 * clamp(el / b.max, 0, 1) : 1;      // the title creeps closer
         c.save(); c.translate(W / 2, 385); c.scale(grow, grow); text(b.text, 0, 0, b.color); c.restore();
