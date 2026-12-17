@@ -39,7 +39,7 @@ Updating: `git pull && docker compose up -d --build`.
 1. Put the game in its own folder with a `Dockerfile`. It must be able to live under a folder of the site
    (`BASE_PATH=/<id>`: all its links, its WebSocket and its cookies stay inside `/<id>/`) and answer `GET /healthz`.
 2. Add it to `hub/games.json` (`id` is the folder of the site, `upstream` is `http://<service>:<port>`), and put a
-   16:9 card picture at `hub/public/<id>.jpg`.
+   16:9 card picture at `hub/public/<id>.webp` or `hub/public/<id>.jpg`. The hub prefers WebP when both exist.
 3. Add a service to `docker-compose.yml` like the other two, and to the hub's `depends_on`.
 
 ## Trying it without Docker

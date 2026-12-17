@@ -2,7 +2,7 @@
   {
     "id": "rival-park",
     "name": "Rival Park",
-    "blurb": "Eight party games of one phone against the couch. The phone is the secret screen; everyone else shares the TV.",
+    "blurb": "One Rival takes on the whole couch in eight fast-paced party games.",
     "players": "2-8 players",
     "needs": "A big screen + phones",
     "upstream": "http://rival-park:4600"
@@ -10,7 +10,7 @@
   {
     "id": "last-ember",
     "name": "Last Ember",
-    "blurb": "Couch co-op zombie defense. Hold the camp through the night with phones as controllers.",
+    "blurb": "Team up, build defenses and survive the zombie horde until sunrise.",
     "players": "1-8 players",
     "needs": "A big screen + phones",
     "upstream": "http://last-ember:4500"
@@ -18,7 +18,7 @@
   {
     "id": "zackbox-games",
     "name": "Zackbox Games",
-    "blurb": "Ten party games of quick wit, secret sketches, trivia, bluffing and blind bidding. Play one or take the Grand Tour.",
+    "blurb": "Draw, bluff and outsmart your friends in ten party games.",
     "players": "3-12 players",
     "needs": "A big screen + phones",
     "upstream": "http://zackbox-games:4700"

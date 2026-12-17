@@ -26,6 +26,10 @@ const req = (port, p, o) => new Promise((res) => {
     assert((await req(HUB, '/zackbox-games/')).b.includes('Zackbox Games') && (await req(HUB, '/zackbox-games/app.js')).s === 200, 'Zackbox Games runs in its folder');
     assert(home.s === 200 && /href="\/rival-park\/"/.test(home.b) && /href="\/last-ember\/"/.test(home.b) && />GameHub</.test(home.b), 'the hub page lists all three games');
     assert((await req(HUB, '/rival-park.jpg')).s === 200 && (await req(HUB, '/last-ember.jpg')).s === 200, 'card pictures are served');
+    assert(['/rival-park.jpg', '/last-ember.webp', '/zackbox-games.jpg'].every(src => home.b.includes('src="' + src + '"')), 'the homepage uses the selected game artwork');
+    for (const asset of ['last-ember.webp', 'twilight.webp', 'controller.svg', 'hub.css', 'hub.js', 'jersey.woff2', 'nunito.woff2']) {
+      assert((await req(HUB, '/' + asset)).s === 200, 'homepage asset loads: ' + asset);
+    }
     assert((await req(HUB, '/nothing')).s === 404 && (await req(HUB, '/../server.js')).s === 404 && (await req(HUB, '/games.json')).s === 404, 'nothing else is served by the hub');
     const zb = async (action, data={}) => {
       const socket = new WebSocket('ws://127.0.0.1:' + HUB + '/zackbox-games/ws', { origin: 'http://games.test', headers: { host: 'games.test' } });
