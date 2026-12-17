@@ -28,35 +28,56 @@ probe(); setInterval(probe, 15000).unref();
 setInterval(() => { if (GAMES.some((g) => !g.up)) probe(); }, 2500).unref();      // a game that is down (or still starting) is looked at more often
 
 const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY',
-  'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+  'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+const icons = {
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.25c-1 .8-2 1.1-2 2.5M12 17h.01"/>',
+  expand: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  leave: '<path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>',
+  group: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/>',
+  screen: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+  play: '<path d="M5 3v18l15-9z" fill="currentColor" stroke="none"/>',
+};
+const icon = id => `<svg aria-hidden="true" class="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
 function page() {
-  const cards = GAMES.map((g) => `<a class="game${g.up === false ? ' off' : ''}" href="/${g.id}/">
-<img src="/${g.id}.jpg" alt="" width="800" height="450">
-<div class="t"><h2>${esc(g.name)}</h2><p>${esc(g.blurb)}</p><div class="tags"><span>${esc(g.players || '')}</span><span>${esc(g.needs || '')}</span>${g.up === false ? '<span class="down">Offline right now</span>' : ''}</div></div>
-<div class="go">Play</div></a>`).join('\n');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121316">
-<title>${esc(NAME)}</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23121316%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%23d8a94a%27/%3E%3C/svg%3E">
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{background:radial-gradient(110% 70% at 50% -10%,#2c2e35 0%,#121316 60%) fixed,#121316;color:#e9e6df;font-family:"Baloo 2",ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-weight:700;padding:clamp(20px,5vh,56px) clamp(16px,4vw,56px)}
-header{max-width:1180px;margin:0 auto clamp(18px,4vh,40px)}
-h1{margin:0;font-size:clamp(38px,7vw,76px);font-weight:800;line-height:1;letter-spacing:.02em;color:#d8a94a;text-shadow:0 .06em 0 #5c3d12,0 .12em 0 rgba(0,0,0,.25)}
-header p{margin:.5em 0 0;color:#a3a6ae;font-size:clamp(14px,2vw,20px);font-weight:600}
-main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(14px,2.4vw,28px)}
-.game{display:flex;flex-direction:column;background:#24262b;border:3px solid #3d4048;border-radius:22px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 10px 0 rgba(0,0,0,.25);transition:transform .12s,border-color .12s}
-.game:hover,.game:focus-visible{transform:translateY(-4px);border-color:#d8a94a;outline:none}
-.game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1a1c20;filter:saturate(.92)}
-.t{padding:16px 18px 6px;flex:1}h2{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:800}
-.t p{margin:.35em 0 .8em;color:#a3a6ae;font-size:15px;font-weight:600;line-height:1.4}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:#121316;border-radius:999px;padding:3px 11px;font-size:12px;color:#cfcbd8}.tags span:empty{display:none}.tags .down{background:#c9483f;color:#fff}
-.go{margin:12px 18px 18px;text-align:center;background:#d8a94a;color:#17120a;border-radius:999px;padding:10px;font-size:18px;font-weight:800;box-shadow:0 .18em 0 #7d5c1c}
-.off img{filter:grayscale(1) brightness(.6)}.off .go{background:#3a3c43;color:#8b8e96;box-shadow:none}
-footer{max-width:1180px;margin:clamp(24px,5vh,48px) auto 0;color:#6f727a;font-size:13px;font-weight:600}
-@media (prefers-reduced-motion:reduce){.game{transition:none}}
-</style></head><body><header><h1>${esc(NAME)}</h1><p>Pick a game. Each one opens at its own address, so you can share that link directly.</p></header>
+  const cards = GAMES.map(g => {
+    const offline = g.up === false;
+    const cover = fs.existsSync(path.join(PUB, g.id + '.webp')) ? 'webp' : 'jpg';
+    return `<a class="game ${g.id}${offline ? ' off' : ''}" href="/${g.id}/" aria-label="${offline ? 'Offline' : 'Play'} ${esc(g.name)}, ${esc(g.players || '')}">
+      <div class="art"><img src="/${g.id}.${cover}" alt="" width="960" height="540"></div>
+      <div class="details"><h2>${esc(g.name)}</h2><p>${esc(g.blurb)}</p>
+        <div class="actions">
+          ${g.players ? `<span class="players">${icon('group')}${esc(g.players.replace('-', '–'))}</span>` : ''}
+          <span class="play-button">${offline ? 'Offline right now' : icon('play') + 'Play'}</span>
+        </div>
+      </div>
+    </a>`;
+  }).join('\n');
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120c3a"><title>${esc(NAME)}</title>
+<link rel="icon" href="/controller.svg"><link rel="preload" as="font" href="/jersey.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/hub.css"><script src="/hub.js" defer></script></head>
+<body>
+<header><div class="brand"><img src="/controller.svg" width="48" height="32" alt="">${esc(NAME)}</div>
+<nav aria-label="GameHub controls" hidden>
+  <button id="help" aria-haspopup="dialog">${icon('help')}How to play</button>
+  <button id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen" hidden>${icon('expand')}${icon('leave')}</button>
+</nav></header>
 <main>
-${cards}
-</main><footer>Open a game on the TV or a laptop, then join from phones with its code.</footer></body></html>`;
+  <h1><i></i>Choose your game<i></i></h1>
+  <div class="games">${cards}</div>
+</main>
+<footer>${icon('screen')}<span>+</span>${icon('phone')}<p>Play on the big screen. Join with your phone.</p></footer>
+<dialog aria-labelledby="instructions">
+  <button id="close" aria-label="Close instructions" autofocus>${icon('close')}</button>
+  <h2 id="instructions">How to play</h2>
+  <ol><li><b>Pick a game</b>Open it on a TV or laptop everyone can see.</li>
+  <li><b>Start a party</b>Follow the prompts to get your room code.</li>
+  <li><b>Join on your phones</b>Scan the QR code or open the same game and enter the code. Once everyone’s in, start the round.</li></ol>
+</dialog>
+</body></html>`;
 }
 
 function visitorHeaders(req) {
@@ -76,8 +97,17 @@ const server = http.createServer((req, res) => {
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, HEAD); res.end(); return; }
   if (p === '/') { const html = page(); res.writeHead(200, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }, HEAD)); res.end(req.method === 'HEAD' ? undefined : html); return; }
-  const m = /^\/([a-z0-9-]{1,41}\.(jpg|png|webp|svg))$/.exec(p);                 // card pictures: flat files in hub/public
-  if (m) { const f = path.join(PUB, m[1]); if (fs.existsSync(f)) { res.writeHead(200, Object.assign({ 'Content-Type': { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml' }[m[2]], 'Cache-Control': 'public, max-age=3600' }, HEAD)); fs.createReadStream(f).pipe(res); return; } }
+  // Only flat files in the public directory are homepage assets.
+  const m = /^\/([a-z0-9-]{1,41}\.(jpg|png|webp|svg|woff2|css|js))$/.exec(p);
+  if (m && fs.existsSync(path.join(PUB, m[1]))) {
+    const mime = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml',
+      woff2: 'font/woff2', css: 'text/css', js: 'text/javascript' };
+    const cache = ['css', 'js'].includes(m[2]) ? 'no-cache' : 'public, max-age=3600';
+    res.writeHead(200, { ...HEAD, 'Content-Type': mime[m[2]], 'Cache-Control': cache });
+    if (req.method === 'HEAD') res.end();
+    else fs.createReadStream(path.join(PUB, m[1])).pipe(res);
+    return;
+  }
   res.writeHead(404, Object.assign({ 'Content-Type': 'text/plain' }, HEAD)); res.end('Not found');
 });
 server.headersTimeout = 15000; server.maxConnections = 3000;
