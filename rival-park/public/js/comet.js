@@ -25,6 +25,8 @@
     const spots = [[12.5, 7.5], [18.5, 11.5], [18.5, 7.5], [12.5, 11.5], [15.5, 6.5], [15.5, 12.5], [11.5, 9.5], [19.5, 9.5]];
     const Rn = cfg.team.map((p, i) => ({ id: p.id, name: p.name, x: spots[i % 8][0], y: spots[i % 8][1], vx: 0, vy: 0, a: 0, sp: 0, inp: { mx: 0, my: 0, a: false }, pa: false,
       out: 0, safe: 1.5, roll: 0, rcd: 0, rx: 1, ry: 0, bot: p.bot ? { at: -9, react: 0.2, mx: 0, my: 0 } : null }));
+    // Block routes longer against bigger groups without increasing the tap rate.
+    const burn = K.BURN + Math.min(2, Math.max(0, n - 3)) * 0.95;
     const S = { g, K, R: Rn, M: [], C: [], shards: [], need: K.NEED[n], got: 0, lives: K.LIVES[n], energy: 2, big: 0, gap: 0, time: total, total, t: 0, ev: [], over: null, lastTick: 99, seq: 0,
       W: { inp: {}, bot: cfg.solo.bot ? { at: 1.5 } : null } };
     const byId = new Map(Rn.map((r) => [r.id, r])); byId.set(cfg.solo.id, S.W);
@@ -147,7 +149,7 @@
         if (m.f > 0) continue;
         S.M.splice(i, 1);
         emit('boom', { x: m.x, y: m.y, r: m.r, big: m.big });
-        S.C.push({ id: ++S.seq, x: m.x, y: m.y, r: m.r * K.BURN_R, t: K.BURN * (m.big ? 1.4 : 1) });
+        S.C.push({ id: ++S.seq, x: m.x, y: m.y, r: m.r * K.BURN_R, t: burn * (m.big ? 1.4 : 1) });
         for (const r of Rn) if (open(r) && Math.hypot(r.x - m.x, r.y - m.y) < m.r) { hit(r); if (S.over) return; }
       }
       for (let i = S.C.length - 1; i >= 0; i--) {

@@ -373,15 +373,109 @@
     let shake = 0, alarm = 0, alarmAt = null, lastBuzz = 0;
     const say = (x, y, str, col, size) => says.push({ x, y, str, col, size, age: 0 });
 
+    // Camera follows the recorded actors, pulling out to show the distance between
+    // the two dancers before closing in on the real Copycat.
+    let lastAge = -1;
+    function camera(c, W, H, s, me, f, top) {
+      const r = s.replay, a = r.age, k = K.REPLAY;
+      const ease = v => { v = RP.clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+      const pick = s.M.find(m => m.id === r.pick), guard = s.G.find(o => o.id === r.guard);
+      const thief = s.M.find(m => m.id === s.me);
+      const travel = thief && !r.correct ? ease((a - k.expose) / 1.4) : 0;
+      const push = ease(a / k.freeze), pull = Math.sin(travel * Math.PI);
+      const x = pick.x + (guard.x - pick.x) * .4 * (1 - push) + ((thief || pick).x - pick.x) * travel;
+      const y = pick.y + (guard.y - pick.y) * .4 * (1 - push) + ((thief || pick).y - pick.y) * travel;
+      const size = Math.min(H, W * .92);
+      const scale = (size * (.105 + .22 * push) * (1 - .88 * pull)) / f.ts;
+      const unit = f.ts * scale;
+      c.save();
+      c.fillStyle = P.night; c.fillRect(0, 0, W, H);
+      c.translate(W / 2, H / 2 + unit * .37);
+      c.scale(scale, scale);
+      c.translate(-f.ox - x * f.ts, -top - f.oy - y * f.ts);
+      const cue = at => lastAge < at && a >= at;
+      if (cue(0)) me.sfx('lastGuess');
+      if (cue(k.verdict)) {
+        if (r.correct) me.sfx('catch'); else me.sfx('deny');
+        me.buzz(130);
+      }
+      if (cue(k.expose + 1.2) && !r.correct) me.sfx('relic');
+      lastAge = a;
+      return { pick, thief, travel, pull, unit, size, x, y, guard };
+    }
+
+    function spotlight(c, W, H, r, shot, me) {
+      const { pick, thief, travel, pull, unit, size, x, y, guard } = shot;
+      const a = r.age, k = K.REPLAY, revealed = r.correct !== undefined;
+      const real = travel > .5, subject = real ? thief : pick;
+      const cx = W / 2 + (subject.x - x) * unit, cy = H / 2 + (subject.y - y) * unit;
+      const accent = revealed && !real && !r.correct ? '#ff947b' : P.gold;
+      const shade = c.createRadialGradient(cx, cy, size * .07, cx, cy, size * .64);
+      shade.addColorStop(0, 'rgba(10,3,28,.13)'); shade.addColorStop(1, 'rgba(10,3,28,.94)');
+      c.fillStyle = shade; c.fillRect(0, 0, W, H);
+      // Keep the destination visible when both dancers shrink to map scale.
+      if (thief && pull > .1) {
+        const tx = W / 2 + (thief.x - x) * unit, ty = H / 2 + (thief.y - y) * unit;
+        c.save();
+        if (!real) dancer(c, tx, ty + unit * .37, unit * .47, thief.a, thief.sp / 2.6, k.freeze * .5, 2);
+        c.globalAlpha = pull;
+        c.strokeStyle = P.gold; c.lineWidth = size * .006;
+        c.beginPath(); c.arc(tx, ty, unit * .82 + size * .024, 0, TAU); c.stroke();
+        c.fillStyle = P.foil; diamond(c, tx, ty - unit * .82 - size * .065, size * .018, size * .03); c.fill();
+        c.restore();
+      }
+      const burst = a - (real ? k.expose + 1.25 : k.verdict);
+      c.save();
+      c.globalAlpha = 1 - pull;
+      c.fillStyle = 'rgba(255,218,130,.12)';
+      c.beginPath(); c.moveTo(cx - unit * .25, 0); c.lineTo(cx + unit * .25, 0);
+      c.lineTo(cx + unit * .72, cy + unit * .51); c.lineTo(cx - unit * .72, cy + unit * .51); c.fill();
+      c.strokeStyle = accent; c.lineWidth = size * .005;
+      c.beginPath(); c.ellipse(cx, cy + unit * .5, unit * .72, unit * .19, 0, 0, TAU); c.stroke();
+      c.restore();
+      // Lift the subject above other dancers even in a tightly packed crowd.
+      const mode = !revealed ? 0 : real || r.correct ? 2 : 1;
+      dancer(c, cx, cy + unit * .37, unit * .47, subject.a, subject.sp / 2.6, Math.min(a, k.freeze) * .5, mode);
+      if (burst >= 0 && burst < 1.55) {
+        c.save();
+        c.globalAlpha = 1 - burst / 1.55;
+        for (let i = 0; i < 26; i++) {
+          const angle = i * 2.4, radius = size * (.12 + (.25 + i % 5 * .055) * Math.sqrt(burst));
+          spark(c, cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius + size * .16 * burst * burst, size * (.008 + i % 3 * .005), i % 2 ? accent : P.ivory);
+        }
+        c.translate(cx + burst * size * .43, cy + size * (-.11 - burst * .8 + burst * burst));
+        c.rotate(burst * 6); maskIcon(c, 0, 0, size * .09, false);
+        c.restore();
+      }
+      const bar = H * .117;
+      c.fillStyle = '#100923'; c.fillRect(0, 0, W, bar); c.fillRect(0, H - bar, W, bar);
+      c.fillStyle = accent; c.fillRect(0, bar, W, 2); c.fillRect(0, H - bar, W, 2);
+      const title = real ? 'THE REAL COPYCAT' : !revealed ? 'FINAL GUESS' : r.correct ? 'COPYCAT CAUGHT!' : 'INNOCENT!';
+      const caption = real ? me.cast.solo.name + ' fooled the Guards' : !revealed
+        ? me.who(guard.id).name + ' chose this dancer' : r.correct ? me.cast.solo.name + ' was the Copycat' : 'Where was the Copycat?';
+      const label = (str, yy, px, col) => {
+        c.font = 'bold ' + px + 'px ' + SERIF;
+        txt(c, str, W / 2, yy, Math.min(px, px * W * .88 / c.measureText(str).width), col);
+      };
+      label(title, bar * .54, size * .073, accent);
+      label(caption, H - bar * .47, size * .051, P.ivory);
+      if (!revealed) {
+        c.fillStyle = P.gold; c.fillRect(0, H - bar - size * .008, W * a / k.verdict, size * .008);
+        txt(c, '◀◀  REPLAY', W / 2, bar + size * .052, size * .033, P.foil, { stroke: P.plumDk });
+      }
+    }
+
     function draw(c, W, H, s, me, t, dt) {
       if (!map) map = bakeMap();
       parts.step(dt);
       for (let i = says.length - 1; i >= 0; i--) { says[i].age += dt; if (says[i].age > 1.2) says.splice(i, 1); }
       shake = Math.max(0, shake - dt * 2.5); alarm = Math.max(0, alarm - dt * 0.7);
-      const solo = me.role === 'solo' || me.spy, mine = solo && !me.spy;
-      const u = Math.min(W, H) / 18, top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
+      const solo = !s.replay && (me.role === 'solo' || me.spy), mine = solo && !me.spy;
+      const u = Math.min(W, H) / (me.screen ? 15 : 18), top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
       const sc = c.getTransform ? c.getTransform().a : 1, key = W + ':' + H + ':' + sc;
       if (key !== bgKey) { bgKey = key; bg = bakeBg(W, H, sc, u, f.ox, top + f.oy, g.w * ts, g.h * ts); }
+      const shot = s.replay && camera(c, W, H, s, me, f, top);
+      if (shot) { t = Math.min(s.replay.age, K.REPLAY.freeze) * .5; shake = alarm = 0; }
       c.drawImage(bg, 0, 0, W, H);
       c.save();
       c.translate(f.ox + (Math.random() - 0.5) * shake * ts, top + f.oy + (Math.random() - 0.5) * shake * ts);
@@ -434,14 +528,22 @@
         if (o.m) {
           const m = o.m, show = m.o || (s.me && m.id === s.me && me.cast && !mine && !solo);     // unmasked: the mask comes off
           const thief = show && m.id === s.me;
-          dancer(c, m.x * ts, m.y * ts, ts * 0.47, m.a, m.sp / 2.6, t, thief ? 2 : m.o ? 1 : 0);
+          if (shot && m.id === (shot.travel > .5 ? shot.thief : shot.pick).id) continue;
+          const innocent = m.o || (shot && m.id === shot.pick.id && s.replay.correct === false);
+          dancer(c, m.x * ts, m.y * ts, ts * 0.47, m.a, m.sp / 2.6, t, thief ? 2 : innocent ? 1 : 0);
         } else {
           const k = o.k, w = me.who(k.id);
           guard(c, k.x * ts, k.y * ts, ts * 0.47, w, k, t);
           if (k.st) for (let i = 0; i < 3; i++) { c.fillStyle = P.gold; D.star(c, k.x * ts + Math.cos(t * 5 + i * 2.1) * ts * 0.5, k.y * ts - ts * 1.05 + Math.sin(t * 5 + i * 2.1) * ts * 0.14, ts * 0.13, t * 4); c.fill(); }
         }
       }
-      for (const k of s.G) { const w = me.who(k.id); nameTag(c, k.x * ts, k.y * ts - ts * 1.5, !me.screen && !solo && k.id === me.pid ? 'YOU' : w.name, w.col, Math.max(11, ts * 0.3)); }
+      if (shot) {
+        c.restore(); // plaza
+        c.restore(); // camera
+        spotlight(c, W, H, s.replay, shot, me);
+        return;
+      }
+      for (const k of s.G) { const w = me.who(k.id); nameTag(c, k.x * ts, k.y * ts - ts * 1.5, !me.screen && !solo && k.id === me.pid ? 'YOU' : w.name, w.col, Math.max(11, ts * (me.screen ? .4 : .3))); }
       if (self && mine) nameTag(c, self.x * ts, self.y * ts - ts * 1.45, 'YOU', P.foil, Math.max(11, ts * 0.32));
       parts.draw(c, ts);
       for (const q of says) { const k = Math.min(1, 0.5 + q.age * 6); c.globalAlpha = Math.min(1, (1.2 - q.age) * 3); txt(c, q.str, q.x * ts, (q.y - q.age * 0.9) * ts, q.size * ts * k, q.col, { stroke: P.plumDk, it: true }); }

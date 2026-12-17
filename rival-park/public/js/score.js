@@ -5,12 +5,15 @@
   const major = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16];
   const minor = [0, 2, 3, 5, 7, 8, 10, 12, 14, 15];
   const songs = {
-    lobby: { // Turnstiles
-      bpm: 102, swing: .19, key: 60, scale: major, voice: 'keys',
-      chords: 'F A d G e a D G',
-      bass: '0-----7.o--.7..o', comp: [0, 6, 11], kick: [0, 7, 10], snare: [4, 12],
-      hook: ['..4.5-..7--.9.8.', '7---4..2--......', '..3.4-..5--.7.5.', '4---1---..0.1...',
-             '2--.4..6--..8...', '7--.5.4---..2...', '1..3--5.7---..5.', '4--.1...0-------']
+    lobby: { // After Hours
+      bpm: 76, swing: .14, key: 60, scale: major,
+      chords: 'F e d G C a d G',
+      bass: '0--------..7--..',
+      hook: ['......4---2-....', '0-------........', '....2--.4---5-..', '4----.2---......',
+             '..........4-7-..', '6---5---4-------', '....2---..0---..', '1-------........'],
+      // Rootless voicings keep the inner voices close as the bass moves.
+      voicings: [[57,60,64,67], [55,59,62,67], [53,57,60,64], [53,57,60,62],
+                 [55,59,62,64], [55,59,60,64], [53,57,60,64], [53,57,59,64]]
     },
     chase: { // Switchback
       bpm: 148, swing: .09, key: 57, scale: minor, voice: 'reed',
@@ -89,6 +92,28 @@
     const breakBar = section === 2 && b < 4 && !rush;
     const { note, drum } = band;
     if (i % 2) t += dt * s.swing;
+    if (id === 'lobby') {
+      // Lay out for half a chorus, then bring the brushes and tune back separately.
+      const quiet = section === 2 && b < 4;
+      if (!i || (!quiet && b % 2 === 0 && s.bass[i] === '7'))
+        note('round', root + (i ? 7 : 0), t, dt * (i ? 4 : 12), i ? .063 : .099, 0);
+      if (!i || (i === 10 && section === 1 && b % 2)) {
+        s.voicings[b].forEach((pitch, k) =>
+          note('felt', pitch, t + k * .024, dt * (i ? 6 : 16), i ? .028 : .052, (k - 1.5) * .23));
+      }
+      const line = s.hook[b];
+      if (/\d/.test(line[i]) && !quiet && (section !== 0 || b < 4)) {
+        const pitch = s.key + s.scale[+line[i]];
+        note('felt', pitch, t + .035, length(line, i) * dt + .8, .075, -.15);
+        if (section === 3) note('felt', pitch, t + 3 * dt, 1.2, .021, .42);
+      }
+      if (!quiet && b !== 7) {
+        if (!i || (i === 9 && b % 2)) drum('thump', t, i ? .56 : .85);
+        if (i === 4 || i === 12) drum('brush', t + .024, i === 4 ? .68 : .9);
+        if (section % 2 && i % 4 === 2) drum('hat', t, .22);
+      }
+      return;
+    }
     const bass = s.bass[i];
     if (bass !== '.' && bass !== '-') {
       const offset = bass === 'o' ? 12 : bass === '3' ? third : +bass;
@@ -96,7 +121,7 @@
     }
     if (s.comp.includes(i) && (!breakBar || !i)) {
       const sustain = eerie || id === 'maze';
-      const chord = [third, 7, id === 'lobby' || id === 'orchard' ? 14 : 12];
+      const chord = [third, 7, id === 'orchard' ? 14 : 12];
       chord.forEach((n, k) => note(sustain ? 'veil' : heavy ? 'brass' : 'keys',
         root + 12 + n, t + k * .011, sustain ? dt * (eerie ? 19 : 7) : dt * 2.6, sustain ? .053 : .046, (k - 1) * .44));
     }

@@ -7,6 +7,7 @@ folder of this repository.
 |---|---|---|
 | `/` | The hub page | `hub/` |
 | `/rival-park/` | Rival Park: eight party games of one phone against the couch | `rival-park/` |
+| `/zackbox-games/` | Zackbox Games, ten party games for 3–12 phones | `zackbox-games/` |
 | `/last-ember/` | Last Ember: couch co-op zombie defense | `last-ember/` |
 
 Each game is a complete project with its own README, tests and Dockerfile, and still runs on its own (`npm start` in its
@@ -19,8 +20,8 @@ cp .env.example .env        # set PUBLIC_URL to the site's address
 docker compose up -d --build
 ```
 
-Three containers start: the hub and the two games. Only the hub has a port (`127.0.0.1:8080`); it passes
-`/rival-park/...` and `/last-ember/...`, WebSockets included, to the game containers.
+Four containers run the hub and three games. Only the hub has a port (`127.0.0.1:8080`); it passes
+`/rival-park/...`, `/last-ember/...` and `/zackbox-games/...`, WebSockets included, to the game containers.
 
 **Cloudflare Tunnel:** give the tunnel one public hostname (for example `games.example.com`) pointing at
 `http://localhost:8080` on the machine running this (or `http://hub:8080` if `cloudflared` runs from the compose file:
@@ -46,7 +47,8 @@ Updating: `git pull && docker compose up -d --build`.
 ```bash
 (cd rival-park && PORT=4600 BASE_PATH=/rival-park node gateway.js) &
 (cd last-ember && PORT=4500 BASE_PATH=/last-ember node gateway.js) &
-UPSTREAM_RIVAL_PARK=http://127.0.0.1:4600 UPSTREAM_LAST_EMBER=http://127.0.0.1:4500 node hub/server.js   # last-ember needs "npm ci" in its folder first
+(cd zackbox-games && npm ci && BASE_PATH=/zackbox-games node server.js) &
+UPSTREAM_ZACKBOX_GAMES=http://127.0.0.1:4700 UPSTREAM_RIVAL_PARK=http://127.0.0.1:4600 UPSTREAM_LAST_EMBER=http://127.0.0.1:4500 node hub/server.js   # last-ember needs "npm ci" in its folder first
 ```
 
-Then open http://localhost:8080. `node test/hub.js` checks the hub with both games behind it.
+Then open http://localhost:8080. `node test/hub.js` checks the hub with all three games behind it.

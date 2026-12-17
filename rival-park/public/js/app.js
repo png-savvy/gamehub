@@ -43,6 +43,7 @@
   function onSnap(m) {
     const now = performance.now();
     off = Math.min(off + 0.05, now - m.ts);
+    if (m.s.replay && !snaps.at(-1)?.s.replay) SFX.music(null);
     snaps.push({ ts: m.ts, s: m.s });
     if (snaps.length > 8) snaps.shift();
     if (view && m.ev) for (const e of m.ev) { try { view.event(e, me); } catch (err) { console.error(err); } }
@@ -105,11 +106,13 @@
   function syncCast() {
     me.cast = L.cast; me.intro = L.phase === 'intro';
     if (!L.cast) { view = null; viewRound = -1; return; }
-    if (L.round !== viewRound) { viewRound = L.round; view = RP.VIEWS[L.cast.game].create(); snaps = []; off = 1e12; input.reset(); }
+    if (L.round !== viewRound) { viewRound = L.round; view = RP.VIEWS[L.cast.game].create(L.cast); snaps = []; off = 1e12; input.reset(); }
     const c = L.cast, inTeam = c.team.some((p) => p.id === myId);
-    me.role = !SCREEN && (c.solo.id === myId || (c.solo2 && c.solo2.id === myId) || c.team.some((p) => p.crew && p.id === myId)) ? 'solo' : 'team';
-    me.job = me.role === 'solo' && RP.GAMES[c.game].crew ? RP.GAMES[c.game].stations(1 + c.team.filter((p) => p.crew).length)[[c.solo].concat(c.team.filter((p) => p.crew)).findIndex((p) => p.id === myId)] : '';
-    me.pid = me.role === 'solo' || inTeam ? myId : c.team[0].id;
+    const localRival = SCREEN && [...locals.values()].some(l => l.id === c.solo.id);
+    me.role = localRival || (!SCREEN && (c.solo.id === myId || c.solo2?.id === myId || c.team.some(p => p.crew && p.id === myId))) ? 'solo' : 'team';
+    me.pid = localRival ? c.solo.id : me.role === 'solo' || inTeam ? myId : c.team[0].id;
+    const crew = [c.solo, ...c.team.filter(p => p.crew)];
+    me.job = me.role === 'solo' && RP.GAMES[c.game].crew ? RP.GAMES[c.game].stations(crew.length)[crew.findIndex(p => p.id === me.pid)] : '';
     me.foe = !SCREEN && c.team.some((p) => p.id === myId && p.foe);
     const humans = c.team.filter((p) => !p.bot);
     me.views = (humans.length ? humans : c.team).slice(0, 8).map((p) => p.id);
@@ -119,9 +122,10 @@
   const DEV = { phone: 'phone', kb: 'keyboard', gp: 'gamepad' };
   function outcome(r) {
     const s = r.stats || {};
+    const pair = !!L.cast?.solo2;
     const T = {
       chase: { caught: ['RANGERS WIN!', esc(r.by) + ' caught the Bandit with ' + s.left + 's to go'], time: ['THE BANDIT ESCAPES!', 'Closest call: ' + Math.round((s.closest || 0) * 2) + ' m'] },
-      manor: { banished: ['SEEKERS WIN!', 'The Phantom is burned away'], dawn: ['SEEKERS WIN!', 'They made it to sunrise'], allDown: ['THE PHANTOM WINS!', 'Every light has gone out'] },
+      manor: { banished: ['SEEKERS WIN!', pair ? 'Both Phantoms are burned away' : 'The Phantom is burned away'], dawn: ['SEEKERS WIN!', 'They made it to sunrise'], allDown: [pair ? 'THE PHANTOMS WIN!' : 'THE PHANTOM WINS!', 'Every light has gone out'] },
       comet: { shards: ['STARGAZERS WIN!', 'Every shard collected, with ' + s.left + 's and ' + s.lives + ' lives to spare'], crushed: ['THE COMET CALLER WINS!', 'Everyone got flattened. Shards: ' + s.got + ' of ' + s.need], time: ['THE COMET CALLER WINS!', 'Time is up. Shards: ' + s.got + ' of ' + s.need] },
       dig: { relics: ['DIGGERS WIN!', 'Every relic dug up, with ' + s.left + 's and ' + s.lives + ' lives to spare'], wrapped: ['THE MUMMIES WIN!', 'Everyone got wrapped up. Relics: ' + s.got + ' of ' + s.need], time: ['THE MUMMIES WIN!', 'The sun came up. Relics: ' + s.got + ' of ' + s.need] },
       titan: { scrap: ['HEROES WIN!', 'The Titan is scrap, with ' + s.left + 's and ' + s.lives + ' lives to spare'], squashed: ['THE TITAN WINS!', 'Every Hero flattened. Titan armour left: ' + s.hp + ' of ' + s.max], time: ['THE TITAN WINS!', 'Still standing at the bell. Armour left: ' + s.hp + ' of ' + s.max] },
@@ -133,10 +137,10 @@
   }
   function chips(showKick) {
     return L.players.map((p) => {
-      const rival = p.id === L.solo, G = RP.GAMES[L.game];
+      const rival = p.id === L.solo || p.id === L.partner?.id, G = RP.GAMES[L.game];
       return '<div class="chip' + (rival ? ' rival' : '') + (p.id === myId ? ' me' : '') + '" style="--c:' + D.TEAM[p.slot % 8] + '" data-pid="' + esc(p.id) + '" data-dev="' + p.dev + '">' +
         '<canvas class="face" width="96" height="96" data-slot="' + p.slot + '"></canvas>' +
-        '<div class="who"><b>' + esc(p.name) + '</b><small>' + (rival ? esc(G.solo) : G.phonesOnly && p.dev !== 'phone' ? 'sits out: phones only' : DEV[p.dev] + (p.away ? ' (away)' : '')) + '</small></div>' +
+        '<div class="who"><b>' + esc(p.name) + '</b><small>' + (rival ? esc(G.solo) : G.phonesOnly && L.players.length > 1 && p.dev !== 'phone' ? 'sits out: phones only' : DEV[p.dev] + (p.away ? ' (away)' : '')) + '</small></div>' +
         (p.wins ? '<span class="wins">' + p.wins + ' win' + (p.wins > 1 ? 's' : '') + '</span>' : '') +
         (showKick ? '<button class="kick" data-kick="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">x</button>' : '') + '</div>';
     }).join('');
@@ -150,11 +154,67 @@
     const lead = SCREEN || (!L.hasScreen && L.solo === myId);
     const on = musicMode === 'on' || (musicMode === 'auto' && lead);
     SFX.mix(on, lead || on ? 1 : .36);
-    SFX.music(L.phase === 'lobby' ? 'lobby' : L.phase === 'play' ? view.music : null);
+    SFX.music(L.phase === 'lobby' ? 'lobby' : L.phase === 'play' && !snaps.at(-1)?.s.replay ? view.music : null);
+  }
+  let panel = 'preview';
+  const gameIds = Object.keys(RP.GAMES);
+  function browse(dir) {
+    const i = gameIds.indexOf(L.game);
+    act('game', gameIds[(i + dir + gameIds.length) % gameIds.length]);
+  }
+  function showPanel(next) {
+    panel = next;
+    for (const b of ui.querySelectorAll('[data-panel]')) b.setAttribute('aria-pressed', b.dataset.panel === next);
+    for (const el of ui.querySelectorAll('.preview, .how, .opts')) el.hidden = !el.classList.contains(next);
+  }
+  function tvLobby(G, old) {
+    const lobby = $('.lobby'), header = $('header'), rail = $('.games');
+    header.insertAdjacentHTML('beforeend', '<nav>' + [['preview', 'Games'], ['how', 'How to play'], ['opts', 'Settings']]
+      .map(([key, label]) => '<button data-panel="' + key + '">' + label + '</button>').join('') + '</nav>');
+    header.append($('.corner'));
+    const n = gameIds.indexOf(G.id);
+    let blurb = G.blurb;
+    if (G.id === 'chase') {
+      const humans = L.players.length - (L.solo ? 1 : 0);
+      const rangers = L.opts.bots === 'auto' ? Math.max(3, humans) : Math.max(1, humans + L.opts.bots);
+      const park = G.layout(rangers + 1);
+      blurb += ' · ' + park.W + ' × ' + park.H + ' tiles';
+    }
+    lobby.insertAdjacentHTML('beforeend', '<section class="preview"><canvas class="thumb" width="1440" height="810" data-thumb="' + G.id +
+      '"></canvas><div><h2>' + G.name + '</h2><p>' + blurb + '</p></div></section>');
+    lobby.append($('.opts'));
+    for (const pane of [$('.how'), $('.opts')]) {
+      pane.tabIndex = 0;
+      pane.insertAdjacentHTML('afterbegin', '<h2>' + G.name + '</h2>');
+    }
+    rail.insertAdjacentHTML('beforebegin', '<div class="picker"><div class="browse"><strong>Pick a game &nbsp; ' + (n+1) + ' / ' + gameIds.length +
+      '</strong><span>1–8 &nbsp; · &nbsp; LB / RB</span><button data-step="-1" aria-label="Previous game">‹</button><button data-step="1" aria-label="Next game">›</button></div></div>');
+    $('.picker').append(rail);
+    Array.from(rail.children).forEach((b, i) => {
+      b.setAttribute('aria-pressed', i === n);
+      b.insertAdjacentHTML('afterbegin', '<span>' + (i+1) + '</span>');
+    });
+    $('.players').insertAdjacentHTML('beforebegin', '<div class="roster"><h2>Players <span>' + L.players.length + '/' + L.max + '</span></h2></div>');
+    $('.roster').append($('.rotation'));
+    showPanel(panel);
+    if (old.game === G.id) {
+      rail.scrollLeft = old.left;
+      $('.players').scrollTop = old.players;
+      $('.how').scrollTop = old.rules;
+    } else {
+      const selected = $('.game.sel');
+      rail.scrollLeft = selected.offsetLeft - (rail.clientWidth - selected.offsetWidth) / 2;
+    }
+    rail.onwheel = e => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        rail.scrollLeft += e.deltaY * (e.deltaMode ? 40 : 1);
+      }
+    };
   }
   function renderLobby() {
     const G = RP.GAMES[L.game];
-    const sig = JSON.stringify([L.players, L.game, L.opts, L.solo, joined, L.url, [...locals.keys()]]);
+    const sig = JSON.stringify([L.players, L.game, L.opts, L.solo, L.partner, joined, L.url, [...locals.keys()]]);
     if (sig === lobbySig) return;
     lobbySig = sig; cardSig = '';
     if (!SCREEN && !joined) {
@@ -170,26 +230,40 @@
       '<button class="game' + (g.id === L.game ? ' sel' : '') + '" data-game="' + g.id + '"><canvas class="thumb" width="480" height="270" data-thumb="' + g.id + '"></canvas>' +
       '<div class="gtext"><h2>' + g.name + '</h2><p>' + g.blurb + '</p><div class="vs"><b>' + g.solo + '</b>' + (g.guide ? '<i>+</i><b>' + g.team + '</b><i>vs</i><b>' + g.foe + '</b>' : '<i>vs</i><b>' + g.team + '</b>') + '</div></div></button>').join('');
     const seg = (k, vals) => '<div class="seg">' + vals.map((v) => '<button data-opt="' + k + '" data-val="' + v[0] + '" class="' + (String(L.opts[k]) === String(v[0]) ? 'on' : '') + '">' + v[1] + '</button>').join('') + '</div>';
-    const optsHtml = '<div class="opts">' +
-      '<div class="opt"><span>Robots on the team</span>' + seg('bots', [['auto', 'Auto'], [0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7']]) + '</div>' +
-      '<div class="opt"><span>Pass the Rival role each round</span>' + seg('rotate', [[true, 'On'], [false, 'Off']]) + '</div>' +
+    const robots = '<div class="opt robots"><span>' + (SCREEN ? 'Robots' : 'Robots on the team') + '</span>' + seg('bots', [['auto', 'Auto'], [0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7']]) + '</div>';
+    const rotation = '<div class="opt rotation" title="Pass the Rival role each round"><span>' + (SCREEN ? 'Pass Rival' : 'Pass the Rival role each round') + '</span>' + seg('rotate', [[true, 'On'], [false, 'Off']]) + '</div>';
+    const optsHtml = '<div class="opts">' + (SCREEN ? '' : robots) + rotation +
+      (G.id === 'manor' ? '<div class="opt"><span>Phantoms</span>' + seg('phantoms', [['auto', 'Auto · 2 at 6+'], [1, '1'], [2, '2']]) + '</div>' : '') +
+      (G.id === 'orchard' ? '<div class="opt"><span>Keepers</span>' + seg('keepers', [['auto', 'Auto · 3 at 6+'], [2, '2'], [3, '3']]) + '</div>' : '') +
       (G.duo ? '<div class="opt"><span>Two secret phones</span>' + seg('duo', [[true, 'On'], [false, 'Off']]) + '</div>' : '') +
       '<div class="opt"><span>Round length</span>' + seg('len', [[0.75, 'Short'], [1, 'Normal'], [1.5, 'Long']]) + '</div></div>';
-    const can = L.players.length > 0 && (!G.phonesOnly || phones.length > 0);
-    const rivalNote = !phones.length ? (G.phonesOnly ? G.name + ' needs phones: everyone plays on their own phone.' : 'No phone has joined: a robot will play ' + G.solo + '.')
-      : (L.players.find((p) => p.id === L.solo) || {}).name + ' plays ' + G.solo + ' on their phone. Tap a phone player to swap.';
+    const practice = L.players.length === 1;
+    const can = practice || (L.players.length > 0 && (!G.phonesOnly || phones.length > 0));
+    const rolePicker = practice || (SCREEN && !L.players.length) ? '<div class="opt practice"><span>Play as</span><div class="seg">' +
+      [G.team, G.solo.replace(/^The /, '')].map((label, i) => '<button data-practice="' + i + '" aria-pressed="' + (practice && !!L.solo === !!i) + '">' + label + '</button>').join('') + '</div></div>' : '';
+    const mineIsRival = myId === L.solo || myId === L.partner?.id;
+    const leadName = esc(phones.find(p => p.id === L.solo)?.name || '');
+    const rivalNote = !L.players.length ? 'Choose a role to join with WASD, or connect a phone.' : practice ? (L.solo ? 'You’re the Rival. Robots fill the other roles.' : 'A robot plays ' + G.solo + '.') : L.partner ? leadName + ' &amp; ' + esc(L.partner.name) + (G.guide ? ' are the Lookouts.' : ' are the Phantoms. They share energy.')
+      : !phones.length ? (G.phonesOnly ? G.name + ' needs phones: everyone plays on their own phone.' : 'No phone has joined: a robot will play ' + G.solo + '.')
+      : leadName + ' plays ' + G.solo + '. Tap a phone player to swap.';
     const soloCtl = '<b>Controls</b> ' + (G.crew ? 'Pilot: stick steers, A stomps &nbsp;|&nbsp; Gunner: stick aims, A fires &nbsp;|&nbsp; Shield: stick points it, A full shield' : G.tapSolo ? G.tapHow || 'Tap the map' : G.twin ? 'Left thumb moves one Keeper, right thumb the other' : 'Left thumb moves, right thumb: ' + G.soloKeys[0]);
-    const teamCtl = (key) => '<b>Controls</b> move + <b class="k">' + key + '</b><br>Phone: left thumb, right thumb' + (G.phonesOnly ? '' : ' &nbsp;|&nbsp; Keyboard: W A S D + Space, or arrows + Enter &nbsp;|&nbsp; Gamepad: stick + A');
+    const teamCtl = (key) => SCREEN
+      ? '<b>Move + ' + key + '</b><br>Phone · left + right thumb' +
+        (G.phonesOnly ? '' : '<br>Stick + A<br>WASD + Space<br>Arrows + Enter')
+      : '<b>Controls</b> move + <b class="k">' + key + '</b><br>Phone: left thumb, right thumb' + (G.phonesOnly ? '' : ' &nbsp;|&nbsp; Keyboard: W A S D + Space, or arrows + Enter &nbsp;|&nbsp; Gamepad: stick + A');
     let side = '';
     const code = /\/j\/([A-Z0-9]{4,10})$/.exec(L.url || '');          // hosted behind gateway.js: the party code is the end of the link
-    if (SCREEN) side += '<div class="joinbox"><img src="' + BASE + '/qr.svg" alt="QR code to join"><div><small>Phones: scan or open</small>' + (code ? '<b>' + esc(L.url.slice(0, -code[0].length)) + '</b><small>and type the party code</small><b class="pcode">' + code[1] + '</b>' : '<b>' + esc(L.url) + '</b>') + '<small>Gamepad: press A to join</small></div></div>' +
-      '<div class="kbjoin">' + [['kb1', 'W A S D + Space'], ['kb2', 'Arrows + Enter']].map((k) => '<button data-kb="' + k[0] + '" class="' + (locals.has(k[0]) ? 'on' : '') + '">' + (locals.has(k[0]) ? 'Keyboard joined: ' : 'Play on this keyboard: ') + k[1] + '</button>').join('') + '</div>';
-    else if (mine) side += '<div class="mine" style="--c:' + D.TEAM[mine.slot % 8] + '">' + '<span>' + (L.solo === myId ? 'You are <b>' + G.solo + '</b>. This phone is your secret screen.' : 'You are one of the <b>' + G.team + '</b>. Watch the big screen, or play on this one.') + '</span>' + (L.solo !== myId ? '<button data-solo="' + myId + '">Make me ' + G.solo + '</button>' : '') + '</div>';
-    side += '<div class="players">' + (chips(true) || '<p class="empty">Nobody is here yet</p>') + '</div><p class="fine">' + rivalNote + '</p>' + optsHtml +
+    if (SCREEN) side += '<div class="joinbox"><img src="' + BASE + '/qr.svg" alt="QR code to join"><div><small>Scan to join or open</small>' + (code ? '<b>' + esc(L.url.slice(0, -code[0].length)) + '</b><small>and type the party code</small><b class="pcode">' + code[1] + '</b>' : '<b>' + esc(L.url) + '</b>') + '<small>Gamepad: press A to join</small></div></div>' +
+      '<div class="kbjoin">' + [['kb1', 'W A S D + Space'], ['kb2', 'Arrows + Enter']].map((k) => '<button data-kb="' + k[0] + '" class="' + (locals.has(k[0]) ? 'on' : '') + '">' + (locals.has(k[0]) ? '✓ ' : 'Join · ') + k[1] + '</button>').join('') + '</div>';
+    else if (mine && !practice) side += '<div class="mine" style="--c:' + D.TEAM[mine.slot % 8] + '">' + '<span>' + (mineIsRival ? 'You are <b>' + G.solo + '</b>. This phone is your secret screen.' : 'You are one of the <b>' + G.team + '</b>. Watch the big screen, or play on this one.') + '</span>' + (!mineIsRival ? '<button data-solo="' + myId + '">Make me ' + G.solo + '</button>' : '') + '</div>';
+    side += '<div class="players">' + (chips(true) || '<p class="empty">Nobody is here yet</p>') + '</div><p class="fine">' + rivalNote + '</p>' + rolePicker + (SCREEN ? robots : '') + optsHtml +
       '<button class="big start"' + (can ? '' : ' disabled') + ' data-start="1">' + (can ? 'START' : G.phonesOnly && L.players.length ? 'Needs a phone' : 'Waiting for players') + '</button>';
+    const old = SCREEN && { game: $('.game.sel')?.dataset.game, left: $('.games')?.scrollLeft,
+      players: $('.players')?.scrollTop, rules: $('.how')?.scrollTop };
     ui.innerHTML = '<div class="lobby"><header><h1 class="logo">RIVAL<span>PARK</span></h1></header><div class="games">' + games + '</div><div class="how' + (G.foeHow ? ' three' : '') + '"><div><h3>' + (G.crew ? 'On every phone: ' : 'On the phone: ') + G.solo + '</h3><ul>' + G.soloHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + soloCtl + '</p></div><div><h3>' + (G.phonesOnly ? 'On their own phones: ' : 'On the big screen: ') + G.team + '</h3><ul>' + G.teamHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + teamCtl(G.teamKeys[0]) + '</p></div>' + (G.foeHow ? '<div><h3>Also on the big screen: ' + G.foe + '</h3><ul>' + G.foeHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + teamCtl(G.foeKeys[0]) + '</p></div>' : '') + '</div><aside class="side">' + side + '</aside></div>' +
       '<div class="corner"><button data-fs="1">Fullscreen</button><button data-mute="1">Music ' + musicMode + '</button>' +
-      (SCREEN ? '<span id="snd" hidden>Sound is off: click or press a key</span>' : '') + '</div>';
+      (SCREEN ? '<span id="snd" hidden>Click for sound</span>' : '') + '</div>';
+    if (SCREEN) tvLobby(G, old);
     drawFaces();
   }
   function drawFaces() {
@@ -200,7 +274,15 @@
     }
   }
   function drawThumbs(t) {
+    if (SCREEN && panel === 'how') return;
+    const rail = SCREEN && $('.games');
     for (const c of document.querySelectorAll('canvas.thumb')) {
+      if (rail) {
+        const tile = c.parentNode;
+        if (tile.parentNode === rail) {
+          if (tile.offsetLeft + tile.offsetWidth <= rail.scrollLeft || tile.offsetLeft >= rail.scrollLeft + rail.clientWidth) continue;
+        } else if (panel !== 'preview') continue;
+      }
       const x = c.getContext('2d'), id = c.dataset.thumb, w = c.width, h = c.height;
       x.save(); x.setTransform(w / 480, 0, 0, h / 270, 0, 0); x.lineCap = 'butt'; x.globalAlpha = 1;
       (RP.THUMBS[id] || RP.THUMBS.orchard)(x, 480, 270, t);
@@ -215,7 +297,7 @@
       if (n && n.textContent !== v) { n.textContent = v; SFX.play('count', 1, +v); }
       return;
     }
-    cardSig = sig; lobbySig = '';
+    cardSig = sig; lobbySig = ''; panel = 'preview';
     if (L.phase === 'play') { ui.innerHTML = SCREEN ? '<div class="corner"><button data-quit="1">Quit round</button></div>' : ''; return; }
     const solo = me.role === 'solo';
     if (L.phase === 'intro') {
@@ -225,12 +307,14 @@
       const ctl = SCREEN && G.phonesOnly ? 'Everyone plays on their phone: left thumb moves, right thumb is ' + key : SCREEN ? 'Keyboard: W A S D + Space, or arrows + Enter &nbsp; Gamepad: stick + A' + (key ? ' = ' + key : '')
         : G.tapSolo && solo ? G.tapHow || 'Tap a gate on the map to slam it' : G.twin && solo ? 'Left thumb moves one Keeper, right thumb the other' : 'Left thumb: move' + (key ? ' &nbsp; Right thumb: ' + key : '');
       const heroes = c.team.filter((p) => !p.crew);
-      const role = G.crew ? (SCREEN ? 'Phones: <b style="color:#ffe14d">the Titan crew</b>. On this screen: <b>' + heroes.map((p) => esc(p.name)).join(' and ') + '</b>, the Heroes' : solo ? 'You are the Titan\'s <b style="color:#ffe14d">' + G.JOBS[me.job] + '</b>' : 'You are a <b>Hero</b>. Watch the big screen!')
+      const role = SCREEN && solo ? 'You are <b>' + G.solo + '</b> · ' + (G.tapSolo ? 'Click the map or aim and press action' : G.twin ? 'Use WASD and arrows or both sticks' : esc(input.label() || 'Move') + ' with Space, Enter or A')
+        : G.crew ? (SCREEN ? 'Phones: <b style="color:#ffe14d">the Titan crew</b>. On this screen: <b>' + heroes.map((p) => esc(p.name)).join(' and ') + '</b>, the Heroes' : solo ? 'You are the Titan\'s <b style="color:#ffe14d">' + G.JOBS[me.job] + '</b>' : 'You are a <b>Hero</b>. Watch the big screen!')
         : SCREEN && G.guide ? '<b style="color:#ffe14d">' + esc(c.solo.name) + (c.solo2 ? ' and ' + esc(c.solo2.name) : '') + '</b> on the phone: ' + G.solo + '. <b style="color:#ff6f91">' + foes.map((p) => esc(p.name)).join(' and ') + '</b>: ' + G.foe + '. Everyone else: <b>' + G.team + '</b>'
+        : G.id === 'manor' && c.solo2 ? (SCREEN ? '<b>' + esc(c.solo.name) + ' &amp; ' + esc(c.solo2.name) + '</b> are the Phantoms' : solo ? 'You are a <b>Phantom</b> · Shared energy' : 'You are a <b>Seeker</b> · Hunt both Phantoms')
         : SCREEN ? '<b style="color:#ffe14d">' + esc(c.solo.name) + '</b> is ' + G.solo + '. Everyone else: <b>' + G.team + '</b>'
         : foe ? 'You are one of the <b style="color:#ff6f91">' + G.foe + '</b>'
         : 'You are ' + (solo ? '<b style="color:#ffe14d">' + G.solo + '</b>' : 'one of the <b style="color:' + me.who(me.pid).col + '">' + G.team + '</b>');
-      ui.innerHTML = '<div class="card intro"><h1>' + G.name + '</h1><p class="role">' + role + '</p>' +
+      ui.innerHTML = '<div class="card intro"><h1>' + G.name + '</h1><p class="role">' + role + (c.keepers === 3 ? ' · Third Keeper controlled by a bot' : '') + '</p>' +
         (solo && !SCREEN ? '<p class="secret">Keep this screen secret!</p>' : '') + '<div class="count">' + Math.max(1, L.intro) + '</div></div>';
       SFX.play('count', 1, L.intro);
       return;
@@ -266,15 +350,29 @@
   function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2600); }
   function fullscreen() { const d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(() => {}); }
 
+  function joinKeyboard(slot) {
+    const player = { id: myId + ':' + slot, name: slot === 'kb1' ? 'WASD' : 'Arrows' };
+    locals.set(slot, player);
+    send({ t: 'local', slot, on: true, name: player.name });
+    SFX.play('join');
+    return player;
+  }
+
   ui.addEventListener('click', (e) => {
     const b = e.target.closest('button, .chip'); if (!b) return;
     SFX.unlock();
     const d = b.dataset;
-    if (d.kick) { e.stopPropagation(); const l = [...locals].find((x) => x[1].id === d.kick); if (l) { locals.delete(l[0]); send({ t: 'local', slot: l[0], on: false }); } else act('kick', d.kick); }
+    if (d.panel) showPanel(d.panel);
+    else if (d.step) browse(+d.step);
+    else if (d.kick) { e.stopPropagation(); const l = [...locals].find((x) => x[1].id === d.kick); if (l) { locals.delete(l[0]); send({ t: 'local', slot: l[0], on: false }); } else act('kick', d.kick); }
     else if (d.game) { if (!(L.games || ['chase', 'manor', 'orchard']).includes(d.game)) toast('The running server is older than this game. Restart it (npm start) to play.'); else act('game', d.game); }
-    else if (d.opt) act('opt', { k: d.opt, v: d.opt === 'len' ? +d.val : d.opt === 'bots' ? (d.val === 'auto' ? 'auto' : +d.val) : d.val === 'true' });
-    else if (d.kb) { if (locals.has(d.kb)) { locals.delete(d.kb); send({ t: 'local', slot: d.kb, on: false }); } else { locals.set(d.kb, { id: myId + ':' + d.kb, name: d.kb === 'kb1' ? 'WASD' : 'Arrows' }); send({ t: 'local', slot: d.kb, on: true, name: locals.get(d.kb).name }); SFX.play('join'); } lobbySig = ''; }
+    else if (d.opt) act('opt', { k: d.opt, v: d.opt === 'len' ? +d.val : ['bots', 'phantoms', 'keepers'].includes(d.opt) ? (d.val === 'auto' ? 'auto' : +d.val) : d.val === 'true' });
+    else if (d.kb) { if (locals.has(d.kb)) { locals.delete(d.kb); send({ t: 'local', slot: d.kb, on: false }); } else joinKeyboard(d.kb); lobbySig = ''; }
     else if (d.start) act('start');
+    else if (d.practice !== undefined) {
+      const player = L.players[0] || joinKeyboard('kb1');
+      act('solo', d.practice === '1' ? player.id : null);
+    }
     else if (d.solo) act('solo', d.solo);
     else if (d.again) act('again');
     else if (d.menu || d.quit) act('menu');
@@ -286,25 +384,32 @@
       syncAudio();
       SFX.play('ui');
     }
-    else if (d.pid && d.dev === 'phone' && L.phase === 'lobby') act('solo', d.pid);
+    else if (d.pid && (d.dev === 'phone' || L.players.length === 1) && L.phase === 'lobby') act('solo', d.pid);
   });
   addEventListener('pointerdown', () => SFX.unlock(), { passive: true });
 
   // ---------------------------------------------------------------- controls
   const input = {
     L: null, R: null, A: null, keys: new Set(),
-    tap: null, taps: 0,
-    reset() { this.L = this.R = this.A = null; this.tap = null; },
+    tap: null, taps: 0, cursor: null,
+    reset() { this.L = this.R = this.A = null; this.tap = this.cursor = null; },
     tapMode: () => !!(view && view.tap && me.cast && RP.GAMES[me.cast.game].tapSolo && me.role === 'solo'),
     twin: () => !!(me.cast && RP.GAMES[me.cast.game].twin && me.role === 'solo'),
     label: () => { if (!me.cast) return ''; const G = RP.GAMES[me.cast.game]; return (me.foe ? G.foeKeys[0] : me.role === 'solo' ? (G.crew ? G.KEYS[me.job] : G.soloKeys[0]) : G.teamKeys[0]) || ''; },
   };
   const STICK = () => Math.max(38, Math.min(W, H) * 0.11);
+  function tapMap(x, y) {
+    const w = view.tap(x, y);
+    if (w) input.tap = { x: w.x, y: w.y, n: ++input.taps };
+  }
+  if (SCREEN) cv.addEventListener('pointerdown', e => {
+    if (input.tapMode()) { input.cursor = null; tapMap(e.clientX, e.clientY); }
+  });
   if (!SCREEN) {
     const pt = (t) => ({ x: t.clientX, y: t.clientY });
     cv.addEventListener('touchstart', (e) => {
       e.preventDefault(); SFX.unlock();
-      if (input.tapMode()) { for (const t of e.changedTouches) { const w = view.tap(t.clientX, t.clientY); if (w) input.tap = { x: w.x, y: w.y, n: ++input.taps }; } return; }
+      if (input.tapMode()) { for (const t of e.changedTouches) tapMap(t.clientX, t.clientY); return; }
       for (const t of e.changedTouches) {
         const p = pt(t);
         if (p.x < W / 2) { if (!input.L) input.L = { id: t.identifier, ox: p.x, oy: p.y, dx: 0, dy: 0 }; }
@@ -322,7 +427,7 @@
       }
     };
     cv.addEventListener('touchmove', moveT, { passive: false });
-    cv.addEventListener('mousedown', (e) => { if (input.tapMode()) { const w = view.tap(e.clientX, e.clientY); if (w) input.tap = { x: w.x, y: w.y, n: ++input.taps }; } });
+    cv.addEventListener('mousedown', (e) => { if (input.tapMode()) tapMap(e.clientX, e.clientY); });
     const endT = (e) => { e.preventDefault(); for (const t of e.changedTouches) { if (input.L && input.L.id === t.identifier) input.L = null; if (input.R && input.R.id === t.identifier) input.R = null; if (input.A === t.identifier) input.A = null; } };
     cv.addEventListener('touchend', endT, { passive: false }); cv.addEventListener('touchcancel', endT, { passive: false });
   }
@@ -340,11 +445,16 @@
     if (!L) return;
     if (SCREEN) {
       if (L.phase === 'lobby') {
+        if (e.code === 'PageUp' || e.code === 'PageDown') { e.preventDefault(); browse(e.code === 'PageUp' ? -1 : 1); }
+        if (panel === 'how' && (e.code === 'BracketLeft' || e.code === 'BracketRight')) {
+          $('.how').scrollTop += (e.code === 'BracketLeft' ? -1 : 1) * innerHeight * .4;
+        }
+        if (e.code === 'KeyH') showPanel(panel === 'how' ? 'preview' : 'how');
         for (const slot of ['kb1', 'kb2']) {
           const k = KB[slot];
-          if ([k.u, k.d, k.l, k.r].includes(e.code) && !locals.has(slot)) { locals.set(slot, { id: myId + ':' + slot, name: slot === 'kb1' ? 'WASD' : 'Arrows' }); send({ t: 'local', slot, on: true, name: locals.get(slot).name }); SFX.play('join'); }
+          if ([k.u, k.d, k.l, k.r].includes(e.code) && !locals.has(slot)) joinKeyboard(slot);
         }
-        if (e.code === 'Enter' && L.players.length) act('start');
+        if (e.code === 'Enter' && L.players.length) { e.preventDefault(); act('start'); }
         const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8'].indexOf(e.code); if (n >= 0) act('game', Object.keys(RP.GAMES)[n]);
       } else if (L.phase === 'result') { if (e.code === 'Enter' || e.code === 'Space') act('again'); if (e.code === 'Escape') act('menu'); }
       else if (e.code === 'Escape') { const now = performance.now(); if (now - escAt < 2000) act('menu'); else { escAt = now; toast('Press Esc again to quit the round'); } }
@@ -363,12 +473,17 @@
       const b = (n) => !!(gp.buttons[n] && gp.buttons[n].pressed), prev = padPrev[i] || {};
       const a = b(0) || b(2) || b(7), start = b(9);
       if (L && L.phase === 'lobby') {
+        if (b(4) && !prev.lb) browse(-1);
+        if (b(5) && !prev.rb) browse(1);
+        if (b(3) && !prev.y) showPanel(panel === 'how' ? 'preview' : 'how');
+        if (panel === 'how') $('.how').scrollTop += (Number(b(13)) - Number(b(12))) * innerHeight * .065;
         if (a && !prev.a && !locals.has(slot)) { locals.set(slot, { id: myId + ':' + slot, name: 'Pad ' + (i + 1) }); send({ t: 'local', slot, on: true, name: 'Pad ' + (i + 1) }); SFX.play('join'); }
+        if (b(1) && !prev.b && L.players.length === 1 && locals.has(slot)) act('solo', L.solo ? null : locals.get(slot).id);
         if (start && !prev.start) act('start');
       } else if (L && L.phase === 'result' && ((start && !prev.start) || (a && !prev.a))) act('again');
-      padPrev[i] = { a, start };
+      padPrev[i] = { a, b: b(1), start, lb: b(4), rb: b(5), y: b(3) };
       const l = locals.get(slot);
-      if (l) { const dz = (v) => (Math.abs(v) < 0.18 ? 0 : v); l.mx = dz(gp.axes[0] || 0) + (b(15) ? 1 : 0) - (b(14) ? 1 : 0); l.my = dz(gp.axes[1] || 0) + (b(13) ? 1 : 0) - (b(12) ? 1 : 0); l.a = a; }
+      if (l) { const dz = (v) => (Math.abs(v) < 0.18 ? 0 : v); l.mx = dz(gp.axes[0] || 0) + (b(15) ? 1 : 0) - (b(14) ? 1 : 0); l.my = dz(gp.axes[1] || 0) + (b(13) ? 1 : 0) - (b(12) ? 1 : 0); l.a = a; l.ax = dz(gp.axes[2] || 0); l.ay = dz(gp.axes[3] || 0); }
     }
   }
   function sendInput() {
@@ -378,7 +493,23 @@
       pollPads();
       for (const [slot, l] of locals) {
         if (slot[0] === 'k') { const k = KB[slot]; l.mx = ax(k.r, k.l); l.my = ax(k.d, k.u); l.a = k.a.some((c) => K.has(c)); }
-        send({ t: 'in', p: l.id, mx: l.mx || 0, my: l.my || 0, a: !!l.a });
+        const m = { t: 'in', p: l.id, mx: l.mx || 0, my: l.my || 0, a: !!l.a };
+        if (input.twin()) {
+          const other = KB[slot === 'kb1' ? 'kb2' : 'kb1'];
+          m.ax = slot[0] === 'k' ? ax(other.r, other.l) : l.ax;
+          m.ay = slot[0] === 'k' ? ax(other.d, other.u) : l.ay;
+        }
+        if (input.tapMode()) {
+          if (m.mx || m.my || m.a) {
+            const cursor = input.cursor ||= { x: W / 2, y: H / 2 };
+            cursor.x = RP.clamp(cursor.x + m.mx * H / 36, 0, W);
+            cursor.y = RP.clamp(cursor.y + m.my * H / 36, 0, H);
+            if (m.a && !l.pressed) tapMap(cursor.x, cursor.y);
+          }
+          if (input.tap) Object.assign(m, { tx: input.tap.x, ty: input.tap.y, tn: input.tap.n });
+        }
+        l.pressed = m.a;
+        send(m);
       }
     } else if (joined) {
       const m = { t: 'in', mx: input.L ? input.L.dx : ax('KeyD', 'KeyA'), my: input.L ? input.L.dy : ax('KeyS', 'KeyW'), a: input.A !== null || K.has('Space') };
@@ -434,13 +565,18 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (!view || !s || s.g !== L.cast.game) { ctx.fillStyle = '#121316'; ctx.fillRect(0, 0, W, H); return; }
     lastSnap = s;
-    const portrait = !SCREEN && H > W, vh = portrait ? Math.round(H * 0.6) : H;
+    const portrait = !SCREEN && !s.replay && H > W, vh = portrait ? Math.round(H * 0.6) : H;
     if (portrait) { ctx.fillStyle = '#120d33'; ctx.fillRect(0, 0, W, H); }
     ctx.save();
     if (portrait) { ctx.beginPath(); ctx.rect(0, 0, W, vh); ctx.clip(); }
     try { view.draw(ctx, W, vh, s, me, t, dt); } catch (e) { if (!frame.err) { frame.err = true; console.error(e); } }
     ctx.restore();
-    if (!SCREEN && L.phase !== 'result' && joined && !input.tapMode()) drawControls(t, vh);
+    if (SCREEN && input.tapMode() && input.cursor) {
+      ctx.save(); ctx.beginPath(); ctx.arc(input.cursor.x, input.cursor.y, H * .018, 0, Math.PI * 2);
+      ctx.lineWidth = 6; ctx.strokeStyle = '#101333'; ctx.stroke();
+      ctx.lineWidth = 3; ctx.strokeStyle = '#ffdd55'; ctx.stroke(); ctx.restore();
+    }
+    if (!SCREEN && !s.replay && L.phase !== 'result' && joined && !input.tapMode()) drawControls(t, vh);
   }
 
   self.__rp = { get L() { return L; }, get snap() { return lastSnap; }, me, input, send, act, join };

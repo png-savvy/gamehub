@@ -62,6 +62,8 @@
   // sound: the music and gun-sound styles that suit the look (applied when "Sound follows the look" is on)
   const STYLES = [
     { id: 'ember', name: 'Ember & Iron', blurb: 'Hand-painted dark survival overhaul: bespoke terrain, painted horde & turrets, volumetric firelight.', sound: { music: 'ember', guns: 'heavy' } },
+    { id: 'whiteout', name: 'Whiteout', blurb: 'An Arctic rig under siege. Blowing snow, emergency strobes and graphic combat on the ice. Adjust Blood and gore below.' },
+    { id: 'tide', name: 'The Drowned Sun', blurb: 'Keep the lantern burning. Masked spirits cross a flooded shrine beneath a vermilion sky.', sound: { music: 'ritual', guns: 'heavy' } },
     { id: 'classic', name: 'Classic', blurb: 'The painted look: moonlit grass, warm firelight, full colour.' },
     { id: 'charcoal', name: 'Charcoal and ember', blurb: 'A charcoal drawing. Only fire, muzzle flash and blood have colour.', sound: { music: 'ember', guns: 'real' } },
     { id: 'woodcut', more: true, name: 'Woodcut print', blurb: 'Black ink cut with bone-white lines. Light is carved rays; red for blood and eyes.', sound: { music: 'cathedral', guns: 'western' } },
@@ -90,9 +92,12 @@
       if (own) { AF.setMusicStyle(own.music); AF.setGunStyle(own.guns); lsSet('le_snd_own', ''); }
     }
   }
-  // The look a device gets until its owner picks one (Ember & Iron flagship overhaul).
   const DEFAULT_STYLE = 'ember';
-  if (!lsGet('le_style_ember_v1')) { lsSet('le_style_ember_v1', '1'); lsSet('le_style', DEFAULT_STYLE); }
+  // Undo the previous automatic Tide rollout once. Subsequent choices are per device.
+  if (!lsGet('le_ember_restored_v1')) {
+    if (lsGet('le_tide_v1') && lsGet('le_style') === 'tide') lsSet('le_style', DEFAULT_STYLE);
+    lsSet('le_ember_restored_v1', '1');
+  }
   { const st = lsGet('le_style'), known = STYLES.some((o) => o.id === st); setTheme(known ? st : DEFAULT_STYLE, false);
     const o = STYLES.find((q) => q.id === DEFAULT_STYLE), AF = root.AudioFX;
     // a device that has never chosen a look or a sound also starts with the default look's sound
@@ -233,7 +238,7 @@
     setupLayers() {
       this.layered = false;
       const doc = root.document, parent = this.canvas.parentNode;
-      if (!doc || !parent) return;
+      if (!doc || !parent) { this.applyStyle(); return; }
       this.layered = true;
       this.lastTf = '';
       const style = (el, w, h) => {
@@ -259,6 +264,7 @@
     }
     setStyle(id) {
       if (!STYLES.some((o) => o.id === id) || id === this.style) return;
+      if (this.style === 'whiteout' || id === 'whiteout') this.clearGore();
       this.style = id;
       try { localStorage.setItem('le_style', id); } catch (e) { /* private mode */ }
       setTheme(id, true);
@@ -375,7 +381,13 @@
     }
     // The ground becomes a fixed image: fast to draw and it cannot be wiped by the browser.
     bakeGround() {
-      if (root.createImageBitmap) root.createImageBitmap(this.ground).then((b) => { this.groundImg = b; }).catch(() => {});
+      if (!root.createImageBitmap) return;
+      const revision = this.groundRevision = (this.groundRevision || 0) + 1;
+      root.createImageBitmap(this.ground).then((b) => {
+        if (revision !== this.groundRevision) { b.close(); return; }
+        if (this.groundImg) this.groundImg.close();
+        this.groundImg = b;
+      }).catch(() => {});
     }
     watchCanvases() {
       for (const cv of [this.decals, this.light]) {
@@ -469,9 +481,20 @@
       this.camX = x1 <= x0 ? (x0 + x1) / 2 : clamp(x - this.viewW / 2, x0, x1);
       this.camY = y1 <= y0 ? (y0 + y1) / 2 : clamp(y - this.viewH / 2, y0, y1);
     }
+    clearGore() {
+      if (this.lk && this.lk.resetGore) this.lk.resetGore(this);
+      this.dctx.clearRect(0, 0, W, H);
+      this.bpools = [];
+      this.parts = this.parts.filter((p) => p.k !== 'blood' && p.k !== 'gib');
+    }
+    setGore(level) {
+      if (level < this.gore) this.clearGore();
+      this.gore = level;
+    }
     clearWorld() {
       if (this.lk && this.lk.reset) this.lk.reset(this);
       this.dctx.clearRect(0, 0, W, H);
+      this.bpools = [];
       this.parts.length = 0; this.arcs.length = 0; this.rings.length = 0; this.flashes.length = 0; this.texts.length = 0; this.pools.length = 0;
     }
 
@@ -1397,7 +1420,7 @@
 
     // ---------------------------------------------------------- entities
     drawStruct(c, s, alpha, noBase) {
-      if (s.id !== 'camp' && this.lk && this.lk.struct && this.lk.struct(this, c, s, alpha, noBase)) return;
+      if (this.lk && (s.id !== 'camp' || this.lk.ownCamp) && this.lk.struct && this.lk.struct(this, c, s, alpha, noBase)) return;
       const def = GD.STRUCTS[s.id];
       c.globalAlpha = alpha === undefined ? 1 : alpha;
       if (!noBase) c.drawImage(this.sprite(s.id), s.cx * CELL, s.cy * CELL, CELL, CELL);
@@ -1658,7 +1681,7 @@
       c.restore();
     }
     drawZombie(c, z) {
-      if (this.lk && this.lk.zombie) { this.lk.zombie(this, c, z); return; }
+      if (this.lk && this.lk.zombie && this.lk.zombie(this, c, z) !== false) return;
       const za = z.vis === undefined ? 1 : z.vis;
       c.globalAlpha = za;
       const L = ZLOOK[z.type] || ZLOOK.walker;
@@ -2623,6 +2646,7 @@
       for (const p of sim.players) {
         if (p.away) continue;
         c.font = 'bold 15px "Segoe UI", sans-serif';
+        if (this.lk && this.lk.nameplate) this.lk.nameplate(c, p);
         c.fillStyle = 'rgba(0,0,0,0.75)'; c.fillText(p.name, p.x + 1, p.y - 27);
         c.fillStyle = p.color; c.fillText(p.name, p.x, p.y - 28);
         if (p.down) {
@@ -2726,7 +2750,7 @@
         const pg = c.createRadialGradient(0, 0, 0, 0, 0, 640); pg.addColorStop(0, 'rgba(38,34,32,0.6)'); pg.addColorStop(0.6, 'rgba(38,34,32,0.36)'); pg.addColorStop(1, 'rgba(38,34,32,0)');
         c.fillStyle = pg; c.beginPath(); c.arc(0, 0, 640, 0, Math.PI * 2); c.fill(); c.restore();
       }
-      const text = (s, x, y, col) => { c.fillStyle = 'rgba(0,0,0,0.8)'; c.fillText(s, x + 2, y + 2); c.fillStyle = col; c.fillText(s, x, y); };
+      const text = (s, x, y, col, max = W) => { c.fillStyle = 'rgba(0,0,0,0.8)'; c.fillText(s, x + 2, y + 2, max); c.fillStyle = col; c.fillText(s, x, y, max); };
       // incoming-direction warnings
       const fc = sim.forecast;
       if (fc && (sim.phase === 'day' || (sim.phase === 'night' && sim.queue.length))) {
@@ -2744,6 +2768,7 @@
           }
         }
       }
+      if (this.lk && this.lk.statusFrame) this.lk.statusFrame(c, sim);
       // top centre status
       c.textAlign = 'center';
       if (sim.phase === 'day') {
@@ -2813,14 +2838,15 @@
         const a = b.slow ? clamp(Math.min(el / 1.1, b.life / 1.0), 0, 1) : clamp(Math.min(t * 4, (1 - t) * 8), 0, 1);
         const h = b.detail ? 190 : 150;
         c.globalAlpha = a; c.textAlign = 'center';
-        c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(0, 300, W, h);
+        if (this.lk && this.lk.bannerFrame) this.lk.bannerFrame(c, h, b.color, a, this, sim);
+        else { c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(0, 300, W, h); }
         c.font = (this.lk && this.lk.titleFont) ? this.lk.titleFont.replace('PX', '84') : '900 84px Impact, "Arial Black", sans-serif';
         const grow = b.slow ? 1 + 0.04 * clamp(el / b.max, 0, 1) : 1;      // the title creeps closer
         c.save(); c.translate(W / 2, 385); c.scale(grow, grow); text(b.text, 0, 0, b.color); c.restore();
         // the sub line and details arrive a beat after the title
         c.globalAlpha = a * (b.slow ? clamp((el - 0.7) / 0.8, 0, 1) : 1);
         font(26, '600'); text(b.sub, W / 2, 428, '#f0f0f0');
-        if (b.detail) { c.globalAlpha = a * clamp((el - 1.6) / 0.8, 0, 1); font(22, '600'); text(b.detail, W / 2, 468, '#ffb0a0'); }
+        if (b.detail) { c.globalAlpha = a * clamp((el - 1.6) / 0.8, 0, 1); font(22, '600'); text(b.detail, W / 2, 468, '#ffb0a0', this.lk && this.lk.detailWidth || W - 50); }
         c.globalAlpha = 1;
       }
       if (ui && ui.paused) {

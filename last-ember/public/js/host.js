@@ -598,6 +598,17 @@
   document.querySelectorAll('[data-diff]').forEach((b) => { b.onclick = () => gact('diff', b.dataset.diff); });
   document.querySelectorAll('[data-mode]').forEach((b) => { b.onclick = () => gact('mode', b.dataset.mode); });
 
+  const cinders = document.querySelector('.cinders');
+  for (let i = 0; i < 34; i++) {
+    const spark = document.createElement('i');
+    spark.style.cssText = `left:${(i * 31) % 100}%;--drift:${Math.sin(i * 7) * 12}vw;animation-duration:${3 + i % 5}s;animation-delay:-${i * 1.37}s`;
+    cinders.appendChild(spark);
+  }
+  const controls = document.querySelector('.controls');
+  function syncControls() { controls.open = !['ember', 'tide', 'whiteout'].includes(document.documentElement.dataset.look); }
+  new MutationObserver(syncControls).observe(document.documentElement, { attributes: true, attributeFilter: ['data-look'] });
+  syncControls();
+
   let lobbySig = '', delAsk = '', seenIds = null;
   function saveWhen(at) {
     const d = new Date(at), today = new Date().toDateString() === d.toDateString();
@@ -677,7 +688,7 @@
     if (fresh.length) toast(fresh.map((p) => p.name).join(', ') + (fresh.length > 1 ? ' joined' : ' joined the camp'), 1600);
     const nReady = ps.filter((p) => p.ready).length, lead = ps.find((p) => p.id === m.leader);
     $('pcount').textContent = ps.length + ' / ' + GD.PLAYER_COLORS.length;
-    $('lobbyStatus').textContent = !ps.length ? 'Nobody here yet. Scan the code with a phone, press A on a gamepad, or play on this keyboard.'
+    $('lobbyStatus').textContent = !ps.length ? 'Join by phone, keyboard or press A on a gamepad.'
       : nReady === ps.length ? 'Everyone is ready.' + (lead ? ' ' + lead.name + ' (host) or this screen can start.' : '')
       : nReady + ' of ' + ps.length + ' ready. Players tap READY on their phone' + (lead ? '; ' + lead.name + ' (host) or this screen starts the game.' : '.');
     $('kbBtn').classList.toggle('on', kbOn());

@@ -13,7 +13,7 @@
     BALL: 7.5, BALL_T: 1.9, BALL_R: 0.8, GUN_CD: 1.3, GUN_MORE: 0.5, AIM: 3.4,        // cannon reload grows with the number of Gunners; AIM is how fast a barrel swings
     STOMP_R: 3.5, STOMP_T: 0.6, STOMP_CD: 5,
     ARC: 0.75, TURN: 0.7, FULL_T: 1.6, FULL_CD: 9,                                       // the shield covers ARC radians either side of where it points
-    HP: [0, 17, 130, 220, 320], HP_BARE: [0, 140, 215, 290, 360], HP_GUN: 4, LIVES: [0, 7, 9, 11, 13], LIVES_GUN: 1,      // hit points with / without a Shield aboard, by number of Heroes
+    HP: [0, 17, 105, 185, 265, 345, 425, 505, 585], HP_BARE: [0, 140, 215, 290, 360, 430, 500, 570, 640], HP_GUN: 4, LIVES: [0, 7, 9, 11, 13, 15, 17, 19, 21], LIVES_GUN: 1,      // hit points with / without a Shield aboard, by number of Heroes
     GERR: 0.3, GLEAD: 0.75,                                                             // robot Gunners: aiming slop, how far they lead a target
   };
   // who does what, by the number of crew aboard
@@ -25,12 +25,13 @@
     const rnd = RP.rng(cfg.seed || 1), g = MAP;
     const crewP = [cfg.solo].concat(cfg.team.filter((p) => p.crew)), heroP = cfg.team.filter((p) => !p.crew);
     if (!heroP.length) heroP.push({ id: 'hero-0', name: 'Hero', bot: true });
-    const nh = Math.min(4, heroP.length), st = stations(crewP.length), total = Math.round(K.TIME * ((cfg.opts && cfg.opts.len) || 1));
+    const nh = Math.min(8, heroP.length), st = stations(crewP.length), total = Math.round(K.TIME * ((cfg.opts && cfg.opts.len) || 1));
     const guns = st.filter((k) => k === 'gunner' || k === 'captain').length;
     let gi = 0;
     const crew = crewP.map((p, i) => ({ id: p.id, k: st[i], inp: { mx: 0, my: 0, a: false }, pa: false, a: -Math.PI / 2, cd: 0, ti: st[i] === 'gunner' || st[i] === 'captain' ? gi++ : -1, bot: p.bot ? { at: 0, err: 0, dir: 1 } : null }));
     const corners = [[3, 3], [W - 3, H - 3], [W - 3, 3], [3, H - 3]];
-    const Hs = heroP.map((p, i) => ({ id: p.id, name: p.name, x: corners[i % 4][0], y: corners[i % 4][1], vx: 0, vy: 0, a: 0, sp: 0, inp: { mx: 0, my: 0, a: false }, out: 0, safe: 1.5, cd: 0.8, bot: p.bot ? { dir: rnd() < 0.5 ? 1 : -1, flip: 2, at: 0 } : null }));
+    const starts = [...corners, [W / 2, 3], [W / 2, H - 3], [3, H / 2], [W - 3, H / 2]];
+    const Hs = heroP.map((p, i) => ({ id: p.id, name: p.name, x: starts[i % starts.length][0], y: starts[i % starts.length][1], vx: 0, vy: 0, a: 0, sp: 0, inp: { mx: 0, my: 0, a: false }, out: 0, safe: 1.5, cd: 0.8, bot: p.bot ? { dir: rnd() < 0.5 ? 1 : -1, flip: 2, at: 0 } : null }));
     const hp = (st.includes('shield') ? K.HP : K.HP_BARE)[nh] + K.HP_GUN * Math.max(0, guns - 1);
     const T = { x: W / 2, y: H / 2, vx: 0, vy: 0, hp, max: hp, stomp: 0, scd: 2, sh: st.includes('shield') ? { a: Math.PI / 2, full: 0, cd: 3 } : null, hurt: 0 };
     const S = { g, K, T, crew, H: Hs, balls: [], bolts: [], lives: K.LIVES[nh] + K.LIVES_GUN * nh * Math.max(0, guns - 1), time: total, total, t: 0, ev: [], over: null, lastTick: 99, seq: 0 };

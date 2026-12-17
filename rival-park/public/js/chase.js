@@ -2,49 +2,70 @@
 // The Bandit (phone) sees the whole maze. Rangers only see what is in front of their noses, plus a distance meter.
 (function (RP) {
   'use strict';
-  const W = 35, H = 21;
-  const Q = [
-    '##################',
-    '#.................',
-    '#.................',
-    '#..###..##..####..',
-    '#..###..##..####..',
-    '#.......##........',
-    '#.......##........',
-    '#..##.......##..##',
-    '#..##.......##..##',
-    '#......###........',
-    '#......###........',
-  ];
-  const MAP = RP.makeGrid(W, H);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const qx = x <= 17 ? x : 34 - x, qy = y <= 10 ? y : 20 - y;
-    MAP.c[y * W + x] = Q[qy][qx] === '#' ? 1 : 0;
-  }
-  for (const m of [[4, 9, 2, 3], [29, 9, 2, 3], [16, 1, 3, 2], [16, 18, 3, 2]]) MAP.tagRect(m[0], m[1], m[2], m[3], 1);   // mud
-  const NAV = RP.makeGrid(W, H);                       // what a careful runner walks on: mud counts as wall
-  for (let i = 0; i < W * H; i++) NAV.c[i] = MAP.c[i] || MAP.tag[i] ? 1 : 0;
-  NAV.nav = true;
-  const ZONES = ['Plaza', 'Red', 'Blue', 'Yellow', 'Green'];
-  const zoneAt = (x, y) => (Math.abs(x - 17.5) < 4.5 && Math.abs(y - 10.5) < 3.5 ? 0 : (x < 17.5 ? 1 : 2) + (y < 10.5 ? 0 : 2));
+  function layout(size) {
+    size = RP.clamp(size, 2, 8);
+    const extra = Math.max(0, size - 4);
+    const W = 35 + [0, 8, 16, 22, 28][extra] - Math.max(0, 4 - size) * 2;
+    const H = 21 + extra * 4 - (size < 4 ? 2 : 0);
+    const cx = W / 2, cy = H / 2;
+    const Q = [
+      '##################',
+      '#.................',
+      '#.................',
+      '#..###..##..####..',
+      '#..###..##..####..',
+      '#.......##........',
+      '#.......##........',
+      '#..##.......##..##',
+      '#..##.......##..##',
+      '#......###........',
+      '#......###........',
+    ];
+    const MAP = RP.makeGrid(W, H);
+    const dx = Math.max(0, (W - 35) / 2), dy = extra * 2;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      // Mirror the four quadrants. Add side loops instead of stretching the hedges.
+      const u = Math.min(x, W - 1 - x), v = Math.min(y, H - 1 - y);
+      // Extend the central maze with perpendicular short hedges and staggered openings.
+      let hedge;
+      if (!u || !v) hedge = true;
+      else if (u <= dx || v <= dy) {
+        const col = (u - 1) % 7, row = (v - 1) % 6;
+        hedge = (col === 2 || col === 3) && row >= 2 && row <= 4
+          || (col === 5 || col === 6) && row === 2;
+      } else {
+        const qx = Math.round((u - dx) * 34 / Math.min(34, W - 1));
+        const qy = Math.round((v - dy) * 20 / Math.min(20, H - 1));
+        hedge = Q[qy][qx] === '#';
+      }
+      MAP.c[y * W + x] = hedge ? 1 : 0;
+    }
+    for (const m of [[dx + 4, cy - 1.5, 2, 3], [W - dx - 6, cy - 1.5, 2, 3], [cx - 1.5, 1, 3, 2], [cx - 1.5, H - 3, 3, 2]]) MAP.tagRect(m[0], m[1], m[2], m[3], 1);   // mud
+    const ZONES = ['Plaza', 'Red', 'Blue', 'Yellow', 'Green'];
+    const zoneAt = (x, y) => (Math.abs(x - cx) < 4.5 && Math.abs(y - cy) < 3.5 ? 0 : (x < cx ? 1 : 2) + (y < cy ? 0 : 2));
 
-  const K = {
-    R: 0.38, SPEED: 5.15, RSPEED: 5.0, MUD: 0.55, VIEW: 8.5, HEAD: 6, BOT: 0.8, TIME: 120,
-    CATCH: 0.82, LUNGE_T: 0.26, LUNGE_V: 11.5, LUNGE_CATCH: 1.05, REC: 0.75, CD: 1.5,
-    DASH_T: 0.6, DASH_M: 1.6, DASH_CD: 4,          // the Bandit is the slower runner; the dash is how it gets away
-    PRINT_GAP: 0.8, PRINT_T: 6,                    // paw prints: a fresh trail for the Rangers to follow
-    CHARM_AT: 0.5, CHARM_T: 8, CHARM_SPD: 1.22, STUN: 2.6,
-    ITEMS: [[1.5, 10.5], [33.5, 10.5], [17.5, 1.5], [17.5, 19.5]],
-  };
+    const K = {
+      R: 0.38, SPEED: 5.15, RSPEED: 5.0, MUD: 0.55, VIEW: 8.5, HEAD: 6 + extra, BOT: 0.8, TIME: 120,
+      CATCH: 0.82, LUNGE_T: 0.26, LUNGE_V: 11.5, LUNGE_CATCH: 1.05, REC: 0.75 + extra * 0.08, CD: 1.5 + extra * 0.12,
+      DASH_T: 0.6, DASH_M: 1.6, DASH_CD: 4 - extra * 0.35,          // the Bandit is the slower runner; the dash is how it gets away
+      PRINT_GAP: 0.8, PRINT_T: 6,                    // paw prints: a fresh trail for the Rangers to follow
+      CHARM_AT: 0.5, CHARM_T: 8, CHARM_SPD: 1.22, STUN: 2.6,
+      ITEMS: [[1.5, cy], [W - 1.5, cy], [cx, 1.5], [cx, H - 1.5]],
+    };
+    return { W, H, MAP, K, ZONES, zoneAt, cx, cy, extra };
+  }
 
   function create(cfg) {
+    const size = cfg.players || Math.max(4, cfg.team.length + 1);
+    const { MAP, K, cx, cy, extra } = layout(size);
     const rnd = RP.rng(cfg.seed || 1), g = MAP;
     const total = Math.round(K.TIME * ((cfg.opts && cfg.opts.len) || 1));
-    const ent = (p, x, y, a) => ({ id: p.id, name: p.name, bot: p.bot ? { seen: -9, guessAt: -9, tx: x, ty: y, at: 0 } : null, x, y, vx: 0, vy: 0, a, sp: 0, inp: { mx: 0, my: 0, a: false }, pa: false });
-    const R = Object.assign(ent(cfg.solo, 17.5, 9.5, -Math.PI / 2), { charm: 0, run: 0, dash: 0, dcd: 0 });
-    const spots = [[15.9, 10.8], [19.1, 10.8], [17.5, 11.3], [13.5, 10.5]];
-    const C = cfg.team.map((p, i) => Object.assign(ent(p, spots[i % 4][0], spots[i % 4][1], Math.PI / 2), { lunge: 0, rec: 0, cd: 0, stun: 0, la: 0 }));
-    const S = { g, K, R, C, ph: 'head', head: K.HEAD, time: total, total, t: 0, ev: [], over: null, item: null, itemDone: false, seen: false, closest: 99, lastTick: 99, prints: [], pacc: 0, pid: 0 };
+    const ent = (p, x, y, a) => ({ id: p.id, name: p.name, bot: p.bot ? { notice: 0, guessAt: -9, tx: x, ty: y, at: 0 } : null, x, y, vx: 0, vy: 0, a, sp: 0, inp: { mx: 0, my: 0, a: false }, pa: false });
+    const R = Object.assign(ent(cfg.solo, cx, cy - 1, -Math.PI / 2), { charm: 0, run: 0, dash: 0, dcd: 0 });
+    const spots = [[-1.6, 0.3], [1.6, 0.3], [0, 0.8], [-4, 0], [4, 0], [-2.6, -1], [2.6, -1], [0, -0.2]];
+    const C = cfg.team.map((p, i) => Object.assign(ent(p, cx + spots[i][0], cy + spots[i][1], Math.PI / 2), { lunge: 0, rec: 0, cd: 0, stun: 0, la: 0 }));
+    const charms = extra >= 1 ? [2 / 3, 1 / 3] : [K.CHARM_AT];
+    const S = { g, K, R, C, ph: 'head', head: K.HEAD, time: total, total, t: 0, ev: [], over: null, item: null, seen: false, closest: 99, lastTick: 99, prints: [], pacc: 0, pid: 0 };
     const byId = new Map([[R.id, R]].concat(C.map((c) => [c.id, c])));
 
     S.setInput = (id, inp) => { const e = byId.get(id); if (e && !e.bot) { e.inp.mx = +inp.mx || 0; e.inp.my = +inp.my || 0; e.inp.a = !!inp.a; } };
@@ -53,20 +74,22 @@
     function botCatcher(c) {
       const b = c.bot, d = RP.dist(c, R);
       const sees = d < K.VIEW && RP.los(g, c.x, c.y, R.x, R.y);
-      if (sees) { b.tx = R.x + R.vx * 0.2; b.ty = R.y + R.vy * 0.2; b.seen = S.t; if (g.solid(Math.floor(b.tx), Math.floor(b.ty))) { b.tx = R.x; b.ty = R.y; } }
+      if (!sees) b.notice = S.t;
+      const tracking = sees && S.t - b.notice > 0.35;
+      if (tracking) { b.tx = R.x + R.vx * 0.2; b.ty = R.y + R.vy * 0.2; if (g.solid(Math.floor(b.tx), Math.floor(b.ty))) { b.tx = R.x; b.ty = R.y; } }
       else if (S.t - b.guessAt > 1.8 || Math.hypot(b.tx - c.x, b.ty - c.y) < 0.6) {
-        // the distance meter tells a ranger roughly where to look: the longer since a sighting, the vaguer
+        // A meter gives range, never a bearing through a hedge.
         b.guessAt = S.t;
-        const err = Math.min(13, 5 + (S.t - b.seen) * 0.9);
-        const p = RP.randFloor(g, rnd, (x, y) => Math.hypot(x - R.x, y - R.y) < err);
+        const range = Math.round(d);
+        const p = RP.randFloor(g, rnd, (x, y) => Math.abs(Math.hypot(x - c.x, y - c.y) - range) < 2);
         b.tx = p.x; b.ty = p.y;
       }
-      if (R.charm > 0 && d < 5) {               // do not hug a charged-up bandit
+      if (sees && R.charm > 0 && d < 5) {               // do not hug a charged-up bandit
         const f = RP.fleeTo(g, c, [R], 8); if (f) { b.tx = f.x; b.ty = f.y; }
       }
       const v = RP.goTo(g, c, b.tx, b.ty);
       c.inp.mx = v.x; c.inp.my = v.y;
-      c.inp.a = sees && R.charm <= 0 && d < 2.3 && c.cd <= 0 && Math.abs(RP.angDiff(c.a, Math.atan2(R.y - c.y, R.x - c.x))) < 0.3 && rnd() < 0.12;
+      c.inp.a = tracking && R.charm <= 0 && d < 2.3 && c.cd <= 0 && Math.abs(RP.angDiff(c.a, Math.atan2(R.y - c.y, R.x - c.x))) < 0.3 && rnd() < 0.12;
     }
     function botRunner() {
       const b = R.bot;
@@ -80,7 +103,7 @@
           let theirs = 99; for (const c of threats) theirs = Math.min(theirs, RP.fieldAt(g, f, c.x, c.y));
           if (mine >= 0 && mine < theirs - 2) tgt = S.item;
         }
-        if (S.ph === 'head') tgt = b.hide || (b.hide = RP.randFloor(g, rnd, (x, y) => Math.hypot(x - 17.5, y - 10.5) > 12));
+        if (S.ph === 'head') tgt = b.hide || (b.hide = RP.randFloor(g, rnd, (x, y) => Math.hypot(x - cx, y - cy) > 12));
         if (!tgt && threats.length) { let nd = 99; for (const c of threats) nd = Math.min(nd, RP.dist(c, R)); tgt = RP.fleeTo(g, R, threats, 18, b.tgt, 3, MAP, K.SPEED * (C.every((c) => c.bot) ? K.BOT : 1) / K.RSPEED * 1.05); }
         b.tgt = tgt;
         let near = 99; for (const c of threats) near = Math.min(near, RP.dist(c, R));
@@ -141,9 +164,9 @@
         }
         if (S.item && d > 0 && Math.hypot(c.x - S.item.x, c.y - S.item.y) < 0.8) { emit('charmDeny', { id: c.id, x: S.item.x, y: S.item.y }); S.item = null; }
       }
-      // the Thunder Charm: appears at half time. The Bandit wants it; a Ranger who reaches it first destroys it.
-      if (!S.itemDone && S.time <= S.total * K.CHARM_AT) {
-        S.itemDone = true;
+      // the Thunder Charm: twice in larger parks. The Bandit wants it; a Ranger who reaches it first destroys it.
+      if (charms.length && S.time <= S.total * charms[0]) {
+        charms.shift();
         const far = K.ITEMS.map((p) => ({ x: p[0], y: p[1] })).sort((a, b) => Math.abs(RP.dist(a, R) - 12) - Math.abs(RP.dist(b, R) - 12));
         S.item = far[Math.floor(rnd() * 2)];
         emit('charmSpawn', { x: S.item.x, y: S.item.y });
@@ -177,7 +200,7 @@
   }
 
   RP.GAMES.chase = {
-    id: 'chase', name: 'Dash Bandit', solo: 'The Bandit', team: 'Rangers', W, H, MAP, K, ZONES, zoneAt, create,
+    id: 'chase', name: 'Dash Bandit', solo: 'The Bandit', team: 'Rangers', ...layout(4), layout, create,
     blurb: 'One Bandit runs. Everyone else hunts.',
     soloHow: ['You see the whole maze. They do not.', 'They run faster than you! Press DASH to burst away, then break their line of sight.', 'Grab the Thunder Charm to turn the tables.'],
     teamHow: ['You only see what is near you. Follow the paw prints!', 'You are faster than the Bandit. Your meter shows how far it is. Shout out colours!', 'Press A to dive. Miss and you eat dirt.'],

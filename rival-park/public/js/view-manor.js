@@ -483,7 +483,7 @@
       c.fillStyle = '#000';
       s.H.forEach((o, i) => { disc(o.x, o.y, o.dn ? 1.45 : 2.05); if (o.on) beam(o, i, 1); });
       for (const b of s.B) disc(b.x, b.y, 1.0);
-      if (solo && s.P) disc(s.P.x, s.P.y, 2.5);
+      if (solo) for (const p of [s.P, s.P2]) if (p) disc(p.x, p.y, 2.5);
       punch(pats.h2);
       s.H.forEach((o, i) => { disc(o.x, o.y, o.dn ? 1.0 : 1.6); if (o.on) beam(o, i, 0.88); });
       for (const b of s.B) disc(b.x, b.y, 0.62);
@@ -555,11 +555,12 @@
       }
       // the Phantom
       const P = s.P;
-      if (P) {
+      for (const P of [s.P2, s.P]) if (P) {
         const a = solo ? (P.vis || P.lit ? 1 : 0.86) : 0.97;
         phantom(c, P.x * ts, P.y * ts, ts * 0.6, { a: P.a, lit: !!P.lit, hurt: !!P.lit || !!P.st, arms: !!P.gr, shake: !!P.lit || !!P.st, alpha: a }, t);
+        if (solo && s.duo) T(c, P === s.P ? 'YOU' : 'ALLY', P.x * ts, (P.y - 1.12) * ts, ts * 0.44, P === s.P ? AMBER_HI : GHOST, { stroke: INK });
         if (P.gr) { c.strokeStyle = INK; c.lineWidth = ts * 0.17; c.lineCap = 'butt'; c.beginPath(); c.arc(P.x * ts, P.y * ts - ts * 0.2, ts * 0.98, 0, TAU); c.stroke(); c.strokeStyle = BLOOD_HI; c.lineWidth = ts * 0.11; c.beginPath(); c.arc(P.x * ts, P.y * ts - ts * 0.2, ts * 0.98, -Math.PI / 2, -Math.PI / 2 + TAU * P.gt); c.stroke(); }
-        if (solo && !P.vis) { c.setLineDash([ts * 0.12, ts * 0.12]); c.strokeStyle = 'rgba(223,233,227,0.55)'; c.lineWidth = Math.max(1.5, ts * 0.04); c.beginPath(); c.arc(P.x * ts, P.y * ts, K.GRAB_R * ts, 0, TAU); c.stroke(); c.setLineDash([]); }
+        if (solo && !P.vis && !P.st) { c.setLineDash([ts * 0.12, ts * 0.12]); c.strokeStyle = 'rgba(223,233,227,0.55)'; c.lineWidth = Math.max(1.5, ts * 0.04); c.beginPath(); c.arc(P.x * ts, P.y * ts, K.GRAB_R * ts, 0, TAU); c.stroke(); c.setLineDash([]); }
         if (P.da && Math.random() < 0.7) parts.add({ x: P.x + (Math.random() - 0.5) * 0.5, y: P.y + (Math.random() - 0.5) * 0.5, col: Math.random() < 0.5 ? GHOST : 'rgba(223,233,227,0.5)', size: 0.14, life: 0.4 });
         if (P.lit && Math.random() < 0.8) parts.add({ x: P.x + (Math.random() - 0.5) * 0.6, y: P.y - Math.random() * 0.6, col: Math.random() < 0.5 ? AMBER : AMBER_HI, type: 'ember', size: 0.12, life: 0.55, vy: -2.2, vx: (Math.random() - 0.5) * 2 });
         if (!P.lit && Math.random() < 0.12) parts.add({ x: P.x + (Math.random() - 0.5) * 0.7, y: P.y + 0.3, col: INK, size: 0.07, life: 0.9, vy: 0.8, drag: 0.5 });
@@ -586,7 +587,7 @@
           }
           c.setLineDash([]);
         }
-        card(c, x, y - ts * 1.62, w.name, w.col, Math.max(10, ts * 0.28));
+        card(c, x, y - ts * 1.62, w.name, w.col, Math.max(10, ts * (me.screen ? .38 : .28)));
         gauge(c, x - ts * 0.5, y + ts * 0.74, ts, Math.max(4, ts * 0.17), o.b / 100, o.b < 25 ? BLOOD_HI : AMBER, PAPER_HI);
         if (fr > 0) me.rumble(o.id, fr);
       }
@@ -595,6 +596,12 @@
       if (flash > 0) { c.fillStyle = 'rgba(214,224,245,' + flash * 0.3 + ')'; c.fillRect(0, 0, W, H); }
 
       // ---- HUD: bookplates and calling cards along the top and bottom walls
+      // Enlarge the bookplates into the side margins without cropping the floor.
+      const zoom = me.screen ? Math.min(1.32, W / (26 * ts)) : 1;
+      c.save();
+      c.translate(W / 2, f.oy);
+      c.scale(zoom, zoom);
+      c.translate(-W / 2, -f.oy);
       const hy = f.oy + ts * 0.5, u = ts * 0.62;
       const hot = s.time <= 10, k = hot ? 1 + 0.1 * Math.abs(Math.sin(t * 6.3)) : 1;
       const tw = u * 3.4 * k, th = u * 1.3 * k;
@@ -604,12 +611,13 @@
       for (const sx of [-1, 1]) { const dx = W / 2 + sx * tw * 0.37, d = th * 0.09; c.beginPath(); c.moveTo(dx, hy - d); c.lineTo(dx + d, hy); c.lineTo(dx, hy + d); c.lineTo(dx - d, hy); c.fill(); }
       const bw = ts * 7.5, bx = W / 2 - ts * 2.2 - bw, php = ts * 0.76;
       plate(c, bx - ts * 2.75, hy - php / 2, bw + ts * 3.0, php, PAPER, INK);
-      T(c, 'PHANTOM', bx - ts * 0.25, hy + ts * 0.02, ts * 0.4, INK, { align: 'right' });
+      T(c, s.duo ? 'SHARED' : 'PHANTOM', bx - ts * 0.25, hy + ts * 0.02, ts * 0.4, INK, { align: 'right' });
       gauge(c, bx, hy - ts * 0.19, bw, ts * 0.38, s.hp / K.HP, s.hp < 30 ? BLOOD_HI : GHOST, SEPIA, 20);
       const hint = solo ? 'Survive the light. Grab them all.' : me.screen ? 'Red rings: it is close. Shout!' : 'Buzzing or red glow: it is close!';
       c.font = 'italic 600 ' + Math.max(6, Math.round(ts * 0.38)) + 'px ' + SERIF;
       plate(c, W / 2 + ts * 2.2, hy - php / 2, c.measureText(hint).width + ts * 0.9, php, PAPER, INK);
       T(c, hint, W / 2 + ts * 2.65, hy + ts * 0.02, ts * 0.38, INK, { align: 'left', it: true, w: 600 });
+      c.restore();
       const n = s.H.length, cw = Math.min(ts * 6.5, (g.w * ts - ts) / n), y0 = f.oy + (g.h - 0.82) * ts;
       s.H.forEach((o, i) => {
         const w = me.who(o.id), x = W / 2 + (i - (n - 1) / 2) * cw - cw / 2 + ts * 0.15;
@@ -629,7 +637,7 @@
         T(c, 'DASH', W / 2 - ts * 2.2, dy + ts * 0.02, ts * 0.32, INK, { align: 'right' });
         gauge(c, W / 2 - ts * 2, dy - ts * 0.14, ts * 4, ts * 0.28, P.stam, GHOST, SEPIA, 8);
         if (P.lit) T(c, 'IT BURNS! GET OUT OF THE LIGHT!', W / 2, f.oy + ts * 1.9, ts * 0.62, AMBER, { it: true, w: 900, stroke: INK });
-        else if (P.st) T(c, 'DAZZLED!', W / 2, f.oy + ts * 1.9, ts * 0.62, AMBER_HI, { it: true, w: 900, stroke: INK });
+        else if (P.st) T(c, 'NO GRABS · ' + P.st.toFixed(1) + 's', W / 2, f.oy + ts * 1.9, ts * 0.62, AMBER_HI, { it: true, w: 900, stroke: INK });
       }
       // heartbeat when the Phantom is close to me (phone seekers)
       const mine = s.H.find((o) => o.id === me.pid), near = mine ? feel(mine) : 0;

@@ -187,3 +187,6 @@ body[data-game]:not([data-phase="lobby"]) .card .fine { color: var(--t-soft); }
 body[data-game]:not([data-phase="lobby"]) .count { border-radius: var(--t-rad); border-color: var(--t-bg); font-family: var(--t-font); }
 body[data-game]:not([data-phase="lobby"]) .corner button { background: var(--t-bg); color: var(--t-text); border: 2px solid var(--t-edge); border-radius: var(--t-rad); font-family: var(--t-font); }
 .joinbox b.pcode { font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.2em; font-size: clamp(20px, 3.4vh, 40px); margin: 0; }
+
+.practice button[aria-pressed=true] {background:#fff;color:var(--ink)}
+.side .players:has(.chip:only-child) .chip {cursor:pointer}

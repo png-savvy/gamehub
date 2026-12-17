@@ -213,8 +213,12 @@ to lay a whole line.
 
 Each device has its own settings: **Graphics** button on the big screen (waiting room and pause menu), or
 **MENU -> Graphics** on a phone. Pick a look from the picture cards; gore and sharpness are there too.
+- **The Drowned Sun**. Lantern keepers defend a flooded shrine from masked spirits.
+  The central lantern is the campfire. At night, the gold ring around it fills as you clear the wave.
+- **Ember & Iron** is the default. It places the camp in a dark forest with painted survivors and defenses.
+- **Whiteout** takes the fight to a frozen offshore rig. Select it in Graphics. Full gore adds dismemberment,
+  drag marks and spreading pools. Reduced keeps lighter blood effects. Off disables combat gore.
 - **Classic**: the painted look.
-- A device that has never picked a look starts in **Charcoal and ember**, with that look's music and gun sounds.
 - **Charcoal and ember**: a charcoal drawing where only fire, muzzle flash and blood keep their colour.
 - **Woodcut print**: black ink cut with bone-white lines; light is rays carved out of the dark; red only for blood and eyes.
 - **Palette knife**: thick oil paint laid on with a knife. Upright dabs with a lit ridge, a teal night made of dabs, the fire in hot orange.

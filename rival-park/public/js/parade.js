@@ -14,8 +14,9 @@
 
   const K = {
     R: 0.36, WALK: 2.5, GSPEED: 4.3, BOT: 0.9, TIME: 150,
-    CROWD: [0, 14, 17, 20, 22, 27, 31, 34, 37],                   // dancers by number of Guards
+    CROWD: [0, 17, 20, 24, 26, 32, 37, 41, 44],                   // decoys by number of Guards, excluding the Copycat
     NEED: [0, 5, 4, 4, 4, 4, 4, 4, 4], STEAL_T: 1.1, STEAL_R: 1.4,          // hold A beside a gem this long
+    REPLAY: { span: 1.25, freeze: 2.5, verdict: 3, expose: 4.4, caughtEnd: 5.4, fooledEnd: 7.6 },
     STRIKES: 3, REACH: 1.3, ARC: 1.25, STUN: 2.2, UCD: 0.9,
     WHISTLE_R: 4.5, WHISTLE_N: 4, WHISTLE_CD: 9, SPOOK_T: 1.5, SPOOK_V: 1.8,
     SEE: 7.5,                                     // how far a robot Guard notices who stood by a robbed pedestal
@@ -97,8 +98,39 @@
       const v = RP.goTo(g, c, b.tx, b.ty); c.inp.mx = v.x; c.inp.my = v.y;
     }
 
+    // Keep a short, anonymous recording only while the last guess is in play.
+    // The server plays it back on the normal snapshot stream, including for late viewers.
+    const reel = [], timing = K.REPLAY;
+    let replay = null;
+    function caught(c) {
+      return { winner: 'team', reason: 'unmasked', by: c.id, who: T.id,
+        stats: { need, stolen: S.stolen, wrong: S.wrong, left: Math.ceil(S.time) } };
+    }
+    function record() {
+      reel.push({ t: S.t, frame: S.snap('team') });
+      while (reel.length > 2 && reel[1].t < S.t - timing.span) reel.shift();
+    }
+    function playback() {
+      const { age, pick, guard } = replay;
+      const start = Math.max(reel[0].t, S.t - timing.span);
+      const at = start + (S.t - start) * Math.min(1, age / timing.freeze);
+      let i = 1;
+      while (i < reel.length - 1 && reel[i].t < at) i++;
+      const a = reel[i - 1], b = reel[i];
+      const frame = RP.mix(a.frame, b.frame, (at - a.t) / (b.t - a.t));
+      frame.replay = { age: r2(age), pick, guard };
+      if (age >= timing.verdict) frame.replay.correct = pick === T.id;
+      if (age >= timing.expose || frame.replay.correct) frame.me = T.id;
+      return frame;
+    }
     S.step = function (dt) {
       if (S.over) return;
+      if (replay) {
+        replay.age += dt;
+        if (replay.age >= (replay.pick === T.id ? timing.caughtEnd : timing.fooledEnd)) S.over = replay.result;
+        return;
+      }
+      if (S.wrong === K.STRIKES - 1 && (!reel.length || S.t - reel[reel.length - 1].t >= 1 / 30)) record();
       S.t += dt; S.time -= dt;
       for (let i = M.length - 1; i >= 0; i--) if (M[i].out && (M[i].out += dt) > 1.3) M.splice(i, 1);
       for (const m of M) if (m.npc && !m.out) dancer(m, dt);
@@ -137,14 +169,24 @@
           let hit = null, hd = K.REACH;
           for (const m of live()) { const d = RP.dist(c, m); if (d < hd && (d < 0.5 || Math.abs(RP.angDiff(c.a, Math.atan2(m.y - c.y, m.x - c.x))) < K.ARC)) { hd = d; hit = m; } }
           if (!hit) emit('swipe', { id: c.id, x: c.x + Math.cos(c.a) * 0.8, y: c.y + Math.sin(c.a) * 0.8 });
-          else if (hit === T) {
-            S.over = { winner: 'team', reason: 'unmasked', by: c.id, who: T.id, stats: { need, stolen: S.stolen, wrong: S.wrong, left: Math.ceil(S.time) } };
+          else if (S.wrong === K.STRIKES - 1) {
+            // Record before applying the strike. No stun, event or HUD change can spoil the verdict.
+            // Two Guards can use the last two guesses in the same tick.
+            if (!reel.length) reel.push({ t: S.t - dt, frame: S.snap('team') });
+            record();
+            const correct = hit === T;
+            if (!correct) { S.wrong++; hit.out = 0.01; }
+            const result = correct ? caught(c) : { winner: 'solo', reason: 'fooled', who: T.id,
+              stats: { need, stolen: S.stolen, wrong: S.wrong } };
+            replay = { age: 0, pick: hit.id, guard: c.id, result };
+            return;
+          } else if (hit === T) {
+            S.over = caught(c);
             emit('unmask', { id: c.id, x: T.x, y: T.y }); c.pa = c.inp.a; return;
           } else {
             hit.out = 0.01; S.wrong++; c.stun = K.STUN;
             for (const q of G) if (q.bot) q.bot.sus.delete(hit.id);
             emit('wrong', { id: c.id, x: hit.x, y: hit.y, n: S.wrong });
-            if (S.wrong >= K.STRIKES) { S.over = { winner: 'solo', reason: 'fooled', who: T.id, stats: { need, stolen: S.stolen, wrong: S.wrong } }; return; }
           }
         }
         c.pa = c.inp.a;
@@ -157,6 +199,7 @@
 
     const r2 = RP.round1;
     S.snap = function (role) {
+      if (replay && !S.over) return playback();
       const all = role !== 'team';
       let danger = 99; for (const c of G) if (c.stun <= 0) danger = Math.min(danger, RP.dist(c, T));
       return {

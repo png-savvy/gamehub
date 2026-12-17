@@ -16,7 +16,8 @@
     MSPEED: 3.7, MBOT: 0.92, CATCH: 0.78, DAZE: 3, LUNGE_T: 0.3, LUNGE_X: 2.1, LUNGE_CD: 5,
     OUT: 3.5, SAFE: 2.2, CAMP: 2.3,                        // wrapped up this long, then back at the camp fire
     PINGS: 3, PING_REGEN: 7, PING_T: 5,                    // the Lookout's flares: everyone sees them, Mummies too
-    NEED: [0, 6, 9, 11, 12, 12, 13, 14, 15], SPARE: 3, CURSES: [0, 4, 5, 6, 7, 8, 9, 10, 10], LIVES: [0, 7, 5, 6, 7, 11, 12, 12, 12],
+    NEED: [0, 6, 9, 11, 12, 12, 13, 14, 15], SPARE: 3, CURSES: [0, 4, 5, 6, 7, 8, 9, 10, 10], LIVES: [0, 7, 5, 6, 7, 9, 10, 11, 12],
+    TWO_MUMMY_LIVES: [0, 9, 8, 9, 11, 11, 12, 12, 12],
     GUESS: 2.6, GBOT: 3.5, IDLE: 1.2,                                             // robot Diggers: how far off their own guesses are
   };
 
@@ -33,7 +34,7 @@
     const two = !!cfg.solo2;
     const guides = [{ id: cfg.solo.id, pings: 2, bot: cfg.solo.bot ? { at: 2 } : null }];
     if (two) guides.push({ id: cfg.solo2.id, pings: 2, bot: cfg.solo2.bot ? { at: 3 } : null });
-    const S = { g, K, R: Rn, M: Ms, relics: [], curses: [], holes: [], pings: [], need: K.NEED[n], got: 0, lives: K.LIVES[n], time: total, total, t: 0, ev: [], over: null, lastTick: 99, seq: 0, guides };
+    const S = { g, K, R: Rn, M: Ms, relics: [], curses: [], holes: [], pings: [], need: K.NEED[n], got: 0, lives: (Ms.length > 1 ? K.TWO_MUMMY_LIVES : K.LIVES)[n], time: total, total, t: 0, ev: [], over: null, lastTick: 99, seq: 0, guides };
     const far = (x, y, d) => S.relics.concat(S.curses).every((q) => Math.hypot(q.x - x, q.y - y) > d);
     const bury = (list) => { const p = RP.randFloor(g, rnd, (x, y) => Math.hypot(x - CX, y - CY) > 4 && far(x, y, 2.4)); list.push({ id: ++S.seq, x: p.x, y: p.y }); };
     for (let i = 0; i < S.need + K.SPARE; i++) bury(S.relics);

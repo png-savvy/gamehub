@@ -453,7 +453,7 @@
       stepParts(dt);
       shake = Math.max(0, shake - dt * 2.5); nope = Math.max(0, nope - dt * 3);
       const solo = me.role === 'solo' || me.spy, mine = solo && !me.spy;
-      const u = Math.min(W, H) / 18, top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
+      const u = Math.min(W, H) / (me.screen ? 15 : 18), top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
       geo = { ox: f.ox, oy: top + f.oy, ts };
       const dk = W + 'x' + H + 'x' + dpr, sk = ts.toFixed(3) + 'x' + dpr;
       if (deskKey !== dk) { desk = bakeDesk(W, H, dpr); deskKey = dk; }
@@ -497,7 +497,7 @@
         c.strokeStyle = INK; c.lineWidth = ts * 0.07; c.beginPath(); c.moveTo(x - ts * 0.14, y - ts * 0.14); c.lineTo(x + ts * 0.14, y + ts * 0.14); c.moveTo(x + ts * 0.14, y - ts * 0.14); c.lineTo(x - ts * 0.14, y + ts * 0.14); c.stroke();
         c.globalAlpha = 1;
       }
-      const tagPx = Math.max(8.5, ts * 0.36);
+      const tagPx = Math.max(8.5, ts * (me.screen ? .45 : .36));
       const list = s.R.map((r) => ({ r, y: r.y })).concat(s.M.map((m) => ({ m, y: m.y }))).sort((a, b) => a.y - b.y);
       for (const o of list) {
         if (o.m) { const w = me.cast && me.cast.team.find((p) => p.id === o.m.id); mummy(c, o.m, ts, t, w && !w.bot ? (!me.screen && o.m.id === me.pid ? 'YOU' : w.name) : ''); continue; }

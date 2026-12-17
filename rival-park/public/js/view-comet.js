@@ -372,7 +372,7 @@
       stepFx(dt);
       shake = Math.max(0, shake - dt * 2.5); nope = Math.max(0, nope - dt * 3); flash = Math.max(0, flash - dt * 3);
       const solo = me.role === 'solo' || me.spy, mine = solo && !me.spy;
-      const u = Math.min(W, H) / 18, top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
+      const u = Math.min(W, H) / (me.screen ? 15 : 18), top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
       geo = { ox: f.ox, oy: top + f.oy, ts };
       const key = W + 'x' + H;
       if (key !== paperKey) { paper = bakePaper(W, H, u, top, f); paperKey = key; }

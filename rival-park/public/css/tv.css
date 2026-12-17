@@ -1,0 +1,112 @@
+/* TV shell. Leave room for overscan and size type against the viewing area. */
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka-latin-700-normal.woff2);font-weight:700 900}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-sans-latin-700-normal.woff2);font-weight:600 900}
+body.screen {
+  --font: Nunito, sans-serif; --display: Fredoka, sans-serif;
+  --ink:#101333; --card:#292e61; --line:#52588a; --soft:#d6dcff; --sun:#ffdd55; --sun-ink:#251a3a;
+  --unit:min(1vh, .60vw);
+  font:700 calc(2.55 * var(--unit))/1.2 var(--font); color:white;
+}
+body.screen[data-phase=lobby] {
+  background: radial-gradient(circle,#ffffff0b 12%,transparent 13%) 0 0/1.9vh 1.9vh,
+    radial-gradient(ellipse at 10% 0%,#49389b,transparent 65%),linear-gradient(135deg,#232054,#0e1336 70%,#123553);
+}
+body.screen .lobby {
+  height:100%; padding:3.4vh 3vw 4vh; gap:2.3vh 2vw;
+  grid-template:8vh minmax(0,1fr) 28vh / minmax(0,1fr) 33vw;
+}
+.screen .lobby header {align-items:center; flex-wrap:nowrap; gap:2vw}
+.screen .logo {font:700 2.46em/.9 var(--display);letter-spacing:-.035em;transform:rotate(-3deg);text-shadow:0 .08em #b65147,0 .14em #161336}
+.screen .logo span {margin-left:.1em;text-shadow:0 .08em #7382ce,0 .14em #161336}
+.screen nav,.screen .lobby .corner,.browse {display:flex;align-items:center;gap:.42em}
+.screen nav {margin-left:auto}
+.screen .lobby .corner {position:static}
+.screen .lobby button:not(.game,.big,.kick,[data-opt]) {
+  background:#ffffff12;border:2px solid #ffffff35;color:white;font-size:1em;
+  border-radius:2em;padding:.43em .88em;line-height:1.15;
+}
+.screen .lobby button:is([aria-pressed=true],.on):not(.game,[data-opt]) {background:#77f5d3;color:var(--ink)}
+.screen button:hover {filter:brightness(1.2)}
+.screen #snd {position:absolute;bottom:.5vh;right:4vw;font-size:.85em}
+.preview,.screen .lobby .how,.screen .lobby .opts {
+  grid-area:2/1; position:relative;overflow:auto;border-radius:1.2em;
+  background:#191d46;box-shadow:0 0 0 .13em #ffffff40,0 .4em 0 #0d103555;
+}
+.preview {overflow:hidden;display:flex;align-items:flex-end}
+.preview canvas {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 75%}
+.preview div {position:relative;width:100%;padding:3.4em 1.35em 1.1em;background:linear-gradient(transparent,#080a22de 60%,#080a22fa);text-shadow:0 .1em .2em #05051b}
+.preview h2,.lobby .how h2,.lobby .opts h2 {font:700 2.52em/1 var(--display);margin-bottom:.14em}
+.preview p {font-size:1.16em}
+.picker {grid-area:3/1;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.38em;min-width:0}
+.browse strong,.side h2 {font:700 1.32em/1 var(--display)}
+.browse span,.side h2 span {color:var(--soft);margin-left:auto}
+.screen .lobby .browse button[data-step] {font:700 1.5em/1 var(--font);padding:0 0 .15em;width:1.6em}
+body.screen .games {display:flex;gap:1.1vw;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#939ad7 transparent;padding:.3em 0 .5em}
+body.screen .lobby .game {flex:0 0 calc((100% - 2.2vw)/3);display:block;position:relative;border:.17em solid #ffffff33;border-radius:.82em;box-shadow:none;transform:none}
+body.screen .lobby .game.sel {border-color:var(--sun);background:var(--sun);color:var(--ink)}
+body.screen .lobby .game .thumb {margin:0;width:100%;height:calc(100% - 2.65em);object-fit:cover;border-radius:.65em .65em 0 0}
+body.screen .lobby .game .gtext {padding:0;display:grid;place-items:center;height:2.65em}
+body.screen .lobby .game h2 {font:700 1.12em/1 var(--display);text-align:center;margin:0}
+.game .vs {display:none}
+.game>span {position:absolute;top:.32em;left:.32em;background:#131531e0;color:white;width:1.55em;line-height:1.55;text-align:center;border-radius:50%}
+.screen .side {gap:1.35vh;min-height:0}
+.screen .side:has(.chip:nth-child(7)) {gap:.5vh}
+.screen .joinbox {padding:.62em;gap:.7em;background:#f7f7ff;border-radius:1em}
+.screen .joinbox img {width:16vh;max-width:33%}
+.screen .joinbox small {font-size:.9em;color:#3c4166}
+.screen .joinbox b {font-size:1.04em;word-break:normal;overflow-wrap:anywhere}
+.screen .joinbox .pcode {font-size:1.45em}
+.screen .lobby .kbjoin button[data-kb] {font-size:.91em;padding:.62em .15em;border-radius:.65em}
+.screen .roster {display:flex;align-items:center;justify-content:space-between}
+.screen .side h2 {display:flex;align-items:center;gap:.4em}
+.screen .side .rotation {font-size:.92em;gap:.4em}
+.screen .rotation button {padding:.25em .52em}
+.screen .practice .seg {background:var(--ink)}
+.screen .side .practice {font-size:1em}
+.screen .lobby .practice button[data-practice] {border:none;padding:.4em .72em}
+.screen .side h2 span {font-size:.8em}
+.screen .players {overflow:auto;flex-shrink:1;min-height:3.6em;gap:.32em}
+.screen .side>*:not(.players) {flex-shrink:0}
+.screen .side .chip {padding:.18em .6em .18em .18em;gap:.45em}
+.screen .chip .face {width:2.35em;height:2.35em}
+.screen .chip b {font-size:1.18em}
+.screen .chip small,.screen .chip .wins {font-size:.83em}
+.screen .chip .kick {font-size:1em;width:1.5em;height:1.5em}
+.screen .side .players:has(.chip:nth-child(5)) {grid-auto-rows:max-content}
+.screen .side .players:has(.chip:nth-child(5)) .chip b {font-size:1em}
+.screen .fine {font-size:1em}
+.screen .side .robots {margin-top:auto;gap:.45em;flex-wrap:nowrap;font-size:1em}
+.screen .robots .seg {flex:auto}
+.screen .robots button[data-opt="bots"] {flex:1;padding:.32em .14em}
+.screen .start {margin-top:0;font:700 1.8em/1 var(--display);border-radius:.55em;box-shadow:0 .15em #c67929}
+.screen .start:disabled {font-size:1.45em;background:#303960;color:#ced4fb;box-shadow:none}
+.screen .lobby .how,.screen .lobby .opts {padding:1em;gap:.8em}
+.screen .lobby .how h2 {grid-column:1/-1;font-size:1.65em}
+
+.screen .lobby .how>div {padding:.8em;background:#ffffff08}
+.screen .lobby .how h3 {font:700 1.2em/1.1 var(--display)}
+body.screen .lobby .how :is(ul,.keys) {font-size:1em;line-height:1.28}
+.screen .opt {font-size:1.12em}
+.screen .opts .seg button {padding:.32em .6em}
+.screen .opts h2 {font-size:1.65em}
+.screen .corner button {font-size:.92em}
+.screen .card .role {font-size:1.4em}
+@media(max-aspect-ratio: 4/3) {
+  body.screen .lobby {height:auto;grid-template:auto 50vw 30vw auto / 1fr}
+  .screen .side {grid-area:4/1}
+  .screen .joinbox img {width:20vw}
+  .screen .lobby header {flex-wrap:wrap}
+  .screen .players {overflow:visible}
+}
+/* Keep the browse buttons while giving the rules the full height. */
+body.screen .lobby:has(.how:not([hidden])) {grid-template-rows:8vh minmax(0,1fr) 6vh}
+.lobby:has(.how:not([hidden])) .games {visibility:hidden}
+.screen .lobby .how.three {grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;padding:.75em}
+.screen .lobby .how.three>div {padding:.55em}
+body.screen .lobby .how.three :is(ul,.keys) {font-size:.93em;line-height:1.22}
+.screen .card {width:min(88vw,145vh);overflow:auto}
+.screen .card h1 {font-size:2.55em}
+.screen .card .big {font-size:1.3em}
+@media(max-aspect-ratio:4/3) {
+  body.screen .lobby:has(.how:not([hidden])) {grid-template-rows:auto auto 10vw auto}
+}

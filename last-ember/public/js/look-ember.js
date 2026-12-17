@@ -1,6 +1,4 @@
-// Last Ember - "Ember & Iron" flagship AAA hand-painted overhaul (powered by Nano Banana sprites & dynamic lighting).
-// Replaces procedural shapes with hand-painted top-down sprites, grounded contact shadows, volumetric firelight &
-// flashlight beams, drifting battlefield embers, and rich dark-fantasy atmosphere.
+// Last Ember — Ember & Iron. Painted sprites, firelight and atmospheric effects.
 (function (root) {
   'use strict';
   const R = root.Renderer;
@@ -31,7 +29,10 @@
 
   function preloadAll() {
     loadImg('ground', 'ground.jpg', () => {
-      if (activeR && activeR.style === 'ember') paintGroundImg(activeR, activeR.ground.getContext('2d'));
+      if (activeR && activeR.style === 'ember') {
+        paintGroundImg(activeR, activeR.ground.getContext('2d'));
+        activeR.bakeGround();
+      }
     });
     loadImg('campfire', 'campfire.png');
     loadImg('player_1', 'player_1.png');
@@ -108,7 +109,10 @@
   function paintGroundImg(r, g) {
     g.globalAlpha = 1;
     if (READY.ground) {
+      g.save();
+      g.filter = 'brightness(1.21) contrast(1.06) saturate(1.18)';
       g.drawImage(IMGS.ground, 0, 0, W, H);
+      g.restore();
       // Subtle warm hearth scorch right under the campfire
       const gr = g.createRadialGradient(FIRE.x, FIRE.y, 8, FIRE.x, FIRE.y, 120);
       gr.addColorStop(0, 'rgba(18,10,6,0.58)');
@@ -333,14 +337,6 @@
       c.beginPath(); c.arc(x, y, sz * 0.46, 0, TAU); c.stroke();
       c.restore();
     }
-    if (alpha === undefined && s.hp !== undefined && s.maxHp && s.hp < s.maxHp && def.hp > 1) {
-      const f = clamp(s.hp / s.maxHp, 0, 1);
-      const bw = 32, bx = x - bw / 2, by = y + CELL * 0.46;
-      c.fillStyle = 'rgba(0,0,0,0.72)'; c.fillRect(bx - 1, by - 1, bw + 2, 5);
-      c.fillStyle = f > 0.55 ? '#6ee36a' : f > 0.25 ? '#ffb54a' : '#ff4b3e';
-      c.fillRect(bx, by, bw * f, 3);
-    }
-
     c.globalAlpha = a0;
     return true;
   }
@@ -353,10 +349,35 @@
     return IMGS['z_' + type] ? 'z_' + type : 'z_walker';
   }
 
+  // Cache the small set of colour grades so a hit on a whole crowd costs only sprite draws.
+  const grades = {
+    normal: 'brightness(1.22) contrast(1.08)',
+    frost: 'grayscale(1) sepia(1) hue-rotate(151deg) saturate(3) brightness(1.6)',
+    gore: 'sepia(1) hue-rotate(-45deg) saturate(2.6) brightness(.88)',
+    hit: 'brightness(1.85) contrast(1.12)',
+    rim: 'none',
+  };
+  const graded = new Map();
+  function litSprite(key, tone) {
+    const id = key + tone;
+    if (!graded.has(id)) {
+      const img = IMGS[key], cv = mk(img.width, img.height), g = cv.getContext('2d');
+      g.filter = grades[tone];
+      g.drawImage(img, 0, 0);
+      if (tone === 'rim') {
+        g.globalCompositeOperation = 'source-in'; g.fillStyle = '#ffcf73';
+        g.fillRect(0, 0, cv.width, cv.height);
+      }
+      graded.set(id, cv);
+    }
+    return graded.get(id);
+  }
+
   function drawZombie(r, c, z) {
     ensureGlows();
     const rad = z.r || 13;
-    const air = z.leap || 0;
+    if (z.burrowed) return false;
+    const air = z.air || 0;
     const yOff = -air * 16;
     const a0 = c.globalAlpha;
     const za = z.vis === undefined ? 1 : z.vis;
@@ -388,7 +409,7 @@
 
     const key = zombieImgKey(z.type);
     const img = key && READY[key] ? IMGS[key] : null;
-    if (!img) { c.globalAlpha = a0; return; }
+    if (!img) { c.globalAlpha = a0; return false; }
 
     const t = r.time;
     const seed = ((z.id || 1) * 1.618) % TAU;
@@ -424,19 +445,19 @@
 
     // Subtle colored ground aura for special zombies
     if (z.type === 'bloater') {
-      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.25;
+      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.25;
       c.drawImage(GLOW_GREEN, -rad * 2, -rad * 2, rad * 4, rad * 4);
       c.restore();
     } else if (z.type === 'disruptor') {
-      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.28;
+      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.28;
       c.drawImage(GLOW_CYAN, -rad * 2, -rad * 2, rad * 4, rad * 4);
       c.restore();
     } else if (z.type === 'gravecaller') {
-      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.3;
+      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.3;
       c.drawImage(GLOW_VIOLET, -rad * 2.2, -rad * 2.2, rad * 4.4, rad * 4.4);
       c.restore();
     } else if (z.type === 'boss') {
-      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.24;
+      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.24;
       c.drawImage(GLOW_RED, -rad * 2.1, -rad * 2.1, rad * 4.2, rad * 4.2);
       c.restore();
     }
@@ -445,17 +466,14 @@
     c.rotate((z.ang || 0) + wobble);
     c.scale(stride, 2 - stride);
 
-    // Gorewyrm crimson tint over bonewyrm head
-    if (z.type === 'gorewyrm') {
-      c.filter = 'sepia(1) hue-rotate(-45deg) saturate(2.6) brightness(0.88)';
-    } else if (z.hitT > 0.01) {
-      c.filter = 'brightness(1.75) contrast(1.1)';
-    } else if (z.chill > 0) {
-      c.filter = 'hue-rotate(165deg) saturate(1.4) brightness(1.15)';
+    const tone = z.type === 'gorewyrm' ? 'gore' : z.hitT > .01 ? 'hit' : z.chill > 0 ? 'frost' : 'normal';
+    const sprite = litSprite(key, tone);
+    if (z.lit) {
+      // Offset a warm silhouette towards the camp, without outlining the whole crowd.
+      const a = Math.atan2(FIRE.y - z.y, FIRE.x - z.x) - z.ang - wobble;
+      c.drawImage(litSprite(key, 'rim'), -sz / 2 + Math.cos(a) * 2, -sz / 2 + Math.sin(a) * 2, sz, sz);
     }
-
-    c.drawImage(img, -sz / 2, -sz / 2, sz, sz);
-    c.filter = 'none';
+    c.drawImage(sprite, -sz / 2, -sz / 2, sz, sz);
     c.restore();
 
     drawZombieStatus(r, c, z, rad, yOff);
@@ -473,38 +491,27 @@
       c.beginPath(); c.arc(z.x, z.y + yOff - 4, rad * 0.36 * fl, 0, TAU); c.fill();
       c.restore();
     }
-    // Stunned / shock-immune crackle ring
     if (z.stun > 0 || z.stunImm > 0) {
-      c.save();
-      c.strokeStyle = z.stun > 0 ? '#7ae4ff' : 'rgba(110,180,255,0.55)';
-      c.lineWidth = z.stun > 0 ? 2.2 : 1.5;
-      c.beginPath(); c.arc(z.x, z.y + yOff, rad + 4, 0, TAU); c.stroke();
-      c.restore();
-    }
-    // Exposed (Flood Lamp) gold ring
-    if (z.lit) {
-      c.strokeStyle = 'rgba(255,220,90,0.75)'; c.lineWidth = 1.6;
-      c.beginPath(); c.arc(z.x, z.y + yOff, rad + 3, 0, TAU); c.stroke();
+      c.save(); c.translate(z.x, z.y + yOff); c.rotate(Math.floor(r.time * 12 + z.id) * 1.7);
+      c.strokeStyle = z.stun > 0 ? '#b4faff' : '#77cdffa8';
+      c.lineWidth = 2; c.beginPath();
+      for (let i = 0; i < 3; i++) {
+        c.rotate(TAU / 3);
+        c.moveTo(rad - 3, -8); c.lineTo(rad + 4, -2); c.lineTo(rad - 1, 1); c.lineTo(rad + 3, 7);
+      }
+      c.stroke(); c.restore();
     }
     // Enraged (Screamer buff) crimson pulse
-    if (z.enraged > 0) {
+    if (z.rage > 0) {
       c.strokeStyle = 'rgba(255,60,45,0.75)'; c.lineWidth = 2;
       c.beginPath(); c.arc(z.x, z.y + yOff, rad + 5, 0, TAU); c.stroke();
-    }
-    // Health bar for damaged tough zombies & bosses
-    if (z.hp < z.maxHp && (z.maxHp >= 140 || z.champ)) {
-      const f = clamp(z.hp / z.maxHp, 0, 1);
-      const bw = Math.max(24, Math.min(72, rad * 2.1));
-      const bx = z.x - bw / 2, by = z.y + yOff - rad - 10;
-      c.fillStyle = 'rgba(0,0,0,0.75)'; c.fillRect(bx - 1, by - 1, bw + 2, 5);
-      c.fillStyle = z.type === 'boss' || z.type === 'colossus' ? '#ff3b30' : '#ff6a3a';
-      c.fillRect(bx, by, bw * f, 3);
     }
   }
 
   // ---- Survivor sprite drawing
   function drawPlayer(r, c, p) {
-    const key = ((p.idx || 0) % 2 === 0) ? 'player_1' : 'player_2';
+    ensureGlows();
+    const key = (GD.PLAYER_COLORS.indexOf(p.color) % 2 === 0) ? 'player_1' : 'player_2';
     const img = READY[key] ? IMGS[key] : null;
 
     c.save();
@@ -541,6 +548,8 @@
     const kick = p.flash > 0 ? -2.5 : 0;
     const bob = p.moving ? Math.sin(p.walk || 0) * 0.055 : 0;
     c.rotate((p.aim || 0) + bob);
+    c.fillStyle = p.color;
+    c.beginPath(); c.moveTo(34, 0); c.lineTo(24, -6); c.lineTo(26, 0); c.lineTo(24, 6); c.closePath(); c.fill();
 
     if (img) {
       if (p.hurtT > 0.2) c.filter = 'brightness(1.9) saturate(0.4)';
@@ -594,20 +603,35 @@
     c.globalAlpha = 0.62;
     c.drawImage(GLOW_HOT, FIRE.x - auraR, FIRE.y - auraR, auraR * 2, auraR * 2);
 
-    // Layered dancing flame tongues
-    const cols = ['#b8280a', '#e85214', '#ff8c24', '#ffc954', '#fff5cc'];
-    for (let i = 0; i < 5; i++) {
-      const ph = t * (6.2 + i * 1.15) + i * 1.9;
-      const rad = (17 - i * 2.5 + Math.sin(ph) * 2.8) * fireS;
-      const dx = Math.sin(ph * 0.8) * (3.8 - i * 0.5);
-      const dy = -i * 2.4 + Math.cos(ph * 1.1) * 2.2;
-      c.globalAlpha = 0.56 + i * 0.06;
-      c.fillStyle = cols[i];
-      c.beginPath();
-      c.ellipse(FIRE.x + dx, FIRE.y + dy, Math.max(2, rad * 0.88), Math.max(2, rad * 1.12), Math.sin(ph) * 0.25, 0, TAU);
-      c.fill();
+    // Each tongue curls independently. Taper the tips into the rising sparks.
+    c.save();
+    c.translate(FIRE.x, FIRE.y + 7); c.scale(fireS, fireS);
+    c.globalCompositeOperation = 'source-over';
+    const flame = c.createLinearGradient(0, 9, 0, -62);
+    flame.addColorStop(0, '#ff5d0b33'); flame.addColorStop(.18, '#fffab9');
+    flame.addColorStop(.41, '#ffb41e'); flame.addColorStop(.7, '#ff550bad'); flame.addColorStop(1, '#ed330000');
+    c.fillStyle = flame;
+    for (let i = 0; i < 12; i++) {
+      const phase = t * (6 + i * .32) + i * 3.8;
+      const x = Math.sin(i * 4.1) * (i < 7 ? 15 : 8);
+      const h = (i < 7 ? 53 : 31) * (1 - Math.abs(x) / 32) * (1 + .25 * Math.sin(phase));
+      const bend = 10 * Math.cos(phase * .78), w = 5 + 2 * Math.sin(phase);
+      if (i === 7) c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = i < 7 ? .82 : .34;
+      c.beginPath(); c.moveTo(x - w, 0);
+      c.bezierCurveTo(x - w * 1.6, -h * .42, x + bend, -h * .5, x - bend * .45, -h);
+      c.bezierCurveTo(x + bend + w, -h * .5, x + w, -h * .22, x + w, 0);
+      c.quadraticCurveTo(x, 10, x - w, 0); c.fill();
     }
-    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 25; i++) {
+      const u = (t * (.43 + i % 6 * .07) + i * .618) % 1;
+      const x = (12 + u * 21) * Math.sin(i * 2.7 + u * 3) + 14 * u;
+      c.globalAlpha = (1 - u) * .95;
+      c.fillStyle = i % 3 ? '#ffa525' : '#fff5bf';
+      c.fillRect(x, -16 - u * 91, 1.7, 2 + u * 4);
+    }
+    c.restore(); c.globalAlpha = 1;
   }
 
   // ---- Post-lighting atmospheric layer: warm firelight bounce, volumetric flashlights, drifting embers, vignette
@@ -619,10 +643,12 @@
     c.save();
     c.globalCompositeOperation = 'lighter';
 
+    atmosphere(r, c, sim);
+
     // 1. Rich warm firelight atmospheric bloom over the camp
     const flick = 1 + 0.05 * Math.sin(t * 12.5) + 0.04 * Math.sin(t * 6.9);
-    const campR = 390 * flick;
-    c.globalAlpha = 0.34 + nightAmt * 0.42;
+    const campR = 465 * flick;
+    c.globalAlpha = sim.fireHp <= 0 ? 0 : 0.27 + nightAmt * 0.68;
     c.drawImage(GLOW_WARM, FIRE.x - campR, FIRE.y - campR, campR * 2, campR * 2);
 
     // 2. Volumetric flashlight cones for alive survivors at dusk/night
@@ -633,7 +659,7 @@
         c.save();
         c.translate(p.x, p.y);
         c.rotate(p.aim || 0);
-        const len = 340;
+        const len = 510;
         c.drawImage(BEAM_CONE, -len, -len, len * 2, len * 2);
         c.restore();
       }
@@ -641,12 +667,17 @@
 
     // 3. Structure ambient glows (lamps, torches, campfires, tesla, phoenix, gravity, sunlance)
     for (const s of sim.structs) {
+      if (s.flash > 0 && (s.id === 'turret' || s.id.startsWith('gt_'))) {
+        const x = s.x + 24 * Math.cos(s.ang), y = s.y + 24 * Math.sin(s.ang);
+        c.globalAlpha = .68;
+        c.drawImage(s.gun === 'cryo' || s.gun === 'arc' ? GLOW_CYAN : GLOW_HOT, x - 34, y - 34, 68, 68);
+      }
       if (s.id === 'torch' || s.id === 'camp') {
         const rad = (s.id === 'camp' ? 150 : 95) * (1 + 0.05 * Math.sin(t * 11 + s.x));
         c.globalAlpha = 0.14 + nightAmt * 0.20;
         c.drawImage(GLOW_WARM, s.x - rad, s.y - rad, rad * 2, rad * 2);
       } else if (s.id === 'tesla') {
-        c.globalAlpha = 0.20 + 0.10 * Math.sin(t * 9 + s.x);
+        c.globalAlpha = 0.47 + 0.13 * Math.sin(t * 9 + s.x);
         c.drawImage(GLOW_CYAN, s.x - 54, s.y - 54, 108, 108);
       } else if (s.id === 'gravity') {
         c.globalAlpha = 0.22 + 0.08 * Math.sin(t * 5 + s.x);
@@ -664,9 +695,17 @@
       }
     }
 
+    // Arc light catches the ground at the start and end of a discharge.
+    for (const arc of r.arcs) {
+      if (!arc.segs.length) continue;
+      c.globalAlpha = .65 * arc.life / arc.max;
+      const a = arc.segs[0], b = arc.segs[arc.segs.length - 1];
+      c.drawImage(GLOW_CYAN, a.x - 60, a.y - 60, 120, 120);
+      c.drawImage(GLOW_CYAN, b.x - 44, b.y - 44, 88, 88);
+    }
     // 4. Drifting battlefield embers & atmospheric dust motes
     for (const m of MOTES) {
-      const pulse = 0.45 + 0.55 * Math.sin(t * 4.5 + m.ph);
+      const pulse = Math.max(0, 0.45 + 0.55 * Math.sin(t * 4.5 + m.ph));
       if (m.ember) {
         c.globalAlpha = (0.35 + nightAmt * 0.55) * pulse;
         c.fillStyle = pulse > 0.72 ? '#ffe08a' : '#ff7b24';
@@ -699,10 +738,120 @@
     }
   }
 
+  // Bake irregular shafts and banks of ground fog once at low resolution.
+  // Both drift as a whole. No full-screen blur or pixel reads in the frame loop.
+  let shafts, fog;
+  function prepareAir() {
+    if (shafts) return;
+    shafts = mk(640, 360);
+    const g = shafts.getContext('2d');
+    g.transform(1, 0, -.68, 1, 0, 0);
+    for (let i = 0; i < 48; i++) {
+      const x = 120 + ((i * 137) % 630), w = 7 + (i * 17) % 53;
+      const beam = g.createLinearGradient(x, 0, x + w, 0);
+      beam.addColorStop(0, '#ffe6ad00');
+      beam.addColorStop(.42, i % 4 ? '#ffedc80a' : '#ffde9a20');
+      beam.addColorStop(1, '#ffe6ad00');
+      g.fillStyle = beam; g.fillRect(x, 0, w, 360);
+    }
+    g.resetTransform();
+    g.globalCompositeOperation = 'destination-in';
+    const fade = g.createLinearGradient(0, 0, 0, 360);
+    fade.addColorStop(0, '#fff'); fade.addColorStop(1, '#fff0');
+    g.fillStyle = fade; g.fillRect(0, 0, 640, 360);
+    fog = mk(384, 128);
+    const f = fog.getContext('2d');
+    for (let i = 0; i < 54; i++) {
+      const x = 65 + (i * 83) % 254, y = 63 + Math.sin(2.4 * i) * 23;
+      const cloud = f.createRadialGradient(x, y, 0, x, y, 22 + i % 19);
+      cloud.addColorStop(0, '#87c8ef28'); cloud.addColorStop(1, '#7493b000');
+      f.fillStyle = cloud; f.fillRect(x - 42, y - 42, 84, 84);
+    }
+  }
+
+  function under(r, c, sim) {
+    prepareAir();
+    const t = r.time, k = r.nightK;
+    c.save();
+    if (k < 1) {
+      c.globalCompositeOperation = 'lighter'; c.globalAlpha = .78 * (1 - k);
+      c.drawImage(shafts, -80 + 65 * Math.sin(t * .1), 0, W + 160, H);
+    }
+    // Cast long shadows away from the hearth at night and towards the SW by day.
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = 1; c.fillStyle = '#08060b61';
+    c.beginPath();
+    const cast = (o, radius) => {
+      const x = o.x - FIRE.x, y = o.y - FIRE.y, d = Math.max(40, Math.hypot(x, y));
+      const light = k * Math.max(0, 1 - d / 510);
+      const dx = light * x / d * 40 - (1 - k) * 13, dy = light * y / d * 40 + (1 - k) * 19;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const a = Math.atan2(dy, dx);
+      c.moveTo(o.x + dx / 2 + Math.cos(a) * (radius + len / 2), o.y + dy / 2 + Math.sin(a) * (radius + len / 2));
+      c.ellipse(o.x + dx / 2, o.y + dy / 2, radius + len / 2, radius * .83, a, 0, TAU);
+    };
+    for (const s of sim.structs) if (GD.STRUCTS[s.id].block) cast(s, CELL * .42);
+    for (const p of sim.players) if (!p.away) cast(p, 15);
+    for (const z of sim.zombies) if (z.vis > .65 && !z.burrowed && !z.air) cast(z, z.r);
+    c.fill(); c.restore();
+  }
+
+  function atmosphere(r, c, sim) {
+    const fc = sim.phase === 'night' && sim.forecast;
+    if (fc && fc.dark) return;
+    const t = r.time, k = r.nightK, blood = fc && fc.blood;
+    c.save();
+    for (let i = 0; i < 8; i++) {
+      const x = (i % 4) * W / 3 + 155 * Math.sin(t * .078 + i * 3.7);
+      const y = (i < 4 ? 120 : H - 128) + 83 * Math.cos(t * .16 + i * 4.1);
+      c.globalAlpha = (.11 + .19 * k) * (.81 + .19 * Math.cos(i + t * .35));
+      c.drawImage(blood ? GLOW_RED : fog, x - 475, y - 180, 950, 360);
+    }
+    if (k > 0) {
+      c.globalAlpha = .18 * k;
+      const spill = blood ? GLOW_RED : GLOW_CYAN;
+      c.drawImage(spill, -330, -360, 1110, 920);
+      c.drawImage(spill, W - 680, H - 510, 1080, 830);
+    }
+    c.restore();
+  }
+
+  // Framing fades at the ends to leave the side lanes unobstructed.
+  function frame(c, y, h, width, tint, amount) {
+    c.save(); c.translate(W / 2, y);
+    const bg = c.createLinearGradient(-width, 0, width, 0);
+    bg.addColorStop(0, '#05090e00'); bg.addColorStop(.31, '#05090ee6');
+    bg.addColorStop(.69, '#05090ee6'); bg.addColorStop(1, '#05090e00');
+    c.fillStyle = bg; c.fillRect(-width, 0, width * 2, h);
+    c.fillStyle = tint;
+    for (const side of [-1, 1]) {
+      c.save(); c.scale(side, 1);
+      c.globalAlpha = amount * .85;
+      c.beginPath(); c.moveTo(12,h); c.lineTo(width * .86,h); c.lineTo(12,h - 2); c.fill();
+      c.translate(0,h); c.rotate(Math.PI / 4); c.fillRect(-4,-4,8,8); c.restore();
+    }
+    c.restore();
+  }
+  function statusFrame(c, sim) {
+    if (sim.phase === 'night') frame(c, 0, 100, 340, '#ff783d', 1);
+    if (sim.phase === 'day') frame(c, 0, 115, 540, '#ffbd65', 1);
+  }
+  function bannerFrame(c, h, color, alpha) {
+    frame(c, 300, h, W / 2, color, alpha);
+  }
+  function nameplate(c, p) {
+    c.font = '600 18px Barlow, sans-serif';
+    const w = c.measureText(p.name).width + 18;
+    c.fillStyle = '#05090ee6'; c.fillRect(p.x - w / 2, p.y - 45, w, 21);
+    c.fillStyle = p.color; c.fillRect(p.x - w / 2, p.y - 45, 3, 21);
+  }
+
   // ---- Register "ember" look
   R.LOOKS = R.LOOKS || {};
   R.LOOKS.ember = {
-    hudFont: '"Cinzel", Georgia, "Palatino Linotype", serif',
+    hudFont: 'Barlow, "Segoe UI", sans-serif',
+    under, statusFrame, bannerFrame, nameplate,
     titleFont: '900 PXpx "Cinzel", Georgia, "Times New Roman", serif',
     eye: '#ff5238',
     bloodMul: 1.35,

@@ -480,7 +480,7 @@
 
     function draw(c, W, H, s, me, t, dt) {
       const crewView = me.role === 'solo' || me.spy;
-      const u = Math.min(W, H) / 18, top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts, T = s.T;
+      const u = Math.min(W, H) / (me.screen ? 15 : 18), top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts, T = s.T;
       if (!sheet || sheetTs !== ts) { sheet = bakeSheet(ts); sheetTs = ts; }
       if (!body || bodyTs !== ts) { body = bakeTitan(ts); bodyTs = ts; }
       if (!desk || deskKey !== W + 'x' + H + me.screen) { desk = bakeDesk(W, H, u, f, top, !!me.screen); deskKey = W + 'x' + H + me.screen; }
@@ -536,7 +536,7 @@
           for (let i = 0; i < 3; i++) { const sx = x + Math.cos(t * 4 + i * 2.1) * ts * 0.6, sy = y - ts * 0.75 + Math.sin(t * 4 + i * 2.1) * ts * 0.14; c.strokeStyle = YELLOW; c.lineWidth = ts * 0.06; c.beginPath(); for (let q = 0; q < 3; q++) { const a = q / 3 * Math.PI + t * 3; c.moveTo(sx - Math.cos(a) * ts * 0.12, sy - Math.sin(a) * ts * 0.12); c.lineTo(sx + Math.cos(a) * ts * 0.12, sy + Math.sin(a) * ts * 0.12); } c.stroke(); }
           continue;
         }
-        tag(c, x, y - ts * 1.62, you ? 'YOU' : w.name, w.col, Math.max(11, ts * 0.32), you);
+        tag(c, x, y - ts * 1.62, you ? 'YOU' : w.name, w.col, Math.max(11, ts * (me.screen ? .42 : .32)), you);
       }
       parts.draw(c, ts);
       drawFx(c, ts, false);
