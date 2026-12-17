@@ -41,7 +41,7 @@
         for (const [v, label] of opts) { const b = mk('button', String(v) === String(cur) ? 'on' : '', label); b.onclick = () => { pick(v); draw(); }; seg.appendChild(b); }
         r.appendChild(seg); el.appendChild(r);
       };
-      row('Blood and gore', 'Full: dismemberment and lasting pools. Off: none.', [[2, 'Full'], [1, 'Reduced'], [0, 'Off']], goreNow(), (v) => { set('le_gore', String(v)); const R = getR(); if (R) R.gore = +v; });
+      row('Blood and gore', 'Full: dismemberment and lasting pools. Off: none.', [[2, 'Full'], [1, 'Reduced'], [0, 'Off']], goreNow(), (v) => { set('le_gore', String(v)); const R = getR(); if (R) R.setGore(+v); });
       row('Sharpness', 'Auto lowers the resolution in heavy fights to stay smooth.', [['0', 'Auto (smooth)'], ['1', 'Always sharp']], get('le_sharp') === '1' ? '1' : '0', (v) => { set('le_sharp', v); const R = getR(); if (R) R.sharp = v === '1'; });
       row('Sound follows the look', 'Picking a look also switches music and gun sounds to suit it.', [['1', 'On'], ['0', 'Off']], get('le_looksound') === '0' ? '0' : '1', (v) => set('le_looksound', v));
     }

@@ -5,7 +5,7 @@
 // confetti scraps, and labels that are taped or stitched on. The fog is a sheet of vellum with a hole cut in it.
 (function () {
   'use strict';
-  const TAU = Math.PI * 2, G = RP.GAMES.chase, g = G.MAP, K = G.K;
+  const TAU = Math.PI * 2;
   // the paper drawer: rust, mustard, cream, moss and one inky navy
   const INK = '#1f2a44', DESK = '#18213a', CREAM = '#f4ead2', WHITE = '#fffaf0', KRAFT = '#c7a06b';
   const RUST = '#c4552d', RUSTD = '#8f3a1e', RED = '#d4432c', MUST = '#e3a72b', MOSS = '#71883a', MOSSD = '#465a29', MOSSL = '#a9b85c', SLATE = '#b4c5d2';
@@ -79,9 +79,10 @@
   }
 
   // ---------------------------------------------------------------- the park, baked once
-  function bakePark(ts) {
+  function bakePark(ts, G) {
+    const g = G.MAP;
     const cv = document.createElement('canvas'); cv.width = g.w * ts; cv.height = g.h * ts;
-    const c = cv.getContext('2d'), Wp = cv.width, Hp = cv.height, mx = 17.5 * ts, my = 10.5 * ts, o = ts;
+    const c = cv.getContext('2d'), Wp = cv.width, Hp = cv.height, mx = g.w / 2 * ts, my = g.h / 2 * ts, o = ts;
     c.fillStyle = ZFLOOR[0]; c.fillRect(0, 0, Wp, Hp);
     // four big sheets of patterned craft paper, torn by hand and overlapped
     const sheets = [[4, mx, my, Wp + o - mx, Hp + o - my], [3, -o, my, mx + o, Hp + o - my], [2, mx, -o, Wp + o - mx, my + o], [1, -o, -o, mx + o, my + o]];
@@ -99,9 +100,10 @@
     }
     // the plaza: a cream sheet on top, inlaid with paving squares and a paper rosette
     c.save(); c.shadowColor = 'rgba(40,30,20,0.38)'; c.shadowBlur = ts * 0.16; c.shadowOffsetX = ts * 0.05; c.shadowOffsetY = ts * 0.1;
-    torn(c, 13 * ts, 7 * ts, 9 * ts, 7 * ts, 91, ts * 0.22, ts * 0.07); c.fillStyle = WHITE; c.fill(); c.restore();
-    torn(c, 13.1 * ts, 7.1 * ts, 8.8 * ts, 6.8 * ts, 92, ts * 0.3, ts * 0.05); c.fillStyle = ZFLOOR[0]; c.fill();
-    for (let y = 7; y < 14; y++) for (let x = 13; x < 22; x++) {
+    const left = (g.w - 9) / 2, top = (g.h - 7) / 2;
+    torn(c, left * ts, top * ts, 9 * ts, 7 * ts, 91, ts * 0.22, ts * 0.07); c.fillStyle = WHITE; c.fill(); c.restore();
+    torn(c, (left + 0.1) * ts, (top + 0.1) * ts, 8.8 * ts, 6.8 * ts, 92, ts * 0.3, ts * 0.05); c.fillStyle = ZFLOOR[0]; c.fill();
+    for (let y = top; y < top + 7; y++) for (let x = left; x < left + 9; x++) {
       cut(c, (x + 0.1) * ts, (y + 0.1) * ts, ts * 0.8, ts * 0.8, x * 40 + y, ts * 0.09);
       c.fillStyle = (x + y) % 2 ? '#eadcb9' : '#e4d3ab'; c.fill();
     }
@@ -337,7 +339,9 @@
     c.restore();
   }
 
-  function create() {
+  function create(cast) {
+    const G = RP.GAMES.chase.layout(cast?.size || 4);
+    const g = G.MAP, K = G.K;
     let map = null, grain = null, hatch = null;
     const parts = new D.Parts();
     let shake = 0, spotFlash = 0, wasSeen = false, charmSay = 0;
@@ -407,7 +411,7 @@
       }
     }
     function tags(c, s, me, ts, skip) {
-      for (const k of s.C) { if (k.id === skip) continue; const w = me.who(k.id); nameTag(c, k.x * ts, k.y * ts - ts * 1.62, w.name, w.col, Math.max(11, ts * 0.3)); }
+      for (const k of s.C) { if (k.id === skip) continue; const w = me.who(k.id); nameTag(c, k.x * ts, k.y * ts - ts * 1.62, w.name, w.col, Math.max(11, ts * (me.screen ? .4 : .3))); }
     }
     function quad(c, x, y, sz, hh, rot) {            // a tumbling scrap as a bare four-point path (no save / rotate)
       const cs = Math.cos(rot), sn = Math.sin(rot), ax = cs * sz, ay = sn * sz, bx = -sn * hh, by = cs * hh;
@@ -442,7 +446,7 @@
     // one Ranger's window
     function ranger(c, x, y, w, h, s, me, t, dt, id, big) {
       const k = s.C.find((o) => o.id === id) || s.C[0], who = me.who(k.id);
-      const ts = Math.max(w / 17.5, h / 11);
+      const ts = Math.max(w / 17.5, h / 11) * (me.screen ? 1.18 : 1);
       const u = Math.min(w, h) / 12, fw = Math.max(5, u * 0.3);
       c.fillStyle = 'rgba(6,9,20,0.5)'; c.fillRect(x + fw * 0.35, y + fw * 0.55, w, h);          // the window's own shadow on the desk
       c.save();
@@ -540,14 +544,14 @@
 
     function draw(c, W, H, s, me, t, dt) {
       if (!grainCv) { grainCv = makeGrain(); hatchCv = makeHatch(); }
-      if (!map) { map = bakePark(TS); grain = c.createPattern(grainCv, 'repeat'); hatch = c.createPattern(hatchCv, 'repeat'); }
+      if (!map) { map = bakePark(TS, G); grain = c.createPattern(grainCv, 'repeat'); hatch = c.createPattern(hatchCv, 'repeat'); }
       shake = Math.max(0, shake - dt * 2.5);
       parts.step(dt);
       if (s.seen && !wasSeen) spotFlash = 1;
       wasSeen = s.seen; spotFlash = Math.max(0, spotFlash - dt);
       if (s.R && s.R.ch > 0 && Math.random() < 0.5) parts.add({ x: s.R.x + (Math.random() - 0.5) * 0.7, y: s.R.y - Math.random() * 0.8, type: 'star', col: MUST, size: 0.14, life: 0.4, vy: -1 });
       if (s.R && s.R.ds && Math.random() < 0.7) parts.add({ x: s.R.x + (Math.random() - 0.5) * 0.5, y: s.R.y + (Math.random() - 0.5) * 0.5, col: PARTY[(Math.random() * PARTY.length) | 0], size: 0.1, life: 0.6, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2 });
-      const u = Math.min(W, H) / 18;
+      const u = Math.min(W, H) / (me.screen ? 15 : 18);
       let tY = u * 1.0;
       const solo = me.role === 'solo';
       c.fillStyle = DESK; c.fillRect(0, 0, W, H);

@@ -32,6 +32,75 @@ for (const id of ['chase', 'manor', 'orchard', 'parade', 'maze', 'comet', 'dig',
   });
 }
 
+ok('dynamic parks have connected floors, clear spawns and reachable objectives at every size', () => {
+  for (const id of ['chase', 'orchard']) {
+    let area = 0;
+    for (let size = 2; size <= 8; size++) {
+      const G = RP.GAMES[id].layout(size);
+      const s = RP.GAMES[id].create({ players: size, solo: { id: 's' }, team: Array.from({ length: Math.max(3, size - 1) }, (_, id) => ({ id })) });
+      const f = RP.field(s.g, [[1, 1]]);
+      assert(s.g.c.every((tile, i) => tile || f[i] >= 0));
+      if (id === 'chase' || size > 4) assert(G.W * G.H > area);
+      area = G.W * G.H;
+      const points = id === 'chase' ? [s.R, ...s.C, ...G.K.ITEMS.map(([x, y]) => ({ x, y }))]
+        : [...s.R, ...s.G, ...G.TREES.flatMap(t => t.pads)];
+      for (const p of points) for (const dx of [-0.36, 0.36]) for (const dy of [-0.36, 0.36])
+        assert(!s.g.solid(Math.floor(p.x + dx), Math.floor(p.y + dy)), id + ' blocked at size ' + size);
+      if (id === 'orchard') assert.strictEqual(s.G.length, size >= 6 ? 3 : 2);
+    }
+  }
+});
+ok('orchard: a third Keeper assists independently, with a smaller fruit goal', () => {
+  const cfg = { solo: { id: 's' }, team: Array.from({ length: 5 }, (_, id) => ({ id })) };
+  const g = RP.GAMES.orchard.create(cfg);
+  assert(g.target < RP.GAMES.orchard.create({ ...cfg, keepers: 2 }).target);
+  g.setInput('s', { mx: 1, ax: -1 });
+  run(g, 2);
+  assert(g.G[0].mx === 1 && g.G[1].mx === -1 && g.G[2].bot.tgt);
+});
+ok('manor: light wins on the last grab frame, knocks back, and blocks re-grabs after the beam stops', () => {
+  const g = mk('manor', 2, false, false), [h, ally] = g.H;
+  Object.assign(h, { x: 4, y: 3.5 });
+  Object.assign(ally, { x: 2, y: 3.5, a: 0 });
+  Object.assign(g.P, { x: 4.6, y: 3.5 });
+  run(g, 1);
+  assert(h.held);
+  g.setInput(ally.id, { a: true });
+  g.step(1 / 60);
+  assert(!h.held && !h.down && g.P.hp < 100 && g.P.vx > 0);
+  g.setInput(ally.id, {});
+  run(g, 2.2);
+  Object.assign(g.P, { x: 4.6, y: 3.5 });
+  run(g, 0.15);
+  assert(!h.held && !g.P.grab && h.imm === 0);
+  run(g, 0.25);
+  assert(h.held);
+});
+ok('manor: a dash into the edge of a beam cannot grab on that tick', () => {
+  const g = mk('manor', 1, false, false);
+  Object.assign(g.H[0], { x: 3, y: 3.5, a: 0 });
+  Object.assign(g.P, { x: 3.7, y: 3.8, vy: -6 });
+  g.setInput('t0', { a: true });
+  g.setInput('s', { my: -1, a: true });
+  g.step(1 / 60);
+  assert(g.P.lit && !g.P.grab && g.P.repel > 2);
+  g.step(1 / 60);
+  assert(g.P.vx > 0);
+});
+ok('manor: independent views, shared energy, and no hidden partner leak', () => {
+  const g = RP.GAMES.manor.create({ solo: { id: 'p' }, solo2: { id: 'q' }, team: [{ id: 'h' }] });
+  const [p, q] = g.Ps;
+  assert.deepStrictEqual(g.snap('solo').P2, g.snap('solo2').P);
+  assert(!g.snap('team').P && !g.snap('team').P2);
+  Object.assign(p, { x: 28, y: 15.5 });
+  Object.assign(q, { x: 4, y: 3.5 });
+  Object.assign(g.H[0], { x: 2, y: 3.5, a: 0 });
+  g.setInput('h', { a: true });
+  g.step(1 / 60);
+  assert(!g.snap('team').P && g.snap('team').P2 && g.snap('solo2').hp < 100);
+  assert(q.repel && !p.repel);
+});
+
 ok('chase: the team view hides the Bandit unless a Ranger can see it', () => {
   const g = mk('chase', 1, false, false);
   run(g, 7);                                   // head start over, nobody moved
@@ -65,6 +134,34 @@ ok('manor: the Phantom is hidden from the team until lit, and light hurts it', (
   const h = g.H[0]; h.x = 26; h.y = 15.5; h.a = 0; g.P.x = 29; g.P.y = 15.5;
   g.setInput('t0', { a: true }); run(g, 0.5);
   assert(g.P.hp < 100 && g.snap('team').P, 'lit and visible');
+});
+ok('manor: equal warnings from opposite sides produce the same blind search', () => {
+  const games = [-1, 1].map(side => {
+    const g = mk('manor', 1, false);
+    Object.assign(g.H[0], { x: 28, y: 15.5, a: Math.PI / 2 });
+    Object.assign(g.P, { x: 28 + side * 3, y: 15.5 });
+    return g;
+  });
+  for (let i = 0; i < 36; i++) {
+    for (const g of games) {
+      g.step(1 / 60);
+      assert.strictEqual(g.snap('team').P, null);
+      assert(g.H[0].rum > 0.45);
+    }
+    assert.deepStrictEqual(games[0].H[0].inp, games[1].H[0].inp);
+  }
+  assert(games[0].H[0].on, 'the warning still prompts a flashlight sweep');
+});
+ok('manor: bots can aim at a revealed Phantom but cannot see through walls', () => {
+  const g = mk('manor', 1, false), h = g.H[0];
+  Object.assign(h, { x: 26, y: 15.5 });
+  Object.assign(g.P, { x: 29, y: 15.5, vis: 0.75 });
+  g.step(1 / 60);
+  assert(h.on && h.inp.mx > 0);
+  Object.assign(h, { x: 26, y: 13.5 });
+  Object.assign(g.P, { x: 26, y: 11.5 });
+  g.step(1 / 60);
+  assert(!h.on && !h.inp.mx && !h.inp.my, 'lost sight behind the wall');
 });
 ok('manor: a grab from the dark faints a Seeker; a friend\'s light wakes them; all down loses', () => {
   const g = mk('manor', 2, false, false);
@@ -107,6 +204,7 @@ ok('parade: unmasking the Copycat wins; three innocents unmasked loses', () => {
   for (const m of g.M) if (m !== g.T) { m.x = 2; m.y = 2; }
   g.setInput('t0', { mx: 0, my: 0, a: true }); run(g, 0.1);
   assert(g.over && g.over.winner === 'team' && g.over.reason === 'unmasked');
+  assert(!g.snap('team').replay);
   g = mk('parade', 1, false, false);
   for (let k = 0; k < 3; k++) {
     g.T.x = 28.5; g.T.y = 16.5;
@@ -114,7 +212,62 @@ ok('parade: unmasking the Copycat wins; three innocents unmasked loses', () => {
     for (const q of g.M) if (q !== g.T && q !== m) { q.x = 20.5; q.y = 16.5; }
     g.setInput('t0', { a: false }); run(g, 0.05); g.setInput('t0', { a: true }); run(g, 0.05);
   }
+  assert(g.snap('team').replay);
+  run(g, 8);
   assert(g.over && g.over.winner === 'solo' && g.over.reason === 'fooled', JSON.stringify(g.over));
+});
+for (const correct of [true, false]) ok('parade: last guess replays the approach and delays the ' + (correct ? 'catch' : 'escape'), () => {
+  const g = mk('parade', 1, false, false);
+  g.wrong = 2;
+  for (const m of g.M) { m.x = 28; m.y = 16; if (m.npc) m.npc.wait = 10; }
+  const pick = correct ? g.T : g.M.find(m => m !== g.T);
+  Object.assign(pick, { x: 7, y: 2.5 });
+  Object.assign(g.G[0], { x: 2, y: 2.5, a: 0 });
+  g.setInput('t0', { mx: 1, a: true });
+  run(g, 1.05);
+  assert(!g.snap('team').replay && g.wrong === 2, 'empty swipe costs no guess');
+  g.time = 0.03;
+  g.setInput('t0', { a: false }); g.step(1 / 60);
+  g.setInput('t0', { a: true }); g.step(1 / 60);
+  const start = g.snap('team');
+  assert(!g.over && start.replay.pick === pick.id && !('correct' in start.replay));
+  assert(!g.ev.some(e => ['wrong', 'unmask'].includes(e.k)));
+  assert.deepStrictEqual(start, g.snap('solo'));
+  assert.strictEqual(start.me, 0);
+  assert.strictEqual(start.wrong, 2);
+  const time = g.time;
+  run(g, 2.7);
+  const freeze = g.snap('team');
+  assert(freeze.G[0].x > start.G[0].x + 3);
+  assert(!freeze.me && !freeze.M.find(m => m.id === pick.id).o && !g.over);
+  run(g, .6);
+  const verdict = g.snap('team');
+  assert.strictEqual(verdict.replay.correct, correct);
+  assert.strictEqual(verdict.me, correct ? g.T.id : 0);
+  run(g, 1.4);
+  assert.strictEqual(g.snap('team').me, g.T.id);
+  assert.strictEqual(g.time, time);
+  run(g, 3);
+  assert.strictEqual(g.over.reason, correct ? 'unmasked' : 'fooled');
+  assert.strictEqual(g.over.stats.wrong, correct ? 2 : 3);
+  if (correct) assert.strictEqual(g.over.by, 't0');
+});
+ok('parade: simultaneous guesses can start a replay with no prior recording', () => {
+  const g = mk('parade', 2, false, false);
+  g.wrong = 1;
+  for (const m of g.M) Object.assign(m, { x: 28, y: 16 });
+  const innocent = g.M.find(m => m !== g.T);
+  for (const [i, target] of [innocent, g.T].entries()) {
+    Object.assign(g.G[i], { x: 2 + 5 * i, y: 2, a: 0 });
+    Object.assign(target, { x: 2.8 + 5 * i, y: 2 });
+    g.setInput('t' + i, { a: true });
+  }
+  g.step(1 / 60);
+  const s = g.snap('team');
+  assert.strictEqual(s.replay.guard, 't1');
+  assert(s.M.every(m => Number.isFinite(m.x)));
+  run(g, 6);
+  assert.strictEqual(g.over.by, 't1');
 });
 ok('maze: the team is told only about Golems and keys a torch has found; a slammed gate is a wall until it lifts', () => {
   const g = mk('maze', 1, false, false);
@@ -207,6 +360,31 @@ ok('titan: phones share one robot; only the crew is told where cannons point; th
   g.setInput('h', { a: false }); h.x = g.T.x + 2; h.y = g.T.y; g.T.scd = 0; const lives = g.lives; g.setInput('s', { a: true }); run(g, K.STOMP_T + 0.1);
   assert.strictEqual(g.lives, lives - 1, 'stomped');
 });
+ok('comet: large groups extend crater life without affecting the fuse', () => {
+  for (const [size, duration] of [[3, 2.6], [4, 3.55], [7, 4.5]]) {
+    const g = mk('comet', size, false, false);
+    g.setInput('s', { tx: 5, ty: 5, tn: 1 });
+    run(g, g.K.FUSE + 0.05);
+    assert(Math.abs(g.C[0].t - duration) < 0.1);
+  }
+});
+ok('dig: a second Mummy gives the Diggers extra shared lives', () => {
+  const team = Array.from({ length: 4 }, (_, id) => ({ id }));
+  const lives = count => RP.GAMES.dig.create({ solo: { id: 's' }, team: team.concat(
+    Array.from({ length: count }, (_, i) => ({ id: 'm' + i, foe: true }))) }).lives;
+  assert.strictEqual(lives(1), 7);
+  assert.strictEqual(lives(2), 11);
+});
+ok('titan: seven and eight phone rounds have two Heroes and scaled armour', () => {
+  for (const size of [7, 8]) {
+    const team = Array.from({ length: size - 1 }, (_, id) => ({ id, crew: id >= 2 }));
+    const g = RP.GAMES.titan.create({ solo: { id: 's' }, team });
+    assert.strictEqual(g.H.length, 2);
+    assert.strictEqual(g.T.max, size === 7 ? 113 : 117);
+    assert.strictEqual(g.lives, size === 7 ? 13 : 15);
+  }
+});
+
 ok('mix: positions slide, angles turn the short way, lists match by id', () => {
   const m = RP.mix({ e: [{ id: 1, x: 0, y: 0, a: 3.1 }, { id: 2, x: 5, y: 5, a: 0 }] }, { e: [{ id: 2, x: 6, y: 5, a: 0 }, { id: 1, x: 1, y: 0, a: -3.1 }] }, 0.5);
   assert.strictEqual(m.e[0].x, 5.5); assert.strictEqual(m.e[1].x, 0.5); assert(Math.abs(Math.abs(m.e[1].a) - Math.PI) < 0.05);

@@ -14,5 +14,13 @@
     "players": "1-8 players",
     "needs": "A big screen + phones",
     "upstream": "http://last-ember:4500"
+  },
+  {
+    "id": "zackbox-games",
+    "name": "Zackbox Games",
+    "blurb": "Ten party games of quick wit, secret sketches, trivia, bluffing and blind bidding. Play one or take the Grand Tour.",
+    "players": "3-12 players",
+    "needs": "A big screen + phones",
+    "upstream": "http://zackbox-games:4700"
   }
 ]

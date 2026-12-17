@@ -25,7 +25,7 @@ const PUBLIC = path.join(__dirname, 'public');
 const MAX_PLAYERS = parseInt(process.env.MAX_PLAYERS, 10) || 8;
 const MAX_CONNS = parseInt(process.env.MAX_CONNS, 10) || 40;         // sockets one party accepts (screens, phones, spectators)
 const INTRO = parseFloat(process.env.INTRO) || 3;
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.ico': 'image/x-icon' };
+const MIME = { '.woff2': 'font/woff2', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.ico': 'image/x-icon' };
 
 const BUILD = (() => {
   const h = crypto.createHash('sha1');
@@ -76,9 +76,9 @@ const T0 = process.hrtime.bigint();
 const steady = () => Number(process.hrtime.bigint() - T0) / 1e6;
 const conns = new Set();
 const players = new Map();              // id -> { id, name, slot, dev, conn, wins, away }
-let soloId = null;                      // the phone that holds "the pad" this round
+let soloId = null, practiceTeam = null;                      // A lone player can take either side, even on the TV.
 let gameId = 'chase';
-const opts = { bots: 'auto', rotate: true, len: 1, duo: false };     // bots: 'auto' (fill the team to three) or how many robots to add, 0-7
+const opts = { bots: 'auto', rotate: false, len: 1, duo: false, phantoms: 'auto', keepers: 'auto' };     // bots: 'auto' (fill the team to three) or how many robots to add, 0-7
 let phase = 'lobby';                    // lobby | intro | play | result
 let sim = null, cast = null, result = null, introLeft = 0, resultAt = 0, round = 0, dirty = true, seq = 0;
 
@@ -87,6 +87,11 @@ const note = (c, msg) => send(c, { t: 'note', msg });
 const cleanName = (s, d) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12) || d || 'Player';
 const phones = () => [...players.values()].filter((p) => p.dev === 'phone' && !p.away);
 function fixSolo() {
+  const active = [...players.values()].filter(p => !p.away);
+  if (active.length === 1) {
+    if (practiceTeam === active[0].id) { soloId = null; return; }
+    if (soloId === active[0].id) return;
+  } else practiceTeam = null;
   const ph = phones();
   if (!soloId || !ph.some((p) => p.id === soloId)) soloId = ph.length ? ph[0].id : null;
 }
@@ -112,6 +117,16 @@ function dropPlayer(id) {
   fixSolo(); dirty = true;
 }
 
+// Preview the same partner in the lobby that the round will assign.
+function secondPhone() {
+  const pair = gameId === 'manor' && (opts.phantoms === 'auto' ? phones().length >= 6 : opts.phantoms === 2);
+  if (!soloId || !(pair || (RP.GAMES[gameId].duo && opts.duo))) return null;
+  const others = phones().filter(p => p.id !== soloId);
+  if (!others.length) return pair ? { id: 'bot-phantom', name: 'Robo Phantom', slot: 1, bot: true } : null;
+  const { id, name, slot } = others[round % others.length];
+  return { id, name, slot, bot: false };
+}
+
 function startRound() {
   if (phase !== 'lobby' && phase !== 'result') return;
   for (const p of [...players.values()]) if (p.away) players.delete(p.id);
@@ -121,21 +136,19 @@ function startRound() {
   if (!humans.length) return;
   const soloP = players.get(soloId);
   const solo = soloP ? { id: soloP.id, name: soloP.name, slot: soloP.slot, bot: false } : { id: 'bot-solo', name: 'Robo ' + G.solo.replace(/^The /, ''), slot: 5, bot: true };
-  if (G.phonesOnly && !phones().length) { for (const c of conns) note(c, G.name + ' is played on phones: join with a phone first'); return; }
-  // a second secret phone, for games that have a job for it
-  let solo2 = null;
-  if (G.duo && opts.duo && soloP) { const ph = phones().filter((p) => p.id !== solo.id); if (ph.length) { const q = ph[round % ph.length]; solo2 = { id: q.id, name: q.name, slot: q.slot, bot: false }; } }
-  const team = humans.filter((p) => p.id !== solo.id && (!solo2 || p.id !== solo2.id) && (!G.phonesOnly || p.dev === 'phone')).map((p) => ({ id: p.id, name: p.name, slot: p.slot, bot: false, dev: p.dev }));
+  if (G.phonesOnly && humans.length > 1 && !phones().length) { for (const c of conns) note(c, G.name + ' is played on phones: join with a phone first'); return; }
+  const solo2 = secondPhone();
+  const team = humans.filter((p) => p.id !== solo.id && (!solo2 || p.id !== solo2.id) && (!G.phonesOnly || humans.length === 1 || p.dev === 'phone')).map((p) => ({ id: p.id, name: p.name, slot: p.slot, bot: false, dev: p.dev }));
   const usedSlots = new Set(humans.map((p) => p.slot));
   const freeSlot = () => { let slot = 0; while (usedSlots.has(slot)) slot++; usedSlots.add(slot); return slot; };
   // "guide" games turn the usual sides round: the phone helps the team, and one or two of the others are the enemy
   if (G.guide) {
-    const nFoe = team.length >= 7 ? 2 : 1;
+    const nFoe = team.length >= 6 ? 2 : 1;
     if (team.length >= 3) for (let k = 0; k < nFoe; k++) team[(round + k * Math.ceil(team.length / 2)) % team.length].foe = true;
   }
   // "crew" games: every phone is on the phone side together; the players at the big screen are the other side
   if (G.crew) {
-    for (const p of team) if (p.dev === 'phone') p.crew = true;
+    for (const p of team) if (p.dev === 'phone' && p.id !== practiceTeam) p.crew = true;
     const crewN = () => 1 + team.filter((p) => p.crew).length;
     if (!team.some((p) => !p.crew)) {                     // nobody at the big screen: with enough phones, one or two of them play the Heroes there instead
       const ph = team.filter((p) => p.crew), n = ph.length >= 6 ? 2 : ph.length >= 2 ? 1 : 0;
@@ -149,11 +162,15 @@ function startRound() {
   const want = opts.bots === 'auto' ? Math.max(3, mates()) : Math.max(1, Math.min(8, mates() + opts.bots));      // never an empty team, never more than eight
   for (let i = 0; mates() < want; i++) team.push({ id: 'bot-' + i, name: RP.BOT_NAMES[i], slot: freeSlot(), bot: true });
   if (G.guide && !team.some((p) => p.foe)) { const n = team.length >= 5 ? 2 : 1; for (let i = 0; i < n; i++) team.push({ id: 'bot-foe-' + i, name: 'Robo ' + G.foe1 + (n > 1 ? ' ' + (i + 1) : ''), slot: freeSlot(), bot: true, foe: true }); }
-  cast = { game: gameId, solo, team };
+  // Count everyone running in the park, including the Rival and auto-filled Rangers.
+  const size = gameId === 'chase' ? Math.min(8, team.length + 1)
+    : Math.min(8, Math.max(2, humans.length, opts.bots === 'auto' ? 0 : team.length + (soloP ? 1 : 0)));
+  cast = { game: gameId, solo, team, size };
+  if (gameId === 'orchard') cast.keepers = opts.keepers === 'auto' ? (size >= 6 ? 3 : 2) : opts.keepers;
   if (solo2) cast.solo2 = solo2;
   const auto = process.env.AUTOPLAY === '1';             // test aid: robots drive every character, people only watch
   const sc = (p) => (auto ? Object.assign({}, p, { bot: true }) : p);
-  sim = G.create({ seed: (Math.random() * 1e9) | 0, solo: sc(solo), solo2: solo2 ? sc(solo2) : null, team: team.map(sc), opts: { len: opts.len } });
+  sim = G.create({ players: size, keepers: cast.keepers, seed: (Math.random() * 1e9) | 0, solo: sc(solo), solo2: solo2 ? sc(solo2) : null, team: team.map(sc), opts: { len: opts.len } });
   result = null; phase = 'intro'; introLeft = INTRO; round++; dirty = true;
 }
 function toLobby() {
@@ -170,7 +187,9 @@ function finish() {
   const name = (id) => { const m = cast.team.concat([cast.solo], cast.solo2 ? [cast.solo2] : []).find((p) => p.id === id); return m ? m.name : ''; };
   result = { winner: o.winner, reason: o.reason, stats: o.stats || {}, by: o.by ? name(o.by) : '', game: cast.game };
   for (const p of players.values()) {
-    const m = cast.team.find((q) => q.id === p.id), isSolo = p.id === cast.solo.id || !!(m && m.crew);
+    const m = cast.team.find((q) => q.id === p.id);
+    if (!m && p.id !== cast.solo.id && p.id !== cast.solo2?.id) continue;
+    const isSolo = p.id === cast.solo.id || p.id === cast.solo2?.id || !!(m && m.crew);
     if (o.winner === 'foes' || RP.GAMES[cast.game].guide) { if ((o.winner === 'foes') === !!(m && m.foe)) p.wins++; }       // the phone is on the team's side
     else if ((o.winner === 'solo') === isSolo) p.wins++;
   }
@@ -179,7 +198,7 @@ function finish() {
 
 function lobbyMsg() {
   return JSON.stringify({
-    t: 'L', phase, game: gameId, games: Object.keys(RP.GAMES), opts, build: BUILD, url: joinUrl().replace(/^https?:\/\//, ''), max: MAX_PLAYERS, solo: soloId, round,
+    t: 'L', phase, game: gameId, games: Object.keys(RP.GAMES), opts, build: BUILD, url: joinUrl().replace(/^https?:\/\//, ''), max: MAX_PLAYERS, solo: soloId, partner: phase === 'lobby' ? secondPhone() : cast?.solo2, round,
     players: [...players.values()].map((p) => ({ id: p.id, name: p.name, slot: p.slot, dev: p.dev, wins: p.wins, away: p.away })),
     hasScreen: [...conns].some(c => c.screen), cast, result, intro: Math.ceil(introLeft),
   });
@@ -192,9 +211,19 @@ function act(c, a, v) {
       if (phase !== 'lobby' || !v) break;
       if (v.k === 'rotate' || v.k === 'duo') opts[v.k] = !!v.v;
       if (v.k === 'bots') opts.bots = v.v === true || v.v === 'auto' ? 'auto' : v.v === false ? 0 : Number.isInteger(v.v) && v.v >= 0 && v.v <= 7 ? v.v : opts.bots;
+      if (v.k === 'phantoms' && ['auto', 1, 2].includes(v.v)) opts.phantoms = v.v;
+      if (v.k === 'keepers' && ['auto', 2, 3].includes(v.v)) opts.keepers = v.v;
       if (v.k === 'len' && [0.75, 1, 1.5].includes(v.v)) opts.len = v.v;
       dirty = true; break;
-    case 'solo': if (phase === 'lobby' && players.has(v) && players.get(v).dev === 'phone') { soloId = v; dirty = true; } break;
+    case 'solo':
+      if (phase !== 'lobby') break;
+      if (players.size === 1 && v === null) {
+        practiceTeam = players.keys().next().value;
+        soloId = null; dirty = true;
+      } else if (players.has(v) && (players.size === 1 || players.get(v).dev === 'phone')) {
+        practiceTeam = null; soloId = v; dirty = true;
+      }
+      break;
     case 'start': if (phase === 'lobby') startRound(); break;
     case 'again': if (phase === 'result' && steady() - resultAt > 1500) { toLobby(); startRound(); } break;
     case 'menu': if (phase !== 'lobby' && (phase !== 'result' || steady() - resultAt > 1500)) toLobby(); break;
@@ -248,7 +277,7 @@ setInterval(() => {
     seq++;
     for (const c of conns) {
       if (c.ws.bufferedAmount > 64 * 1024) continue;            // slow link: skip a frame rather than queue it
-      const role = c.screen ? (c.spy ? 'solo' : 'team') : (cast && (c.id === cast.solo.id || cast.team.some((p) => p.crew && p.id === c.id)) ? 'solo' : cast && cast.solo2 && c.id === cast.solo2.id ? 'solo2' : 'team');
+      const role = c.screen ? (c.spy || c.pids.has(cast.solo.id) ? 'solo' : 'team') : (cast && (c.id === cast.solo.id || cast.team.some((p) => p.crew && p.id === c.id)) ? 'solo' : cast && cast.solo2 && c.id === cast.solo2.id ? 'solo2' : 'team');
       send(c, frame(role));
     }
     if (phase === 'play' && sim.over) finish();

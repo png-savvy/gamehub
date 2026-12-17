@@ -3,10 +3,10 @@
 // Raiders get close split-screen panes; the Keepers' phone auto-zooms and shows no arrows to anyone off screen.
 (function () {
   'use strict';
-  const TAU = Math.PI * 2, G = RP.GAMES.orchard, g = G.MAP, K = G.K;
+  const TAU = Math.PI * 2;
   const TS = 64;                                   // baked map: pixels per tile
   const SP = 96;                                   // tree sprites: pixels per tile
-  const KEEPER = ['#ff8a3d', '#19c3b1'];
+  const KEEPER = ['#ff8a3d', '#19c3b1', '#b178ff'];
   // ---------------------------------------------------------------- the paint box
   const P = {
     paper: '#f7efd9', paper2: '#eadfbf', paperDk: '#cdb98a',
@@ -91,7 +91,8 @@
   }
 
   // ---------------------------------------------------------------- the orchard floor, painted once
-  function bake() {
+  function bake(G) {
+    const g = G.MAP;
     const cv = document.createElement('canvas');
     cv.width = g.w * TS; cv.height = g.h * TS;
     const c = cv.getContext('2d'), W = cv.width, H = cv.height, rnd = rng(77);
@@ -449,7 +450,9 @@
     void lite;
   }
 
-  function create() {
+  function create(cast) {
+    const G = RP.GAMES.orchard.layout(cast?.size || 4);
+    const g = G.MAP, K = G.K;
     let map = null;
     let shake = 0, bump = 0, lastHeld = 0;
     const wob = G.TREES.map(() => 0);
@@ -550,7 +553,7 @@
       for (const r of s.R) {
         if (r.out) continue;
         const w = me.who(r.id), x = r.x * ts, y = r.y * ts, fat = 1 + Math.min(14, r.n) * 0.035;
-        label(c, x, y - ts * (1.35 * fat + 0.1), w.name, w.col, Math.max(11, ts * 0.3));
+        label(c, x, y - ts * (1.35 * fat + 0.1), w.name, w.col, Math.max(11, ts * (me.screen ? .4 : .3)));
         if (r.n > 0) {                             // a price tag with the haul on it
           const bx = x + ts * 0.58 * fat, by = y - ts * 0.75 * fat;
           c.fillStyle = P.redDk; el(c, bx + ts * 0.03, by + ts * 0.04, ts * 0.31, ts * 0.31);
@@ -559,7 +562,7 @@
         }
       }
       s.G.forEach((k, i) => {
-        if (solo) label(c, k.x * ts, k.y * ts - ts * 1.75, i ? 'RIGHT' : 'LEFT', KEEPER[i], Math.max(11, ts * 0.3));
+        if (solo) label(c, k.x * ts, k.y * ts - ts * 1.75, ['LEFT', 'RIGHT', 'BOT'][i], KEEPER[i], Math.max(11, ts * 0.3));
         if (k.gl) ink(c, 'TAG!', k.x * ts, k.y * ts - ts * 2.0 - (solo ? ts * 0.45 : 0), ts * 0.55, P.paper, { under: P.redDk });
       });
       // butterflies: two cream wings and a butter one, wandering on slow loops
@@ -581,7 +584,7 @@
     const last = {};
     function pane(c, x, y, w, h, s, me, t, id) {
       const r = s.R.find((o) => o.id === id) || s.R[0], who = me.who(r.id);
-      const ts = Math.max(w / 19, h / 12);
+      const ts = Math.max(w / 19, h / 12) * (me.screen ? 1.18 : 1);
       if (!r.out) last[r.id] = { x: r.x, y: r.y };
       const at = last[r.id] || r;
       const u = Math.min(w, h) / 12, bw = Math.max(4, u * 0.22);
@@ -672,14 +675,14 @@
 
     const cam = { x: g.w / 2, y: g.h / 2, ts: 0 };
     function draw(c, W, H, s, me, t, dt) {
-      if (!map) map = bake();
+      if (!map) map = bake(G);
       stepParts(dt);
       shake = Math.max(0, shake - dt * 2.5); bump = Math.max(0, bump - dt * 3);
       for (let i = 0; i < wob.length; i++) wob[i] = Math.max(0, wob[i] - dt * 2);
       if (s.held !== lastHeld) { if (s.held > lastHeld) bump = 1; lastHeld = s.held; }
       G.TREES.forEach((tr, i) => { const st = s.T[i]; if (st.pr > 0 && st.cd <= 0) wob[i] = Math.max(wob[i], st.pr * 0.6); });
       const solo = me.role === 'solo' || me.spy;
-      const U = Math.max(22, Math.min(W, H) / 15);
+      const U = Math.max(22, Math.min(W, H) / (me.screen ? 13 : 15));
       if (solo) {
         // ---------------- the Keepers' phone: the camera frames both of them, pulling back as they split up
         const a = s.G[0], b = s.G[1];

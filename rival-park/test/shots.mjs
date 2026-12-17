@@ -19,7 +19,7 @@ const open = async (path, vp, touch) => {
 };
 const scr = await open('/screen?id=shotscreen1', { width: 1600, height: 900 });
 const pads = [];
-for (let i = 0; i < +phones; i++) pads.push(await open('/pad?auto=1&name=' + ['Remy', 'Mira', 'Otis', 'June'][i] + '&id=shotpad00' + i, i === 1 && process.env.PORTRAIT ? { width: 390, height: 844 } : { width: 844, height: 390 }, true));
+for (let i = 0; i < +phones; i++) pads.push(await open('/pad?auto=1&name=' + ['Remy', 'Mira', 'Otis', 'June', 'Nico', 'Pip', 'Ash', 'Lou'][i] + '&id=shotpad00' + i, i === 1 && process.env.PORTRAIT ? { width: 390, height: 844 } : { width: 844, height: 390 }, true));
 await scr.waitForTimeout(700);
 if (process.env.KEYS) { await scr.keyboard.press('KeyW'); await scr.waitForTimeout(200); }
 if (game !== 'lobby') {

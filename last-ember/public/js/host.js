@@ -605,7 +605,7 @@
     cinders.appendChild(spark);
   }
   const controls = document.querySelector('.controls');
-  function syncControls() { controls.open = document.documentElement.dataset.look !== 'ember'; }
+  function syncControls() { controls.open = !['ember', 'tide', 'whiteout'].includes(document.documentElement.dataset.look); }
   new MutationObserver(syncControls).observe(document.documentElement, { attributes: true, attributeFilter: ['data-look'] });
   syncControls();
 

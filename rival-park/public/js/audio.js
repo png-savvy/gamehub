@@ -95,6 +95,13 @@
   }
   function note(voice, n, t, dur, v, pan) {
     const f = hz(n), pad = voice === 'veil';
+    if (voice === 'felt' || voice === 'round') {
+      const bass = voice === 'round';
+      tone(track, t, 'sine', f, f, dur, v, bass ? .035 : .022, true, pan);
+      tone(track, t, 'sine', f * 2.003, f * 2, dur * .8, v * (bass ? .38 : .22), .015, false, pan);
+      if (!bass) tone(track, t, 'sine', f * 3.01, f * 3, .38, v * .13, .009, false, pan);
+      return;
+    }
     const held = pad || ['reed', 'brass', 'organ', 'prism', 'growl', 'bass'].includes(voice);
     tone(track, t, voice, f, f, dur, v, pad ? .28 : held ? .016 : .004, held, pan);
     if (pad || voice === 'prism' || voice === 'brass')
@@ -104,6 +111,8 @@
   }
   function drum(kind, t, v, index) {
     switch (kind) {
+      case 'thump': tone(track, t, 'sine', 108, 49, .32, v * .16, .012); break;
+      case 'brush': air(track, t, 2600, 850, .29, v * .105, .023, -.21); break;
       case 'kick':
         tone(track, t, 'bass', 155, 51, .24, v * .25);
         air(track, t, 1900, 430, .045, v * .14);
@@ -197,6 +206,11 @@
       case 'dive': puff(610, 3600, .28, .42, 0, .06, true); bend('sine', 285 * pitch, 640, .23, .115, 0, .04); break;
       case 'dash': puff(460, 5100, .37, .4, 0, .08, true); bend('reed', 180, 910, .28, .15, 0, .045, true); break;
       case 'thud': hit(83 * pitch); break;
+      case 'lastGuess':
+        puff(350, 3400, .58, .25, 0, .18, true);
+        bend('veil', 110, 146, 2.85, .12, 0, .32, true);
+        for (const at of [0, .72, 1.33, 1.83, 2.21, 2.48]) hit(65, .2, at);
+        break;
       case 'catch': hit(88); puff(3200, 900, .46, .38); run('wood', [62, 69, 74], .053, .28, .2); break;
       case 'chime': bell(81); bell(88, .097, .14); break;
       case 'power': run('prism', [62, 66, 69, 73, 76], .052, .32, .154); bell(81, .3); break;

@@ -1,0 +1,87 @@
+@font-face{font-family:Brush;src:url(fonts/permanent-marker-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Tide;src:url(fonts/anton-latin-400-normal.woff2);font-display:swap}
+
+html[data-look=tide] {
+  --lk-veil:#061517e8; --lk-panel:#0d2425f5; --lk-btn:#142f30; --lk-ink:#fff1cf; --lk-dim:#c6d3c8;
+  --lk-line:#9b916f; --lk-border:1px solid #c2b17966; --lk-radius:2px; --lk-accent:#c83521;
+  --lk-accent-ink:#fffbe7; --lk-money:#ffca68; --lk-bad:#ff6149; --lk-shadow:0 6px 18px #00111266;
+  --lk-font:Barlow,system-ui,sans-serif; --lk-title:Tide,Impact,sans-serif; --lk-tt:none; --lk-ls:.04em;
+}
+/* The left edge is reserved for joining. The center of the print stays clear. */
+html[data-look=tide]:not([data-look=classic]) #lobby {
+  background:linear-gradient(90deg,#041416f7,#051719db 21%,transparent 48%),
+    linear-gradient(0deg,#020e11de,transparent 25%),url(img/tide/sea.webp) 58% center/cover !important;
+  padding:4vh 4vw 2vh; isolation:isolate; align-items:flex-start; gap:1.7vh;
+  --rail:clamp(305px,26vw,515px);
+}
+html:root[data-look=tide] #lobby :is(.bar,.cols,.left) { display:contents; }
+html:root[data-look=tide] #lobby .panel { background:none !important; border:0 !important; box-shadow:none !important; padding:0; }
+html:root[data-look=tide] #lobby h1 {
+  font:400 clamp(65px,min(8.9vw,14vh),170px)/.92 Brush,cursive !important;
+  text-shadow:0 .04em #0e1917 !important; transform:rotate(-6deg); letter-spacing:-.065em; margin:0 0 1vh;
+}
+html:root[data-look=tide] #lobby h1 span:last-child {display:block}
+html:root[data-look=tide] #lobby h1::after {
+  content:''; position:absolute; top:12%; right:4%; width:.49em; height:.49em;
+  background:repeating-linear-gradient(0deg,transparent 0 18%,#e83b24 18% 27%),radial-gradient(circle,#e83b24 0 42%,transparent 44%);
+  border:3px solid #e83b24; transform:rotate(10deg); border-radius:3px;
+}
+html:root[data-look=tide] #lobby .wsub { font:400 clamp(13px,1.75vh,20px) Tide,sans-serif; margin:1.4vh 0 .6vh; color:#f5c886 !important; letter-spacing:.29em; }
+html:root[data-look=tide] #lobby .wsub::before {content:'';display:inline-block;vertical-align:middle;width:3em;height:2px;margin-right:1em;background:#f34129}
+html:root[data-look=tide] #lobby .join { width:var(--rail); gap:1.1vw; padding:1.7vh 0; border-block:1px solid #ffe3ac57 !important; }
+html:root[data-look=tide] #lobby .join img {width:min(13vh,8vw);height:auto;padding:5px;border-radius:1px}
+html:root[data-look=tide] #lobby .join h2 {font-size:clamp(17px,2.4vh,29px);font-weight:400;text-transform:uppercase;margin:0}
+html:root[data-look=tide] #lobby .join p {font-size:clamp(14px,1.95vh,23px);margin:.15em 0}
+html:root[data-look=tide] #lobby .url {border:0;background:none;padding:0;color:#ffcf88;font:600 clamp(15px,2.2vh,26px) Barlow,sans-serif;margin:0}
+html:root[data-look=tide] #lobby .grp {width:var(--rail);gap:6px}
+html:root[data-look=tide] #lobby .grp :is(.btn,input) {flex:1;min-width:0;padding:.55em .32em;font-size:clamp(15px,2.05vh,24px);font-weight:600}
+html:root[data-look=tide] #lobby .grp #kbBtn {flex:1.7;background:#f6e6c5 !important;color:#0c2022 !important}
+html:root[data-look=tide] #lobby .grp #kbBtn.on {background:#18574c !important;color:#fff1cf !important}
+html:root[data-look=tide] #lobby .lbl {font-size:clamp(12px,1.65vh,20px);color:#ffd795 !important}
+html:root[data-look=tide] #lobby .grp:nth-child(4) {position:absolute;right:4vw;bottom:3vh;width:auto;gap:9px}
+html:root[data-look=tide] #lobby .grp:nth-child(4) button {white-space:nowrap;padding:.45em .85em;background:#071c1cdc !important}
+html:root[data-look=tide] #lobby .bar .go {flex:none;width:var(--rail);padding:1.25vh 10px;font:400 clamp(19px,2.85vh,34px) Tide,sans-serif !important;text-transform:uppercase;letter-spacing:.08em}
+html:root[data-look=tide] #lobby .bar .go:disabled {opacity:1;background:#071415b3 !important;color:#b3b9a7 !important;border:1px dashed #dbc69788 !important;font:600 clamp(15px,2vh,25px) Barlow,sans-serif !important}
+html:root[data-look=tide] #lobby .bar .resume {background:#23504b !important}
+html:root[data-look=tide] #lobby .sp,html:root[data-look=tide] #lobby #plist .open {display:none}
+html:root[data-look=tide] #lobby .roster,html:root[data-look=tide] #lobby #saves {
+  position:absolute;right:4vw;bottom:11vh;width:clamp(275px,22vw,425px);min-width:0;
+  padding:1.7vh 1.25vw;background:#051919e8 !important;border-left:3px solid #ef442d !important;
+}
+html:root[data-look=tide] #lobby #saves {bottom:auto;top:4vh;max-height:26vh;overflow:auto}
+html:root[data-look=tide] #lobby #slist .btn {padding:5px 9px}
+html:root[data-look=tide] #lobby .rhead {justify-content:space-between;margin:0;align-items:center;text-transform:uppercase}
+html:root[data-look=tide] #lobby .rhead h2 {font-weight:400;font-size:clamp(17px,2.2vh,26px)}
+html:root[data-look=tide] #lobby #plist {grid-template-columns:1fr;gap:4px;max-height:38vh;overflow:auto}
+html:root[data-look=tide] #lobby #plist li {min-height:40px;padding:4px 6px}
+html:root[data-look=tide] #lobby #plist li.ready {border-color:#93d989 !important}
+html:root[data-look=tide] #lobby #lobbyStatus {text-align:left;font-size:clamp(14px,1.9vh,22px);margin-top:.6vh}
+html:root[data-look=tide] #lobby .controls {display:block;width:var(--rail)}
+html:root[data-look=tide] #lobby summary {display:list-item;cursor:pointer;color:#fff0cd;letter-spacing:.09em;text-transform:uppercase;font-size:clamp(13px,1.8vh,20px)}
+html:root[data-look=tide] #lobby .keys {text-align:left;font-size:16px;padding:10px;background:#051415eb}
+html:root[data-look=tide] #lobby .devrow {max-width:var(--rail)}
+html:root[data-look=tide] #lobby :is(button:enabled:hover,:focus-visible) {filter:brightness(1.25);outline:1px solid #ffcc73;outline-offset:2px}
+html[data-look=tide] #soundHint {top:2vh;left:50%;transform:translateX(-50%);background:#061517bd;color:#fff1cf;border:1px solid #fff1cf66;font:600 15px Barlow,sans-serif;animation:none;border-radius:2px}
+html[data-look=tide] .cinders {display:block;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+html[data-look=tide] .cinders i {position:absolute;top:-16px;background:#ff4d2b;width:11px;height:5px;border-radius:100% 0;animation:petal linear infinite}
+@keyframes petal {0%{transform:translate(18vw,0)}45%{transform:translate(var(--drift),48vh) rotate(390deg) scaleY(.35)}100%{transform:translate(-30vw,108vh) rotate(760deg)}}
+html:root[data-look=tide] #join,html[data-look=tide]:not([data-look=classic]) .cover {background:linear-gradient(#02151733,#021719eb 72%),url(img/tide/sea.webp) 65% center/cover !important;justify-content:safe center}
+html:root[data-look=tide] #join h1 {font:400 min(11vw,52px) Brush,cursive !important;text-shadow:0 3px 8px black !important;transform:rotate(-5deg)}
+html:root[data-look=tide] #join p {font-size:16px}
+@media (min-height:580px) and (orientation:portrait) {html:root[data-look=tide] #join {justify-content:flex-end;padding-bottom:9vh}}
+@media (max-width:800px), (max-height:550px) {
+  html[data-look=tide]:not([data-look=classic]) #lobby {align-items:center;justify-content:flex-start;--rail:min(90vw,365px);padding-top:60px;background:linear-gradient(#02151755,#021719f5 48%),url(img/tide/sea.webp) 64% top/cover !important}
+  html:root[data-look=tide] #lobby :is(.roster,#saves,.grp:nth-child(4)) {position:static;width:var(--rail);padding:10px}
+  html:root[data-look=tide] #lobby .join img {width:85px}
+}
+@media (prefers-reduced-motion:reduce) {html[data-look=tide] .cinders {display:none}}
+html:root[data-look=tide] #lobby .grp input {padding-left:.7em}
+html:root[data-look=tide] #lobby .bar .go:disabled {border-color:#f7e2b466 !important}
+html:root[data-look=tide] #lobby .grp .btn.on {background:#c83521 !important}
+html:root[data-look=tide] #lobby .join p {color:#f6e6c5 !important}
+html:root[data-look=tide] #lobby #plist li .pn {color:var(--lk-ink) !important}
+html:root[data-look=tide] #lobby #plist .acts button {padding:0 5px}
+html:root[data-look=tide] #lobby #plist li:hover .acts {background:#091719}
+@media (max-width:800px), (max-height:550px) {
+  html:root[data-look=tide] #lobby .grp:nth-child(4),html:root[data-look=tide] #lobby #saves,html:root[data-look=tide] #lobby .roster {position:static;width:var(--rail);padding:10px}
+}

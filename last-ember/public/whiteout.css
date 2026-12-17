@@ -1,0 +1,73 @@
+/* Whiteout — emergency lighting, rescue orange and cold steel. */
+html[data-look=whiteout] {
+  --lk-veil:#040c15e8; --lk-panel:#091522f5; --lk-btn:#152739; --lk-ink:#f4f8fe; --lk-dim:#bdcedd;
+  --lk-line:#7193aa; --lk-border:1px solid #8eafcb55; --lk-radius:2px; --lk-accent:#cb361e;
+  --lk-accent-ink:white; --lk-money:#ffbc67; --lk-bad:#ff5c40; --lk-shadow:0 6px 24px #0006;
+  --lk-font:Barlow,system-ui,sans-serif; --lk-title:Tide,Impact,sans-serif; --lk-tt:none; --lk-ls:.045em;
+}
+html:root[data-look=whiteout] #lobby {
+  --rail:clamp(310px,28vw,510px);
+  background:linear-gradient(90deg,#020811ee,#040e1cb8 24%,transparent 50%),
+    linear-gradient(0deg,#020812ed,transparent 25%),url(img/whiteout/whiteout.webp) 61% center/cover !important;
+  align-items:flex-start; isolation:isolate; gap:1.5vh; padding:5vh 4vw 3vh;
+}
+html:root[data-look=whiteout] #lobby :is(.cols,.left,.bar) {display:contents}
+html:root[data-look=whiteout] #lobby h1 {
+  font:400 clamp(55px,min(6.7vw,11vh),144px)/1.1 Tide,Impact,sans-serif !important;
+  letter-spacing:.005em; background:linear-gradient(#fff 20%,#c9d9e5 70%,#7c9cb4);
+  color:transparent !important; background-clip:text; filter:drop-shadow(0 5px 6px #010611);
+}
+html:root[data-look=whiteout] #lobby h1 span:last-child {color:#ff4827}
+html:root[data-look=whiteout] #lobby .wsub {
+  width:var(--rail);font:600 clamp(14px,1.9vh,22px) Barlow,sans-serif;letter-spacing:.24em;
+  margin:0 0 1.5vh;display:flex;align-items:center;gap:12px;
+}
+html:root[data-look=whiteout] #lobby .wsub::before {content:'WHITEOUT';background:#d9311a;color:white;padding:4px 9px}
+html:root[data-look=whiteout] #lobby .wsub::after {content:'';height:13px;flex:1;background:repeating-linear-gradient(115deg,#bdd4ec66 0 4px,transparent 4px 8px)}
+html:root[data-look=whiteout] #lobby .join {
+  width:var(--rail);gap:1.25vw; padding:1.8vh 0; background:none !important;
+  border-width:1px 0 !important;box-shadow:none !important;
+}
+html:root[data-look=whiteout] #lobby .join img {width:min(14vh,9vw);height:auto;padding:5px;border-radius:1px}
+html:root[data-look=whiteout] #lobby h2 {font:400 clamp(18px,2.5vh,30px) Tide,sans-serif;text-transform:uppercase;margin:0}
+html:root[data-look=whiteout] #lobby .join p {margin:.2em 0;font-size:clamp(14px,1.9vh,22px)}
+html:root[data-look=whiteout] #lobby .url {background:none;border:none;padding:0; margin:0;color:#ff946c;font:600 clamp(16px,2.4vh,28px) Barlow,sans-serif}
+html:root[data-look=whiteout] #lobby .grp {width:var(--rail);gap:6px}
+html:root[data-look=whiteout] #lobby .grp :is(input,button) {min-width:0;flex:1;padding:.58em .4em;font-size:clamp(15px,2vh,24px)}
+html:root[data-look=whiteout] #lobby #kbBtn {flex:1.75;background:#e6f1fa !important;color:#071220 !important}
+html:root[data-look=whiteout] #lobby #kbBtn.on {background:#276886 !important;color:white !important}
+html:root[data-look=whiteout] #lobby .grp:nth-child(4) {order:2;gap:8px;width:auto}
+html:root[data-look=whiteout] #lobby .grp:nth-child(4) button {white-space:nowrap;padding:.35em .8em;background:#071727bc !important}
+html:root[data-look=whiteout] #lobby .bar .go {flex:none;width:var(--rail);font:400 clamp(19px,2.75vh,34px) Tide,sans-serif !important;text-transform:uppercase;padding:1.35vh 8px}
+html:root[data-look=whiteout] #lobby .bar .go:disabled {background:#131f30aa !important;opacity:.75;border-color:#92abc866 !important;font:600 clamp(16px,2.1vh,25px) Barlow,sans-serif !important}
+html:root[data-look=whiteout] #lobby .bar .resume {background:#164b66 !important}
+html:root[data-look=whiteout] #lobby .sp,html:root[data-look=whiteout] #lobby #plist .open {display:none}
+html:root[data-look=whiteout] #lobby :is(.roster,#saves) {
+  position:absolute;right:3vw;bottom:5vh;width:clamp(265px,23vw,440px);min-width:0;
+  padding:1.9vh 1.4vw;background:#050f1add !important;border-top:3px solid #fd4828 !important;
+}
+html:root[data-look=whiteout] #lobby #saves {top:4vh;bottom:auto;max-height:24vh;overflow:auto}
+html:root[data-look=whiteout] #lobby .rhead {justify-content:space-between;margin:0}
+html:root[data-look=whiteout] #lobby #plist {grid-template-columns:1fr;max-height:38vh;overflow:auto;gap:4px}
+html:root[data-look=whiteout] #lobby #plist li {padding:4px 6px;min-height:40px}
+html:root[data-look=whiteout] #lobby #plist li.ready {border-color:#6ee6b8 !important}
+html:root[data-look=whiteout] #lobby #lobbyStatus {text-align:left;margin:.75vh 0 0;font-size:clamp(14px,1.9vh,22px)}
+html:root[data-look=whiteout] #lobby .controls {order:3;display:block;width:var(--rail)}
+html:root[data-look=whiteout] #lobby summary {display:list-item;cursor:pointer;font-size:clamp(14px,1.8vh,20px);letter-spacing:.09em;text-transform:uppercase}
+html:root[data-look=whiteout] #lobby .keys {text-align:left;font-size:16px;background:#071120ed;padding:10px}
+html:root[data-look=whiteout] #lobby .devrow {max-width:var(--rail)}
+html:root[data-look=whiteout] :is(button:enabled:hover,:focus-visible) {outline:1px solid #ffd7bb;outline-offset:2px;filter:brightness(1.18)}
+html[data-look=whiteout] #soundHint {animation:none;background:#061123cc;border:1px solid #adc7da66;color:#d9eafa;font:600 15px Barlow,sans-serif;border-radius:2px;padding:7px 12px}
+html[data-look=whiteout] .cinders {display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+html[data-look=whiteout] .cinders i {position:absolute;top:-20px;width:2px;height:16px;box-shadow:none;background:linear-gradient(#cce7ff00,#eaf6ffad);animation:squall linear infinite}
+@keyframes squall {from{transform:translate(-36vw,0) rotate(-40deg)}to{transform:translate(52vw,108vh) rotate(-40deg)}}
+html:root[data-look=whiteout] #join,html:root[data-look=whiteout] .cover {background:linear-gradient(#01091822,#040b17f5 75%),url(img/whiteout/whiteout.webp) 74% center/cover !important;justify-content:safe center}
+html:root[data-look=whiteout] #join h1 {font:400 min(14vw,69px) Tide,sans-serif !important;text-shadow:0 3px 12px #010919 !important}
+html:root[data-look=whiteout] #join p {font-size:16px}
+@media (orientation:portrait) and (min-height:600px) {html:root[data-look=whiteout] #join {justify-content:flex-end;padding-bottom:8vh}}
+@media (max-width:800px),(max-height:560px) {
+  html:root[data-look=whiteout] #lobby {--rail:min(90vw,350px);align-items:center;justify-content:flex-start;padding-top:62px}
+  html:root[data-look=whiteout] #lobby :is(.roster,#saves) {position:static;width:var(--rail);padding:10px}
+  html:root[data-look=whiteout] #lobby .join img {width:86px}
+}
+@media (prefers-reduced-motion:reduce) {html[data-look=whiteout] .cinders {display:none}}

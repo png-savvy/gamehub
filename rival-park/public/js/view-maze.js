@@ -360,7 +360,7 @@
       stepFx(dt);
       shake = Math.max(0, shake - dt * 2.5); nope = Math.max(0, nope - dt * 3);
       const solo = me.role === 'solo' || me.spy, mine = solo && !me.spy;
-      const u = Math.min(W, H) / 18, top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
+      const u = Math.min(W, H) / (me.screen ? 15 : 18), top = u * 1.5, f = D.fit(W, H - top, g.w, g.h), ts = f.ts;
       geo = { ox: f.ox, oy: top + f.oy, ts };
       lg.c.set(g.c);
       for (const q of s.gt) if (q.c > 0) for (const cell of G.GATES[q.id - 1].cells) lg.c[cell[1] * g.w + cell[0]] = 1;
@@ -395,7 +395,7 @@
         if (r.hv) carve(c, 'HEAVE!', x, y - ts * 1.75, ts * 0.36, P.turqHi, { stroke: P.ink });
       }
       if (!solo) { drawFx(c, ts); c.drawImage(darkness(s, ts, t), 0, 0, g.w * ts, g.h * ts); }
-      for (const r of s.R) if (!r.o) { const w = me.who(r.id); plaque(c, r.x * ts, r.y * ts - ts * (r.k ? 2.0 : 1.6), !me.screen && !solo && r.id === me.pid ? 'YOU' : w.name, w.col, Math.max(11, ts * 0.3)); }
+      for (const r of s.R) if (!r.o) { const w = me.who(r.id); plaque(c, r.x * ts, r.y * ts - ts * (r.k ? 2.0 : 1.6), !me.screen && !solo && r.id === me.pid ? 'YOU' : w.name, w.col, Math.max(11, ts * (me.screen ? .4 : .3))); }
       if (solo) {
         drawFx(c, ts);
         if (s.hand) {                                       // the Warden's hand: a gold seal that hovers over the maze

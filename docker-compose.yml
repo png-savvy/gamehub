@@ -31,6 +31,7 @@ services:
     depends_on:
       - rival-park
       - last-ember
+      - zackbox-games
 
   rival-park:
     <<: *locked
@@ -65,6 +66,18 @@ services:
       - last-ember-data:/data
     mem_limit: 768m
     cpus: "2.0"
+
+  zackbox-games:
+    <<: *locked
+    build: ./zackbox-games
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      BASE_PATH: /zackbox-games
+      TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"
+      MAX_ROOMS: "24"
+    mem_limit: 256m
+    cpus: "1.0"
 
   # Cloudflare Tunnel in this file (skip it if a tunnel already runs on this machine: point that one at http://localhost:8080):
   #  1. Cloudflare dashboard > Zero Trust > Networks > Tunnels > create a tunnel, copy its token into .env as TUNNEL_TOKEN=...
