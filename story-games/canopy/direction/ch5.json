@@ -1,0 +1,986 @@
+{
+  "chapter": "ch5",
+  "scenes": {
+    "c5_open": {
+      "set": "river",
+      "light": "Day 3, 5:30 AM: grey-gold dawn after the night's rain, low mist breathing off the water, the sun a pale disc behind cloud on the left",
+      "mood": "awe and dread, a fresh start on a monster",
+      "summary": "The survivors come out of the trees onto a muddy bank above the flooded Serpa. Rosa stands at the water's edge on the left, Teo on a root to her right, both looking downstream (screen right). Sam, if he is with them, leans on a stick behind. They either launch the canoe or decide to steal a boat from Vargas's landing downstream.",
+      "lines": {
+        "96366ddd61c0": {
+          "shot": {
+            "id": "c5_open_01", "size": "EWS", "angle": "high", "lens": "16mm", "move": "rise",
+            "cast": ["ROSA", "TEO"],
+            "frame": "The Serpa in full flood at dawn, a kilometre of churning brown water running left to right, the tops of drowned trees poking out, a floating island of branches spinning past. On a muddy outcrop at lower left, tiny against the river, Rosa and Teo stand river-soaked, Teo's red number-9 jersey the one hot spot of colour. Mist hangs in grey-gold bands over the far jungle wall."
+          },
+          "voice": { "emotion": "awed, uneasy", "delivery": "Half a laugh of disbelief that dies in his throat; lean on the size of it, slower than usual for Teo, almost reverent.", "pace": "normal", "volume": "normal" }
+        },
+        "762d7d9a7ccb": {
+          "shot": {
+            "id": "c5_open_02", "size": "MS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa at the water's edge, waist up, hair loose and plastered wet to her neck, olive flight jacket dark with damp. She shades her eyes with a rope-burned palm and squints downstream toward screen right, jaw set. Brown water races past behind her, mist softening a drowned tree into a grey ghost. Cool dawn light on the left side of her face, the scar in her eyebrow catching it."
+          },
+          "voice": { "emotion": "practical", "delivery": "Flat and businesslike, a pilot asking for a distance, the worry kept under the surface.", "pace": "normal", "volume": "normal" }
+        },
+        "78f20f8942b9": {
+          "shot": {
+            "id": "c5_open_03", "size": "OTS", "angle": "low", "lens": "35mm", "move": "right",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Over Rosa's wet shoulder in the left foreground onto Teo, balanced barefoot-steady on a slick root above the flood, his torn red jersey clinging, jaguar-tooth necklace swinging. He thrusts one arm downstream toward screen right, fringe dripping into his fierce eyes, a crooked half-grin. Beyond him the river surges right through mist and drowned treetops."
+          },
+          "voice": { "emotion": "cocky, nervous", "delivery": "Quick and confident through the first part, then a beat before the last sentence, thrown away with a grin that does not quite convince.", "pace": "fast", "volume": "normal" }
+        },
+        "db090b22b42e": {
+          "shot": {
+            "id": "c5_open_04", "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam leaning heavily on a forked branch used as a crutch, his right leg splinted with plane struts and torn seat fabric, pale blue shirt soaked and muddy. Rain beads on his cracked round glasses; behind them his eyes crinkle in a tired, wry smile. Grey beard dripping, wooden rosary bracelet on the hand gripping the stick. Soft mist and brown water blur behind him."
+          },
+          "voice": { "emotion": "wry, steady", "delivery": "Unhurried and warm, turning her fear into a little prayer with a smile, a gentle stress on the second half as if setting terms with the river.", "pace": "slow", "volume": "normal" }
+        },
+        "ae6f6518777c": {
+          "shot": {
+            "id": "c5_open_05", "size": "WS", "angle": "low", "lens": "24mm", "move": "right",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa and Teo shoving the dark weathered dugout canoe off the mud into the flood, knee-deep, muscles straining, brown water spraying up around the bow as it catches the current heading right. Lashed in the middle with orange ratchet straps sits the white cooler, red cross on its lid, the brightest thing in the frame. Mist and drowned trees behind, grey-gold light on wet backs."
+          },
+          "voice": { "emotion": "dry relief", "delivery": "A small dry satisfaction on the first sentence, then crisp orders, the last one firm and deliberate because the box matters more than anything.", "pace": "normal", "volume": "raised" }
+        },
+        "9a0d8dddfccd": {
+          "shot": {
+            "id": "c5_open_06", "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa's face fills the frame, wet strands of dark hair stuck across her cheek, the thin scar through her left eyebrow, dark eyes narrowed downstream toward screen right as she calculates. Water drips from her jaw. Behind her the brown flood is a soft blur of moving bands and mist, a faint gold rim of dawn along her cheekbone."
+          },
+          "voice": { "emotion": "decisive", "delivery": "Quiet and precise like radio procedure, a short pause before turning to Teo, already knowing she will not like the answer.", "pace": "normal", "volume": "normal" }
+        },
+        "6dc3fa560fd6": {
+          "shot": {
+            "id": "c5_open_07", "size": "POV", "angle": "eye", "lens": "135mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Looking down the flooded river through compressed layers of mist: far downstream on the right bank, an orange scar of mud climbing a hill, a smudge of generator smoke, a wooden dock and the white glint of boats. Teo's wet brown arm and pointing finger cut in from the left foreground, out of focus, the cord of his necklace swinging from his wrist."
+          },
+          "voice": { "emotion": "grim", "delivery": "Clipped list, each item a step heavier, and the last word dropped low and flat like a warning.", "pace": "normal", "volume": "soft" }
+        }
+      }
+    },
+    "c5_landing": {
+      "set": "landing",
+      "light": "Early morning, flat grey overcast, generator smoke hanging low, orange mud glowing dully under a white sky",
+      "mood": "horror held in silence",
+      "summary": "Rosa and Teo crouch in the reeds at the waterline on the left, looking across at Vargas's mine landing on the right: a rickety dock, motorboats, chained workers hauling sacks, guards. Depending on the run, Sam is tied to a post on the dock or Grant is being shoved onto Vargas's speedboat. Rosa must decide whether to slip past, free everyone, or go for one person.",
+      "establish": {
+        "id": "c5_landing_est", "size": "WS", "angle": "eye", "lens": "35mm", "move": "push",
+        "cast": ["ROSA", "TEO"],
+        "frame": "From behind tall wet reeds: Rosa and Teo crouch at left, river-soaked, the white cooler half-hidden in the reeds beside them. Across the water on the right, Vargas's mine landing: a rickety dock jutting into the flood, two motorboats tied at its end with a guard slumped asleep on a fuel drum, the white speedboat with its green stripe moored nearer, chained workers bent under sacks climbing orange mud. Rosa's eyes flick between the boats and the chains."
+      },
+      "lines": {
+        "0a69d3dd6b43": {
+          "shot": {
+            "id": "c5_landing_01", "size": "EWS", "angle": "eye", "lens": "24mm", "move": "right",
+            "cast": ["ROSA"],
+            "frame": "Rosa's rope-burned hand parts a curtain of wet reeds in the left foreground, revealing the mine landing across the brown water: tin shacks, sluice pipes, orange mud pits terraced up a bald hill under a white sky, a rickety dock crowded with motorboats and fuel drums, generator smoke drifting. Tiny figures of guards with rifles pace the planks. Rosa's profile is a soft edge at the left frame."
+          },
+          "voice": { "emotion": "tense, quiet", "delivery": "Barely above a breath, flat, as if naming a target; no relief in it at all.", "pace": "slow", "volume": "whisper" }
+        },
+        "83fd1d9c7ccf": {
+          "shot": {
+            "id": "c5_landing_02", "size": "INSERT", "angle": "ground", "lens": "85mm", "move": "left",
+            "cast": [],
+            "frame": "Ground level on the orange mud slope: a line of bare, scarred ankles shuffling uphill, heavy rusted chains linking them, dragging grooves through the mud. Above, sagging sacks of ore press down on bent backs, cut off at the top of the frame. Grey overcast light, rust and orange mud, one dropped shovel in the foreground soft and out of focus."
+          },
+          "voice": { "emotion": "shocked, hushed", "delivery": "A whisper that catches; slow down on the instruction to look, and let the last word land alone after a sick pause.", "pace": "slow", "volume": "whisper" }
+        },
+        "35046ff6c4d9": {
+          "shot": {
+            "id": "c5_landing_03", "size": "POV", "angle": "high", "lens": "135mm", "move": "push",
+            "cast": [],
+            "frame": "Compressed telephoto across the water: among the chained workers on the orange mud, two thin children of ten or eleven carry dented buckets of slurry, barefoot, shoulders bent, one glancing up with blank tired eyes. A guard's rifle barrel crosses the frame in the soft foreground. Grey sky, rust-coloured shacks, smoke blurring the hill behind."
+          },
+          "voice": { "emotion": "cold anger", "delivery": "Very quiet and very still, the anger coming out cold; repeat the idea as if she cannot make it untrue, lean on the second one.", "pace": "slow", "volume": "soft" }
+        },
+        "8bd9513de672": {
+          "shot": {
+            "id": "c5_landing_04", "size": "MS", "angle": "eye", "lens": "135mm", "move": "push",
+            "cast": ["SAM"],
+            "frame": "Sam tied upright to a thick wooden post at the edge of the dock, ropes around his chest and wrists, splinted leg buckling under him. His pale blue shirt is torn, a bruise swells on his cheekbone, one lens of his round glasses cracked. Head bowed but lips moving, as if in prayer. A guard's silhouette leans on the post beside him, out of focus. Grey river light."
+          },
+          "voice": { "emotion": "alarm", "delivery": "A sharp whisper that keeps rising and cracking upward, the name bursting out too loud before he catches himself.", "pace": "fast", "volume": "soft" }
+        },
+        "64e104d67c7b": {
+          "shot": {
+            "id": "c5_landing_05", "size": "WS", "angle": "eye", "lens": "135mm", "move": "left",
+            "cast": ["GRANT", "VARGAS"],
+            "frame": "Across the water, two guards shove Grant down the dock toward Vargas's white speedboat with its dark green stripe, his wrists bound with orange cargo strap, ruined cream suit soaked, a loafer slipping off the plank. In the bow of the speedboat, very upright and still, stands Vargas in his dark green poncho, silver hair swept back, watching without interest. Flat grey light, generator smoke drifting."
+          },
+          "voice": { "emotion": "dread", "delivery": "Low and quick, a little sick, the subtext that this is their doing; the last words slow and heavy.", "pace": "normal", "volume": "whisper" }
+        },
+        "b094bb81715c": {
+          "shot": {
+            "id": "c5_landing_06", "size": "CU", "angle": "eye", "lens": "135mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant's face at the speedboat's rail, river-soaked thinning hair, stubble, a cut on his cheek, pale blue eyes suddenly wide and fixed toward screen left on the reeds across the water. Hope and terror at once: mouth half open, brows lifting. The guard's hand grips his collar from the right. The grey landing behind is a soft blur of rust and smoke."
+          },
+          "voice": { "emotion": "disbelief, hope", "delivery": "Barely voiced, a thin breath of a question after a hesitation, hope and fear tangled, as if afraid saying it will make her vanish.", "pace": "slow", "volume": "whisper" }
+        },
+        "912060c8ab76": {
+          "shot": {
+            "id": "c5_landing_07", "size": "TWO", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa and Teo pressed low in the reeds side by side, faces streaked with river mud, Rosa on the left with her eyes locked on the end of the dock, Teo on the right watching her face for the plan. Wet reed blades cross the foreground. Behind them, soft and grey, the dock's two moored motorboats and a guard asleep on a fuel drum, chin on his chest."
+          },
+          "voice": { "emotion": "focused", "delivery": "Cool radio-procedure whisper, counting off facts, with a faint dry note on the last detail as if fate finally owes her one.", "pace": "slow", "volume": "whisper" }
+        }
+      }
+    },
+    "c5_slip": {
+      "set": "landing",
+      "light": "Early morning, river mist thickening around the landing, flat grey light, yellow work lamps blurred to soft halos on the dock",
+      "mood": "breathless silence, guilt",
+      "summary": "The long, narrow dark-wood boat drifts silently past the landing on the current, moving left to right, the dock soft in the mist at right. Rosa sits at the stern, Teo low in the bow, the cooler between them. If they abandoned someone, Grant watches from the speedboat or Sam is left at the post.",
+      "lines": {
+        "9c5d0c61ff1a": {
+          "shot": {
+            "id": "c5_slip_01", "size": "WS", "angle": "high", "lens": "24mm", "move": "right",
+            "cast": ["ROSA", "TEO"],
+            "frame": "The long, narrow dark-wood boat glides through thick river mist from left to right, no wake, paddle lifted and dripping. Rosa crouches at the stern, a finger raised to her lips; Teo lies flat in the bow, eyes huge. The white cooler glows between them. On the right, ghostly in the mist, the landing's dock and blurred yellow lamps slide past, a guard's silhouette with a rifle."
+          },
+          "voice": { "emotion": "controlled, tense", "delivery": "A breath-thin whisper, very slow and calm, every word placed like a foot on a creaking floor.", "pace": "slow", "volume": "whisper" }
+        },
+        "da01b1617bb3": {
+          "shot": {
+            "id": "c5_slip_02", "size": "POV", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "What she cannot stop seeing: through drifting mist, soft and dreamlike, Grant on the deck of Vargas's white speedboat at the dock, wrists bound in orange strap, ruined cream suit hanging off him. He does not shout. He just watches the boat go, pale eyes steady, mouth a thin line. Shallow focus, the mist blooming grey-white around him, the dock fading into nothing."
+          },
+          "voice": { "emotion": "guilt, resolve", "delivery": "A close murmur, almost under her breath, a command to herself that is clearly failing; the second half quieter than the first.", "pace": "slow", "volume": "whisper" }
+        },
+        "7818f6aa86f5": {
+          "shot": {
+            "id": "c5_slip_03", "size": "CU", "angle": "eye", "lens": "85mm", "move": "fall",
+            "cast": ["TEO", "SAM"],
+            "frame": "Teo's face in the bow, twisted back over his shoulder toward the receding landing, silent tears running through the river mud on his cheeks, fierce eyes now broken, his fist clenched around his jaguar-tooth necklace. Far behind him in the mist, soft and tiny, Sam is a slumped shape tied to a post at the end of the dock, growing smaller."
+          },
+          "voice": { "emotion": "grief, accusation", "delivery": "Very small and slow like a child, a whisper that breaks on the name, the last short sentence almost inaudible.", "pace": "slow", "volume": "whisper" }
+        }
+      }
+    },
+    "c5_free": {
+      "set": "landing",
+      "light": "Early morning, flat grey overcast, orange mud, the generator's lamps still on, smoke drifting across the chaos",
+      "mood": "explosive, reckless courage",
+      "summary": "Rosa and Teo storm the landing. Teo snatches the guard's key ring, the chains fall and forty workers run for the forest at the top of the slope. Sam or Grant is cut loose if held there. Brito comes running down the dock from the right, firing.",
+      "lines": {
+        "0aaac10ccba3": {
+          "shot": {
+            "id": "c5_free_01", "size": "MS", "angle": "low", "lens": "35mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Behind a stack of rusted fuel drums on the dock, Rosa crouches on the left, river-soaked, jabbing a finger at a dozing guard's belt where a heavy iron key ring hangs. Teo is already launching past her toward the right, mid-stride, torn red jersey flying, eyes fierce. Orange mud and grey sky behind, a sluice pipe dripping, motion blur at the frame edges."
+          },
+          "voice": { "emotion": "urgent", "delivery": "A hard whisper that snaps into an order on the last word, quick and clipped, no room for argument.", "pace": "fast", "volume": "raised" }
+        },
+        "85628a55ef8a": {
+          "shot": {
+            "id": "c5_free_02", "size": "WS", "angle": "low", "lens": "24mm", "move": "shake",
+            "cast": ["TEO"],
+            "frame": "Teo stands on an upturned crate on the orange mud, the key ring held high over his head, shouting, jersey ripped and soaked. Around him rusted chains fall in mid-air as workers in rags burst free and sprint uphill toward the dark jungle wall, sacks dropped, mud spraying. Smoke and flat grey sky above, motion blur on the running figures, Teo sharp."
+          },
+          "voice": { "emotion": "fierce, exhilarated", "delivery": "Full voice, high and cracking with adrenaline, the words tumbling together, the last phrase flung like a command from a football captain.", "pace": "fast", "volume": "shout" }
+        },
+        "688f4e1a696f": {
+          "shot": {
+            "id": "c5_free_03", "size": "MCU", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["SAM", "ROSA"],
+            "frame": "Sam, ropes falling slack from his chest at the post, beaming through a bruised face, cracked glasses askew, rubbing a raw wrist with a broad hand bearing his wooden rosary bracelet. Rosa's soaked shoulder and arm in the left foreground hold him up under his splinted leg. Behind them, soft, workers run uphill through drifting smoke."
+          },
+          "voice": { "emotion": "joyful, vindicated", "delivery": "A big warm bass laugh breaking through pain, almost singing her name, triumphant on the second sentence like he has won a bet.", "pace": "normal", "volume": "raised" }
+        },
+        "9e01218ad198": {
+          "shot": {
+            "id": "c5_free_04", "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "On the deck of Vargas's white speedboat, Rosa on the left saws through the orange cargo strap on Grant's wrists with her black-handled machete, eyes on the strap, jaw set. Grant on the right stares at her, soaked, bewildered, a cut on his cheek, pale eyes wet. Chaos blurs behind: running workers, smoke, a guard turning."
+          },
+          "voice": { "emotion": "bewildered", "delivery": "Thin and shaky, half a laugh that turns into a genuine question, leaning on the word why as if it hurts.", "pace": "normal", "volume": "normal" }
+        },
+        "121229283a66": {
+          "shot": {
+            "id": "c5_free_05", "size": "OTS", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Over Grant's soaked cream shoulder in the right foreground onto Rosa, close, the cut strap falling from her machete. Her face is cold and level, wet hair plastered, the scar in her eyebrow sharp, dark eyes not quite forgiving. Behind her, soft, workers scatter uphill through smoke and grey light."
+          },
+          "voice": { "emotion": "cold", "delivery": "Low and flat, no heat at all, which makes it worse; a tiny pause before the final word.", "pace": "slow", "volume": "soft" }
+        },
+        "98771a8d0848": {
+          "shot": {
+            "id": "c5_free_06", "size": "MWS", "angle": "low", "lens": "24mm", "move": "shake",
+            "cast": ["BRITO"],
+            "frame": "Brito charging down the rickety dock from the right toward camera, heavyset in black t-shirt, shaved head, scar across his left cheek, mirrored aviator sunglasses flashing grey sky, rifle up and firing from the hip, a muzzle flash and splinters jumping from the planks. Gold chain swinging. Fuel drums and smoke behind, motion blur on the edges."
+          },
+          "voice": { "emotion": "angry, blunt", "delivery": "A rough bark, flat and loud, more irritated than alarmed; the minimum words, the second order heavier.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_get_sam": {
+      "set": "landing",
+      "light": "Early morning, flat grey overcast, the dock's planks dark with wet, generator lamps yellow in the haze",
+      "mood": "knife-edge stealth",
+      "summary": "Rosa creeps out along the dock to the post where Sam is tied while Teo holds the boat at the waterline behind. The guards stand twenty metres away with their backs turned. She has seconds to cut the wet ropes.",
+      "establish": {
+        "id": "c5_get_sam_est", "size": "WS", "angle": "eye", "lens": "35mm", "move": "push",
+        "cast": ["ROSA", "SAM"],
+        "frame": "The end of the mine dock: Sam slumped against a thick wooden post, wet ropes around his chest and wrists, splinted leg bent. Rosa crouches behind the post on the left, knife already at the rope, eyes up and to the right where three guards with rifles stand in a knot by the fuel drums, backs half-turned, one starting to look round. Grey light, rust, orange mud hill behind."
+      },
+      "lines": {
+        "31b4d731aa98": {
+          "shot": {
+            "id": "c5_get_sam_01", "size": "ECU", "angle": "eye", "lens": "85mm", "move": "shake",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Extreme close on hands: Rosa's rope-burned fingers saw a short knife into swollen, waterlogged rope wrapped around Sam's broad wrists, fibres fraying, his wooden rosary bracelet pressed against the post. Wet grain of the old timber, droplets flicking off the blade. In the soft top of frame, Sam's cracked glasses and Rosa's tight jaw."
+          },
+          "voice": { "emotion": "strained calm", "delivery": "A tight, steady whisper through her teeth, very precise, with a flicker of dry irritation at the rope.", "pace": "normal", "volume": "whisper" }
+        }
+      }
+    },
+    "c5_sam_ok": {
+      "set": "landing",
+      "light": "Early morning, flat grey overcast, gunsmoke and generator smoke drifting over the dock",
+      "mood": "giddy relief under fire",
+      "summary": "The ropes part and Sam lurches free, leaning on Rosa. They stumble down the dock to the boat where Teo waits, and the long boat surges away from the landing to the right as guards run.",
+      "lines": {
+        "f4e2911019d1": {
+          "shot": {
+            "id": "c5_sam_ok_01", "size": "MS", "angle": "low", "lens": "35mm", "move": "shake",
+            "cast": ["SAM", "ROSA"],
+            "frame": "Sam lurches off the post, cut ropes falling around his splinted leg, one big arm thrown across Rosa's shoulders as she takes his weight. He is laughing and wincing at once, cracked glasses crooked, bruised face lit up. Rosa drives them both forward toward screen right, teeth gritted. Planks, rust and grey smoke blur behind."
+          },
+          "voice": { "emotion": "pained, giddy", "delivery": "A groan that turns into a rich laugh, theatrical self-pity on his knees, then suddenly fast and urgent on the last three words.", "pace": "normal", "volume": "raised" }
+        },
+        "25d9655da054": {
+          "shot": {
+            "id": "c5_sam_ok_02", "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO", "SAM"],
+            "frame": "The long, narrow dark-wood boat tears away from the end of the dock heading right, bow lifting, brown spray fanning. Rosa at the stern steering hard, shouting back; Teo in the middle hauling Sam over the gunwale by his belt, the white cooler wedged beside them. On the dock behind, guards run and raise rifles in the smoke."
+          },
+          "voice": { "emotion": "urgent", "delivery": "A sharp command over the noise, two hard beats, the second word cut off short.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_sam_fail": {
+      "set": "landing",
+      "light": "Early morning, flat grey overcast, gunsmoke drifting across the dock",
+      "mood": "shock and loss",
+      "summary": "Brito spots Rosa at the post and fires. Sam is hit and slumps against the post, telling her to go. Rosa drags a screaming Teo into the boat and they flee.",
+      "lines": {
+        "00c2fd06f7ae": {
+          "shot": {
+            "id": "c5_sam_fail_01", "size": "OTS", "angle": "low", "lens": "35mm", "move": "shake",
+            "cast": ["BRITO", "ROSA", "SAM"],
+            "frame": "Over Brito's heavy black-clad shoulder and rifle barrel in the right foreground, down the dock onto Rosa crouched at Sam's post, knife in hand, turning in alarm. Sam, half-cut ropes slack, lifts his head. A muzzle flash bursts at the right edge, splinters leaping from the post beside Rosa's face. Grey river and mist behind them."
+          },
+          "voice": { "emotion": "blunt menace", "delivery": "A flat, rough bark, bored rather than excited, as if shooing a dog off the porch.", "pace": "fast", "volume": "shout" }
+        },
+        "1d890b712389": {
+          "shot": {
+            "id": "c5_sam_fail_02", "size": "CU", "angle": "eye", "lens": "85mm", "move": "fall",
+            "cast": ["SAM"],
+            "frame": "Sam slumped against the wooden post, ropes still around him, a dark bloom spreading across his pale blue shirt. His cracked glasses hang crooked; behind them his eyes are gentle and clear, fixed on someone just off-frame left, a faint, tender smile. Grey beard wet. Gunsmoke softens the background to a pale haze."
+          },
+          "voice": { "emotion": "tender, fading", "delivery": "Slow and weak but still a doctor's calm authority, breath running out between the phrases, a smile in the voice even now.", "pace": "slow", "volume": "soft" }
+        },
+        "55d95ace4797": {
+          "shot": {
+            "id": "c5_sam_fail_03", "size": "MWS", "angle": "dutch", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Tilted frame: Rosa drags Teo backward over the gunwale into the long, narrow boat, one arm locked around his chest. Teo strains toward the dock on the left, arm outstretched, mouth wide in a scream, fringe whipping. Brown water churns at the hull, the post and its slumped figure a blur in the smoke behind."
+          },
+          "voice": { "emotion": "anguish", "delivery": "A raw scream that cracks high on the name and breaks completely on the last word.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_get_grant": {
+      "set": "landing",
+      "light": "Early morning, flat grey overcast, gunsmoke and engine exhaust over the dock",
+      "mood": "desperate, under fire",
+      "summary": "Vargas's speedboat starts pulling away from the dock with Grant tied aboard. Rosa sprints down the dock under fire, screaming for him to jump; she must haul him out of the water before the guards close in.",
+      "establish": {
+        "id": "c5_get_grant_est", "size": "WS", "angle": "low", "lens": "24mm", "move": "shake",
+        "cast": ["ROSA", "GRANT"],
+        "frame": "Rosa sprints down the length of the rickety dock toward screen right, river-soaked jacket flying, bullets chewing splinters from the planks behind her. At the dock's end Vargas's white speedboat with its green stripe pulls away, engines churning white, and Grant teeters at its rail with bound wrists, about to jump into the brown water between them."
+      },
+      "lines": {
+        "7263aa6b7107": {
+          "shot": {
+            "id": "c5_get_grant_01", "size": "MCU", "angle": "eye", "lens": "50mm", "move": "shake",
+            "cast": ["ROSA"],
+            "frame": "Rosa mid-sprint, chest up, hair whipping behind her, mouth open in a shout toward screen right, one arm flung forward. A burst of wood splinters erupts from a post beside her head. Grey sky and gunsmoke blur behind, the river a brown smear, the edges streaked with motion."
+          },
+          "voice": { "emotion": "desperate", "delivery": "Rosa finally shouting, raw and breathless from running, the repeated order harder each time.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_grant_ok": {
+      "set": "river",
+      "light": "Early morning, grey overcast, mist on the water just off the landing, the dock dim behind",
+      "mood": "breathless, awkward redemption",
+      "summary": "Rosa hauls Grant from the river into the boat just off the dock, and they pull away to the right. Gasping in the bottom of the boat, Grant cannot believe she came back. Rosa admits she owed him.",
+      "lines": {
+        "47ab8b83fbb2": {
+          "shot": {
+            "id": "c5_grant_ok_01", "size": "MS", "angle": "high", "lens": "35mm", "move": "shake",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Looking down over the gunwale: Rosa braced in the long, narrow boat, both fists in Grant's sodden cream lapels, heaving him up out of the brown water. Grant gasps, mouth wide, river pouring off his thinning hair, bound wrists hooked over the wood, eyes locked on her face. Spray and churned water around them, the dock's pilings soft behind."
+          },
+          "voice": { "emotion": "stunned gratitude", "delivery": "Gasping, coughing between words, the repeat softer and full of wonder, close to tears.", "pace": "normal", "volume": "normal" }
+        },
+        "376e858484bf": {
+          "shot": {
+            "id": "c5_grant_ok_02", "size": "TWO", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa and Grant slumped in the bottom of the boat, soaked and heaving for breath, Rosa on the left at the tiller looking ahead rather than at him, Grant on the right huddled against the cooler, staring at her. The landing recedes into grey mist behind, smoke rising. Her rope-burned hand is still clenched."
+          },
+          "voice": { "emotion": "guilty, dry", "delivery": "Quiet and level, a confession dressed as a shrug, the faintest dry half-smile on the second sentence.", "pace": "slow", "volume": "soft" }
+        }
+      }
+    },
+    "c5_grant_fail": {
+      "set": "landing",
+      "light": "Early morning, grey overcast, gunsmoke drifting over the dock and water",
+      "mood": "violent loss",
+      "summary": "A bullet clips Rosa on the dock. Grant, shot or shoved, falls from the speedboat into the brown water and is gone. Teo drags wounded Rosa into the boat.",
+      "lines": {
+        "adcb1b5682e4": {
+          "shot": {
+            "id": "c5_grant_fail_01", "size": "MCU", "angle": "dutch", "lens": "50mm", "move": "shake",
+            "cast": ["ROSA"],
+            "frame": "Tilted frame: Rosa spun half round on the dock by a bullet grazing her upper arm, a spray of blood droplets, her face twisted in shock and pain, wet hair flung across it. Splinters hang in the air. Grey smoke and the white blur of the speedboat behind her on the right."
+          },
+          "voice": { "emotion": "pain", "delivery": "A sharp involuntary cry cut off short, more breath and shock than voice.", "pace": "fast", "volume": "raised" }
+        },
+        "0e4ef89be1b3": {
+          "shot": {
+            "id": "c5_grant_fail_02", "size": "MS", "angle": "high", "lens": "85mm", "move": "fall",
+            "cast": ["GRANT"],
+            "frame": "Grant toppling backward off the speedboat's rail toward the brown water, bound wrists raised, soaked cream suit flaring, a dark stain spreading on his pink shirt. His pale eyes find the camera, mouth moving, urgent and soft at once. Grey water waits below him, mist and gunsmoke drifting."
+          },
+          "voice": { "emotion": "urgent, fading", "delivery": "Halting and raw, breath failing, pushing out the last important names as instructions, the final one barely there.", "pace": "slow", "volume": "soft" }
+        },
+        "dd3f1ddacc46": {
+          "shot": {
+            "id": "c5_grant_fail_03", "size": "MWS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Teo kneeling in the long, narrow boat at the foot of the dock, hauling Rosa down into it by her jacket, her bleeding arm clutched to her side, her head turned back toward the empty water where Grant went under. Teo's face is fierce and frightened, shouting at her. Gunsmoke, brown churn, the dock looming above."
+          },
+          "voice": { "emotion": "frantic", "delivery": "High and fast, voice cracking, the first sentence repeated in disbelief and the last a desperate order.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_drift": {
+      "set": "calm",
+      "light": "Late morning, soft pearl light through high mist, the river a mirror, the jungle doubled in the water",
+      "mood": "suspended peace, wonder, unspoken grief",
+      "summary": "For an hour the river is wide and glassy. The boat drifts left to right with Rosa at the stern, Teo in the bow, and Sam or Grant in the middle with the cooler if they are aboard. Pink river dolphins surface beside them. Teo hears the roar of rapids ahead.",
+      "lines": {
+        "9da0813ba38e": {
+          "shot": {
+            "id": "c5_drift_01", "size": "EWS", "angle": "high", "lens": "24mm", "move": "right",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Dreamlike and soft as if remembered: a vast glassy stretch of the river, the jungle walls perfectly mirrored, pearl mist lying in bands. The long, narrow dark-wood boat is a small silhouette left of centre, drifting right, Rosa at the stern and Teo in the bow barely moving, a tiny white glow of the cooler between them. Two white egrets lift off the water ahead."
+          },
+          "voice": { "emotion": "peaceful, wistful", "delivery": "A soft close murmur, slow and drifting, with real rest in it for the first time, the last phrase almost a sigh.", "pace": "slow", "volume": "whisper" }
+        },
+        "a30e086c53a5": {
+          "shot": {
+            "id": "c5_drift_02", "size": "MS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo leaning over the side in the bow, chin on his forearm, fingers trailing through mirror-still water and leaving a silver ripple. His torn red jersey is drying, fringe in his eyes, a soft private smile; the jaguar-tooth necklace hangs toward the water. Behind him mist and the doubled green jungle melt into pearl light."
+          },
+          "voice": { "emotion": "tender, nostalgic", "delivery": "Soft and slower than usual, a little boy's memory, warmth on the mention of his mother, a shy pause before the last two words.", "pace": "slow", "volume": "soft" }
+        },
+        "e9ecfef1583e": {
+          "shot": {
+            "id": "c5_drift_03", "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa leaning back against the stern, eyes half closed, the first real half-smile in days tugging at her mouth, one scarred eyebrow raised in disbelief. Her wet hair is drying in loose strands, jacket open. Pearl light glows on her face, water reflections dance faintly under her chin, mist soft behind her."
+          },
+          "voice": { "emotion": "teasing", "delivery": "Deadpan big-sister teasing, lazy and low, a smile you can hear on the accusation.", "pace": "slow", "volume": "soft" }
+        },
+        "a229d2d75f22": {
+          "shot": {
+            "id": "c5_drift_04", "size": "WS", "angle": "low", "lens": "35mm", "move": "still",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Low near the waterline: a pink river dolphin arches out of the mirror-calm water in the foreground, rosy skin glistening, a halo of droplets frozen in the pearl light. Beyond it in the boat, Teo kneels up in the bow pointing, delighted, and Rosa sits bolt upright at the stern, mouth open. Mist and doubled jungle behind."
+          },
+          "voice": { "emotion": "hushed delight", "delivery": "A thrilled whisper, quick and bright, trying not to scare it away.", "pace": "normal", "volume": "whisper" }
+        },
+        "15c613d53f19": {
+          "shot": {
+            "id": "c5_drift_05", "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa's face, softened with wonder, lips parted, eyes shining as she watches something off to the right of frame. Rippling light reflected off the water dances across her cheek and the scar in her eyebrow. Behind her a soft pink shape breaks the pearl water out of focus."
+          },
+          "voice": { "emotion": "wonder", "delivery": "A beat of stunned silence first, then soft and almost moved, the dry joke barely holding.", "pace": "slow", "volume": "soft" }
+        },
+        "0f341bb822d3": {
+          "shot": {
+            "id": "c5_drift_06", "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam sitting in the middle of the boat with the white cooler in his lap, his splinted leg stretched out, soaked blue shirt drying. He smiles at the water beside the boat, and behind his fogged cracked glasses a tear runs into his grey beard. One hand rests on the cooler lid, rosary bracelet on the wrist. Pearl mist behind."
+          },
+          "voice": { "emotion": "loving grief", "delivery": "Slow, deep and warm, a smile carrying the sorrow; a small laugh before the last sentence, the voice catching very slightly.", "pace": "slow", "volume": "soft" }
+        },
+        "c244a2ae700e": {
+          "shot": {
+            "id": "c5_drift_07", "size": "MS", "angle": "eye", "lens": "50mm", "move": "right",
+            "cast": ["GRANT"],
+            "frame": "Grant sitting hunched near the bow, ruined cream suit drying stiff, hands loose between his knees, watching the jungle slide past on the right. His sunburned face is softened, almost young, pale eyes wide at the mirrored trees and a wheeling egret. Mist and pearl light, the green wall doubled in the water."
+          },
+          "voice": { "emotion": "regretful", "delivery": "Quiet and halting, no salesman in it, a man realising something too late; slow down on the last phrase.", "pace": "slow", "volume": "soft" }
+        },
+        "e5a264a1ddae": {
+          "shot": {
+            "id": "c5_drift_08", "size": "MCU", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo hunched in the bow with his arms around his knees, his hand no longer in the water, staring at the empty space in the middle of the boat beside the white cooler. The smile is gone; his fierce eyes are wet and hard. Mist and pearl light soft behind him, the mirrored jungle faded."
+          },
+          "voice": { "emotion": "hurt, pointed", "delivery": "Small and quiet, almost to himself, but pointed; a pause before the last words.", "pace": "slow", "volume": "soft" }
+        },
+        "17dbc2f74bf9": {
+          "shot": {
+            "id": "c5_drift_09", "size": "OTS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Over Rosa's shoulder at the stern onto Teo, who has turned in the bow to look back upstream past her, fringe in his eyes, face open and anxious. Far behind on the left, soft in the pearl mist, a thin column of smoke rises from where the landing was. The water is a mirror between them."
+          },
+          "voice": { "emotion": "hopeful, anxious", "delivery": "Soft and earnest, rising at the end like a child who needs a yes.", "pace": "normal", "volume": "soft" }
+        },
+        "e038ef807fb9": {
+          "shot": {
+            "id": "c5_drift_10", "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa at the stern, her smile gone, eyes fixed far ahead downstream, jaw set hard. A wet strand of hair across her cheek; the rope burn on her palm visible on the tiller near her chin. Pearl light flattening into grey, mist thickening behind her."
+          },
+          "voice": { "emotion": "shut down", "delivery": "Quiet and very controlled, closing the door gently, each sentence shorter and firmer than the last.", "pace": "slow", "volume": "soft" }
+        },
+        "8177062c5d06": {
+          "shot": {
+            "id": "c5_drift_11", "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa leaning forward from the stern on the left to rest her rope-burned hand on Teo's shoulder; Teo on the right looks back at her, searching her face. The white cooler sits between them. Pearl light, soft mirrored jungle and drifting mist behind, a single dolphin ripple in the distance."
+          },
+          "voice": { "emotion": "gentle, honest", "delivery": "Soft and warm, a beat before answering, the hope offered honestly rather than as a promise.", "pace": "slow", "volume": "soft" }
+        },
+        "63245483b0dc": {
+          "shot": {
+            "id": "c5_drift_12", "size": "MCU", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo bolt upright in the bow, head cocked toward screen right, eyes wide and alert, one hand raised for silence. Beyond him downstream the pearl mist is thickening into a churning white haze, the mirror water beginning to slide and wrinkle. Egrets scatter upward against the grey."
+          },
+          "voice": { "emotion": "alarm rising", "delivery": "Starts as a hushed warning, then quickens and climbs on the last question, voice tightening.", "pace": "normal", "volume": "normal" }
+        }
+      }
+    },
+    "c5_rapids": {
+      "set": "rapids",
+      "light": "Midday, white spray backlit by a slash of bright sky between black gorge walls",
+      "mood": "violent, all-out chaos",
+      "summary": "The river narrows into a gorge of white water over rocks. The boat plunges in moving left to right, Rosa steering at the stern, Teo hugging the cooler in the middle. Everyone else holds on.",
+      "establish": {
+        "id": "c5_rapids_est", "size": "AERIAL", "angle": "top", "lens": "16mm", "move": "shake",
+        "cast": ["ROSA", "TEO"],
+        "frame": "Looking straight down into the gorge: the river a seething white braid between black boulders, the long, narrow dark-wood boat a tiny sliver pitched sideways in the foam, plunging left to right. Rosa at the stern leaning hard on the paddle, Teo crouched over the bright white cooler in the middle. A black rock looms dead ahead, spray exploding off it."
+      },
+      "lines": {
+        "403a53411166": {
+          "shot": {
+            "id": "c5_rapids_01", "size": "WS", "angle": "eye", "lens": "16mm", "move": "shake",
+            "cast": ["TEO"],
+            "frame": "From the bow, very wide: Teo in the right foreground twisted back toward camera, shouting, soaked red jersey, fringe whipped flat. Ahead, filling the frame, the gorge explodes into white water over black rocks, a wall of spray hanging in a bright slash of sky. The bow tips down into the first drop, motion blur on the foam."
+          },
+          "voice": { "emotion": "terror, thrill", "delivery": "Screamed over a roar, voice cracking high, half fear and half wild excitement.", "pace": "fast", "volume": "shout" }
+        },
+        "736f5b65220b": {
+          "shot": {
+            "id": "c5_rapids_02", "size": "MS", "angle": "dutch", "lens": "16mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Tilted, drenched: Rosa at the stern fighting the paddle as the boat bucks, mouth wide in a shout, hair whipping, rope-burned hands white-knuckled. In front of her Teo hugs the white cooler to his chest with both arms, eyes squeezed shut. A sheet of white spray bursts over the gunwale between them, black rock flashing past on the right."
+          },
+          "voice": { "emotion": "fierce command", "delivery": "Shouted over white water, clipped and hard, the box first and loudest, the rest a ragged afterthought.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_rapids_ok": {
+      "set": "river",
+      "light": "Midday, sun breaking through, spray glittering in the air behind them, brown water smoothing out",
+      "mood": "explosive joy",
+      "summary": "The boat shoots out of the bottom of the rapids into calmer brown water, still moving right. Teo stands and whoops while Rosa laughs, the cooler safe.",
+      "lines": {
+        "91dc3391cd91": {
+          "shot": {
+            "id": "c5_rapids_ok_01", "size": "MWS", "angle": "low", "lens": "24mm", "move": "rise",
+            "cast": ["TEO", "ROSA"],
+            "frame": "The long, narrow boat shooting out of the last white wave into smoother brown water, heading right. Teo stands up in the bow with both arms thrown high, mouth wide in a whoop, soaked jersey streaming. Rosa at the stern, drenched, throws her head back laughing. The white cooler is safe between them, spray glittering in sunlight behind."
+          },
+          "voice": { "emotion": "elation", "delivery": "A huge whooping laugh, words tumbling out fast and cracking upward, like a football commentator after a last-minute goal.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_overboard": {
+      "set": "rapids",
+      "light": "Midday, white spray, dark rock, a slash of bright sky",
+      "mood": "pure panic, a split second",
+      "summary": "A wave throws the cooler over the side. It bobs away in the white water toward the rocks downstream on the right while the boat spins. Rosa must choose: dive in, or let it go.",
+      "establish": {
+        "id": "c5_overboard_est", "size": "WS", "angle": "high", "lens": "24mm", "move": "shake",
+        "cast": ["ROSA", "TEO"],
+        "frame": "The boat spins sideways in the left foreground, Rosa leaning far out over the gunwale with one arm reaching, Teo clinging to her jacket. Beyond her outstretched fingers, the white cooler bobs and tumbles away to the right through churning white water, orange straps trailing, blue display flickering, heading for a black rock and the next drop."
+      },
+      "lines": {
+        "d18a18d2ac7d": {
+          "shot": {
+            "id": "c5_overboard_01", "size": "INSERT", "angle": "eye", "lens": "85mm", "move": "shake",
+            "cast": [],
+            "frame": "Close on the white cooler tumbling in the white water, red cross on its lid flashing, small blue temperature display still glowing, orange ratchet straps snaking loose. Foam boils around it; a black rock looms soft and dark behind. Spray droplets frozen in a hard slash of sky light."
+          },
+          "voice": { "emotion": "horror", "delivery": "A shrieking cry over the roar, cracking high, the repeated noun hammered in panic.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_dive": {
+      "set": "rapids",
+      "light": "Midday, white spray and churned brown water, light breaking through foam",
+      "mood": "reckless, all or nothing",
+      "summary": "Rosa throws herself over the side after the cooler, leaving Teo to hold the boat. She must swim through the white water to reach it.",
+      "establish": {
+        "id": "c5_dive_est", "size": "WS", "angle": "low", "lens": "24mm", "move": "shake",
+        "cast": ["ROSA"],
+        "frame": "Low at the surface of the rapids: Rosa swims hard through boiling white water toward screen right, one arm reaching mid-stroke, hair plastered across her face, her mouth gasping for air. Just beyond her fingertips the white cooler rides a foaming wave, blue display glowing. A black boulder and a wall of spray rise behind it."
+      },
+      "lines": {
+        "8d72df579765": {
+          "shot": {
+            "id": "c5_dive_01", "size": "MS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa launching off the gunwale in mid-dive, body arched toward the white water on the right, jacket flaring, shouting back over her shoulder. Behind her in the boat Teo lunges to grab the paddle she has dropped, face stricken. White spray bursts around them both, black rock and sky blurred."
+          },
+          "voice": { "emotion": "urgent", "delivery": "Shouted fast in the moment before she jumps, a command thrown back over her shoulder, the last word swallowed by the dive.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_dive_ok": {
+      "set": "river",
+      "light": "Midday, below the rapids, sun through settling spray, the brown water still heaving",
+      "mood": "triumphant, breathless",
+      "summary": "Rosa bursts up out of the river with the cooler hugged to her chest. Teo hauls her and the box over the gunwale, furious and delighted.",
+      "lines": {
+        "e94b4c2afcf7": {
+          "shot": {
+            "id": "c5_dive_ok_01", "size": "MCU", "angle": "low", "lens": "35mm", "move": "rise",
+            "cast": ["ROSA"],
+            "frame": "Rosa bursts up through the brown water, head thrown back gasping, water sheeting off her face and hair, the white cooler crushed to her chest with both arms, red cross gleaming, orange straps wrapped round her wrist. Sunlit spray hangs around her like a crown; the boat's dark hull looms at the right edge."
+          },
+          "voice": { "emotion": "triumph, exhaustion", "delivery": "Gasped and spluttering, triumphant on the first two words, then breathless and desperate on the repeat.", "pace": "fast", "volume": "shout" }
+        },
+        "b605302e6499": {
+          "shot": {
+            "id": "c5_dive_ok_02", "size": "MS", "angle": "high", "lens": "35mm", "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Looking down into the boat: Teo, braced against the gunwale, hauls Rosa and the white cooler over the side by her jacket collar, his face split between a furious scowl and a huge grin. Rosa sprawls in, river water pouring off her, still hugging the box. Brown water heaves around the hull."
+          },
+          "voice": { "emotion": "furious relief", "delivery": "Breathless and shaky, half scolding and half laughing, the repeat louder and more admiring.", "pace": "fast", "volume": "raised" }
+        }
+      }
+    },
+    "c5_dive_fail": {
+      "set": "river",
+      "light": "Midday below the rapids, flat bright haze, spray settling, brown water heaving",
+      "mood": "drowned hope",
+      "summary": "Teo has dragged Rosa back into the boat, half-drowned and empty-handed. She coughs up river water and realises the box is gone.",
+      "lines": {
+        "ee5df95eca49": {
+          "shot": {
+            "id": "c5_dive_fail_01", "size": "MS", "angle": "top", "lens": "35mm", "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Top-down into the boat: Rosa sprawled on her side in the bottom, coughing up brown water, hair a wet tangle across the planks. Teo kneels over her, one hand pounding her back, the other gripping her jacket, face fierce and terrified, mouth open shouting. The empty space where the cooler sat lies beside them."
+          },
+          "voice": { "emotion": "panic", "delivery": "High and fast, cracking with fear, the last word repeated as a plea.", "pace": "fast", "volume": "shout" }
+        },
+        "395c7c3f0b12": {
+          "shot": {
+            "id": "c5_dive_fail_02", "size": "CU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa's face as she lifts her head from the boat's gunwale, river water dripping from her chin, eyes hollow and fixed downstream on empty, heaving brown water. Her lips are pale and her expression is numb, no tears yet. Behind her the rapids are a soft white blur."
+          },
+          "voice": { "emotion": "numb", "delivery": "Hoarse and nearly flat, quieter on the second sentence, as if saying it makes it true.", "pace": "slow", "volume": "soft" }
+        }
+      }
+    },
+    "c5_letgo": {
+      "set": "river",
+      "light": "Midday below the rapids, hard white haze, sunlight glaring off the brown water",
+      "mood": "heartbreak",
+      "summary": "Rosa holds Teo back in the boat as the cooler shrinks downstream to the right. Teo rages and sobs; Rosa chose him over the box.",
+      "lines": {
+        "805d66076e26": {
+          "shot": {
+            "id": "c5_letgo_01", "size": "OTS", "angle": "eye", "lens": "135mm", "move": "pull",
+            "cast": ["TEO"],
+            "frame": "Over Teo's soaked shoulder, his arm straining forward out of focus in the foreground, onto the white cooler far downstream on the right, a tiny bright speck spinning away on the brown flood between drowned trees, getting smaller. The river glares white under the hazy midday sky. The frame feels empty and huge."
+          },
+          "voice": { "emotion": "despair, rage", "delivery": "Begins quiet and broken, the repeated word spiralling up into a ragged cry by the end.", "pace": "fast", "volume": "raised" }
+        },
+        "a21c2eb01ad4": {
+          "shot": {
+            "id": "c5_letgo_02", "size": "TWO", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa kneeling in the bottom of the boat, holding Teo against her chest with both arms; he has stopped fighting and sobs into her soaked jacket, fist clenched round his jaguar-tooth necklace. Rosa stares past him downstream, eyes wet, jaw trembling. Hazy light, brown water and drowned trees soft behind."
+          },
+          "voice": { "emotion": "raw love", "delivery": "Very quiet and close, her voice breaking for the first time, the subtext of someone she lost before heavy in the word too.", "pace": "slow", "volume": "soft" }
+        }
+      }
+    },
+    "c5_chase": {
+      "set": "chase",
+      "light": "Late afternoon, low sun blazing through spray from the left, black-purple storm clouds stacking behind",
+      "mood": "relentless pursuit",
+      "summary": "Vargas's white speedboat roars up from behind on the open flood river and bears down from the right of frame. Vargas stands in the bow with a rifle. Rosa and Teo are in the long, narrow boat on the left with the cooler; Rosa must throw the ledger, ram, hide or let Grant go.",
+      "establish": {
+        "id": "c5_chase_est", "size": "WS", "angle": "low", "lens": "24mm", "move": "shake",
+        "cast": ["ROSA", "TEO", "VARGAS"],
+        "frame": "Low on the flood river: the long, narrow dark-wood boat in the left foreground, Rosa at the stern looking back, Teo crouched over the white cooler. Bearing down from the right, Vargas's white speedboat with its dark green stripe smashes through the waves, spray exploding from its twin engines, searchlight blazing. Vargas stands upright in the bow, poncho whipping, rifle in hand. Storm clouds tower behind."
+      },
+      "lines": {
+        "fcf8a0294455": {
+          "shot": {
+            "id": "c5_chase_01", "size": "MWS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "In the long, narrow boat, Teo twisted round in the bow pointing past camera to the right, mouth wide, eyes huge. Rosa at the stern whips her head round to look. Far behind them on the right, a white speck with a rooster-tail of spray tears across the brown river toward them, a searchlight winking. Low gold sun through spray, storm clouds stacking."
+          },
+          "voice": { "emotion": "alarm", "delivery": "Shouted over the wind, rapid, climbing higher on each short burst, the name spat out last.", "pace": "fast", "volume": "shout" }
+        },
+        "d8d218a0e984": {
+          "shot": {
+            "id": "c5_chase_02", "size": "MS", "angle": "low", "lens": "135mm", "move": "push",
+            "cast": ["VARGAS"],
+            "frame": "Vargas standing very upright in the bow of his speeding white boat, dark green poncho whipping behind him, crisp white shirt collar, silver hair swept back untouched, a slim unlit cigar between two fingers. His face is calm and faintly amused, grey eyes fixed ahead. The searchlight beside him flares; spray and low sun blaze behind."
+          },
+          "voice": { "emotion": "courteous menace", "delivery": "Slow, calm and dry even across the water, faintly disappointed, a small pause before the last phrase as if closing an account.", "pace": "slow", "volume": "raised" }
+        },
+        "71265f407075": {
+          "shot": {
+            "id": "c5_chase_03", "size": "MCU", "angle": "low", "lens": "85mm", "move": "push",
+            "cast": ["VARGAS"],
+            "frame": "Vargas in the bow of his speedboat, chest up, a smear of soot on his white shirt and green poncho, his weathered face for once tight with cold fury, grey eyes narrowed, gold signet ring on the hand gripping the windscreen frame. Spray blows past him, the searchlight a white burst behind his shoulder, storm clouds above."
+          },
+          "voice": { "emotion": "cold fury", "delivery": "Still not shouting, but the courtesy has cracks: precise and slow, a dangerous relish on the last sentence.", "pace": "slow", "volume": "raised" }
+        },
+        "ef24cd1c61e8": {
+          "shot": {
+            "id": "c5_chase_04", "size": "CU", "angle": "low", "lens": "135mm", "move": "push",
+            "cast": ["VARGAS"],
+            "frame": "Close on Vargas's face at the bow, spray beading on his neat white moustache and swept-back silver hair, grey eyes perfectly calm and fixed on the boat ahead, the faintest smile. The green poncho hood snaps in the wind at the edge of frame. Low gold sunlight from the left, storm-dark sky behind."
+          },
+          "voice": { "emotion": "patient, chilling", "delivery": "Slow and courteous like a banker, a deliberate pause before the part about the end, then a soft question with no anger in it at all.", "pace": "slow", "volume": "raised" }
+        },
+        "3e2856e0202d": {
+          "shot": {
+            "id": "c5_chase_05", "size": "OTS", "angle": "eye", "lens": "50mm", "move": "shake",
+            "cast": ["ROSA", "VARGAS"],
+            "frame": "Over Rosa's soaked shoulder and wind-whipped hair at the stern, looking back across churning brown wake: Vargas's white speedboat with its dark green stripe fills the right half of the frame, bow high, spray exploding, Vargas a dark poncho shape upright behind the searchlight. Rosa's profile at the left edge, jaw set."
+          },
+          "voice": { "emotion": "grim calm", "delivery": "Low and precise, radio-calm under the roar, quieter than the situation, which is how you know it is bad.", "pace": "normal", "volume": "raised" }
+        },
+        "85fe2bc6e6ca": {
+          "shot": {
+            "id": "c5_chase_06", "size": "CU", "angle": "low", "lens": "135mm", "move": "push",
+            "cast": ["VARGAS"],
+            "frame": "Close and compressed: Vargas's weathered cheek pressed to the stock of a hunting rifle, one cold grey eye sighting along the barrel, gold signet ring on his trigger hand. Spray streaks past in the low sun; the searchlight glows at the edge of frame. The barrel points just left of camera, steady despite the bucking boat."
+          },
+          "voice": { "emotion": "terror", "delivery": "Shrill and fast, voice cracking, warning and pleading at once, leaning hard on the box.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_throw": {
+      "set": "chase",
+      "light": "Late afternoon, low gold sun through spray, storm clouds behind",
+      "mood": "defiant, a bitter trade",
+      "summary": "Rosa stands in the boat and hurls the ledger into the river. Behind them on the right, Vargas's speedboat slews to a stop as he leans over to fish it out. Grant, if aboard, watches his six years float away.",
+      "lines": {
+        "37841fe8ba3a": {
+          "shot": {
+            "id": "c5_throw_01", "size": "MS", "angle": "low", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA"],
+            "frame": "Rosa standing braced in the rocking boat, arm whipping forward at the end of a throw, face fierce and defiant. The fat black leather ledger with its red elastic band spins through the air toward the right, pages fluttering, over the brown wake. Low gold sun behind her through spray, storm clouds stacking."
+          },
+          "voice": { "emotion": "defiant", "delivery": "Shouted, a cold taunt more than a scream, a bite of contempt on the last part.", "pace": "fast", "volume": "shout" }
+        },
+        "8cff43a5285b": {
+          "shot": {
+            "id": "c5_throw_02", "size": "WS", "angle": "eye", "lens": "135mm", "move": "left",
+            "cast": ["VARGAS"],
+            "frame": "Compressed telephoto: Vargas's white speedboat slewing broadside to a halt in a wall of spray, and Vargas leaning far over the gunwale, poncho trailing in the water, his ringed hand snatching at the black ledger bobbing in the brown current. His upright dignity is gone. Storm clouds and low gold light behind."
+          },
+          "voice": { "emotion": "disbelief, joy", "delivery": "Fast and rising, an incredulous laugh breaking through, the repeat higher and louder.", "pace": "fast", "volume": "shout" }
+        },
+        "2782210c61d2": {
+          "shot": {
+            "id": "c5_throw_03", "size": "MCU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["GRANT"],
+            "frame": "Grant sitting in the boat looking back over the wake, river-soaked, his empty hands open on his knees where the ledger used to be clutched. His face is strange: grief, then something like relief, a tired half-smile under the stubble. Low gold light on his sunburn, spray and storm clouds soft behind."
+          },
+          "voice": { "emotion": "bittersweet relief", "delivery": "Quiet and slow, almost amused, a weight lifting as he speaks; the last phrase drifts.", "pace": "slow", "volume": "soft" }
+        }
+      }
+    },
+    "c5_ram": {
+      "set": "chase",
+      "light": "Late afternoon, low sun blazing into spray, storm clouds black behind",
+      "mood": "suicidal courage",
+      "summary": "Rosa swings the boat round and drives straight at Vargas's speedboat, which comes from the right. The two bows race at each other.",
+      "establish": {
+        "id": "c5_ram_est", "size": "WS", "angle": "low", "lens": "16mm", "move": "shake",
+        "cast": ["ROSA", "TEO", "VARGAS"],
+        "frame": "Water-level, very wide: the long, narrow dark-wood boat on the left charges right, bow lifting, Rosa at the stern, teeth bared, Teo clinging to the white cooler. On the right, Vargas's white speedboat roars head-on toward them, searchlight blazing, Vargas upright in the bow raising his rifle. Spray explodes between the closing bows, storm clouds black above."
+      },
+      "lines": {
+        "de4dad5cbbbd": {
+          "shot": {
+            "id": "c5_ram_01", "size": "MCU", "angle": "dutch", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA"],
+            "frame": "Tilted: Rosa hauling the boat round hard at the stern, body thrown sideways, soaked hair whipping across a face set in cold fury. Spray sheets over her shoulder. Behind her on the right, out of focus, the white bulk of Vargas's speedboat and its searchlight glare."
+          },
+          "voice": { "emotion": "fierce resolve", "delivery": "A shout with ice in it, the first order fast, then slower and harder on the intention.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_ram_ok": {
+      "set": "chase",
+      "light": "Late afternoon, low gold sun through a cloud of spray and splinters, storm clouds behind",
+      "mood": "violent release, then silence",
+      "summary": "The boats smash together and Vargas is flung from the bow into the flood. Teo watches the current take him; Rosa watches the empty river, quiet.",
+      "lines": {
+        "ff920caa1cbf": {
+          "shot": {
+            "id": "c5_ram_ok_01", "size": "WS", "angle": "low", "lens": "16mm", "move": "shake",
+            "cast": ["VARGAS"],
+            "frame": "The moment of impact: the bows smash together in an explosion of brown spray and splintering wood, and Vargas is flung into the air from the speedboat's bow, green poncho flaring like a wing, silver hair wild, arms flailing, his rifle spinning away. Low gold sun burns through the spray, the searchlight tilted crazily."
+          },
+          "voice": { "emotion": "shock", "delivery": "The calm finally breaking into a hoarse cry, the second word ragged and louder.", "pace": "fast", "volume": "shout" }
+        },
+        "ce7aefa8521b": {
+          "shot": {
+            "id": "c5_ram_ok_02", "size": "OTS", "angle": "high", "lens": "135mm", "move": "pull",
+            "cast": ["TEO", "VARGAS"],
+            "frame": "Over Teo's shoulder in the soft foreground, gripping the gunwale, onto the brown current where Vargas is being swept away to the left, only his silver head and one ringed hand reaching above the surface, the green poncho dragging him down. Debris and splinters swirl around him. Low gold light."
+          },
+          "voice": { "emotion": "stunned", "delivery": "Out of breath and hushed, slowing sentence by sentence, the last two words almost a whisper.", "pace": "slow", "volume": "soft" }
+        },
+        "ca39993b8782": {
+          "shot": {
+            "id": "c5_ram_ok_03", "size": "CU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa at the stern, soaked, a rope burn on the palm gripping the gunwale near her chin, her face very still as she watches the empty brown water. No triumph, only exhaustion. Low gold sun on one side of her face, the storm-dark river and drowned trees soft behind."
+          },
+          "voice": { "emotion": "quiet, final", "delivery": "Low, slow and dry, almost gentle, an epitaph rather than a victory.", "pace": "slow", "volume": "soft" }
+        }
+      }
+    },
+    "c5_ram_fail": {
+      "set": "chase",
+      "light": "Late afternoon, low gold sun through spray, storm clouds behind, brown water churning",
+      "mood": "drowning chaos",
+      "summary": "The ram goes wrong and Rosa is thrown into the flood. Depending on the run, Grant dives in and pushes her to the boat before the current takes him, Teo hauls her out and is hurt doing it, or Teo is left alone screaming at empty water.",
+      "lines": {
+        "adcb1b5682e4": {
+          "shot": {
+            "id": "c5_ram_fail_01", "size": "MS", "angle": "dutch", "lens": "24mm", "move": "fall",
+            "cast": ["ROSA"],
+            "frame": "Tilted: Rosa catapulted out of the boat by the impact, mid-air above the churning brown water, back arched, arms flung out, face twisted in shock, hair and jacket streaming. Splinters and spray hang around her; the white hull of the speedboat looms on the right, low gold sun burning through spray."
+          },
+          "voice": { "emotion": "pain, shock", "delivery": "A sharp involuntary cry cut off short, more breath than voice.", "pace": "fast", "volume": "raised" }
+        },
+        "8b20ddd5a718": {
+          "shot": {
+            "id": "c5_ram_fail_02", "size": "MCU", "angle": "eye", "lens": "35mm", "move": "shake",
+            "cast": ["GRANT", "ROSA"],
+            "frame": "Grant in the brown water, chest-deep in the current, soaked hair streaming, his face desperate and brave, one arm stretched out toward camera. In the soft foreground, Rosa's hand reaches back for his. Waves slap between them, the boat's dark hull and low gold sun behind."
+          },
+          "voice": { "emotion": "desperate courage", "delivery": "Shouted and spluttering through water, urgent, the last two words a plea.", "pace": "fast", "volume": "shout" }
+        },
+        "ac0a028f880b": {
+          "shot": {
+            "id": "c5_ram_fail_03", "size": "MS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Teo in the water, one arm hooked over the boat's gunwale, the other locked around Rosa's chest as he drags her toward the hull through brown waves, face fierce, teeth gritted, a gash on his forearm streaming blood. Rosa's head lolls against his shoulder, gasping. Spray, low gold sun, storm clouds."
+          },
+          "voice": { "emotion": "fierce, terrified", "delivery": "Gasping and fast, his voice high and cracking, every repeat a promise he is barely keeping.", "pace": "fast", "volume": "shout" }
+        },
+        "3bd1c29c2064": {
+          "shot": {
+            "id": "c5_ram_fail_04", "size": "WS", "angle": "high", "lens": "24mm", "move": "pull",
+            "cast": ["TEO"],
+            "frame": "High and wide: Teo alone, standing in the rocking boat, leaning far over the gunwale and screaming at the churning brown water, one arm reaching. The river is huge and empty around him, drowned trees and debris sliding past, the white speedboat drifting crippled in the distance on the right. Low gold light, storm-dark sky."
+          },
+          "voice": { "emotion": "anguish", "delivery": "A raw scream, the second cry louder and breaking completely.", "pace": "fast", "volume": "shout" }
+        },
+        "a7bd15acc58b": {
+          "shot": {
+            "id": "c5_ram_fail_05", "size": "MS", "angle": "low", "lens": "35mm", "move": "shake",
+            "cast": ["GRANT", "ROSA", "TEO"],
+            "frame": "Grant chest-deep in the current, shoving Rosa up the side of the boat with both arms while Teo leans down and grabs her jacket. Grant's face is calm and determined, but the current is already dragging him backward to the left, his ruined cream suit ballooning. Brown water churns, low gold sun behind."
+          },
+          "voice": { "emotion": "selfless, fading", "delivery": "Urgent and loud at first, then breaking up as the water takes him, the last phrase a trailing gasp.", "pace": "fast", "volume": "shout" }
+        },
+        "41e0b44fb1a6": {
+          "shot": {
+            "id": "c5_ram_fail_06", "size": "CU", "angle": "low", "lens": "85mm", "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Close on Rosa lying in the bottom of the boat, soaked and grey, looking up with dazed, worried eyes. In the soft foreground at the top of frame, Teo's forearm drips blood from a deep gash, his torn red jersey sleeve. Low gold sun haloes her wet hair."
+          },
+          "voice": { "emotion": "dazed concern", "delivery": "Weak and halting, coughing between phrases, more worried for him than herself.", "pace": "slow", "volume": "soft" }
+        },
+        "dc99d325c1f0": {
+          "shot": {
+            "id": "c5_ram_fail_07", "size": "WS", "angle": "high", "lens": "135mm", "move": "still",
+            "cast": [],
+            "frame": "Empty brown water where Rosa went under: a slow eddy turning, a few splinters and a bobbing black-handled machete float, bubbles breaking the surface and then stopping. Drowned branches drift through the frame. Low gold sun glares flat on the water; nothing else moves."
+          },
+          "voice": { "emotion": "shattered", "delivery": "Small and slow, numb disbelief, a child's voice going hollow; a long pause in the middle.", "pace": "slow", "volume": "soft" }
+        },
+        "98dd020100c7": {
+          "shot": {
+            "id": "c5_ram_fail_08", "size": "WS", "angle": "eye", "lens": "135mm", "move": "fall",
+            "cast": ["GRANT"],
+            "frame": "Compressed telephoto down the brown current: Grant's cream suit jacket disappearing under the water, one pale hand with its heavy gold watch raised above the surface, then sinking. Drowned trees and debris crowd the frame. Low gold sun glints off the water, storm clouds behind."
+          },
+          "voice": { "emotion": "grief", "delivery": "A ragged scream, the name pulled out long, the second one breaking.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    },
+    "c5_hide": {
+      "set": "flooded_forest",
+      "light": "Late afternoon, dim green shade under the drowned trees, shafts of low gold light, a searchlight sweeping",
+      "mood": "breath held",
+      "summary": "Rosa steers the boat off the main river into the flooded forest and tucks it under hanging roots and branches. Everyone freezes as the searchlight of Vargas's boat sweeps the trunks from the right.",
+      "establish": {
+        "id": "c5_hide_est", "size": "WS", "angle": "eye", "lens": "35mm", "move": "still",
+        "cast": ["ROSA", "TEO"],
+        "frame": "The long, narrow boat tucked deep under hanging roots and drooping branches in black water, Rosa and Teo frozen flat inside it, the white cooler covered with Rosa's olive jacket. A white searchlight beam slices in from the right between the drowned trunks, sweeping toward them, catching hanging vines and mist."
+      },
+      "lines": {
+        "e68bc52fb7f3": {
+          "shot": {
+            "id": "c5_hide_01", "size": "MCU", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa at the stern, ducking under a curtain of hanging roots as she pushes the boat into the shadows, a finger to her lips, eyes wide and alert toward screen right. Dim green shade falls across her soaked face; a shaft of gold light catches the water behind her, drowned trunks soft in the background."
+          },
+          "voice": { "emotion": "tense calm", "delivery": "A precise breath-thin whisper, one instruction per breath, the last the quietest of all.", "pace": "slow", "volume": "whisper" }
+        }
+      }
+    },
+    "c5_hide_ok": {
+      "set": "flooded_forest",
+      "light": "Late afternoon, dim green shade, the speedboat's searchlight sliding across trunks, low gold shafts",
+      "mood": "silent dread, then relief",
+      "summary": "Vargas's speedboat idles slowly past the mouth of the flooded forest, him scanning the trees. He moves on downstream toward Itai, and Teo peers out after him.",
+      "lines": {
+        "304b9b782715": {
+          "shot": {
+            "id": "c5_hide_ok_01", "size": "POV", "angle": "eye", "lens": "135mm", "move": "still",
+            "cast": ["VARGAS"],
+            "frame": "Through a gap in hanging leaves and roots: Vargas's white speedboat idling slowly past from right to left on the open river beyond the drowned trunks, Vargas upright in the bow, his calm face turned toward the trees, searchlight sweeping a pale beam through the mist. Leaves blur dark green in the foreground."
+          },
+          "voice": { "emotion": "patient menace", "delivery": "Calm and conversational, as if speaking to a guest, a faint smile on the last sentence.", "pace": "slow", "volume": "raised" }
+        },
+        "aee018fa2fe3": {
+          "shot": {
+            "id": "c5_hide_ok_02", "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo's face pushing between leaves and hanging roots, peering out downstream to screen right, eyes wide, mud and water on his cheeks. Relief starts on his face then freezes into fear. Dim green shade, one shaft of gold light across his eyes, the jaguar-tooth necklace at his throat."
+          },
+          "voice": { "emotion": "relief turning to dread", "delivery": "A long held breath released, then a whisper that sinks as he realises where Vargas is going.", "pace": "slow", "volume": "whisper" }
+        }
+      }
+    },
+    "c5_hide_fail": {
+      "set": "flooded_forest",
+      "light": "Late afternoon, dim green shade, the searchlight glaring through branches, muzzle flashes",
+      "mood": "ambush, breakneck escape",
+      "summary": "Vargas finds them, pulling the branches aside and opening fire. Rosa drives the boat out through the maze of trunks to the right. They lose him, but Rosa is hit.",
+      "lines": {
+        "a7f3d55796c3": {
+          "shot": {
+            "id": "c5_hide_fail_01", "size": "MCU", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["VARGAS"],
+            "frame": "Vargas's ringed hand drags a curtain of hanging branches aside, and his face appears in the gap, calm, silver hair swept back, a thin satisfied smile under the white moustache. The searchlight blazes behind his shoulder, throwing hard white light through the leaves. Dim green shadows frame him."
+          },
+          "voice": { "emotion": "satisfied", "delivery": "Soft, warm and slow, almost affectionate, like finding lost keys.", "pace": "slow", "volume": "soft" }
+        },
+        "112e6ead0911": {
+          "shot": {
+            "id": "c5_hide_fail_02", "size": "WS", "angle": "low", "lens": "16mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "The long, narrow boat bursting out through the flooded trees toward screen right, branches snapping, bark exploding from bullet strikes, black water spraying. Rosa at the stern drives the paddle deep, shouting; Teo ducks over the white cooler. Shafts of gold light and the searchlight's white glare stab through the trunks behind."
+          },
+          "voice": { "emotion": "urgent", "delivery": "Shouted fast, three hard beats, the last one already moving.", "pace": "fast", "volume": "shout" }
+        },
+        "cad5d15dc4f9": {
+          "shot": {
+            "id": "c5_hide_fail_03", "size": "TWO", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Deep in the drowned trees, the boat drifting: Teo on the left, breathless and laughing, turning to Rosa, then his face dropping as he sees blood running down her arm. Rosa on the right sits pale and steady, pressing her rope-burned hand to the wound. Dim green shade, gold shafts, black water."
+          },
+          "voice": { "emotion": "relief to fear", "delivery": "A breathless laugh on the first part, softer on the repeat, then the voice drops and goes small on her name.", "pace": "normal", "volume": "normal" }
+        }
+      }
+    },
+    "c5_grant_goes": {
+      "set": "chase",
+      "light": "Late afternoon, low gold sun through spray, storm clouds behind, black rocks breaking the current ahead",
+      "mood": "sacrifice, terrible calm",
+      "summary": "As Vargas's speedboat draws alongside from the right, Grant stands up in the boat, calm for the first time, and says goodbye. He leaps across, wrestles Vargas for the wheel, and drives the speedboat into the rocks.",
+      "lines": {
+        "3916ae4e7f1f": {
+          "shot": {
+            "id": "c5_grant_goes_01", "size": "MS", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant standing up in the rocking boat, river-soaked cream suit hanging off him, perfectly steady for the first time, looking at the white speedboat drawing alongside on the right. His sunburned face is calm, almost peaceful, pale eyes clear. Spray and the low gold sun blaze behind him, storm clouds stacking."
+          },
+          "voice": { "emotion": "calm acceptance", "delivery": "Quiet and steady with no nervous chatter at all, a small sad laugh before the last sentence.", "pace": "slow", "volume": "soft" }
+        },
+        "78cc5564fe32": {
+          "shot": {
+            "id": "c5_grant_goes_02", "size": "CU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Close on Grant's face turned toward the stern of the boat off-frame left, a sad, gentle smile, wet sandy hair, stubble, eyes shining but steady. Spray drifts across the low gold light; behind his shoulder the white speedboat and its searchlight are a soft blur."
+          },
+          "voice": { "emotion": "tender farewell", "delivery": "Halting and raw, then steadier, a proud warmth on the last sentence and a breath before it.", "pace": "slow", "volume": "soft" }
+        },
+        "6722bb028d66": {
+          "shot": {
+            "id": "c5_grant_goes_03", "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["GRANT", "ROSA"],
+            "frame": "Grant mid-leap across the gap of churning water toward the white speedboat on the right, suit jacket flaring, arms outstretched. In the left foreground Rosa lunges after him from the boat, fingers just missing his jacket, mouth open in a shout. Spray explodes between the hulls, low sun burning through."
+          },
+          "voice": { "emotion": "anguish", "delivery": "A raw shout, too late, the second word torn out of her.", "pace": "fast", "volume": "shout" }
+        },
+        "89ac9ba08fd3": {
+          "shot": {
+            "id": "c5_grant_goes_04", "size": "MS", "angle": "low", "lens": "35mm", "move": "shake",
+            "cast": ["GRANT", "VARGAS"],
+            "frame": "At the wheel of the speedboat, Grant has both arms locked around the steering wheel and is shoving Vargas back with his shoulder; Vargas grabs at him, poncho tangled, silver hair finally disordered, face caught between outrage and disbelief. Spray sheets over the windscreen, the searchlight swinging wildly."
+          },
+          "voice": { "emotion": "outrage", "delivery": "The calm breaking for the first time, sharp and startled, the sentence cut off mid-word.", "pace": "fast", "volume": "raised" }
+        },
+        "90b311acd3c6": {
+          "shot": {
+            "id": "c5_grant_goes_05", "size": "OTS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["TEO", "GRANT", "VARGAS"],
+            "frame": "Over Teo's shoulder in the left foreground, gripping the gunwale: ahead on the right, the white speedboat slams into a line of black rocks breaking the current, its bow exploding in splinters and white spray, two struggling figures, Grant and Vargas, thrown together at the wheel. Low gold sun through the spray, storm clouds behind."
+          },
+          "voice": { "emotion": "horror", "delivery": "Shrieked fast and high over the engines, voice cracking on the rocks.", "pace": "fast", "volume": "shout" }
+        }
+      }
+    }
+  }
+}

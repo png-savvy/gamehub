@@ -1,0 +1,659 @@
+{
+ "ch": 3,
+ "title": "Night",
+ "where": "A clearing above the river",
+ "when": "Day 2 · 9:00 PM",
+ "nodes": [
+  {
+   "id": "c4_open",
+   "amb": "night_rain",
+   "place": "camp",
+   "choice": "Light a fire tonight?",
+   "lines": [
+    {
+     "key": "9a1bfc1e2bd3",
+     "who": "TEO",
+     "text": "The rain is getting worse. The river will flood by morning.",
+     "sfx": "rain_heavy",
+     "now": "night_shelter: the survivors under a leaf shelter in pouring rain at night"
+    },
+    {
+     "key": "65988b377f82",
+     "who": "ROSA",
+     "text": "Sam, how long does the box have?",
+     "now": "cooler_night: the white cooler glowing faintly in the dark, its display lit"
+    },
+    {
+     "key": "91b04e4d2be0",
+     "who": "SAM",
+     "text": "It is warmer than it should be. Not much. But warmer.",
+     "now": "cooler_night_display: the cooler display glowing in the dark rain",
+     "only": "plays in 57% of visits"
+    },
+    {
+     "key": "be0e6ac2a8ce",
+     "who": "TEO",
+     "text": "It is warmer than it should be. Not much. But warmer.",
+     "now": "cooler_night_display: the cooler display glowing in the dark rain",
+     "only": "plays in 17% of visits"
+    },
+    {
+     "key": "e1075f5ebf19",
+     "who": "TEO",
+     "text": "The display says it is holding. For now.",
+     "now": "cooler_night_display: the cooler display glowing in the dark rain",
+     "only": "plays in 20% of visits"
+    },
+    {
+     "key": "1c2376be6186",
+     "who": "SAM",
+     "text": "The display says it is holding. For now.",
+     "now": "cooler_night_display: the cooler display glowing in the dark rain",
+     "only": "plays in 6% of visits"
+    },
+    {
+     "key": "45dabdb9dece",
+     "who": "TEO",
+     "text": "I can't... stop shaking.",
+     "now": "teo_shiver: Teo shivering, bandaged, feverish",
+     "only": "plays in 22% of visits"
+    },
+    {
+     "key": "a207c8df0494",
+     "who": "GRANT",
+     "text": "The bleeding stopped. I think. Mostly.",
+     "now": "grant_wound: Grant pressing a bloody rag to his arm",
+     "only": "plays in 14% of visits"
+    },
+    {
+     "key": "d9840b7e0541",
+     "who": "SAM",
+     "text": "My leg is swelling. Fever is coming, I can feel it. We need warmth, Rosa.",
+     "now": "sam_fever: Sam sweating with fever, leg swollen",
+     "only": "plays in 63% of visits"
+    },
+    {
+     "key": "340ce95ac821",
+     "who": "GRANT",
+     "text": "I'm so cold I can't feel my teeth.",
+     "now": "grant_cold: Grant curled up shivering, teeth chattering",
+     "only": "plays in 37% of visits"
+    },
+    {
+     "key": "41de128d8bc2",
+     "who": "ROSA",
+     "text": "A fire is a lighthouse. Anybody within five kilometers will see it.",
+     "now": "rosa_night: Rosa staring out into the rain, weighing the risk"
+    }
+   ]
+  },
+  {
+   "id": "c4_fire",
+   "amb": "campfire",
+   "place": "fire",
+   "lines": [
+    {
+     "key": "840dc16986ff",
+     "who": "TEO",
+     "text": "Wet wood. Rubber from the seat. Grant, give me your expensive jacket.",
+     "sfx": "fire_start",
+     "now": "teo_fire: Teo blowing on a flame, feeding it with a strip of cream fabric"
+    },
+    {
+     "key": "128b2085415d",
+     "who": "GRANT",
+     "text": "You people really hate my clothes.",
+     "now": "grant_fire: Grant in his shirtsleeves, mock-offended"
+    },
+    {
+     "key": "42ef3bf71209",
+     "who": "ROSA",
+     "text": "Feel that? Thirty seconds of heat and I am in love with this boy.",
+     "now": "campfire: a small fire crackling under the shelter, everyone leaning in to the warmth"
+    },
+    {
+     "key": "193e54d8dff2",
+     "who": "GRANT",
+     "text": "For the record, that jacket cost more than my first car.",
+     "now": "grant_fire: Grant in his shirtsleeves, mock-offended"
+    },
+    {
+     "key": "39d2a75bf3b6",
+     "who": "TEO",
+     "text": "For the record, it burns very nicely.",
+     "now": "teo_fire: Teo blowing on a flame, feeding it with a strip of cream fabric"
+    }
+   ]
+  },
+  {
+   "id": "c4_cold",
+   "amb": "night_rain",
+   "place": "camp",
+   "lines": [
+    {
+     "key": "9878faeb1442",
+     "who": "ROSA",
+     "text": "Close together. Backs to the tree. Share the heat.",
+     "now": "cold_camp: the survivors huddled back to back against a tree trunk in the cold dark"
+    },
+    {
+     "key": "ffa3b0ccecc6",
+     "who": "TEO",
+     "text": "I'll keep watch. I can't sleep anyway.",
+     "now": "teo_watch: Teo sitting watch, staring into the dark rain"
+    },
+    {
+     "key": "57f03ec1ff5c",
+     "who": "GRANT",
+     "text": "I can hear my own teeth. Is that normal? Hearing your own teeth?",
+     "now": "grant_cold: Grant curled up shivering, teeth chattering"
+    },
+    {
+     "key": "8f90172b203a",
+     "who": "ROSA",
+     "text": "Shhh. Listen to the forest instead.",
+     "now": "cold_camp: the survivors huddled back to back against a tree trunk in the cold dark"
+    }
+   ]
+  },
+  {
+   "id": "c4_talk",
+   "amb": "varies",
+   "place": "varies",
+   "choice": "Rosa can't sleep. Who does she sit with?",
+   "lines": [
+    {
+     "key": "6c5f8fcecf8a",
+     "who": "ROSA",
+     "thought": true,
+     "text": "I can't sleep. Not with all of this in my head.",
+     "now": "rosa_awake: Rosa lying awake, eyes open"
+    }
+   ]
+  },
+  {
+   "id": "c4_sam",
+   "amb": "varies",
+   "place": "fire",
+   "lines": [
+    {
+     "key": "980ad4057412",
+     "who": "ROSA",
+     "text": "Why do you do this, Sam? You could be in a nice hospital somewhere. With air conditioning.",
+     "now": "talk_sam: Rosa sitting with Sam in the low light, talking quietly"
+    },
+    {
+     "key": "11cddb42a1f8",
+     "who": "SAM",
+     "text": "I had a daughter. Adaeze. She had the fever when she was six. In Lagos.",
+     "now": "talk_sam: Rosa sitting with Sam in the low light, talking quietly"
+    },
+    {
+     "key": "90c871486af4",
+     "who": "SAM",
+     "text": "The vaccine was in a warehouse two hours away. Two hours. Nobody had a truck.",
+     "now": "sam_closeup: Sam close-up, tears behind his glasses, remembering his daughter"
+    },
+    {
+     "key": "836b85888789",
+     "who": "SAM",
+     "text": "So now I am the truck.",
+     "now": "sam_closeup: Sam close-up, tears behind his glasses, remembering his daughter"
+    },
+    {
+     "key": "cead7c3ff608",
+     "who": "SAM",
+     "text": "Take this notebook. The doses, the schedule, everything. If I do not make it, you do it.",
+     "now": "sam_notebook: Sam pressing a worn notebook into Rosa's hands"
+    },
+    {
+     "key": "4d32202d6870",
+     "who": "ROSA",
+     "text": "You're going to make it.",
+     "now": "talk_sam: Rosa sitting with Sam in the low light, talking quietly"
+    },
+    {
+     "key": "1bd2891d94cd",
+     "who": "SAM",
+     "text": "Of course I am. But take the notebook.",
+     "now": "sam_notebook: Sam pressing a worn notebook into Rosa's hands"
+    },
+    {
+     "key": "3e7183f38d44",
+     "who": "ROSA",
+     "text": "Adaeze. That is a beautiful name.",
+     "now": "talk_sam: Rosa sitting with Sam in the low light, talking quietly"
+    },
+    {
+     "key": "c05ed953d3e0",
+     "who": "SAM",
+     "text": "It means a king's daughter. She was bossy enough to deserve it.",
+     "now": "sam_closeup: Sam close-up, tears behind his glasses, remembering his daughter"
+    }
+   ]
+  },
+  {
+   "id": "c4_teo",
+   "amb": "varies",
+   "place": "fire",
+   "lines": [
+    {
+     "key": "aa1d303de43e",
+     "who": "TEO",
+     "text": "Can I tell you a secret? I want to fly. Like you.",
+     "now": "talk_teo: Rosa sitting with Teo, both looking up through the leaves"
+    },
+    {
+     "key": "e1f948c9dc0e",
+     "who": "ROSA",
+     "text": "Flying is mostly paperwork and fixing carburetors, Teo.",
+     "now": "talk_teo: Rosa sitting with Teo, both looking up through the leaves"
+    },
+    {
+     "key": "29c8a1f20891",
+     "who": "TEO",
+     "text": "Mama says pilots are crazy. That's why I like you.",
+     "now": "teo_smile_night: Teo smiling shyly in the low light"
+    },
+    {
+     "key": "5d1851d2936a",
+     "who": "ROSA",
+     "text": "Tell you what. We get out of this, you sit in the right seat. I teach you everything.",
+     "now": "talk_teo: Rosa sitting with Teo, both looking up through the leaves"
+    },
+    {
+     "key": "f6eaf3c95443",
+     "who": "TEO",
+     "text": "You promise?",
+     "now": "teo_smile_night: Teo smiling shyly in the low light"
+    },
+    {
+     "key": "977c122663b1",
+     "who": "ROSA",
+     "text": "I promise.",
+     "now": "talk_teo: Rosa sitting with Teo, both looking up through the leaves"
+    },
+    {
+     "key": "56138cfc324a",
+     "who": "TEO",
+     "text": "Can I name the next plane?",
+     "now": "teo_smile_night: Teo smiling shyly in the low light"
+    },
+    {
+     "key": "a8d4f90a75ee",
+     "who": "ROSA",
+     "text": "Depends. What would you call it?",
+     "now": "talk_teo: Rosa sitting with Teo, both looking up through the leaves"
+    },
+    {
+     "key": "ba4dfcbd3580",
+     "who": "TEO",
+     "text": "The Catfish.",
+     "now": "teo_smile_night: Teo smiling shyly in the low light"
+    },
+    {
+     "key": "d8d61be4d6f2",
+     "who": "ROSA",
+     "text": "Absolutely not.",
+     "now": "talk_teo: Rosa sitting with Teo, both looking up through the leaves"
+    }
+   ]
+  },
+  {
+   "id": "c4_grant",
+   "amb": "varies",
+   "place": "fire",
+   "lines": [
+    {
+     "key": "7d9d3cee6b0a",
+     "who": "ROSA",
+     "text": "Hold still. I'm loosening the rope. Just a little.",
+     "now": "talk_grant: Rosa sitting with Grant, who stares at his hands",
+     "only": "plays in 32% of visits"
+    },
+    {
+     "key": "f2854f685d11",
+     "who": "GRANT",
+     "text": "I have a daughter in Ohio. Emily. She thinks I build bridges.",
+     "now": "talk_grant: Rosa sitting with Grant, who stares at his hands"
+    },
+    {
+     "key": "2d99a38badaa",
+     "who": "GRANT",
+     "text": "I wanted to go home with enough money that she would never need anything. That was the whole plan.",
+     "now": "grant_closeup: Grant close-up, honest for once, pleading"
+    },
+    {
+     "key": "53c38d6159e8",
+     "who": "GRANT",
+     "text": "Listen to me. If something happens to me, the ledger goes to Marisol Pena. A journalist in the capital.",
+     "now": "grant_closeup: Grant close-up, honest for once, pleading"
+    },
+    {
+     "key": "9c62f54ae65a",
+     "who": "GRANT",
+     "text": "Not the police. Never the police. Half of them are in that book.",
+     "now": "grant_closeup: Grant close-up, honest for once, pleading"
+    },
+    {
+     "key": "eec5f4a17bc8",
+     "who": "ROSA",
+     "text": "Marisol Pena. Not the police.",
+     "now": "talk_grant: Rosa sitting with Grant, who stares at his hands"
+    },
+    {
+     "key": "ae6ebf1704f2",
+     "who": "GRANT",
+     "text": "And Rosa. Tell Emily I was building a bridge. It is almost true. I was building one out.",
+     "now": "grant_closeup: Grant close-up, honest for once, pleading"
+    }
+   ]
+  },
+  {
+   "id": "c4_midnight",
+   "amb": "night_quiet",
+   "place": "camp",
+   "lines": [
+    {
+     "key": "a784fd63468c",
+     "who": "ROSA",
+     "thought": true,
+     "text": "Everyone is asleep. The rain has stopped. Even the monkeys have stopped.",
+     "now": "rosa_cooler_dark: Rosa alone in the dark with the cooler, everyone asleep"
+    },
+    {
+     "key": "9e500d282b3e",
+     "who": "ROSA",
+     "thought": true,
+     "text": "Why have the monkeys stopped?",
+     "now": "dark_trees: the black jungle, utterly still, something wrong"
+    },
+    {
+     "key": "1b2fca242651",
+     "who": "TEO",
+     "text": "Rosa. Wake up. Something is out there.",
+     "now": "teo_wakes_rosa: Teo shaking Rosa awake, finger to his lips"
+    }
+   ]
+  },
+  {
+   "id": "c4_vargas",
+   "amb": "night_dogs",
+   "place": "forest_night",
+   "choice": "Vargas wants Grant and the ledger.",
+   "lines": [
+    {
+     "key": "10facdd656ae",
+     "who": "TEO",
+     "text": "Dogs. Far off. They're tracking us.",
+     "sfx": "dogs_far",
+     "now": "teo_listens: Teo listening to distant dogs, tense",
+     "only": "plays in 36% of visits"
+    },
+    {
+     "key": "c226109adb87",
+     "who": "TEO",
+     "text": "Lights. All around us. They're everywhere.",
+     "sfx": "dogs",
+     "now": "flashlights: dozens of flashlight beams cutting through the dark trees, closing in",
+     "only": "plays in 64% of visits"
+    },
+    {
+     "key": "e322c2fb1ac7",
+     "who": "VARGAS",
+     "text": "Good evening, pilot. My name is Aurelio Vargas. Forgive me for the weather.",
+     "sfx": "megaphone",
+     "now": "vargas_intro: Vargas in the headlights of a truck, holding a megaphone, calm and polite"
+    },
+    {
+     "key": "a9d9d7f82a3f",
+     "who": "VARGAS",
+     "text": "You have two things that belong to me. A man, and a book.",
+     "now": "vargas_intro: Vargas in the headlights of a truck, holding a megaphone, calm and polite"
+    },
+    {
+     "key": "8fab1ae9ad41",
+     "who": "VARGAS",
+     "text": "And I have something of yours. Your doctor is my guest tonight. He talks too much.",
+     "now": "vargas_sam: Vargas beside Sam, who is tied up in the back of a truck",
+     "only": "plays in 26% of visits"
+    },
+    {
+     "key": "09edc61b51bf",
+     "who": "VARGAS",
+     "text": "Send me the man and the book, and you may walk to Itai with your little box of medicine. You have my word.",
+     "now": "vargas_intro: Vargas in the headlights of a truck, holding a megaphone, calm and polite"
+    },
+    {
+     "key": "4520aa3e6733",
+     "who": "TEO",
+     "text": "Sam...",
+     "now": "teo_listens: Teo listening to distant dogs, tense",
+     "only": "plays in 26% of visits"
+    },
+    {
+     "key": "b28e662bf21d",
+     "who": "VARGAS",
+     "text": "Keep them, and I am afraid the jungle will keep you.",
+     "now": "vargas_closeup: Vargas close-up in harsh headlight, cold eyes, faint smile"
+    },
+    {
+     "key": "e320bc178238",
+     "who": "ROSA",
+     "text": "And what happens to Grant?",
+     "now": "rosa_shouts_dark: Rosa shouting into the darkness from behind a tree"
+    },
+    {
+     "key": "ed409625ffaf",
+     "who": "VARGAS",
+     "text": "Grant and I will have a conversation about loyalty. Nothing you need to watch.",
+     "now": "vargas_closeup: Vargas close-up in harsh headlight, cold eyes, faint smile"
+    },
+    {
+     "key": "639f2e9aa772",
+     "who": "ROSA",
+     "text": "How do I know you will let us go?",
+     "now": "rosa_shouts_dark: Rosa shouting into the darkness from behind a tree"
+    },
+    {
+     "key": "eca0ffbcf45d",
+     "who": "VARGAS",
+     "text": "Because a dead pilot is a story, and a story brings policemen I have not bought yet. I prefer quiet.",
+     "now": "vargas_closeup: Vargas close-up in harsh headlight, cold eyes, faint smile"
+    },
+    {
+     "key": "a98e0cf2c3df",
+     "who": "SAM",
+     "text": "He is telling the truth about that, I think. That is the most frightening part.",
+     "now": "sam_night: Sam whispering, frightened",
+     "only": "plays in 63% of visits"
+    },
+    {
+     "key": "12493e82ec95",
+     "who": "GRANT",
+     "text": "Rosa. Please. He'll kill me. You know he will.",
+     "now": "grant_bound_night: Grant with bound wrists, begging",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "4a9edcd3f353",
+     "who": "GRANT",
+     "text": "Rosa... I'll understand. Whatever you choose.",
+     "now": "grant_night: Grant resigned, looking at Rosa",
+     "only": "plays in 67% of visits"
+    },
+    {
+     "key": "b88d970fe471",
+     "who": "TEO",
+     "text": "He is lying. Men like him always lie.",
+     "now": "teo_night: Teo shaking his head urgently"
+    }
+   ]
+  },
+  {
+   "id": "c4_hand",
+   "amb": "night_dogs",
+   "place": "forest_night",
+   "lines": [
+    {
+     "key": "f8e5f1ac17b4",
+     "who": "ROSA",
+     "text": "I'm sorry, Grant.",
+     "now": "rosa_cant_look: Rosa turning away, unable to watch"
+    },
+    {
+     "key": "2b64fa46ba66",
+     "who": "GRANT",
+     "text": "No, you're not. But you will be.",
+     "now": "grant_walks: Grant walking alone toward the headlights, the ledger in his hands"
+    },
+    {
+     "key": "c16c2c68db99",
+     "who": "VARGAS",
+     "text": "A wise woman. Walk south, pilot. Nobody will touch you.",
+     "now": "vargas_grant: Vargas putting a hand on Grant's shoulder in the headlights"
+    },
+    {
+     "key": "355ee77e9c78",
+     "who": "VARGAS",
+     "text": "And take your doctor. He was eating all my bread.",
+     "now": "sam_released: Sam limping out of the dark into Rosa and Teo's arms",
+     "only": "plays in 26% of visits"
+    },
+    {
+     "key": "0e0ba1c1bc87",
+     "who": "TEO",
+     "text": "We didn't do anything good tonight.",
+     "now": "teo_night: Teo shaking his head urgently"
+    },
+    {
+     "key": "95c5c00c7c39",
+     "who": "SAM",
+     "text": "Rosa! Teo! Oh, thank God.",
+     "now": "sam_released: Sam limping out of the dark into Rosa and Teo's arms",
+     "only": "plays in 26% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c4_run",
+   "amb": "night_chase",
+   "place": "forest_night",
+   "action": "swipe: RUN",
+   "lines": [
+    {
+     "key": "5972fddd0785",
+     "who": "ROSA",
+     "text": "Grab the box. Go! Go!",
+     "sfx": "shots",
+     "now": "night_run: the survivors running through the dark jungle, flashlights behind them"
+    }
+   ]
+  },
+  {
+   "id": "c4_run_ok",
+   "amb": "night_rain",
+   "place": "forest_night",
+   "lines": [
+    {
+     "key": "2e07f26e57a5",
+     "who": "ROSA",
+     "text": "Down. Here, under the roots. Nobody move.",
+     "sfx": "rain_heavy",
+     "now": "night_hide: the survivors hidden under giant roots, flashlights sweeping past"
+    },
+    {
+     "key": "203801117872",
+     "who": "TEO",
+     "text": "...They went past. They're heading for the river landing.",
+     "now": "teo_night: Teo shaking his head urgently"
+    }
+   ]
+  },
+  {
+   "id": "c4_run_fail",
+   "amb": "night_chase",
+   "place": "forest_night",
+   "lines": [
+    {
+     "key": "a19bdb8f7f5e",
+     "who": "SAM",
+     "text": "Ah! Rosa... I am hit. Keep going. Keep going!",
+     "sfx": "shots",
+     "now": "sam_shot: Sam hit, falling against a tree",
+     "only": "plays in 62% of visits"
+    },
+    {
+     "key": "64de3738be6b",
+     "who": "ROSA",
+     "text": "Agh! My shoulder...",
+     "sfx": "shots",
+     "now": "rosa_shot: Rosa hit in the shoulder, gasping",
+     "only": "plays in 11% of visits"
+    },
+    {
+     "key": "83d17ab87d53",
+     "who": "GRANT",
+     "text": "Agh! My side. I'm hit!",
+     "sfx": "shots",
+     "now": "grant_shot_night: Grant clutching his side, running",
+     "only": "plays in 27% of visits"
+    },
+    {
+     "key": "fd81fd389de1",
+     "who": "ROSA",
+     "text": "Not without you. Teo, under his arm. Move!",
+     "now": "carry_sam_night: Rosa and Teo dragging Sam through the dark",
+     "only": "plays in 62% of visits"
+    },
+    {
+     "key": "7e5504a7c86c",
+     "who": "TEO",
+     "text": "Rosa! Lean on me. I've got you.",
+     "now": "teo_carries_rosa: Teo holding Rosa up as they run",
+     "only": "plays in 11% of visits"
+    },
+    {
+     "key": "f183b7904340",
+     "who": "ROSA",
+     "text": "Keep running! Grant, keep running!",
+     "now": "night_run: the survivors running through the dark jungle, flashlights behind them",
+     "only": "plays in 27% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c4_flare",
+   "amb": "fire_big",
+   "place": "forest_night",
+   "lines": [
+    {
+     "key": "1807eb69773e",
+     "who": "ROSA",
+     "text": "Here's my answer, Vargas!",
+     "sfx": "flare",
+     "now": "rosa_fires_flare: Rosa firing the flare gun into the night, red glare on her face"
+    },
+    {
+     "key": "dcafbbd885c8",
+     "who": "TEO",
+     "text": "The fuel truck! It is going up!",
+     "sfx": "explosion",
+     "now": "truck_explodes: a fuel truck exploding in a ball of fire among the trees"
+    },
+    {
+     "key": "40e09a2a3fde",
+     "who": "VARGAS",
+     "text": "You will regret that, pilot. Every minute you have left!",
+     "now": "vargas_burning: Vargas lit by fire, poncho singed, furious for the first time"
+    },
+    {
+     "key": "0ff111bf2351",
+     "who": "ROSA",
+     "text": "Run! While they are busy!",
+     "now": "night_run: the survivors running through the dark jungle, flashlights behind them"
+    }
+   ]
+  }
+ ]
+}

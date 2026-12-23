@@ -1,0 +1,3014 @@
+{
+  "chapter": "ch6",
+  "scenes": {
+    "c6_open": {
+      "set": "itai",
+      "light": "Day 3, 5:40 PM: amber sunset low over the river from behind the boat, long warm light, cooking-fire smoke drifting.",
+      "mood": "awe and disbelief, relief edged with loss",
+      "summary": "The small boat comes round the last bend moving left to right and Itai opens up on the right bank: stilt houses, canoes, villagers running down to the water. The speaker stands in the bow. If Teo is failing, he lies in the bottom of the boat while the others look from him to the village.",
+      "lines": {
+        "ea9cd777ec71": {
+          "shot": {
+            "id": "c6_open_01",
+            "size": "AERIAL",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "rise",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "From high above the flooded Serpa at sunset, the tiny battered boat glides in from the left toward Itai on the right bank: wooden stilt houses with palm-thatch and tin roofs, plank walkways, a mud football pitch with bamboo goals. Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, a small red figure, stands in the bow with one arm flung toward the village. Children and dogs run down to the water, cooking smoke curling gold in the low light."
+          },
+          "voice": {
+            "emotion": "overwhelmed joy",
+            "delivery": "Starts almost breathless and disbelieving, then the voice cracks upward and speeds up as each sentence confirms the last, leaning hard on the possessive words, close to tears and laughing.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "81640e8e22aa": {
+          "shot": {
+            "id": "c6_open_02",
+            "size": "WS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [],
+            "frame": "Dusk at the Itai landing: an empty small boat drifts in slowly from the left and bumps against the bamboo pilings, nobody aboard. The yellow handheld radio lies on its wet floorboards, its stubby black aerial catching the last amber light. Villagers stand frozen on the plank walkway above, a woman with a lantern stepping down, a boy pointing. Blue evening haze over the orange-tinged water."
+          },
+          "voice": {
+            "emotion": "desperate hope",
+            "delivery": "Begins with steady radio procedure, then the professional voice frays word by word, the last plea small and broken, with a held breath before it as if she already knows no one will answer.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "d56414105c22": {
+          "shot": {
+            "id": "c6_open_03",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, sits in the stern with one hand on the tiller, the stilt village glowing amber over her right shoulder in soft focus. Her eyes are wet; she is looking not at the houses but down at Teo, who lies against her knee in the bottom of the boat, pale, his red jersey dark with blood, the jaguar tooth necklace in his fist."
+          },
+          "voice": {
+            "emotion": "quiet grief",
+            "delivery": "Low and husky, very slow, the dry humour gone entirely; the second sentence drops almost to a murmur with a catch before the name, swallowing the feeling rather than showing it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "71aef794f814": {
+          "shot": {
+            "id": "c6_open_04",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM",
+              "TEO"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, sits braced in the middle of the small boat, the crutch across his knees, sunset gilding his grey beard. He looks up at the stilt houses on the right, then his gaze falls to Teo, who lies pale across his lap in the filthy red jersey, the jaguar tooth necklace in his fist. Behind them villagers wade into the shallows."
+          },
+          "voice": {
+            "emotion": "tender sorrow",
+            "delivery": "Deep and unhurried, a doctor speaking gently over a patient, with a long pause after the name of the village and real weight on the last words, the warmth in the voice nearly breaking.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "87ea6cac404e": {
+          "shot": {
+            "id": "c6_open_05",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "GRANT",
+              "TEO"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, crouches in the bow of the small boat, gripping the gunwale, the amber village blurred behind him on the right. He cannot look at the houses for long; his eyes keep dropping to Teo, who lies pale at his feet in the torn red jersey, the jaguar tooth necklace in his fist. Sweat and river water streak Grant's face."
+          },
+          "voice": {
+            "emotion": "guilty sorrow",
+            "delivery": "Thin and halting, none of the salesman left, the words coming out raw and slightly too quiet, trailing off at the end as if he has no right to say it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_teo_dies": {
+      "set": "itai",
+      "light": "Sunset fading at the landing: the amber light cooling to rose and blue, long shadows across the boat, lamps just being lit on the walkways above.",
+      "mood": "hushed, unbearable, still",
+      "summary": "The boat has grounded at the Itai landing. Teo lies in the bottom of the boat, head cradled, looking up at his house on the bank to the right. Villagers gather on the walkway above and fall silent as he fades and stops.",
+      "lines": {
+        "7d95f9038e1d": {
+          "shot": {
+            "id": "c6_teo_dies_01",
+            "size": "CU",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, lies in the bottom of the grounded boat, his head cradled on a bruised forearm, face pale and sweating, the cut headband slipping. His eyes are fixed past us up the bank to the right, where a stilt house glows in the sunset, and a faint proud smile is on his lips. Rose-amber light, the planks of the landing soft behind."
+          },
+          "voice": {
+            "emotion": "fading pride",
+            "delivery": "Barely a whisper, his bright tenor gone small and childlike, long breaths between each fragment, a tiny proud lift on the last words as though he is reporting a goal.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "732fb4348b28": {
+          "shot": {
+            "id": "c6_teo_dies_02",
+            "size": "ECU",
+            "angle": "top",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Extreme close detail from above: Teo's limp hand in the bottom of the boat, the jaguar tooth necklace on its cord pressed into another bruised, mud-crusted palm that closes around it. The red sleeve of his number 9 jersey, a smear of blood on the boards, rose sunset light raking across the knuckles."
+          },
+          "voice": {
+            "emotion": "teasing farewell",
+            "delivery": "A ghost of his old cheeky grin you can hear, very faint and breathy, a pause to gather strength in the middle, then the last words land softly, a joke meant to comfort the listener.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "2d2e50480678": {
+          "shot": {
+            "id": "c6_teo_dies_03",
+            "size": "MS",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "SAM",
+              "TEO"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, has dropped clumsily to his knees in the grounded boat, crutch fallen across the seats. One big hand with its wooden rosary bracelet presses Teo's chest, the other cups the boy's face. Teo lies still in the torn red jersey, the jaguar tooth on his chest. Behind, villagers on the walkway stand motionless in cooling rose light."
+          },
+          "voice": {
+            "emotion": "rising alarm",
+            "delivery": "The calm doctor voice breaks: the first name is a question, the second a firm command, and the last is torn out of him, louder and cracking, all the unhurried warmth gone.",
+            "pace": "normal",
+            "volume": "shout"
+          }
+        },
+        "13ddfac81a71": {
+          "shot": {
+            "id": "c6_teo_dies_04",
+            "size": "WS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Wide and high over the Itai landing at the end of sunset: the small boat grounded at the bamboo pilings, Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, bent over Teo, shaking his shoulders. Teo lies motionless across the planks of the boat in his red jersey. On the walkway above, a line of villagers has stopped dead; a woman covers her mouth. Lots of empty brown water around them, cooling to blue."
+          },
+          "voice": {
+            "emotion": "breaking",
+            "delivery": "Starts as clipped radio-procedure calm, the second word harder and slower, then the control snaps on the last name and it comes out as a raw shout, the only time her voice ever rises.",
+            "pace": "normal",
+            "volume": "shout"
+          }
+        },
+        "b782f85330f7": {
+          "shot": {
+            "id": "c6_teo_dies_05",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "GRANT",
+              "TEO"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, kneels in the grounded boat clutching Teo by both shoulders, his soft face crumpled in horror. Teo lies limp against him in the torn red jersey, eyes half closed toward the stilt houses on the right. The last rose sunset catches the gold watch on Grant's wrist; villagers stand silent on the walkway behind."
+          },
+          "voice": {
+            "emotion": "panic",
+            "delivery": "Thin and fast, voice cracking, the repeated name climbing in pitch as he begs, the last one shouted and ragged, a coward suddenly desperate to be useful.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        }
+      }
+    },
+    "c6_sam_dies": {
+      "set": "itai",
+      "light": "Sunset at the landing turning to dusk: amber on the roofs, the boat already in cool blue shadow, a single lamp lit on the walkway.",
+      "mood": "gentle, peaceful, heartbreaking",
+      "summary": "Sam lies propped against the side of the grounded boat at the Itai landing, smiling up at the village on the right. He passes on what he knows and drifts away speaking his daughter's name. Villagers wait quietly above.",
+      "lines": {
+        "d94b428b389b": {
+          "shot": {
+            "id": "c6_sam_dies_01",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, lies propped against the gunwale of the grounded boat, his crutch beside him, shirt bloodied. He is smiling up at the stilt houses on the bank, their tin roofs blazing amber in the sunset, cooking smoke rising behind his head. Sweat beads on his forehead, but his eyes behind the cracked glasses are bright and proud."
+          },
+          "voice": {
+            "emotion": "serene triumph",
+            "delivery": "Warm and deep but short of breath, a soft delighted laugh on the first word, then gentle teasing satisfaction, as if he has won a long argument with a friend.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "d023a7914528": {
+          "shot": {
+            "id": "c6_sam_dies_02",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Top-down on the floor of the boat: Sam's big hand, wooden rosary bracelet on the wrist, rests on his worn notebook with its frayed cover and slowly pushes it across the boards toward a waiting mud-streaked hand. A stethoscope lies coiled beside it. Fading amber light falls across the scene from the left, blue shadow creeping in from the right."
+          },
+          "voice": {
+            "emotion": "trusting",
+            "delivery": "Slow and every word weighted, the doctor's authority gentle and complete, a small encouraging warmth at the end like a teacher handing over the class.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4ca2548b38d5": {
+          "shot": {
+            "id": "c6_sam_dies_03",
+            "size": "ECU",
+            "angle": "top",
+            "lens": "85mm",
+            "move": "pull",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Extreme close from above: Sam's round wire-rimmed glasses, one lens cracked, resting folded on his still chest over the pale blue shirt, the wooden rosary bracelet on the hand beside them. The last amber sunset glints in the unbroken lens; the rest of the frame has cooled to dusk blue. His chest is no longer moving."
+          },
+          "voice": {
+            "emotion": "letting go",
+            "delivery": "A drifting whisper, far away, the daughter's name spoken like a greeting, then a confession with a long fading breath, the voice simply stopping rather than ending.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c6_grant_dies": {
+      "set": "itai",
+      "light": "Sunset at the landing: heavy humid amber light, flies in the beams, the boat half in shadow.",
+      "mood": "wry, pitiful, a late redemption",
+      "summary": "Grant lies in the bottom of the grounded boat at the Itai landing, pale and sweating, making one last joke. Then he grabs at a sleeve and begs for his life to have counted for something.",
+      "lines": {
+        "0b885b3dfe3b": {
+          "shot": {
+            "id": "c6_grant_dies_01",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, lies sprawled in the bottom of the grounded boat, sweat pouring off his sunburned face, a weak crooked grin. One hand flaps feebly at the flies dancing in the hot amber sunset beams. The stilt houses of Itai rise soft-focus on the bank behind him, a curious child peering down from the walkway."
+          },
+          "voice": {
+            "emotion": "wry",
+            "delivery": "His salesman charm in one last weak flicker, a breathy laugh in the middle, the joke delivered slow and thin as if it costs him every word.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "8ad978c8904b": {
+          "shot": {
+            "id": "c6_grant_dies_02",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, lifts his head off the boards of the boat, face grey and wet, nervous pale blue eyes suddenly fierce and pleading straight past the lens. His trembling hand with the heavy gold watch reaches up out of frame toward someone, clutching at a sleeve. Sunset light from the left, the village soft and amber behind."
+          },
+          "voice": {
+            "emotion": "pleading",
+            "delivery": "Quiet, halting and raw, the words forced out between breaths, the last phrase cracking with shame and need, no performance left at all.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_box": {
+      "set": "itai",
+      "light": "Sunset on the Itai landing walkway: low amber light from the river side, long shadows across the planks, lamps beginning to glow under the stilt houses.",
+      "mood": "held breath, then relief or dread",
+      "summary": "On the plank walkway at the landing, the cooler is set down and opened, or the survivors stand with nothing. Villagers crowd up the bank to the right, Ana waits at the top of the walkway. The reading decides everything: joy, rationing, or empty hands, and the airstrip promise about who goes first comes due.",
+      "lines": {
+        "c9fcd0548f07": {
+          "shot": {
+            "id": "c6_box_01",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands alone on the wet planks of the Itai landing, arms hanging, palms open and empty at her sides. Above her on the walkway and up the bank to the right, villagers stand staring: mothers holding sick children, an old man, a boy with a dog. Amber sunset behind her, her long shadow stretching up toward them."
+          },
+          "voice": {
+            "emotion": "hollow",
+            "delivery": "Flat and very slow, the dry voice drained of irony, a long pause after the first sentence, the second spoken almost to herself with a slight catch near the end.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "dc6621cec500": {
+          "shot": {
+            "id": "c6_box_02",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, has lowered himself to one knee on the walkway planks beside the open cooler, the brightest white thing in the frame, its blue digital display glowing. Rows of frosted vials gleam inside. He throws his head back laughing, glasses pushed up, one fist raised, villagers leaning in over the railing behind him in the amber sunset."
+          },
+          "voice": {
+            "emotion": "jubilant",
+            "delivery": "Reads the number carefully like a clinician, repeats it with growing wonder, then bursts into a deep booming laugh on the last words, the dignified voice almost singing.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "3ec783558524": {
+          "shot": {
+            "id": "c6_box_03",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Top-down into the open white cooler on the walkway planks: the small blue digital display on its side glows with a too-high reading, and among the neat rows of vials several have gone cloudy. Rosa's bruised, mud-crusted fingers lift one clouded vial toward the amber sunset light. Orange straps lie loose on the boards."
+          },
+          "voice": {
+            "emotion": "grim",
+            "delivery": "Quiet, precise, like reading out a fuel gauge in an emergency, each phrase clipped and separate, the last sentence lower and heavier.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "77b45d3b95e5": {
+          "shot": {
+            "id": "c6_box_04",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, holds a single clouded vial up between finger and thumb against the sunset, the amber light glowing through it. His face falls slowly behind the cracked glasses, mouth tightening under the grey beard. The open white cooler is a bright soft shape at the bottom edge, villagers blurred behind."
+          },
+          "voice": {
+            "emotion": "heavy",
+            "delivery": "Deep and slow, the doctor's calm holding but every word weighing more, a long breath before the final verdict, which he delivers gently, like bad news to a family.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b453c901ffb5": {
+          "shot": {
+            "id": "c6_box_05",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "rise",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, kneels over the open white cooler on the landing planks, its blue display glowing up into her face. Frost-beaded vials shine in neat rows. She lets out a breath she has been holding for three days, a shaky disbelieving half-laugh breaking across her face, villagers crowding the walkway rail behind her in amber light."
+          },
+          "voice": {
+            "emotion": "disbelieving relief",
+            "delivery": "Starts quiet and precise, reading the number like an instrument check, then repeats it softer as it sinks in, and the last words break into a husky laugh she cannot hold back.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "0b561855643f": {
+          "shot": {
+            "id": "c6_box_06",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, kneels on the walkway planks beside the open white cooler, its blue display glowing, frosted vials shining. He punches the fist holding the jaguar tooth necklace into the sky, mouth wide in a shout, as village children leap and cheer behind him on the walkway in the amber sunset."
+          },
+          "voice": {
+            "emotion": "elated",
+            "delivery": "Fast and cracking upward, the number read in a rush, then the repetition shouted like a commentator calling a winning goal.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "d7d5c4625252": {
+          "shot": {
+            "id": "c6_box_07",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands on the wet planks of the Itai landing with his empty hands held out from his sides, shoulders shaking. Up the bank to the right, his own villagers stand silent on the walkway: mothers with sick children, old men, a girl holding a dog. Amber sunset behind him, his long shadow reaching toward them."
+          },
+          "voice": {
+            "emotion": "crushed",
+            "delivery": "Small and slow, the bright tenor gone hoarse, the second sentence breaking apart in the middle like a child trying not to cry.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "30721326d9d0": {
+          "shot": {
+            "id": "c6_box_08",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Top-down into the open white cooler on the walkway planks: the small blue digital display glows with a too-high reading, several vials clouded among the clear ones. Teo's thin brown fingers, the jaguar tooth cord wrapped round them, hover over the clouded vials as if afraid to touch them. Amber sunset light across the boards."
+          },
+          "voice": {
+            "emotion": "frightened",
+            "delivery": "Quick and too high, reading the number like he is repeating what Sam taught him, voice wobbling on the bad news.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "eb67ce1c8c6a": {
+          "shot": {
+            "id": "c6_box_09",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, stands on the planks of the Itai landing, his free hand open and empty, the crutch under his other arm. Up the bank on the right villagers stare down from the walkway: mothers holding feverish children, a grandmother. Amber sunset behind him, his long shadow falling toward them across the wet boards."
+          },
+          "voice": {
+            "emotion": "grieving",
+            "delivery": "Deep and slow, the proverb-loving warmth gone, every word placed like a stone, the last phrase almost inaudible.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4adfbeb759ca": {
+          "shot": {
+            "id": "c6_box_10",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, sits back on his heels on the walkway planks beside the open white cooler, its blue display glowing, frosted vials shining in rows. He stares at the number with his mouth open, then lets out a startled, almost hysterical laugh, villagers pressing in at the rail behind him in amber sunset light."
+          },
+          "voice": {
+            "emotion": "astonished",
+            "delivery": "Thin and fast, reading the number as if checking a balance sheet, then repeating it with a nervous giddy laugh, voice cracking up.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "5c9de9659781": {
+          "shot": {
+            "id": "c6_box_11",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stands on the wet planks of the Itai landing with empty hands, his ruined suit hanging off him. Up the bank on the right, villagers watch from the walkway in silence: a mother with a coughing child, an old man leaning on a post. Amber sunset behind him, his shadow stretching long toward them."
+          },
+          "voice": {
+            "emotion": "ashamed",
+            "delivery": "Quiet and halting, none of the patter, the second sentence trailing off as if he is the one to blame.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "cfa846e76d8a": {
+          "shot": {
+            "id": "c6_box_12",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Top-down into the open white cooler on the walkway planks: the blue digital display glows with a too-high reading, several vials clouded. Grant's soft hand with its heavy gold watch tilts one cloudy vial toward the amber sunset light, the watch face and the cooler display side by side, both telling him he is too late."
+          },
+          "voice": {
+            "emotion": "deflated",
+            "delivery": "Reads it like a bad audit, fast and flat, then slowing on the last sentence as the meaning lands.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "c55a63a490ef": {
+          "shot": {
+            "id": "c6_box_13",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Over Rosa's mud-crusted shoulder and filthy olive jacket on the left, looking up the bank: the villagers of Itai coming down the walkways in a growing crowd, mothers carrying feverish children, toddlers holding hands, old men with sticks. Lamps glow under the stilt houses, cooking smoke curls in the amber sunset. So many faces."
+          },
+          "voice": {
+            "emotion": "dread",
+            "delivery": "Very quiet and slow, cold precision, the words said to herself more than anyone, a slight pause before the last word.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "42fa9c984824": {
+          "shot": {
+            "id": "c6_box_14",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Over Sam's broad shoulder in his torn pale blue shirt, the top of his crutch in the left foreground, looking up the bank: villagers streaming down the walkways in a growing crowd, mothers carrying feverish children, toddlers, grandmothers. Lamps glow under the stilt houses and cooking smoke drifts gold in the sunset. Too many faces to count."
+          },
+          "voice": {
+            "emotion": "sorrowful",
+            "delivery": "Slow and low, a doctor who has said this in too many villages, each word weighted and gentle, no self-pity.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "075b98edc8b2": {
+          "shot": {
+            "id": "c6_box_15",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Over Teo's thin shoulder in his filthy red jersey on the left, looking up the bank: his neighbours streaming down the walkways, mothers carrying feverish children, his old friends from the football pitch, an aunt waving. Lamps glow under the stilt houses, smoke curls gold in the amber sunset. He knows every face."
+          },
+          "voice": {
+            "emotion": "anguished",
+            "delivery": "Small and quick, the voice cracking, a boy who has just understood he will have to watch his neighbours go without.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "785a34f44fdc": {
+          "shot": {
+            "id": "c6_box_16",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Over Grant's sagging shoulder in the ruined cream jacket on the left, looking up the bank: villagers coming down the walkways in a growing crowd, mothers carrying feverish children, toddlers holding hands, old men with sticks. Lamps glow under the stilt houses, cooking smoke curls in the sunset. He cannot meet their eyes."
+          },
+          "voice": {
+            "emotion": "guilty",
+            "delivery": "Quiet, a little too fast, like a man reporting a shortfall he knows he caused, trailing off at the end.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "6d014290afbc": {
+          "shot": {
+            "id": "c6_box_17",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Close on Grant's soft hands, the gold watch on one wrist, opening a worn doctor's notebook on the walkway planks, its owner gone. Neat handwritten columns run down the page beside rows of vials laid out on a cloth, the open white cooler bright beside them, amber sunset across the boards."
+          },
+          "voice": {
+            "emotion": "humbled resolve",
+            "delivery": "Quiet and halting at first, reading like an accountant, then a hushed respectful decision on the last sentence, almost a prayer.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4d189436c1b2": {
+          "shot": {
+            "id": "c6_box_18",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "ANA"
+            ],
+            "frame": "Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, stands alone at the very edge of the water below the stilt houses, the hem of her yellow dress wet, the shawl clutched at her throat. Her son is gone and she already knows: her proud face is perfectly still, eyes on the boat. Villagers keep a respectful distance behind her, the amber sunset cooling to blue."
+          },
+          "voice": {
+            "emotion": "sorrow",
+            "delivery": "Deep and very slow, almost a whisper, a long pause before the final instruction, which is gentle rather than a command.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ed2ffebd2f57": {
+          "shot": {
+            "id": "c6_box_19",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, kneels on the walkway planks surrounded by spilled vials and syringes, the open white cooler beside him. He holds a syringe the wrong way up, fumbling, sweat running down his face. Villagers watch from the rail behind, a mother edging forward with a feverish toddler, amber sunset light behind them."
+          },
+          "voice": {
+            "emotion": "overwhelmed",
+            "delivery": "Fast and thin with a nervous broken laugh at the start, then the voice collapsing into a helpless admission.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "2e782d07c1fa": {
+          "shot": {
+            "id": "c6_box_20",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, kneels among scattered vials and syringes on the walkway planks beside the open white cooler, a vial in each hand, staring from one to the other. His fringe falls in his eyes; his lips tremble. Neighbours crowd the rail behind him in amber sunset light, a small girl coughing in her mother's arms."
+          },
+          "voice": {
+            "emotion": "lost",
+            "delivery": "Quick and high, the words tumbling, then a crack of helpless fear on the last phrase, a teenager suddenly very young.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        },
+        "d723c5b6d932": {
+          "shot": {
+            "id": "c6_box_21",
+            "size": "MCU",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, kneels on the walkway planks with vials and syringes spread around the open white cooler, holding a syringe up to the amber light and squinting at the markings. Her jaw is tight, hair falling in her face. Villagers wait in a soft crowd at the rail behind her, a mother holding out a feverish child."
+          },
+          "voice": {
+            "emotion": "rueful",
+            "delivery": "A brief dry flicker of her old half-smile on the first sentence, then quiet and unsteady on the admission, the confidence gone out from under her.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "54b119419085": {
+          "shot": {
+            "id": "c6_box_22",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo's thin brown hands, the jaguar tooth cord still wrapped round one wrist, opening a worn doctor's notebook on the walkway planks, its owner gone. Neat handwritten columns run down the page beside rows of vials laid out on a cloth, the white cooler bright beside them in amber light."
+          },
+          "voice": {
+            "emotion": "determined",
+            "delivery": "Starts small and wobbly, then steadies, the last sentence spoken to the dead man with a brave little lift.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "a959717bfe57": {
+          "shot": {
+            "id": "c6_box_23",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "right",
+            "cast": [
+              "TEO",
+              "ANA"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, sprints up the plank walkway from left to right, flip-flop-slapping strides, arms flung wide. At the top of the walkway Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, steps forward with her arms opening, half laughing, half crying. Villagers cheer along the railings, children run alongside, lamps glow and cooking smoke curls through the golden sunset."
+          },
+          "voice": {
+            "emotion": "ecstatic",
+            "delivery": "Shouted across the water, high and cracking with joy, words running into each other, the repeated last phrase almost a sob of triumph.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "403942069dd9": {
+          "shot": {
+            "id": "c6_box_24",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "TEO",
+              "ANA"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, has sunk to his knees on the walkway planks at his mother's feet, gripping her hand in both of his against his forehead. Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, sways slightly, her other hand resting on the back of his head. Villagers stand back in silence, the amber light dimming to blue around them."
+          },
+          "voice": {
+            "emotion": "remorseful",
+            "delivery": "Very small and slow, a child again, the apology repeated in a breaking whisper, each repetition quieter.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b158b9c18cdb": {
+          "shot": {
+            "id": "c6_box_25",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa's bruised, rope-scarred hands opening a worn doctor's notebook on the walkway planks, its owner gone. Neat handwritten columns run down the page; beside it, vials are laid out in exact rows on a cloth, the open white cooler bright with its blue display. Amber sunset light falls across the page."
+          },
+          "voice": {
+            "emotion": "resolved",
+            "delivery": "Quiet and precise, reading the first part like procedure, then a deep breath and the last sentence spoken warmly to an absent friend, steadying herself.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "7fdf583b5d56": {
+          "shot": {
+            "id": "c6_box_26",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "GRANT",
+              "ANA"
+            ],
+            "frame": "Over Grant's sagging shoulder in the ruined cream jacket, looking across the water from the boat: Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, stands alone at the water's edge below the stilt houses, shawl clutched at her throat, perfectly still. Her son is gone and she already knows. Villagers keep their distance behind her in the cooling sunset."
+          },
+          "voice": {
+            "emotion": "hushed",
+            "delivery": "Quiet and halting, the nervous chatter silenced, the last instruction almost choked off.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "9725c657ed4f": {
+          "shot": {
+            "id": "c6_box_27",
+            "size": "POV",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ANA"
+            ],
+            "frame": "Point of view from the boat as it drifts in: Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, stands alone at the water's edge, the hem of her yellow dress wet, the shawl gripped at her throat. Her face is perfectly still and proud, already knowing her son is gone. Villagers stand back from her, lamps glowing in the stilt houses as amber cools to blue."
+          },
+          "voice": {
+            "emotion": "aching",
+            "delivery": "Low and slow, the husky voice nearly gone, short pauses between the sentences, the last one barely spoken.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "6a6063dfcf59": {
+          "shot": {
+            "id": "c6_box_28",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right",
+            "cast": [
+              "ROSA",
+              "ANA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, lifts a giggling small girl onto an upturned crate beside the open white cooler on the walkway, a line of children forming behind. In the right background Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, watches with her arms folded and a wry approving smile. Amber sunset light, cooking smoke, lamps coming on in the stilt houses."
+          },
+          "voice": {
+            "emotion": "warm",
+            "delivery": "Easy and dry with a half-smile in the voice, a little lift of reassurance on the second sentence aimed at the family.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "6aea19926354": {
+          "shot": {
+            "id": "c6_box_29",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "ANA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, holds up the first filled syringe against the sunset, the open white cooler bright at her knee, and turns toward Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, who stands on the walkway with her sleeve already being rolled up, eyebrows raised. Villagers lean on the rails behind them, lamps glowing in the stilt houses."
+          },
+          "voice": {
+            "emotion": "proud",
+            "delivery": "Quiet, steady and almost formal, a promise being ticked off, with a soft husky catch on the memory of the airstrip.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "58748c79d9f9": {
+          "shot": {
+            "id": "c6_box_30",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, holds a single clear vial between two fingers at eye level, the amber light glowing through it, and her jaw is set hard. Her dark eyes are defiant and wet. Behind her, soft and out of focus, a line of mothers and children waits on the walkway in the sunset."
+          },
+          "voice": {
+            "emotion": "defiant",
+            "delivery": "Cold, slow and precise, the anger aimed at herself, each word placed deliberately like radio procedure, no room for argument.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "2e0411a4bafd": {
+          "shot": {
+            "id": "c6_box_31",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "left",
+            "cast": [
+              "ROSA",
+              "ANA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, turns away from Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, who stands at the edge of frame on the right with a hand at her feverish throat, and beckons a line of small children forward along the walkway toward the open white cooler. Her face is tight with the choice. Amber sunset fading toward blue, lamps lit behind."
+          },
+          "voice": {
+            "emotion": "firm",
+            "delivery": "Short and quiet, clipped, holding to the rule, a faint strain under the steadiness.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "30ef2e4d7894": {
+          "shot": {
+            "id": "c6_box_32",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO",
+              "ROSA"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, grips Rosa's forearm with both hands, tears cutting clean lines through the grime on his face, a huge grin breaking through. Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands on the left looking down at him, her mouth twitching into a rare soft smile. Amber sunset behind them, villagers cheering soft on the walkway."
+          },
+          "voice": {
+            "emotion": "grateful",
+            "delivery": "Breathless and cracking, half laugh and half sob, the name in the middle full of wonder, rushing the words together.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "c5201463e1f0": {
+          "shot": {
+            "id": "c6_box_33",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, leans heavily on his crutch beside the open white cooler, holding one clouded vial loosely in his big hand. He looks steadily at someone off frame to the left, not angry, just sad and honest, his kind lined face grave behind the cracked glasses. A line of thin children waits soft behind him in the amber dusk."
+          },
+          "voice": {
+            "emotion": "grave",
+            "delivery": "Slow, deep and gentle, every word weighing something, a quiet pause before the name, no reproach in it, only truth.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "758d9ff057ff": {
+          "shot": {
+            "id": "c6_box_34",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, nods too many times, his jaw trembling, his eyes going to someone off frame on the right. His fist is clenched round the jaguar tooth necklace against his chest. Behind him, out of focus, small children are led forward toward the white cooler in the fading amber light."
+          },
+          "voice": {
+            "emotion": "aching",
+            "delivery": "Small and quick, repeating himself to hold it together, then the voice cracking and slowing on the wish, a child trying to be grown up.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "a2cdbacd8703": {
+          "shot": {
+            "id": "c6_box_35",
+            "size": "POV",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "pull",
+            "cast": [],
+            "frame": "Her own point of view, soft and shallow-focused: at the very back of the crowd on the walkway, a small girl in a too-big T-shirt coughs into her mother's skirt, the mother's hand stroking her back. Everyone in front of them is blurred. The amber light has cooled to blue at the edges of the frame."
+          },
+          "voice": {
+            "emotion": "guilt",
+            "delivery": "An almost murmured thought, close to the mic, slow and flat, the last three words dropping to nothing.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c6_clinic": {
+      "set": "clinic",
+      "light": "Warm hurricane-lamp light inside the one-room clinic, blue dusk through the open door, lamp glow on faces, steam from a kettle.",
+      "mood": "busy, loud, alive, tender",
+      "summary": "The one-room stilt clinic fills up: the cooler open on the wooden table in the centre, the vaccinator behind it on the right, a line of children and mothers through the door on the left. Ana takes charge of the line. Either there is enough for everyone or there are forty good doses for sixty people. Teo makes his mother take her shot.",
+      "lines": {
+        "d162968619e2": {
+          "shot": {
+            "id": "c6_clinic_01",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ANA",
+              "TEO"
+            ],
+            "frame": "In the clinic doorway, blue dusk behind, Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, holds Teo's face in both hands, laughing and crying at once, shaking his head side to side. Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, grins helplessly, eyes squeezed shut. Warm lamp light from inside the clinic catches the tears on both faces, children peering round the door frame."
+          },
+          "voice": {
+            "emotion": "fierce love",
+            "delivery": "Hoarse and slow, teasing and scolding at once, a crack of relief on the second word she cannot hide, the question full of mock outrage.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "a1695b89f0f9": {
+          "shot": {
+            "id": "c6_clinic_02",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ANA"
+            ],
+            "frame": "Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, stands in the clinic doorway with one hand on the frame, looking past us toward the landing, searching every face coming up the walkway, her son missing among them. Lamp light from inside warms one side of her proud fevered face, blue dusk the other. Her shawl has slipped from one shoulder."
+          },
+          "voice": {
+            "emotion": "rising fear",
+            "delivery": "Steady at first, a mother calling for a boy late for dinner, then the second question goes quieter and cracks.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "46733541265c": {
+          "shot": {
+            "id": "c6_clinic_03",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO",
+              "ANA"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, still held by his mother in the clinic doorway, wipes his nose on his wrist and jerks his thumb back over his shoulder toward the walkway, grinning wickedly. Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, on the right, narrows her eyes in mock suspicion. Warm lamp light, blue dusk outside, the line of villagers behind them."
+          },
+          "voice": {
+            "emotion": "cheeky",
+            "delivery": "Fast and bright with a grin you can hear, a comic pause before the correction, delivered like a punchline to make his mother laugh.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "9f93517ac9f3": {
+          "shot": {
+            "id": "c6_clinic_04",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ANA",
+              "ROSA"
+            ],
+            "frame": "Over Ana's shawled shoulder in the clinic doorway onto Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, who sets the white cooler gently down at Ana's feet on the planks and does not straighten up. Rosa's face is wrecked with grief, eyes on the box, unable to look up. Lamp light from inside, cold blue dusk behind her."
+          },
+          "voice": {
+            "emotion": "grief",
+            "delivery": "Low, very slow and hushed, the dryness completely gone, pauses between each short sentence, the last words barely above a breath.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "0fa2013a277d": {
+          "shot": {
+            "id": "c6_clinic_05",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ANA",
+              "GRANT"
+            ],
+            "frame": "Over Ana's shawled shoulder in the clinic doorway onto Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, who holds out the white cooler in both shaking arms like an offering. His soft face is crumpled, eyes wet, unable to meet hers. Warm lamp light from inside, cold blue dusk on the walkway behind him."
+          },
+          "voice": {
+            "emotion": "contrite",
+            "delivery": "Halting and raw, the words forced out one at a time, the voice breaking on the last phrase.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "e45e9b6f0dec": {
+          "shot": {
+            "id": "c6_clinic_06",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ANA",
+              "SAM"
+            ],
+            "frame": "Over Ana's shawled shoulder in the clinic doorway onto Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, who has set the white cooler down at her feet and reaches out to take her hand. His kind face is full of sorrow behind the cracked glasses. Warm lamp light falls from inside, cold blue dusk behind him."
+          },
+          "voice": {
+            "emotion": "compassionate",
+            "delivery": "Deep, slow and gentle, a doctor giving the worst news, each sentence given its own space, the last two words very soft.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "acbb9f38dc10": {
+          "shot": {
+            "id": "c6_clinic_07",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "The whole one-room clinic, busy and alive: Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, stands behind the wooden table on the right with the white cooler open and glowing, one hand raised for order. On the left, a noisy line of children and mothers pushes in through the door from the blue dusk, toddlers on hips, a kettle steaming, hammocks of the sick swaying along the wall in warm lamp light."
+          },
+          "voice": {
+            "emotion": "commanding warmth",
+            "delivery": "Big, warm and unhurried authority, the list counted out clearly, then a booming good-humoured call over the noise at the end.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "80cdb9d511b8": {
+          "shot": {
+            "id": "c6_clinic_08",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "The whole one-room clinic, crowded and loud: Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands behind the wooden table on the right, the white cooler open beside her, both arms raised to hold back the press. On the left, children and mothers jostle in through the door from the blue dusk, a kettle steams on a stove, hammocks of the sick sway along the wall in warm lamp light."
+          },
+          "voice": {
+            "emotion": "in charge",
+            "delivery": "Clipped and firm like radio procedure, counting off the order, then raising her voice flatly over the crowd on the last words without ever shouting.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "265711ada887": {
+          "shot": {
+            "id": "c6_clinic_09",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "The whole one-room clinic, crowded and loud: Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands on a stool behind the wooden table on the right, the white cooler open beside him, waving his arms at his neighbours. On the left, children and mothers push in through the door from the blue dusk, hammocks of the sick sway along the wall, warm lamp light everywhere."
+          },
+          "voice": {
+            "emotion": "bossy",
+            "delivery": "Fast, high and trying to sound grown up, voice cracking on the last shouted plea.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "7bd051cf5532": {
+          "shot": {
+            "id": "c6_clinic_10",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "The whole one-room clinic, crowded and loud: Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stands behind the wooden table on the right, the white cooler open beside him, hands raised like a nervous auctioneer. On the left, children and mothers press in through the door from the blue dusk, hammocks of the sick sway along the wall in warm lamp light."
+          },
+          "voice": {
+            "emotion": "flustered",
+            "delivery": "Too fast and over-polite, a nervous boardroom voice trying to manage a crowd, the last request thin and pleading.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "2cfcf99b6a7e": {
+          "shot": {
+            "id": "c6_clinic_11",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "left",
+            "cast": [
+              "ANA"
+            ],
+            "frame": "Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, strides along the line of children inside the clinic door, one arm sweeping them into place, her fevered face fierce and amused. With her other hand she wipes the nose of little Davi, a small sobbing boy of four clutching his mother's skirt. Lamp light warm on their faces, blue dusk through the door behind."
+          },
+          "voice": {
+            "emotion": "bossy",
+            "delivery": "Hoarse and commanding, loud on the first order, then dropping into dry teasing tenderness for the little boy, a smile you can hear.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "fb69d3ebfac1": {
+          "shot": {
+            "id": "c6_clinic_12",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, presses a plaster onto the thin arm of a giggling girl on the table, rows and rows of clear vials gleaming in the open white cooler beside him. He is laughing, tears in his eyes behind the cracked glasses. Behind him in warm lamp light, children run about showing off their plasters."
+          },
+          "voice": {
+            "emotion": "overjoyed",
+            "delivery": "Deep and warm, the first phrase almost unbelieving, then repeated with a rich rolling laugh, the last part a delighted gift.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "f4001a7052f8": {
+          "shot": {
+            "id": "c6_clinic_13",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Top-down on the clinic table in lamp light: good vials stand in neat rows on a white cloth, the clouded spoiled ones pushed to one side in a little heap. Rosa's bruised hand hovers over the rows, fingers counting. At the top of frame, the open white cooler glows, and beyond the table edge many small bare feet wait in line."
+          },
+          "voice": {
+            "emotion": "anguished",
+            "delivery": "Very quiet and precise, numbers read like a fuel count, the repeated number heavier, the last sentence a low raw murmur.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "9340244284cf": {
+          "shot": {
+            "id": "c6_clinic_14",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, gives a wide-eyed little boy his injection at the clinic table, the needle just going in, and he is too surprised to cry. She grins at him, her bruised face lit by the lamp. Rows of clear vials gleam in the open white cooler, children with plasters crowd round in the warm light."
+          },
+          "voice": {
+            "emotion": "elated",
+            "delivery": "Husky and light, a rare open laugh in the voice, repeating the good news as if tasting it.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "26738cfbf825": {
+          "shot": {
+            "id": "c6_clinic_15",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, has his eyes closed behind the cracked glasses, the wooden rosary bracelet pressed to his lips. Lamp light carves the deep lines of his face. Behind him, soft and out of focus through the clinic door, the line of mothers and children stretches out into the blue dusk."
+          },
+          "voice": {
+            "emotion": "anguished prayer",
+            "delivery": "Deep and slow, the numbers like a sentence passed, the repeated number heavier, then the last words a quiet prayer full of pain.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "bc2487d435c3": {
+          "shot": {
+            "id": "c6_clinic_16",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, hurries along the line of children inside the clinic slapping plasters onto arms and high-fiving each child, laughing, his fringe bouncing. Rows of clear vials gleam in the open white cooler on the table behind him, warm lamp light and blue dusk through the door."
+          },
+          "voice": {
+            "emotion": "giddy",
+            "delivery": "Fast and bright, cracking upward, the repetition gleeful like a commentator.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "625822c83bf3": {
+          "shot": {
+            "id": "c6_clinic_17",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Top-down on the clinic table in lamp light: good vials in rows on a white cloth, clouded spoiled ones pushed aside. Teo's thin brown hand, the jaguar tooth cord round his wrist, touches each good vial as he counts. The open white cooler glows at the top of frame, small bare feet waiting beyond the table."
+          },
+          "voice": {
+            "emotion": "devastated",
+            "delivery": "Small and slow, the counting trembling, the final words a whisper of a boy asked to be a man.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b61b61c7fb52": {
+          "shot": {
+            "id": "c6_clinic_18",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, sits at the clinic table writing names in a list with a stub of pencil, a small girl with a fresh plaster tugging his sleeve, and for once he is smiling. Rows of clear vials gleam in the open white cooler beside him, warm lamp light, children running about."
+          },
+          "voice": {
+            "emotion": "astonished joy",
+            "delivery": "Fast and a little giddy, the first phrase checked like a balance, then repeated with a cracked laugh of relief.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "3c9b37986d46": {
+          "shot": {
+            "id": "c6_clinic_19",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stares down at the table with wet, horrified eyes, a pencil stub frozen in his fingers, sweat on his lip. Lamp light from below. Behind him through the door, soft and out of focus, the long line of mothers and children reaches into the blue dusk."
+          },
+          "voice": {
+            "emotion": "appalled",
+            "delivery": "Quiet and halting, numbers like a ledger entry he hates, the last sentence breaking.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4b87d3f29341": {
+          "shot": {
+            "id": "c6_clinic_20",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO",
+              "ANA"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, plants his mother on a stool by the clinic table and pushes up the sleeve of her yellow dress, his face mock stern. Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, leans away with her chin up, one hand trying to swat him off. The white cooler glows open on the table beside them, children giggling behind in warm lamp light."
+          },
+          "voice": {
+            "emotion": "mock stern",
+            "delivery": "Quick and bossy, a son copying his mother's own scolding tone, firm on the refusal, a grin breaking through on the last word.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "4b6f7659d42e": {
+          "shot": {
+            "id": "c6_clinic_21",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ANA",
+              "TEO"
+            ],
+            "frame": "Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, sits with her bare arm held out as a needle goes in, Teo's thin hand gripping her fingers at the edge of frame. Her proud fevered face wears a wry half-smile while tears run down it, eyes on her son. Warm lamp light on one cheek, blue dusk through the door on the other."
+          },
+          "voice": {
+            "emotion": "wry tenderness",
+            "delivery": "Slow, hoarse and dry, teasing all the way, a pause before the last sentence where the steady voice finally cracks with love.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c6_mourn": {
+      "set": "itai",
+      "light": "Dusk at the landing, cooler and bluer than the sunset scenes: the last amber on the river, grey-blue shadows under the stilt houses, a few lamps.",
+      "mood": "still, bleak, grief with room to breathe",
+      "summary": "There is no box. Ana confronts the survivors at the top of the landing walkway (right) while they stand below (left). The village is shown wide and quiet, the sick in hammocks under the stilt houses, and the leader decides to stay and help.",
+      "lines": {
+        "f7d22e43cb2c": {
+          "shot": {
+            "id": "c6_mourn_01",
+            "size": "MS",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ANA"
+            ],
+            "frame": "Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, stands at the top of the landing walkway looking down, one fist knotted in her shawl, the other open at her side. Her fevered face is furious and heartbroken at once, chin high, eyes burning. Behind her the stilt houses darken against a blue-grey dusk sky, a few lamps glowing."
+          },
+          "voice": {
+            "emotion": "fury and grief",
+            "delivery": "Hoarse and slow, each question sharper, the last one hitting hard and then cracking on the final word.",
+            "pace": "slow",
+            "volume": "raised"
+          }
+        },
+        "784c063f6edb": {
+          "shot": {
+            "id": "c6_mourn_02",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "TEO",
+              "ANA"
+            ],
+            "frame": "On the walkway in blue-grey dusk, Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, has thrown his arms round his mother and holds on, his face buried in her shawl. Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, holds him back hard, her eyes closed, her anger gone. Empty space and darkening river around them, a single lamp on the post above."
+          },
+          "voice": {
+            "emotion": "broken",
+            "delivery": "Very small and slow, like a child, the first phrase pleading, the confession at the end barely holding together.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "6947c0ccaba8": {
+          "shot": {
+            "id": "c6_mourn_03",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ANA",
+              "ROSA"
+            ],
+            "frame": "Over Ana's shawled shoulder at the top of the walkway, looking down at Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, standing on the landing planks with empty hands. Rosa meets her eyes steadily though her own are wet. The darkening river and the empty boat lie behind her in blue-grey dusk."
+          },
+          "voice": {
+            "emotion": "quiet grief",
+            "delivery": "Low and slow, very plain, a pause after each short phrase, refusing to look away from it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "97a86f11228d": {
+          "shot": {
+            "id": "c6_mourn_04",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ANA",
+              "SAM"
+            ],
+            "frame": "Over Ana's shawled shoulder at the top of the walkway, looking down at Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, on the landing planks with his free hand open and empty. His kind face is full of sorrow. The darkening river and the empty boat lie behind him in blue-grey dusk."
+          },
+          "voice": {
+            "emotion": "sorrowful",
+            "delivery": "Deep, slow and gentle, each phrase its own weight, the last sentence low and final.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ddff7510b86b": {
+          "shot": {
+            "id": "c6_mourn_05",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ANA",
+              "GRANT"
+            ],
+            "frame": "Over Ana's shawled shoulder at the top of the walkway, looking down at Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, on the landing planks with empty hands, shoulders hunched in shame. The darkening river and the empty boat lie behind him in blue-grey dusk."
+          },
+          "voice": {
+            "emotion": "ashamed",
+            "delivery": "Quiet and halting, no excuses, the last phrase trailing into silence.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "3e84b8fa8533": {
+          "shot": {
+            "id": "c6_mourn_06",
+            "size": "EWS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "still",
+            "cast": [
+              "ANA"
+            ],
+            "frame": "Wide and high over Itai at dusk: the stilt houses along the bank, hammocks of the sick strung underneath them, mothers sitting beside them, cooking fires barely lit. Ana, feverish but on her feet, a woven shawl over her faded yellow dress, grey-streaked black hair loose, is a small upright figure walking slowly between the hammocks. The river beyond is a dull orange-brown in the last light, the sky cooling to slate blue."
+          },
+          "voice": {
+            "emotion": "bitter sorrow",
+            "delivery": "Slow, hoarse and steady like a proverb, the list of losses flat, the last phrase quieter and breaking.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a808fbfd639a": {
+          "shot": {
+            "id": "c6_mourn_07",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Under a stilt house at dusk, Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, sits down on an upturned bucket beside a hammock where a feverish boy lies, rolling up her sleeves and wringing out a wet cloth. Other hammocks sway in the blue shadow, a mother fanning her child, one lamp glowing. Lots of quiet space around her."
+          },
+          "voice": {
+            "emotion": "quiet resolve",
+            "delivery": "Low, steady and slow, no drama, the decision made in a plain voice, the second sentence almost gentle.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "8b3332d9598e": {
+          "shot": {
+            "id": "c6_mourn_08",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Under a stilt house at dusk, Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, kneels by a hammock where a little girl lies feverish and lifts a cup of water to her lips. Other hammocks sway in blue shadow along the row, mothers fanning their children, a single lamp. A lot of quiet space around him."
+          },
+          "voice": {
+            "emotion": "brave",
+            "delivery": "Small but steadying, a boy deciding to be a man, the second sentence firmer.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "98861f2e0c61": {
+          "shot": {
+            "id": "c6_mourn_09",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Under a stilt house at dusk, Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, lowers himself onto a stool beside a hammock, his stethoscope out, his hand on a feverish child's forehead. Other hammocks sway in blue shadow, mothers watching, a single lamp glowing. Lots of quiet space around him."
+          },
+          "voice": {
+            "emotion": "steadfast",
+            "delivery": "Deep, slow and kind, the doctor's calm returning, the second sentence like a vow.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "57cc5ae6f0b0": {
+          "shot": {
+            "id": "c6_mourn_10",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Under a stilt house at dusk, Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, sits awkwardly on the ground beside a hammock, holding a feverish child's small hand, his ruined jacket folded under her head. Other hammocks sway in blue shadow, a mother watching him warily, one lamp glowing. Quiet space around him."
+          },
+          "voice": {
+            "emotion": "humble",
+            "delivery": "Quiet and uncertain, then a little steadier, a man surprised to hear himself say it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_evening": {
+      "set": "itai_night",
+      "light": "Night in Itai: a small cooking fire in the yard under the stilt houses, warm orange on faces, deep blue night, stars and lanterns beyond, the black river.",
+      "mood": "exhausted, quiet, wry warmth",
+      "summary": "Late at night the survivors sit around a fire in the yard under the stilt houses, sleeping children in hammocks behind them. Rosa sits left, Teo right, Sam further right with his leg up on a log, Grant apart at the edge of the light. They trade tired jokes and quiet thoughts.",
+      "lines": {
+        "788c051bfe00": {
+          "shot": {
+            "id": "c6_evening_01",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Night in Itai: a small cooking fire in the yard under the stilt houses, sparks rising into deep blue, children asleep in hammocks behind. Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, sits on the left on a log, elbows on knees, staring into the flames with a tired crooked smile, an enamel cup in her hands. Lanterns and stars beyond, the river black."
+          },
+          "voice": {
+            "emotion": "wry",
+            "delivery": "Deadpan and very tired, slow and husky, a half-smile in the voice, the irony landing softly.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "66be4dfdc022": {
+          "shot": {
+            "id": "c6_evening_02",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Night in Itai: a small fire under the stilt houses, sparks into deep blue. Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, sits hunched on a log, and on the log beside him lies a filthy olive flight jacket, folded, its owner gone. He stares at it. Children sleep in hammocks behind, lanterns and stars beyond."
+          },
+          "voice": {
+            "emotion": "grieving",
+            "delivery": "Very small and slow, a child missing someone, the last sentence with a tiny broken laugh in it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "240a5554974f": {
+          "shot": {
+            "id": "c6_evening_03",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Night in Itai: a small fire under the stilt houses, sparks rising. Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, sits with his splinted leg up on a log, and beside him lies a filthy olive flight jacket, folded neatly, its owner gone. He rests one hand on it. Hammocks of sleeping children behind, lanterns and stars beyond."
+          },
+          "voice": {
+            "emotion": "wistful",
+            "delivery": "Deep, slow and fond, a faint sad smile, the last sentence remembering her with warmth.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "9ce0692fc6d9": {
+          "shot": {
+            "id": "c6_evening_04",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Night in Itai: a small fire under the stilt houses, sparks rising. Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, sits alone on a log, holding a filthy olive flight jacket in his lap, its owner gone, turning it over in his hands. Hammocks of sleeping children behind him, lanterns and stars beyond the black river."
+          },
+          "voice": {
+            "emotion": "hollow",
+            "delivery": "Quiet and halting, unexpectedly tender, the last sentence trailing away.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "566458803d48": {
+          "shot": {
+            "id": "c6_evening_05",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, sits on the right of the fire with his knees pulled up and his cheek resting on them, looking left across the fire with a sleepy, teasing smile. Firelight flickers orange on his face, the jaguar tooth glinting at his throat. Behind him, deep blue night and a lantern on a stilt post."
+          },
+          "voice": {
+            "emotion": "teasing",
+            "delivery": "Sleepy and soft but with his grin back in it, the question lilting upward, setting her up.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "a95adaed1557": {
+          "shot": {
+            "id": "c6_evening_06",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "At the fire, Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, on the left, bumps Teo with her shoulder, a lopsided grin. Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, on the right, laughs into his knees. Orange firelight on both faces, sparks drifting up, deep blue night and sleeping hammocks behind them."
+          },
+          "voice": {
+            "emotion": "deadpan",
+            "delivery": "Bone-dry and unhurried, a beat before the punchline, the last sentence thrown away with a tired husky chuckle.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "27f6d0fd5155": {
+          "shot": {
+            "id": "c6_evening_07",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, sits on the right side of the fire with his splinted leg up on a log, the firelight dancing in his cracked glasses. He leans forward with one finger raised, a wise, amused smile in his grey beard, the wooden rosary bracelet on his wrist. Deep blue night and a lantern behind him."
+          },
+          "voice": {
+            "emotion": "wise",
+            "delivery": "Warm and rhythmic, the question playful, a storyteller's pause before the proverb, the last phrase slow and weighted with a chuckle.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "cfae078f7e08": {
+          "shot": {
+            "id": "c6_evening_08",
+            "size": "MS",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "pull",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, sits apart at the very edge of the firelight on a step of a stilt house, his face half orange, half lost in blue darkness. He turns his gold watch round and round on his wrist and stares at the black river. Behind him the night is enormous, a few lanterns far off."
+          },
+          "voice": {
+            "emotion": "lost",
+            "delivery": "Quiet, slow and halting, none of the patter left, a long pause in the middle, the last words almost frightened.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_flee": {
+      "set": "itai_night",
+      "light": "Deep night in Itai: lanterns burned low, blue moonlight on the walkways and the black river, the fire down to embers.",
+      "mood": "cold, sudden, betrayed",
+      "summary": "Later in the night someone finds Grant's hammock empty under the stilt house. Down at the landing a cut rope and a gap in the row of canoes show he has gone downriver, taking the ledger with him.",
+      "lines": {
+        "258d5ca34f3d": {
+          "shot": {
+            "id": "c6_flee_01",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Over Rosa's shoulder in her filthy olive jacket on the left, a lantern raised in her hand: under the stilt house, Grant's hammock hangs empty and still gently swinging, a blanket half fallen to the ground. Blue moonlight through the slats, embers of the fire glowing low behind."
+          },
+          "voice": {
+            "emotion": "wary",
+            "delivery": "Quiet and clipped, a sudden cold edge, the question flat, the second sentence slower as she realises.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "716e92557edd": {
+          "shot": {
+            "id": "c6_flee_02",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Over Teo's shoulder in his red jersey on the left, holding up a lantern: under the stilt house, Grant's hammock hangs empty, still swaying, a blanket slumped on the floor beside a pair of ruined loafers. Blue moonlight falls through the slats, the embers of the fire glow low behind, and a sleeping dog lifts its head."
+          },
+          "voice": {
+            "emotion": "alarmed",
+            "delivery": "Whispered fast and high, suspicion rising through the question.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        },
+        "64a0a4cfb375": {
+          "shot": {
+            "id": "c6_flee_03",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "At the moonlit landing, Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands on the planks holding up a cut rope end, its fibres frayed, beside a dark gap in the row of canoes pulled up on the bank. The black river beyond is empty and glassy under blue moonlight, a lantern at his feet throwing warm light up onto his angry face."
+          },
+          "voice": {
+            "emotion": "bitter",
+            "delivery": "Low and fast, controlled anger, a beat of silence before the last part, which he spits out.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "ad9c5f00aa57": {
+          "shot": {
+            "id": "c6_flee_04",
+            "size": "INSERT",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa's bruised hand holding up a cleanly cut mooring rope at the moonlit landing, the frayed end dangling. Beyond it, out of focus, a gap in the row of dugout canoes and the empty black river under blue moonlight, a lantern glowing warm at the bottom edge of frame."
+          },
+          "voice": {
+            "emotion": "cold",
+            "delivery": "Very quiet and precise, the second sentence colder and slower, her anger coming out as ice.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_choice": {
+      "set": "itai_night",
+      "light": "Night in Itai: warm lamp light spilling from the clinic door onto the stilt porch, a cooking fire glowing in the yard below, deep blue night, stars over the black river.",
+      "mood": "heavy, quiet, a reckoning",
+      "summary": "The leader stands on the clinic's stilt porch at the top of the steps, the fire glowing below and the village spread out behind in lanterns. If they hold the ledger, it is in their hands; Teo brings word that a police captain arrived by boat this afternoon. The final choice is made here.",
+      "establish": {
+        "id": "c6_choice_est",
+        "size": "OTS",
+        "angle": "eye",
+        "lens": "50mm",
+        "move": "push",
+        "cast": [
+          "ROSA"
+        ],
+        "frame": "From just behind Rosa's shoulder at the clinic door: her bruised, mud-crusted hands hold the fat black leather ledger with its red elastic band, open on a page of handwritten columns. Warm lamp light spills from the clinic doorway onto the pages. Beyond the porch rail, the village of Itai spreads out under deep blue night, lanterns and cooking fires along the walkways, stars over the black river."
+      },
+      "lines": {
+        "aafc41f6b2ae": {
+          "shot": {
+            "id": "c6_choice_01",
+            "size": "WS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands at the porch rail of the clinic on its stilts, a small figure against the night, looking out at the river. Below her the cooking fire glows in the yard; across the water the jungle wall is black, and where the lanterns touch the river it shows a sick orange tint. Deep blue sky, stars."
+          },
+          "voice": {
+            "emotion": "grim",
+            "delivery": "Low and slow, flat as a weather report, a pause between the two sentences, the second colder.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "3b408f5aa731": {
+          "shot": {
+            "id": "c6_choice_02",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Top-down onto the fat black leather ledger lying open on Rosa's knees on the clinic steps, its red elastic band hanging loose, pages crammed with handwritten columns of names and numbers. Her bruised thumb rests on one line. Orange firelight from below flickers across the pages, her knees in mud-crusted tan cargo trousers at the edges."
+          },
+          "voice": {
+            "emotion": "weighing",
+            "delivery": "Quiet and slow, a long breath on the first word, then each short phrase laid down like evidence.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c698ca82dac4": {
+          "shot": {
+            "id": "c6_choice_03",
+            "size": "WS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands at the porch rail of the clinic on its stilts, small against the night, glaring out at the river. The cooking fire glows in the yard below; where lanterns touch the water the river shows a sick orange tint. The jungle wall beyond is black under deep blue sky and stars."
+          },
+          "voice": {
+            "emotion": "angry",
+            "delivery": "Low and tight for him, the youth in the voice hardened, the second sentence bitter.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "7d41baacc6f3": {
+          "shot": {
+            "id": "c6_choice_04",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Top-down onto the fat black leather ledger open on Teo's knees on the clinic steps, red elastic band loose, columns of handwritten names and numbers. His thin brown finger, the jaguar tooth cord round his wrist, traces down one column. Orange firelight flickers across the pages from below."
+          },
+          "voice": {
+            "emotion": "awed",
+            "delivery": "Hushed and slower than usual, each phrase a little heavier, a boy holding something dangerous.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "68941509f695": {
+          "shot": {
+            "id": "c6_choice_05",
+            "size": "WS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, stands at the porch rail of the clinic on its stilts, leaning on his crutch, small against the night, looking out over the river. The cooking fire glows below; where lanterns touch the water it shows a sick orange tint. Black jungle, deep blue sky, stars."
+          },
+          "voice": {
+            "emotion": "sober",
+            "delivery": "Deep and slow, a quiet statement of fact, the second sentence heavy with years of watching it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "914a40960285": {
+          "shot": {
+            "id": "c6_choice_06",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, sits on the clinic steps holding the fat black leather ledger with its red elastic band open in both hands, firelight flickering orange on his hollow face from below. He stares down at six years of his own handwriting. Deep blue night and lanterns behind him."
+          },
+          "voice": {
+            "emotion": "haunted",
+            "delivery": "Quiet and halting, the accountant's precision cracking, each phrase a confession.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "297bd858b6f6": {
+          "shot": {
+            "id": "c6_choice_07",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, sits on the clinic steps with his splint stretched out, the fat black leather ledger with its red elastic band open on his lap, glasses pushed up as he reads by firelight from below. His face is grave. Deep blue night and lanterns behind him."
+          },
+          "voice": {
+            "emotion": "grave",
+            "delivery": "Deep and slow, each short phrase weighted like a diagnosis.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b820df38f0a6": {
+          "shot": {
+            "id": "c6_choice_08",
+            "size": "WS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stands at the porch rail of the clinic on its stilts, small and hunched against the night, looking out at the river. Below him the cooking fire glows; where lanterns touch the water it shows a sick orange tint. Black jungle, deep blue sky, stars."
+          },
+          "voice": {
+            "emotion": "fearful",
+            "delivery": "Thin and quiet, a man who knows exactly what Vargas does, the second sentence almost a whisper.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "6150b8f2d3b7": {
+          "shot": {
+            "id": "c6_choice_09",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "135mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Over Teo's shoulder in his red jersey on the clinic porch, looking down to the lantern-lit landing: a grey police launch tied up, and on the dock a police captain in a pressed khaki uniform and peaked cap, flanked by two officers, smoking and watching the village. Compressed telephoto depth, blue night, warm lanterns."
+          },
+          "voice": {
+            "emotion": "wary",
+            "delivery": "Low and fast, a quiet report with an edge of distrust, the last sentence slower as if it bothers him.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_police": {
+      "set": "itai_night",
+      "light": "Night on the Itai landing: a hanging lantern on the dock, warm light from below, deep blue night and the police launch's small white deck light.",
+      "mood": "hopeful, then a chill",
+      "summary": "On the lantern-lit dock the leader hands the ledger to the police captain, who stands on the right in his pressed uniform. Doubt flickers. Teo, watching, sees the captain smile as he tucks the book away.",
+      "lines": {
+        "44d5792993f6": {
+          "shot": {
+            "id": "c6_police_01",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "On the lantern-lit dock, Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands on the left holding out the fat black leather ledger with its red elastic band in both hands. On the right a police captain in a pressed khaki uniform and peaked cap reaches for it, his face shadowed under the brim. The grey police launch and black river behind, warm lantern light from above."
+          },
+          "voice": {
+            "emotion": "earnest",
+            "delivery": "Quiet, steady and formal, like a report, a slight weight on the last phrase, hope she does not quite trust.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "19990abd7c20": {
+          "shot": {
+            "id": "c6_police_02",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "On the lantern-lit dock, Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands on the left holding out the fat black leather ledger in both hands, chin up, trying to look grown. On the right a police captain in a pressed khaki uniform and peaked cap reaches for it. The grey police launch and the black river behind."
+          },
+          "voice": {
+            "emotion": "earnest",
+            "delivery": "Fast and serious, trying to sound official, voice cracking slightly on the last sentence.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "10f303ba15f6": {
+          "shot": {
+            "id": "c6_police_03",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "On the lantern-lit dock, Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stands on the left holding out the fat black leather ledger, his hands shaking. On the right a police captain in a pressed khaki uniform and peaked cap reaches for it with a pleasant expression. The grey police launch and black river behind."
+          },
+          "voice": {
+            "emotion": "nervous",
+            "delivery": "Too fast and over-explaining in tone, a salesman closing a deal he is afraid of.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "dc986ccf0ee6": {
+          "shot": {
+            "id": "c6_police_04",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "On the lantern-lit dock, Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, stands on the left on his crutch, holding out the fat black leather ledger. On the right a police captain in a pressed khaki uniform and peaked cap reaches for it. The grey police launch and black river behind, warm lantern light above."
+          },
+          "voice": {
+            "emotion": "dignified",
+            "delivery": "Deep, slow and formal, courteous but firm, each phrase measured.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "c9404e9cbd5f": {
+          "shot": {
+            "id": "c6_police_05",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, watches the black ledger leave her hands, her face lit from above by the dock lantern. A flicker of doubt crosses it: her eyes narrow, her jaw tightens, one hand stays half raised. Behind her the black river and the soft lights of the village."
+          },
+          "voice": {
+            "emotion": "uneasy",
+            "delivery": "Very quiet, almost to herself, a murmur, slow and dry, the last words not sure at all.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "39128b9760cf": {
+          "shot": {
+            "id": "c6_police_06",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, watches the black ledger leave his hands, the dock lantern lighting his face from above. His bright eyes narrow with sudden doubt, his teeth on his lower lip. Behind him the black river and the soft village lights."
+          },
+          "voice": {
+            "emotion": "doubtful",
+            "delivery": "Quiet and a little fast, half to himself, uncertainty creeping up into the higher register.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "d06681793d67": {
+          "shot": {
+            "id": "c6_police_07",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, watches the black ledger leave his own hands, the dock lantern lighting his sweating face from above. His pale eyes widen with second thoughts, his mouth working. Behind him the black river and soft village lights."
+          },
+          "voice": {
+            "emotion": "doubtful",
+            "delivery": "Quiet and halting, a man arguing with his own advice, trailing off.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c549b5b258fa": {
+          "shot": {
+            "id": "c6_police_08",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, watches the black ledger leave his hands, the dock lantern lighting his lined face from above. Behind the cracked glasses his eyes are troubled, his mouth set. Behind him the black river and soft village lights."
+          },
+          "voice": {
+            "emotion": "uneasy",
+            "delivery": "Deep and slow, a quiet prayer of a sentence, the doubt in the long pause before the last words.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "57890750dd69": {
+          "shot": {
+            "id": "c6_police_09",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [],
+            "frame": "Low angle on the police captain in his pressed khaki uniform and peaked cap on the lantern-lit dock, tucking the fat black leather ledger under his arm. Lantern light from below catches a thin satisfied smile beneath his moustache and the glint of a gold ring. Behind him two officers turn toward the grey launch, the river black."
+          },
+          "voice": {
+            "emotion": "dread",
+            "delivery": "Low and fast, the boy's voice tight and rising on the second question, alarm spreading through it.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_journalist": {
+      "set": "itai_night",
+      "light": "Night in Itai: warm firelight and a lantern by the clinic steps, deep blue night, stars over the black river.",
+      "mood": "determined, hopeful, conspiratorial",
+      "summary": "By the fire near the clinic steps the leader either radios Luz in Puerto Lume to find an honest journalist, or wraps the ledger in plastic and packs it to carry downriver on the first boat. Luz answers from her tower room.",
+      "lines": {
+        "f6b06a9c9528": {
+          "shot": {
+            "id": "c6_journalist_01",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, kneels by the fire near the clinic steps, wrapping the fat black leather ledger in a clear plastic bag and folding it tight, an open canvas rucksack beside her. Down at the lantern-lit landing behind her, a long river boat waits tied up for morning. Warm firelight on her determined face, deep blue night."
+          },
+          "voice": {
+            "emotion": "determined",
+            "delivery": "Low, steady and dry, the plan laid out plainly, a slight lift of defiance on the last phrase.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "1db90fa7d2e4": {
+          "shot": {
+            "id": "c6_journalist_02",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa's bruised hands pressing a folded slip of paper flat against the fat black leather ledger, then sealing them together inside a clear plastic bag, the red elastic band showing through. Firelight flickers orange across the plastic, the mouth of a canvas rucksack open below."
+          },
+          "voice": {
+            "emotion": "resolute",
+            "delivery": "Quiet and precise, a promise to someone absent, the name at the end spoken carefully.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "fb65bc7bdd1f": {
+          "shot": {
+            "id": "c6_journalist_03",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, sits on the clinic steps by the fire, the chunky yellow handheld radio with its stubby black aerial held close to her mouth, thumb on the button. Her eyes are fixed on the dark, focused and urgent. Warm firelight on one side of her face, deep blue night on the other."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Radio procedure crisp and low, then the voice softens on her friend's name, each short phrase clipped and precise.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "fc600bf35096": {
+          "shot": {
+            "id": "c6_journalist_04",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo's thin brown hands, the jaguar tooth cord round one wrist, sealing the fat black leather ledger and a folded slip of paper inside a clear plastic bag, the red elastic band visible through it. Firelight flickers across the plastic, a canvas rucksack open below."
+          },
+          "voice": {
+            "emotion": "resolute",
+            "delivery": "Fast and earnest, then slowing carefully over the name at the end.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "2a3e7410d2cb": {
+          "shot": {
+            "id": "c6_journalist_05",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, kneels by the fire, stuffing the fat black leather ledger wrapped in clear plastic into a canvas rucksack, his jaw set. Down at the lantern-lit landing a long river boat waits for morning. Firelight on his face, deep blue night behind."
+          },
+          "voice": {
+            "emotion": "defiant",
+            "delivery": "Quick and fierce, the voice of a teenager who has just decided to be brave, rising on the last phrase.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "d88c4f30163c": {
+          "shot": {
+            "id": "c6_journalist_06",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, sits on the clinic steps by the fire with the chunky yellow handheld radio pressed to his mouth, thumb hard on the button, eyes wide. Firelight on one side of his face, blue night on the other."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Fast, trying to copy radio procedure and not quite managing, voice cracking upward.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "4ce86c12d88e": {
+          "shot": {
+            "id": "c6_journalist_07",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, holds the chunky yellow handheld radio against her lips, eyes closed for a moment, the stubby black aerial catching the firelight. Her face is tired but set, a strand of hair across it. Deep blue night behind her."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Low and precise like radio procedure, warmth on her friend's name, the journalist's name spoken slowly and clearly so it cannot be misheard.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "5af5b61462a2": {
+          "shot": {
+            "id": "c6_journalist_08",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, kneels by the fire wrapping the fat black leather ledger in clear plastic and stowing it in a canvas rucksack, his hands surprisingly steady. Down at the lantern-lit landing a long river boat waits for morning. Firelight on his face, deep blue night."
+          },
+          "voice": {
+            "emotion": "redeemed",
+            "delivery": "Quiet and steadier than he has ever sounded, the name at the end spoken with something like hope.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "b53ba50cfb12": {
+          "shot": {
+            "id": "c6_journalist_09",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, holds the chunky yellow handheld radio against his lips, fringe in his eyes, the stubby black aerial catching the firelight. His face is fierce and frightened. Deep blue night behind."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Fast and high, slowing deliberately over the journalist's name.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "01ab8086148a": {
+          "shot": {
+            "id": "c6_journalist_10",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, sits on the clinic steps by the fire, splinted leg stretched out, holding the chunky yellow handheld radio close to his beard. His face is calm and serious behind the cracked glasses. Firelight on one side, deep blue night on the other."
+          },
+          "voice": {
+            "emotion": "calm urgency",
+            "delivery": "Deep and courteous, measured, the journalist's name pronounced with careful precision.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "63b9f79a8b51": {
+          "shot": {
+            "id": "c6_journalist_11",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, sits by the fire wrapping the fat black leather ledger in clear plastic and placing it in his battered leather doctor's satchel. Down at the lantern-lit landing a long river boat waits for morning. Firelight on his kind face, deep blue night."
+          },
+          "voice": {
+            "emotion": "resolute",
+            "delivery": "Deep and unhurried, a quiet vow, the name spoken with care.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "a9da815b34ad": {
+          "shot": {
+            "id": "c6_journalist_12",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Close on Grant's soft hands, the heavy gold watch on one wrist, sealing the fat black leather ledger inside a clear plastic bag and pushing it into a canvas rucksack. Firelight flickers orange across the plastic, the red elastic band showing through, and down at the lantern-lit landing a long river boat waits for morning."
+          },
+          "voice": {
+            "emotion": "nervous resolve",
+            "delivery": "Fast at first, then slowing and steadying on the last part, surprised by his own courage.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "fb4898ddcad1": {
+          "shot": {
+            "id": "c6_journalist_13",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, holds the chunky yellow handheld radio close to his grey beard, eyes closed behind his cracked glasses, the stubby black aerial catching firelight. Deep blue night behind."
+          },
+          "voice": {
+            "emotion": "calm urgency",
+            "delivery": "Deep, warm and measured, the request formal and polite, the last word firm.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "236ac382e851": {
+          "shot": {
+            "id": "c6_journalist_14",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "LUZ"
+            ],
+            "set": "tower",
+            "frame": "Luz, in her cramped tower room at night, leans into the boom mic of her headset with both hands clasped at her mouth, reading glasses swinging on their beaded chain, tears of relief on her cheeks. The radio desk dials glow, the desk lamp warm on her flowered blouse, a saint's picture and the thermos beside her, the window behind her deep blue."
+          },
+          "voice": {
+            "emotion": "overjoyed relief",
+            "delivery": "The radio voice cracks open with a gasp on the name, then a laughing sob, then she rallies into warm, fierce, motherly promise.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+    "c6_burn": {
+      "set": "itai_night",
+      "light": "Night in Itai: a cooking fire flaring bright as paper catches, orange light jumping on faces, sparks into deep blue night.",
+      "mood": "grim release, defiance",
+      "summary": "At the fire in the yard below the clinic, the leader drops the ledger into the flames. Teo, sitting across the fire on the right, asks about Vargas. The pages curl and blacken.",
+      "lines": {
+        "127ca3abf8e5": {
+          "shot": {
+            "id": "c6_burn_01",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands over the cooking fire and lets the fat black leather ledger drop from her hand into the flames, the red elastic band snapping loose. Sparks burst upward around her, lighting her hard, tired face orange from below. Deep blue night and the stilt houses behind."
+          },
+          "voice": {
+            "emotion": "final",
+            "delivery": "Low, cold and slow, every word placed, no drama at all.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "46343196d8ca": {
+          "shot": {
+            "id": "c6_burn_02",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands over the cooking fire and throws the fat black leather ledger into the flames, sparks bursting up around him, his face orange and furious from below. Deep blue night and stilt houses behind."
+          },
+          "voice": {
+            "emotion": "furious grief",
+            "delivery": "Low and shaking for him, the words forced out slowly through tears.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "ec8452177f5d": {
+          "shot": {
+            "id": "c6_burn_03",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stands over the cooking fire and lets the fat black leather ledger, six years of his work, fall into the flames. Sparks burst around him, lighting his hollow face orange from below. Deep blue night behind."
+          },
+          "voice": {
+            "emotion": "broken release",
+            "delivery": "Quiet and halting, a confession and a goodbye, the last word barely there.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "7c447706ea38": {
+          "shot": {
+            "id": "c6_burn_04",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, leaning on his crutch over the cooking fire, lets the fat black leather ledger slip from his hand into the flames. Sparks rise around him, lighting his grave face orange. Deep blue night behind."
+          },
+          "voice": {
+            "emotion": "solemn",
+            "delivery": "Deep and slow, every word weighing something, like a prayer at a graveside.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ec4f40dbc4a2": {
+          "shot": {
+            "id": "c6_burn_05",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, sits on the right of the fire looking across through rippling heat and rising sparks, his face orange in the flare of burning paper. His eyes are wide and uneasy, the jaguar tooth necklace clutched at his chest. Deep blue night behind."
+          },
+          "voice": {
+            "emotion": "uneasy",
+            "delivery": "Small and quick, a simple question with fear underneath it.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "1f4e74ba45ff": {
+          "shot": {
+            "id": "c6_burn_06",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [],
+            "frame": "Top-down into the cooking fire: the fat black leather ledger lies open in the flames, its pages curling and blackening, edges glowing orange, the red elastic band shrivelling. Handwritten columns disappear into ash as sparks lift off into the dark. A ring of stones around the fire, deep blue night at the edges."
+          },
+          "voice": {
+            "emotion": "grim satisfaction",
+            "delivery": "Dry and slow, a cold half-smile you can hear, the last short sentence almost relishing it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "0d990a6cc420": {
+          "shot": {
+            "id": "c6_burn_07",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "rise",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands by the cooking fire watching the ledger burn, a column of sparks rising past the stilt houses into the stars. His shadow stretches long across the yard behind him, hammocks and lanterns soft in the deep blue night."
+          },
+          "voice": {
+            "emotion": "defiant",
+            "delivery": "Fast and fierce with a bitter grin you can hear, the last phrase a taunt.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "da21e4af77de": {
+          "shot": {
+            "id": "c6_burn_08",
+            "size": "CU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, watches the ledger burn, the flames reflected in his pale eyes, a strange small smile on his ruined face. Firelight flickers orange from below. Deep blue night behind."
+          },
+          "voice": {
+            "emotion": "vengeful",
+            "delivery": "Quiet, with an almost giddy nervous laugh underneath, savouring his old boss's fear.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "388d64775b28": {
+          "shot": {
+            "id": "c6_burn_09",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "rise",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, stands on his crutch by the cooking fire as the ledger burns, a column of sparks rising past the stilt houses into the stars. His shadow stretches long across the yard, hammocks and lanterns soft in the deep blue night."
+          },
+          "voice": {
+            "emotion": "wry",
+            "delivery": "Deep and amused, a doctor's gentle mischief, a chuckle on the last words.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c6_sell": {
+      "set": "itai_night",
+      "light": "Night in Itai: away from the fire at the dark end of a walkway, cold blue moonlight, only a distant lantern.",
+      "mood": "cold, transactional, betrayal",
+      "summary": "Away from the fire, at the dark end of a walkway, the leader calls Vargas on the radio and offers to sell the ledger back. Vargas answers, smiling, from a lamplit shack at his mine landing. Teo has followed and overhears.",
+      "lines": {
+        "252d7ee663bb": {
+          "shot": {
+            "id": "c6_sell_01",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands alone at the dark end of a plank walkway, the chunky yellow handheld radio raised to her mouth, the black ledger tucked under her arm. Her face is cold and unreadable in blue moonlight, the warm village fire small and far behind her over her shoulder."
+          },
+          "voice": {
+            "emotion": "cold",
+            "delivery": "Low, slow and flat, ice instead of anger, a pause before the last phrase, which she prices like cargo.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "0a85ad7d692c": {
+          "shot": {
+            "id": "c6_sell_02",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands alone at the dark end of a walkway, the chunky yellow handheld radio at his mouth, the black ledger clamped under his arm, his young face hard in blue moonlight. The village fire is small and far behind him."
+          },
+          "voice": {
+            "emotion": "hard",
+            "delivery": "Trying to sound older and colder than he is, slow, the voice wavering once.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "407796afef80": {
+          "shot": {
+            "id": "c6_sell_03",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, stands at the dark end of a walkway on his crutch, the chunky yellow handheld radio at his mouth, the black ledger under his arm, his kind face set and unreadable in blue moonlight. The village fire small behind him."
+          },
+          "voice": {
+            "emotion": "cold resolve",
+            "delivery": "Deep, slow and joyless, courteous to the point of contempt.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "9e7dd0be6abf": {
+          "shot": {
+            "id": "c6_sell_04",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stands at the dark end of a walkway, the chunky yellow handheld radio at his mouth, the black ledger clutched to his chest, a nervous salesman's smile on his face in blue moonlight. The village fire small behind him."
+          },
+          "voice": {
+            "emotion": "slick",
+            "delivery": "His old bargaining charm flickering back, smooth but too fast, a nervous laugh hidden in it.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "565e9255481b": {
+          "shot": {
+            "id": "c6_sell_05",
+            "size": "CU",
+            "angle": "low",
+            "lens": "135mm",
+            "move": "push",
+            "cast": [
+              "VARGAS"
+            ],
+            "set": "landing",
+            "frame": "Vargas, silver hair swept back, sits in a tin shack office at his mine landing at night, a radio handset at his ear, smiling faintly beneath his neat white moustache. A desk lamp lights him from below and the side, catching the gold signet ring and an unlit slim cigar between his fingers. Through the window behind, orange mud and a dock floodlight."
+          },
+          "voice": {
+            "emotion": "amused",
+            "delivery": "Slow, calm and faintly delighted, a courteous pause before the last request, every consonant placed.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "35d2641e6341": {
+          "shot": {
+            "id": "c6_sell_06",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Over Rosa's shoulder and the yellow radio in her hand, looking back along the moonlit walkway: Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands in the blue dark a few steps away, staring at her in disgust and betrayal, fists clenched round the jaguar tooth necklace, eyes shining. The warm fire glows small behind him."
+          },
+          "voice": {
+            "emotion": "disgust",
+            "delivery": "Low and trembling, the bright voice gone flat and cold, slow, the last word bitten off.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c6_truth": {
+      "set": "itai_night",
+      "light": "Night in Itai: a big communal fire in the mud football pitch, torches and lanterns, orange light on many faces, deep blue sky.",
+      "mood": "rousing, angry, awake",
+      "summary": "The village gathers round a big fire on the mud football pitch. The leader stands on an upturned canoe and tells them about Vargas and the mine. Anger spreads through the crowd; Teo watches from the front with fierce approval.",
+      "lines": {
+        "3517ba96f008": {
+          "shot": {
+            "id": "c6_truth_01",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "On the mud football pitch at night, Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, stands on an upturned dugout canoe beside a big communal fire, one arm pointing upriver into the dark. Villagers crowd around her, faces orange in the firelight, mothers with babies, old men, the bamboo goal posts behind. Sparks rise into deep blue sky."
+          },
+          "voice": {
+            "emotion": "blunt",
+            "delivery": "Plain, low and carrying, no speechmaking, the name of the man spoken with cold weight, the last sentence slow.",
+            "pace": "slow",
+            "volume": "raised"
+          }
+        },
+        "4f2e1f8ee9a6": {
+          "shot": {
+            "id": "c6_truth_02",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "On the mud football pitch at night, Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, stands on an upturned dugout canoe beside a big communal fire, pointing upriver into the dark, addressing his own people. Villagers crowd round, faces orange in the firelight, the bamboo goal posts behind. Sparks rise into deep blue sky."
+          },
+          "voice": {
+            "emotion": "impassioned",
+            "delivery": "Fast and loud, cracking with emotion, the voice of a boy who has seen the mine himself.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "5083cf801867": {
+          "shot": {
+            "id": "c6_truth_03",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "On the mud football pitch at night, Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, stands beside a big communal fire leaning on his crutch, one hand raised, addressing the villagers who crowd round, faces orange in the firelight. Bamboo goal posts behind, sparks rising into deep blue sky."
+          },
+          "voice": {
+            "emotion": "grave authority",
+            "delivery": "Deep, slow and clear, a doctor giving a diagnosis to a whole village.",
+            "pace": "slow",
+            "volume": "raised"
+          }
+        },
+        "6904bc8d9407": {
+          "shot": {
+            "id": "c6_truth_04",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "On the mud football pitch at night, Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, stands beside a big communal fire, facing a crowd of villagers whose faces are orange in the firelight, his hands open in confession. Bamboo goal posts behind, sparks rising into deep blue sky."
+          },
+          "voice": {
+            "emotion": "confessing",
+            "delivery": "Quiet at first, then forcing himself louder, halting, every word costing him.",
+            "pace": "slow",
+            "volume": "raised"
+          }
+        },
+        "dc55db2ad9e1": {
+          "shot": {
+            "id": "c6_truth_05",
+            "size": "OTS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "shake",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Over Teo's shoulder in his red jersey at the front of the crowd: villagers on their feet around the big fire, shouting, fists and torches raised, faces lit orange and fierce. An old woman shakes a paddle overhead, a young man climbs onto a canoe. Sparks swirl into the deep blue night."
+          },
+          "voice": {
+            "emotion": "fierce approval",
+            "delivery": "Fast and hard, a grim grin in it, the last sentence full of righteous fire.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+    "c6_quiet": {
+      "set": "itai_night",
+      "light": "Night in Itai: soft lanterns on the walkways, a low fire, stars over the black river, everything hushed.",
+      "mood": "tender, weary, uneasy calm",
+      "summary": "The leader sits on the clinic steps and watches the village tend its sick in lantern light, deciding to say nothing tonight. Teo, by the low fire on the right, disagrees quietly.",
+      "lines": {
+        "6d6d81c46ab8": {
+          "shot": {
+            "id": "c6_quiet_01",
+            "size": "WS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa, bruised and mud-crusted, her filthy olive flight jacket still on, braid half undone, sits on the clinic steps with her arms on her knees, looking out over the hushed village. Below her, mothers rock sick children in hammocks under the stilt houses, lanterns glowing soft along the walkways, a low fire in the yard. Stars over the black river, lots of quiet space around her."
+          },
+          "voice": {
+            "emotion": "weary tenderness",
+            "delivery": "Soft, slow and low, the decision spoken gently, a long pause before the last sentence.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "da512b422bb8": {
+          "shot": {
+            "id": "c6_quiet_02",
+            "size": "WS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, sits on the clinic steps, chin on his fists, looking out over the hushed village: mothers rocking sick children in hammocks under the stilt houses, lanterns soft along the walkways, a low fire below. Stars over the black river."
+          },
+          "voice": {
+            "emotion": "weary",
+            "delivery": "Small and slow, unusually grown-up and reluctant.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "63da9b8c7e2f": {
+          "shot": {
+            "id": "c6_quiet_03",
+            "size": "WS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam, grey with exhaustion, leaning on a crutch cut from a branch, his splinted leg stiff, one lens of his round glasses cracked, sits on the clinic steps with his splinted leg stretched out, looking over the hushed village: mothers rocking sick children in hammocks, lanterns soft along the walkways, a low fire below. Stars over the black river."
+          },
+          "voice": {
+            "emotion": "gentle",
+            "delivery": "Deep, slow and kind, a doctor prescribing rest.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "e67cddbaf650": {
+          "shot": {
+            "id": "c6_quiet_04",
+            "size": "WS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant, wrecked and hollow-eyed, his cream linen suit a mud-stained rag, gold watch still on his wrist, sits on the clinic steps hugging his knees, looking over the hushed village: mothers rocking sick children in hammocks, lanterns along the walkways, a low fire below. Stars over the black river."
+          },
+          "voice": {
+            "emotion": "relieved",
+            "delivery": "Quiet and a little too quick, the relief of a man who does not want to be the one to say it.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "84de91398075": {
+          "shot": {
+            "id": "c6_quiet_05",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo, exhausted, his red number 9 jersey filthy and torn, the jaguar tooth necklace clenched in his fist, sits on the right by the low fire, looking out at the black river where Vargas's mine lies upstream, the jaguar tooth necklace turning in his fingers. His face is firm and older than seventeen in the orange glow. Deep blue night and lanterns behind him."
+          },
+          "voice": {
+            "emotion": "quiet conviction",
+            "delivery": "Low and slow for him, agreeing gently, then a pause and a firm, certain turn on the second half.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    }
+  }
+}

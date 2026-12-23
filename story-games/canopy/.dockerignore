@@ -1,0 +1,11 @@
+node_modules
+tools
+test.js
+*.md
+direction/inventory
+direction/gemini
+docs
+public/voice/takes
+public/voice/audition
+render
+public/art-blender

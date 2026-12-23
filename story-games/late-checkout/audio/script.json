@@ -1,0 +1,120 @@
+{
+ "voices": {
+  "dee": "A woman in her mid thirties, American, low warm alto voice with a slight rasp, dry and grounded, a tired night-shift worker. Natural film acting, not an announcer.",
+  "marcus": "A big man in his forties, American, a chesty husky tenor, a wedding DJ from New Jersey, expressive and theatrical. Natural film acting, not an announcer.",
+  "dennis": "A very thin elderly English hotel bellhop, male, soft wheezy tenor voice, immaculate old-fashioned manners, breath rattling a little. Natural film acting, not an announcer.",
+  "halloran": "A man in his sixties, American, gravelly baritone. Natural film acting, not an announcer."
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "who": "halloran",
+   "text": "Please! Please, open the door! Oh God, it's right behind me!",
+   "note": "Screaming for his life, hoarse, sobbing, out of breath, banging on a locked door in a storm.",
+   "want": [
+    0.95,
+    0.6,
+    0.1
+   ]
+  },
+  {
+   "id": "m1",
+   "who": "marcus",
+   "text": "Don't. Dee, don't you dare. Look at his sleeve.",
+   "note": "A terrified, urgent whisper through his teeth, voice shaking, close to panic, trying not to be heard.",
+   "want": [
+    0.6,
+    0.4,
+    0.2
+   ]
+  },
+  {
+   "id": "d1",
+   "who": "dee",
+   "text": "That's Mister Halloran. He sends me a card every Christmas.",
+   "note": "Quiet and heartbroken, torn in two, her throat tight, holding back tears. Slow.",
+   "want": [
+    0.3,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "id": "h2",
+   "who": "halloran",
+   "text": "Dee? Dee, sweetheart! I can see you!",
+   "note": "Desperate sudden hope, his voice cracking, crying and pleading, shouting through glass.",
+   "want": [
+    0.9,
+    0.6,
+    0.3
+   ]
+  },
+  {
+   "id": "m2",
+   "who": "marcus",
+   "text": "Is he... is he gone?",
+   "note": "A tiny trembling whisper, breathless, dreading the answer.",
+   "want": [
+    0.4,
+    0.25,
+    0.25
+   ]
+  },
+  {
+   "id": "n1",
+   "who": "dennis",
+   "text": "Good evening. May I take your bags?",
+   "note": "Gentle, courteous and pleased to be useful, slow, faintly wrong, with a wet wheeze under it.",
+   "want": [
+    0.3,
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "id": "m3",
+   "who": "marcus",
+   "text": "We, uh... we don't have any bags.",
+   "note": "Hushed and breathy, low in his chest, frozen with fear, forcing a tiny polite nervous chuckle, trembling, trying to stay friendly.",
+   "want": [
+    0.55,
+    0.35,
+    0.4
+   ]
+  },
+  {
+   "id": "n2",
+   "who": "dennis",
+   "text": "Then I'll take your arm, sir.",
+   "note": "Tender, polite, hungry underneath, slowing down on the word arm, almost a purr.",
+   "want": [
+    0.3,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": "d2",
+   "who": "dee",
+   "text": "Dennis. Honey. Your shift ended at six.",
+   "note": "Very careful and gentle, like talking someone down from a ledge, afraid but kind.",
+   "want": [
+    0.3,
+    0.35,
+    0.35
+   ]
+  },
+  {
+   "id": "n3",
+   "who": "dennis",
+   "text": "I know, miss. I don't feel very well.",
+   "note": "Small, lost and frightened, like a child who has woken from a nightmare, close to tears.",
+   "want": [
+    0.3,
+    0.2,
+    0.2
+   ]
+  }
+ ]
+}

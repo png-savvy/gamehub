@@ -1,0 +1,1479 @@
+{
+  "chapter": "ch2",
+  "scenes": {
+    "c2_wake": {
+      "set": "kapok",
+      "light": "Late morning, minutes after the storm: rain still dripping off every leaf, steam lifting, broken shafts of white sun through mist; inside the cabin a green, underwater gloom.",
+      "mood": "Stunned and dizzy, then rising panic",
+      "summary": "The Gull hangs nose-down in the crown of a giant kapok, tilted toward its torn-open right rear door above a sixty-metre drop. Rosa comes round in the front-left seat with Teo leaning between the seats; Sam is in the front-right seat with a broken right leg, Grant lies pinned and unconscious in the rear-left seat. The cooler slides toward the open door as the branch holding the plane begins to give.",
+      "establish": {
+        "id": "c2_wake_est",
+        "size": "WS",
+        "angle": "high",
+        "lens": "16mm",
+        "move": "push",
+        "cast": ["ROSA", "TEO", "SAM", "GRANT"],
+        "frame": "High inside the tilted cabin of the Gull, looking down its slope toward the leaf-filled windshield. Centre, Rosa twists in her seat, fresh blood at her hairline, one hand reaching each way. Right, the white cooler skids toward the torn-open door and a green abyss; left, Grant lies slack under a crushed seat frame beside his silver case. Sam grips the dash in the front seat; Teo braces between the seats, mouth open."
+      },
+      "lines": {
+        "265f3cc9f487": {
+          "shot": {
+            "id": "c2_wake_01",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "From low by Rosa's slumped head, Teo leans in between the front seats of the tilted Gull, both hands shaking her shoulder, a bleeding cut on his forehead running into one eyebrow, red number 9 jersey ripped at the collar, jaguar-tooth necklace swinging. Rosa's limp face and torn jacket elbow fill the left foreground, blurred. Leaves press against the window behind him, water dripping off them."
+          },
+          "voice": {
+            "emotion": "frantic fear",
+            "delivery": "First name a hoarse, testing call, the second one cracking upward into a shout, the last words pushed out fast as he shakes her.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "20f70573597d": {
+          "shot": {
+            "id": "c2_wake_02",
+            "size": "POV",
+            "angle": "dutch",
+            "lens": "16mm",
+            "move": "still",
+            "cast": ["TEO"],
+            "frame": "A blurred, tilted first-person view of waking: the cracked windshield of the Gull fills the frame, a spiderweb of fractures over a wall of wet kapok leaves and pink bromeliads, a hula-girl figure hanging sideways from the dash. Teo's worried face swims in at the upper right, out of focus, blood on his forehead. Water drips across the glass, catching a shaft of white sun."
+          },
+          "voice": {
+            "emotion": "groggy, then alert",
+            "delivery": "Thick and slurred at first, a breath and a stumble at the pause, then the pilot snaps back and the question about him comes out low, clipped and urgent.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "23db47d90e93": {
+          "shot": {
+            "id": "c2_wake_03",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["TEO"],
+            "frame": "Close on Teo in the green cabin gloom, two fingers pressed to the bleeding cut on his forehead, blood smeared bright on his fingertips, black fringe stuck to it. He forces a wobbly grin that doesn't reach his frightened eyes. Behind him, soft and tilted, rear seats and a dangling orange strap swing slowly."
+          },
+          "voice": {
+            "emotion": "brave bluff",
+            "delivery": "Rushed and dismissive, a shaky laugh forced in before the joke, the boast about his head landing with a grin you can hear covering the fear.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "9512c0c7aab6": {
+          "shot": {
+            "id": "c2_wake_04",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Over Rosa's shoulder, her braid loose and dried blood on her temple, out through the shattered windshield of the Gull: no sky, no ground, only a thick kapok branch crushed against the nose, orchids and vines, mist drifting between leaves and sunlight slanting through steam. A broken propeller blade juts into view. Her hand rests frozen on the yoke."
+          },
+          "voice": {
+            "emotion": "deadpan disbelief",
+            "delivery": "Flat, quiet understatement after a beat of staring, almost a dry laugh under the breath, the shock hidden inside a pilot's matter-of-fact report.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "63d7ed74e924": {
+          "shot": {
+            "id": "c2_wake_05",
+            "size": "AERIAL",
+            "angle": "top",
+            "lens": "16mm",
+            "move": "fall",
+            "cast": [],
+            "frame": "Straight down from above the crown: the red and cream Gull wedged nose-first among giant kapok branches, one wing torn off and hanging in vines, its red stripe and the black GULL on the tail catching the sun. Below it the tree plunges away, sixty metres of air, mist and bromeliads, to buttress roots tiny on the dim forest floor. Leaves spiral downward."
+          },
+          "voice": {
+            "emotion": "awed alarm",
+            "delivery": "Topping her line with a nervous half-laugh, leaning hard on the word for height, voice climbing as he looks down.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "0cee943855af": {
+          "shot": {
+            "id": "c2_wake_06",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["SAM"],
+            "frame": "Sam slumped in the front-right seat of the tilted Gull, face grey and slick with sweat, one lens of his round glasses cracked, blood on his torn pale blue shirt. He grips the armrest with one hand; his right leg below the knee is bent at a sickening angle, jammed under the crumpled dash. Green light through leaves pressed against his window."
+          },
+          "voice": {
+            "emotion": "pained control",
+            "delivery": "The doctor's calm forced through clenched teeth, a ragged breath at each pause, the diagnosis delivered slow and heavy, the last phrase almost a whisper.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "fa4b44cd1b39": {
+          "shot": {
+            "id": "c2_wake_07",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam in the front-right seat, chest-up from low, pushing his cracked round glasses back up his nose with one finger, a wry, wincing half-smile on his lined face. His torn shirt is spattered with blood, and his other hand presses below his right knee. Dripping leaves and a slant of white sun crowd the window behind him."
+          },
+          "voice": {
+            "emotion": "wry courage",
+            "delivery": "Warm and unhurried, a small satisfied hum after the first question, then the joke about the leg delivered with a gentle wince and a smile in the voice.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "fae5dede6cc6": {
+          "shot": {
+            "id": "c2_wake_08",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": [],
+            "frame": "High over the cabin floor of the Gull: the white cooler, red cross on the lid, blue display glowing, skids across tilted ribbed metal toward the torn-open door. Two snapped orange ratchet straps trail behind it like cut tails. Beyond the door sill, nothing but leaves and a dizzying drop through mist to the forest floor."
+          },
+          "voice": {
+            "emotion": "panic",
+            "delivery": "A sudden yelp, words tumbling over each other, voice cracking high on the straps.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "4fb3ce7a3e23": {
+          "shot": {
+            "id": "c2_wake_09",
+            "size": "INSERT",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [],
+            "frame": "Close along the tilted cabin floor of the Gull: one orange ratchet strap stretched taut and fraying at its hook, the white cooler hanging sideways from it, its blue display glowing, one corner already over the torn-open door sill. The snapped second strap flaps loose. Through the door, green leaves and open air fall away beneath."
+          },
+          "voice": {
+            "emotion": "urgent fear",
+            "delivery": "Fast and breathless, a flicker of relief on the strap that holds, then racing and climbing as he sees the box still moving.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "2262346879f3": {
+          "shot": {
+            "id": "c2_wake_10",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["GRANT", "ROSA"],
+            "frame": "Looking down into the rear of the tilted Gull: Grant lies slack against the left wall, eyes shut, a cut bleeding on his cheek, cream linen jacket torn, legs trapped under a twisted seat frame. His silver case is wedged beside him. Rosa's arm and torn olive sleeve reach into the frame from the right foreground, fingers just short of his collar."
+          },
+          "voice": {
+            "emotion": "cold focus",
+            "delivery": "Slower and quieter, radio-procedure precise, the second sentence dropping lower as she understands what it means.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "67037216607b": {
+          "shot": {
+            "id": "c2_wake_11",
+            "size": "EWS",
+            "angle": "ground",
+            "lens": "16mm",
+            "move": "fall",
+            "cast": [],
+            "frame": "From the forest floor among ferns and buttress roots, looking straight up the colossal kapok trunk to the tiny red and cream Gull hanging in its crown. The branch under its nose is splitting, a white wound of torn wood, bark and leaves raining down through shafts of sun and mist toward the camera."
+          },
+          "voice": {
+            "emotion": "grave calm",
+            "delivery": "Deep and steady, no panic at all, the weight placed on the last word, a doctor stating a hard fact.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c2_cooler": {
+      "set": "kapok",
+      "light": "Late morning after the storm: dripping leaves, white sun shafts through mist into the tilted cabin.",
+      "mood": "Split-second triumph, then loss",
+      "summary": "Rosa throws herself across the tilted cabin and catches the cooler at the edge of the right-hand door. The jolt shakes Grant awake and his silver case slides out and falls to the forest floor. Rosa then turns back to wrench the seat frame off his legs.",
+      "lines": {
+        "f679ff481872": {
+          "shot": {
+            "id": "c2_cooler_01",
+            "size": "MCU",
+            "angle": "dutch",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": ["ROSA"],
+            "frame": "Rosa sprawled belly-down on the tilted floor of the Gull, both hands clamped on the handle of the white cooler as it tips over the torn door sill, teeth gritted, blood on her temple, torn jacket elbow braced on metal. Behind her head the open door frames a green void and leaves blowing past. Motion blur on the edges."
+          },
+          "voice": {
+            "emotion": "fierce relief",
+            "delivery": "Gasped out between breaths, the repeat louder and rougher than the first, half a laugh of disbelief in it.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "eaf3383406ad": {
+          "shot": {
+            "id": "c2_cooler_02",
+            "size": "POV",
+            "angle": "top",
+            "lens": "16mm",
+            "move": "fall",
+            "cast": ["GRANT"],
+            "frame": "Looking straight down out of the open door of the Gull: a silver aluminium briefcase tumbles end over end through bromeliads and vines, flashing in a shaft of sun, toward the buttress roots far below. At the top of the frame Grant's pale hand with its heavy gold watch reaches out after it, fingers spread, far too late."
+          },
+          "voice": {
+            "emotion": "dazed horror",
+            "delivery": "Waking mid-sentence, a weak denial that speeds up and thins out, the last word a strangled, high wail of loss.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "dee45ed3ef53": {
+          "shot": {
+            "id": "c2_cooler_03",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "In the rear of the tilted Gull, Rosa on the left braces a boot against the bulkhead and hauls the bent seat frame off Grant's legs, the white cooler wedged safe between her knees. Grant, right, cut cheek, stares past her at the empty doorway, mouth open, tie gone. Dust and leaf fragments hang in a shaft of sun between them."
+          },
+          "voice": {
+            "emotion": "brusque grit",
+            "delivery": "Strained with effort, dry and dismissive on the case, then a softer, almost kind weight on the last two words.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c2_grant": {
+      "set": "kapok",
+      "light": "Late morning after the storm: dripping leaves, green gloom in the cabin cut by shafts of white sun.",
+      "mood": "Desperate effort, then a sickening drop",
+      "summary": "Rosa fights the twisted seat off Grant in the rear-left of the cabin while the cooler slides unattended. Grant comes round just as the box tips out of the right-hand door and smashes down through the branches. Sam, pinned in the front seat, sends her after it.",
+      "lines": {
+        "c03bcd273e03": {
+          "shot": {
+            "id": "c2_grant_01",
+            "size": "MS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "From low in the rear footwell, Rosa leans over Grant with both hands wrapped around the twisted seat frame, wrenching upward, tendons standing out, blood on her temple and hairline. Grant lies limp beneath her against the cabin wall, eyes closed, cut cheek, cream jacket torn. Bent metal shrieks; leaves and light flicker in the window above."
+          },
+          "voice": {
+            "emotion": "straining urgency",
+            "delivery": "Through gritted teeth, the repeated words grunted with each heave, the name snapped out sharp and loud at the end.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "5411adbc101d": {
+          "shot": {
+            "id": "c2_grant_02",
+            "size": "CU",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Close and high on Grant's face as his nervous pale blue eyes flutter open, unfocused, green light dappling his sweat. A fresh cut on his cheek beads blood, sandy hair plastered to his forehead, stubble glistening. A single leaf drifts down past his face from the broken window above."
+          },
+          "voice": {
+            "emotion": "groggy confusion",
+            "delivery": "Thin and slurred, trailing off and restarting, a dazed little breath between the two questions.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "bfbd8b49d072": {
+          "shot": {
+            "id": "c2_grant_03",
+            "size": "WS",
+            "angle": "top",
+            "lens": "16mm",
+            "move": "fall",
+            "cast": ["TEO"],
+            "frame": "Top-down past the open door of the Gull: the white cooler, bright as a flare among the greens, smashes down through kapok branches in a burst of leaves and snapped twigs, its orange straps whipping. Teo leans half out of the door above, one hand clutching the frame, the other grabbing empty air, his bleeding face twisted in a shout."
+          },
+          "voice": {
+            "emotion": "anguish",
+            "delivery": "A raw shout that cracks upward, the last word breaking almost into a sob as it falls away from him.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "f7ec7a6e5f7e": {
+          "shot": {
+            "id": "c2_grant_04",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam pinned in the front-right seat of the tilted Gull, grey with pain, his twisted right leg out of frame below, cracked round glasses catching a shaft of sun. He jerks his chin toward the open door, eyes steady and commanding, one bloodied hand lifted off the armrest to wave the pilot on. Leaves drip outside his window."
+          },
+          "voice": {
+            "emotion": "steady command",
+            "delivery": "Calm and firm under the pain, the first word a quiet order, the repeat warmer, a doctor already thinking about the vaccine.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c2_both": {
+      "set": "kapok",
+      "light": "Late morning after the storm: dripping leaves, white sun shafts slicing through the tilted cabin.",
+      "mood": "Chaos, split-second trust",
+      "summary": "Rosa holds the seat frame off Grant in the rear-left while she sends Teo diving across the cabin for the cooler as it goes out of the right-hand door. Teo flies headlong after it, half out over the drop. Rosa has one free hand to catch him.",
+      "establish": {
+        "id": "c2_both_est",
+        "size": "WS",
+        "angle": "dutch",
+        "lens": "16mm",
+        "move": "shake",
+        "cast": ["TEO", "ROSA", "GRANT"],
+        "frame": "Tilted wide inside the Gull: Teo, right, is flying headlong out of the torn door after the white cooler, his rubber boots still inside and his arms wrapped round the box over a sixty-metre drop. Left, Rosa twists away from the seat frame pinning a limp Grant, one arm flung out toward Teo's ankle, fingers spread, inches short. Leaves blast through the door."
+      },
+      "lines": {
+        "7ed0e0205bca": {
+          "shot": {
+            "id": "c2_both_01",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "Rosa, left, both forearms locked under the twisted seat frame over an unconscious Grant, head snapped right as she shouts, blood on her temple. Teo is a motion-blurred streak launching past her across the tilted cabin toward the open door and the sliding white cooler, his red jersey a smear of colour. Dust and leaves hang in the light."
+          },
+          "voice": {
+            "emotion": "commanding urgency",
+            "delivery": "A sharp, clipped order like a rescue call, the second half grunted with effort as she holds the weight.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        }
+      }
+    },
+    "c2_both_ok": {
+      "set": "kapok",
+      "light": "Late morning after the storm: dripping leaves, white sun shafts through mist below the plane.",
+      "mood": "Breathless, held by a thread",
+      "summary": "Rosa catches Teo's wrist as he goes out of the door with the cooler hugged to him. He dangles over the drop while she hauls him back. Behind her in the rear-left, Grant comes round, dazed and freed.",
+      "lines": {
+        "903fb22a0324": {
+          "shot": {
+            "id": "c2_both_ok_01",
+            "size": "ECU",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Straight down over the door sill of the Gull: Rosa's scraped hand locked around Teo's wrist, knuckles white, cheap digital watch on her own wrist. Below it his other hand grips the white cooler's handle, the box swinging over a dizzy fall of leaves, mist and tiny buttress roots far beneath. A drop of blood falls away into the air."
+          },
+          "voice": {
+            "emotion": "fierce calm",
+            "delivery": "Low and very steady, each repeat slower than the last, a strained breath before the final instruction, all the fear held down under procedure.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "1c9876bd8ca8": {
+          "shot": {
+            "id": "c2_both_ok_02",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "From below in the branches, looking up at the hanging Gull: Teo dangles from the torn door by one wrist, the white cooler hugged to his chest in the other arm, his boots kicking over open air. Rosa leans out of the door above him, braced against the frame, braid swinging, hauling. Leaves and water drops shower down through sunbeams."
+          },
+          "voice": {
+            "emotion": "terrified defiance",
+            "delivery": "Shouted high and fast, voice cracking at the top, a manic edge of laughter in the defiance.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "d643a30383a6": {
+          "shot": {
+            "id": "c2_both_ok_03",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant in the rear-left seat, blinking awake with the crushed seat frame shoved aside off his legs, a cut on his cheek, sandy hair wild, tie gone. He stares toward the open door at the right of frame, where blurred shapes struggle against the green light. His pale hands hover, uncertain, near his chest."
+          },
+          "voice": {
+            "emotion": "bewildered",
+            "delivery": "Drifting and thin, the words separated by dazed breaths, trailing off unfinished.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c2_both_fail": {
+      "set": "kapok",
+      "light": "Late morning after the storm: dripping leaves, white sun shafts slanting down through the crown.",
+      "mood": "Pain and dread, then resolve",
+      "summary": "Rosa's grab misses and Teo goes out of the door with the cooler, landing hard on a broad branch several metres below. His arm is broken but the box is safe in his grip. Rosa leans out of the door above and starts climbing down to him.",
+      "lines": {
+        "f7b820f907a5": {
+          "shot": {
+            "id": "c2_both_fail_01",
+            "size": "WS",
+            "angle": "high",
+            "lens": "16mm",
+            "move": "shake",
+            "cast": ["TEO"],
+            "frame": "High above, looking down from the plane door: Teo crashes onto a broad mossy kapok branch below, the white cooler hugged to his chest, his left arm bent wrong beneath him, his face screwed up in pain. Bromeliads burst, leaves and bark shower around him, and the drop beneath the branch falls away into mist."
+          },
+          "voice": {
+            "emotion": "pain, then relief",
+            "delivery": "A raw cry first, then gasping and fast, voice cracking high, forcing the reassurances out through tears, a shaky triumph on the box.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "0e7755cd88d7": {
+          "shot": {
+            "id": "c2_both_fail_02",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "From the branch below, looking up at Rosa leaning out of the torn door of the Gull, white-faced, blood on her temple, one hand gripping a hanging vine, one boot already swinging over the sill. Her eyes are locked downward on the camera. The red and cream fuselage looms over her, dripping, a shaft of sun behind."
+          },
+          "voice": {
+            "emotion": "controlled fear",
+            "delivery": "Quiet and slow, every word placed like radio procedure, the steadiness itself showing how scared she is.",
+            "pace": "slow",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+    "c2_down": {
+      "set": "kapok",
+      "light": "Early afternoon at the foot of the kapok: steam rising off the forest floor, hazy green half-light, a few sharp shafts of sun through the crown, the wreck dripping far above.",
+      "mood": "Exhausted relief, gallows humour",
+      "summary": "At the base of the kapok, Rosa stands on a buttress root and guides Sam down on a sling of seat straps, his right leg roughly splinted. Sam checks the cooler on the ground. If Grant's case fell, Teo finds it burst open among the roots, full of cash and a black ledger, with Grant at the edge of the frame.",
+      "lines": {
+        "01a59202bd7a": {
+          "shot": {
+            "id": "c2_down_01",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "fall",
+            "cast": ["ROSA", "SAM"],
+            "frame": "At the foot of the giant kapok, Rosa stands on a towering buttress root, arms raised, guiding Sam down as he sways on a sling of orange cargo straps and seat belts, a crude splint of plane struts on his right leg. The rope rises up the trunk into mist toward the wreck. Leaves drift down through a shaft of sun."
+          },
+          "voice": {
+            "emotion": "gentle coaxing",
+            "delivery": "Soft and steady, the repeated word soothing like talking to a nervous horse, a breath of relief creeping into the last phrase.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "15c5884cd3bf": {
+          "shot": {
+            "id": "c2_down_02",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam hanging in the strap sling against the vast kapok trunk, chest-up from below, both fists wrapped around the rope, cracked round glasses askew, sweat streaking his grey beard. He grimaces with wry dignity, eyebrows raised. Vines, orchids and a slant of hazy sun hang behind him in the green."
+          },
+          "voice": {
+            "emotion": "wry pain",
+            "delivery": "Through clenched teeth but unhurried, a formal storyteller's build in the first sentence, then a pained chuckle before the punchline.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "faf85eab66aa": {
+          "shot": {
+            "id": "c2_down_03",
+            "size": "MS",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["SAM"],
+            "frame": "Sam sitting on the leaf litter against a mossy buttress root, splinted right leg stretched out, the white cooler on his lap. He peers through cracked glasses at its glowing blue display, his face breaking into a broad relieved laugh, one hand patting the red-cross lid. Steam curls off the ferns around him in a shaft of sun."
+          },
+          "voice": {
+            "emotion": "joyful relief",
+            "delivery": "The reading given like a doctor's chart note, then a warm, rumbling laugh breaking through the blessing.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "f6116d504eb4": {
+          "shot": {
+            "id": "c2_down_04",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["SAM"],
+            "frame": "Top-down on the forest floor: Sam's broad brown hands, wooden rosary bracelet on one wrist, wind silver tape around a jagged crack in the white cooler's lid, the red cross split down the middle. The blue display glows weakly. Ferns, wet leaves and a fallen orchid frame the box in hazy green light."
+          },
+          "voice": {
+            "emotion": "sober concern",
+            "delivery": "Measured and quiet, the estimate given heavily and slowly, a sigh before the last two words.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "1b5eb159e6a1": {
+          "shot": {
+            "id": "c2_down_05",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["TEO"],
+            "frame": "Among giant buttress roots, Teo crouches frozen beside a burst-open silver briefcase, its lid twisted back, bundles of banknotes spilled across moss and ferns. He looks back over his shoulder toward the left of frame, eyes wide, the cut on his forehead bright. Shafts of sun fall through steam onto the scattered cash."
+          },
+          "voice": {
+            "emotion": "uneasy wonder",
+            "delivery": "Low and hesitant, calling her name quietly, then the discovery half-whispered as though the money might hear.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "4ad3db0251ad": {
+          "shot": {
+            "id": "c2_down_06",
+            "size": "OTS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Over Rosa's shoulder, her torn jacket elbow in the foreground, down onto the burst silver case and fat bundles of cash spilled among the roots. Beyond it, at the right edge of a buttress root, Grant has stopped mid-step, one loafer missing, a cut on his cheek, face draining white as he meets her look."
+          },
+          "voice": {
+            "emotion": "dry suspicion",
+            "delivery": "Very flat and quiet, a pointed pause before the last word, the understatement carrying an accusation.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "27d10db0b13d": {
+          "shot": {
+            "id": "c2_down_07",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "85mm",
+            "move": "still",
+            "cast": ["TEO"],
+            "frame": "Top-down on moss among the roots: Teo's grease-smudged fingers lift the cover of a fat black leather ledger, its red elastic band snapped loose, pages crammed with dense illegible handwritten columns. Bundles of cash lie scattered around it. A shaft of sun falls across the pages; a beetle crawls along the root."
+          },
+          "voice": {
+            "emotion": "puzzled unease",
+            "delivery": "Slow and wondering, the money said plainly, then the second part dropping lower and more uneasy, as if he senses it is worse.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c2_guilt": {
+      "set": "kapok",
+      "light": "Early afternoon at the foot of the kapok: hazy green half-light, one warm shaft of sun across the roots, drips falling from the crown.",
+      "mood": "Quiet guilt, gentle teasing, steadying",
+      "summary": "Rosa sits against a buttress root on the left, head in her hands, blaming herself. Teo drops down beside her on the right and teases her out of it with a joke about his uncle. Sam, propped against a root opposite with his splinted leg out, ends it.",
+      "lines": {
+        "f38b104a120b": {
+          "shot": {
+            "id": "c2_guilt_01",
+            "size": "MS",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "From above, Rosa sits on the leaf litter with her back against a huge mossy buttress root, elbows on her knees, both hands pushed into her loose braid, dried blood on her temple. Far above her, soft in the mist, the red and cream wreck of the Gull hangs in the crown. A single leaf spirals down."
+          },
+          "voice": {
+            "emotion": "bitter guilt",
+            "delivery": "Quiet and cold, the facts laid out slowly like an accident report, the last sentence dropping almost to a murmur.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "3bcc9ad58937": {
+          "shot": {
+            "id": "c2_guilt_02",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa against the buttress root, staring down at her own oil-stained, scraped hands, jaw tight, the pale scar through her eyebrow and the fresh cut at her hairline lit by a shaft of hazy sun. Her eyes are wet but hard. Green leaves blur behind her, a drip falling past."
+          },
+          "voice": {
+            "emotion": "self-reproach",
+            "delivery": "Flat and clipped, the short sentences each landing like a confession, a bitter breath before the money, the verdict quiet and final.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "73252efe2b12": {
+          "shot": {
+            "id": "c2_guilt_03",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Two-shot against the giant buttress root: Rosa on the left, hunched, glancing sideways; Teo on the right, dropping down beside her mid-motion, bumping her shoulder with his, a crooked grin under the bloodied cloth knotted round his forehead. His torn red jersey glows in a shaft of sun. Ferns in the foreground, mist behind."
+          },
+          "voice": {
+            "emotion": "teasing warmth",
+            "delivery": "Bright and quick, building it up like a football commentator, a grin you can hear on the last sentence.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "9dbc1b1b153a": {
+          "shot": {
+            "id": "c2_guilt_04",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa from the right, her head turned toward the right of frame, one eyebrow lifted over the scarred brow, the corner of her mouth fighting a smile despite the dried blood on her temple. Soft green light, loose strands of hair stuck to her cheek, a fern frond blurred in the foreground."
+          },
+          "voice": {
+            "emotion": "deadpan",
+            "delivery": "Bone-dry and slow, a tiny pause before the fish, a half-smile leaking into the voice.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "94c3a4a9cb0b": {
+          "shot": {
+            "id": "c2_guilt_05",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo chest-up against the root, facing left toward the pilot beside him, shrugging with exaggerated innocence, palms up, jaguar-tooth necklace swinging, grin wide under the bloodied cloth headband. Dappled sun falls across his face; behind him the mist and hanging vines of the kapok base are soft and green."
+          },
+          "voice": {
+            "emotion": "cheeky",
+            "delivery": "Light and quick, an innocent shrug in the voice, landing the line with a laugh barely held back.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "97437c4e324e": {
+          "shot": {
+            "id": "c2_guilt_06",
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": ["SAM", "ROSA", "TEO"],
+            "frame": "Across the roots, Sam sits propped against a buttress opposite, splinted right leg stretched out, cracked glasses on, one hand raised gently but firmly. In the soft foreground Rosa and Teo sit side by side, seen from behind and turning toward him. The white cooler rests between them on the moss, the brightest thing in the frame."
+          },
+          "voice": {
+            "emotion": "gentle authority",
+            "delivery": "The first word a quiet, final full stop, then slow and kind, the proverb weighed out word by word with a smile underneath.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c2_search": {
+      "set": "kapok",
+      "light": "Early afternoon: hazy green light at the foot of the kapok, shafts of sun through the crown, bark and leaves sifting down from the creaking wreck above.",
+      "mood": "Urgent scavenging against the clock",
+      "summary": "The Gull is slipping in the crown and could drop at any moment. Rosa and Teo have time to climb back to it for two things before it falls. Whatever they bring down is checked at the foot of the tree: the radio call goes nowhere, and the case gives up cash and a ledger.",
+      "establish": {
+        "id": "c2_search_est",
+        "size": "WS",
+        "angle": "ground",
+        "lens": "16mm",
+        "move": "rise",
+        "cast": ["ROSA", "TEO"],
+        "frame": "From the forest floor between towering buttress roots, looking up the kapok trunk: the wreck of the Gull hangs tilted in the crown, cargo spilling from its torn door, straps and a seat cushion dangling, bark showering down. In the middle ground Rosa grips a hanging strap, about to climb, and Teo stands at her shoulder; both are looking up. Ferns frame the foreground."
+      },
+      "lines": {
+        "63b2c56cddb5": {
+          "shot": {
+            "id": "c2_search_01",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa from low at the foot of the kapok, both hands wrapped around a hanging orange strap, chin lifted toward the creaking wreck above, eyes narrowed. Bark and leaves rain past her face through a shaft of sun. Dried blood on her temple, torn jacket elbow, sweat at her collar. Above her the Gull is a blurred red shape in the mist."
+          },
+          "voice": {
+            "emotion": "brisk resolve",
+            "delivery": "Fast, practical, all business, the danger stated flatly and the number given a firm lean.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "8ab1bc99a39a": {
+          "shot": {
+            "id": "c2_search_02",
+            "size": "INSERT",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa's scraped hand holds up the chunky yellow handheld radio, its stubby black aerial bent, a crack across its little screen as the screen lights up green. Her thumb rests on the power button. Behind, the buttress roots and ferns are soft green shapes with a slant of hazy sun."
+          },
+          "voice": {
+            "emotion": "cautious hope",
+            "delivery": "Clipped inventory tone, a small lift of surprise and relief when it comes on.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "332765c5eb70": {
+          "shot": {
+            "id": "c2_search_03",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa kneels on a mossy root with the scuffed silver briefcase across her knees, jamming a knife blade under a combination lock and levering hard, her face set and unapologetic. The latch snaps loose with a spark of light off the aluminium. Ferns and dripping leaves crowd the frame edges in hazy green light."
+          },
+          "voice": {
+            "emotion": "dry satisfaction",
+            "delivery": "The first word a flat observation, then a beat of effort, then the second phrase tossed off with deadpan satisfaction.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "45cfc079d6e6": {
+          "shot": {
+            "id": "c2_search_04",
+            "size": "MS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "rise",
+            "cast": ["TEO"],
+            "frame": "From low among the ferns, Teo hoists the long worn machete with its black handle overhead like a trophy, grinning wide, the blade catching a shaft of sun. His red jersey is torn at the collar, the cloth headband over his cut is spotted with blood, and the rubber boots are muddy. The kapok trunk rises behind him."
+          },
+          "voice": {
+            "emotion": "delight",
+            "delivery": "Bursting and fast, the first word a crow of triumph, the rest rattled off with a cocky grin.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "570170dfb6e5": {
+          "shot": {
+            "id": "c2_search_05",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa breaks open the orange plastic flare pistol at chest height and stares at the single fat red shell in the chamber, her face lit warm by a shaft of sun, eyes calculating. Her jacket is torn at the elbow and there is blood dried at her hairline. Buttress roots and mist are soft behind her."
+          },
+          "voice": {
+            "emotion": "sober",
+            "delivery": "Low and measured, a pause after the count, the last sentence said to herself as much as to anyone.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "2cd0338374c3": {
+          "shot": {
+            "id": "c2_search_06",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam against a buttress root, splinted right leg out, hugs the red canvas first-aid bag with its white cross to his chest like a long-lost friend, eyes closed behind cracked glasses, laughing. The zip hangs open, bandage rolls spilling into his lap. A shaft of sun falls across him and the steaming ferns."
+          },
+          "voice": {
+            "emotion": "tender joy",
+            "delivery": "Reading the contents like a delighted shopping list, then melting into warm, rumbling affection on the last phrase.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "cf86de450498": {
+          "shot": {
+            "id": "c2_search_07",
+            "size": "WS",
+            "angle": "ground",
+            "lens": "24mm",
+            "move": "rise",
+            "cast": ["ROSA"],
+            "frame": "From the ferns at ground level, Rosa stands on top of a huge buttress root and holds the yellow radio high toward the canopy at arm's length, head tilted to listen. The kapok trunk and the hanging wreck soar above her into mist, and a shaft of sun outlines her against the green gloom."
+          },
+          "voice": {
+            "emotion": "hopeful procedure",
+            "delivery": "Crisp radio procedure for the call sign and the count, then the professional voice softens and slows into a personal plea, trailing away.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "4a0c4b3717d0": {
+          "shot": {
+            "id": "c2_search_08",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [],
+            "frame": "Top-down into the pried-open silver briefcase on the moss: neat bundles of banknotes in paper bands, and on top of them a fat black leather ledger with a red elastic band, fallen open to pages crammed with illegible handwritten columns. A bent knife lies beside the broken lock. Dappled sun and a single fallen leaf."
+          },
+          "voice": {
+            "emotion": "grim realisation",
+            "delivery": "Slow and low, the cash listed flatly, then a pause and the book described with growing, quiet suspicion.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "d508bf4a4cef": {
+          "shot": {
+            "id": "c2_search_09",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa lowering the yellow radio from her ear, its cracked screen glowing faintly against her jaw. Her eyes drift from it into the dim trees at the right of frame, wary and calculating. Mist hangs between the dark trunks behind her; a single shaft of sun cuts across her cheek."
+          },
+          "voice": {
+            "emotion": "uneasy",
+            "delivery": "Flat disappointment on the first word, practical through the reasons, then slow and quieter on the final sentence as the threat dawns.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c2_fall": {
+      "set": "kapok",
+      "light": "Mid-afternoon at the foot of the kapok: a column of dust and leaves settling through shafts of sun, smoke curling from the fallen wreck, hazy green beyond.",
+      "mood": "Shock, then grim reckoning",
+      "summary": "The Gull tears loose and smashes down onto the forest floor as everyone scrambles clear. In the settling dust Rosa gives their position and, if she has seen the ledger, presses Grant, who warns that the wrong people will come. Sam, propped against a root with his splinted leg, asks to be left behind, and Teo refuses.",
+      "establish": {
+        "id": "c2_fall_est",
+        "size": "WS",
+        "angle": "eye",
+        "lens": "35mm",
+        "move": "still",
+        "cast": ["SAM", "ROSA", "TEO", "GRANT"],
+        "frame": "Beside the crumpled, smoking wreck of the Gull on the forest floor: Sam sits against a buttress root on the left, splinted right leg out, cracked glasses, calm. Rosa crouches in the centre between him and the white cooler, looking from one to the other. On the right, Teo stands with his arms folded, glaring; Grant hovers behind him, soft, one loafer missing. Dust hangs in the sun shafts."
+      },
+      "lines": {
+        "0d6c43db9a63": {
+          "shot": {
+            "id": "c2_fall_01",
+            "size": "WS",
+            "angle": "low",
+            "lens": "16mm",
+            "move": "shake",
+            "cast": ["TEO"],
+            "frame": "Low among the roots, Teo sprints straight at camera, arm flung back, mouth wide in a shout, face lit by the cut on his forehead. Behind him the red and cream Gull smashes down through the last branches of the kapok in an explosion of leaves, bark and snapped wood, its remaining wing folding. Motion blur on the edges."
+          },
+          "voice": {
+            "emotion": "panic",
+            "delivery": "Two explosive shouts, the second higher and cracking, pure adrenaline.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "278acde3fa9c": {
+          "shot": {
+            "id": "c2_fall_02",
+            "size": "MS",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["GRANT"],
+            "frame": "From above, Grant sits slumped on a mossy root in a drifting haze of dust and falling leaves, both hands clutching his thinning sandy hair, cream linen jacket torn, tie gone, one bare sock foot, a cut on his cheek. His pale eyes are huge and staring. Smoke from the wreck curls through a shaft of sun behind him."
+          },
+          "voice": {
+            "emotion": "shell-shocked",
+            "delivery": "Thin and shaky, the first word stuttered and repeated, the voice of a man who has lost his footing entirely.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "15568071b840": {
+          "shot": {
+            "id": "c2_fall_03",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa chest-up, brushing leaf debris off a battered brass compass held flat in her palm, eyes down on the needle, jaw set, all business. Dried blood on her temple, torn jacket. Behind her, soft, the crushed fuselage of the Gull smokes among the roots, a shaft of sun cutting through the dust."
+          },
+          "voice": {
+            "emotion": "clipped precision",
+            "delivery": "Like a position report: three short flat facts, each with its own small pause, the last one landing heaviest.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "1db73c02c3b7": {
+          "shot": {
+            "id": "c2_fall_04",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["GRANT", "ROSA"],
+            "frame": "Over Grant's slumped shoulder and torn cream jacket onto Rosa, who stands on the right of frame snapping the compass shut and holding up the fat black ledger with its red elastic band in her other hand. Her eyes are cold and level on him. Smoke from the wreck drifts behind her through hazy green light."
+          },
+          "voice": {
+            "emotion": "cold anger",
+            "delivery": "Quiet and very level, no heat at all, a slight lean on the explaining, the menace in how calm it is.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "e74328c219c7": {
+          "shot": {
+            "id": "c2_fall_05",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant scrambles to his feet beside a buttress root, glancing up over his shoulder at the column of smoke rising from the wreck through the canopy, a gap in the leaves like a beacon. His hands flutter, his tie is gone and there is a cut on his cheek. Dust glitters in a shaft of sun."
+          },
+          "voice": {
+            "emotion": "jittery dread",
+            "delivery": "Talking too fast, over-explaining, voice tightening and thinning on the last sentence with a nervous swallow.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "229f6852197f": {
+          "shot": {
+            "id": "c2_fall_06",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Close on Grant's sweating face, palms raised at the bottom edge of frame in a placating gesture, a weak salesman's smile collapsing. His nervous pale eyes dart up and to the right, toward the smoke drifting through the canopy. A cut on his cheek, stubble and green haze behind."
+          },
+          "voice": {
+            "emotion": "placating fear",
+            "delivery": "Smooth and pleading on the promise, then speeding up and losing the polish, the last sentence anxious and thin.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "3c815a51298a": {
+          "shot": {
+            "id": "c2_fall_07",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo from low, chest-up, arms folded high over his torn red jersey, frowning hard at someone off frame left, the cloth headband over his cut stained red. Hope and suspicion fight in his face. Behind him the kapok trunk rises into hazy sunbeams and settling dust."
+          },
+          "voice": {
+            "emotion": "hopeful doubt",
+            "delivery": "Two words with a hopeful upward lift, a boy wanting a yes but already guessing the answer.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "1d02ce837de2": {
+          "shot": {
+            "id": "c2_fall_08",
+            "size": "ECU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Extreme close on Grant's nervous pale blue eyes and sweating brow, pupils wide, a bead of sweat running past the cut on his cheek. A thin haze of smoke from the wreck drifts across the frame, the green of the forest a soft blur. He is staring at something only he remembers."
+          },
+          "voice": {
+            "emotion": "hollow fear",
+            "delivery": "Quiet and halting, the denial almost swallowed, the second sentence dropping to a near whisper.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "3c3b2944f350": {
+          "shot": {
+            "id": "c2_fall_09",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["SAM"],
+            "frame": "Sam against a mossy buttress root, his right leg splinted with bent plane struts and strips of torn seat fabric, the shin swollen. He looks up to the right toward someone crouching off frame, steady and kind behind his cracked glasses, one hand resting on the splint. Dust settles through a shaft of sun; the smoking wreck is soft behind."
+          },
+          "voice": {
+            "emotion": "gentle firmness",
+            "delivery": "Slow and grave, her name spoken softly first, then the fact laid down with quiet finality and no self-pity.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "a6c6b6aa8b80": {
+          "shot": {
+            "id": "c2_fall_10",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["SAM", "ROSA"],
+            "frame": "Sam on the left against the root takes Rosa's wrist as she crouches before him on the right, his grip firm, his face calm and certain behind cracked glasses. Rosa's jaw is tight and her eyes are refusing. The white cooler sits on the moss between them, glowing in a shaft of sun; ferns in the foreground."
+          },
+          "voice": {
+            "emotion": "calm sacrifice",
+            "delivery": "Unhurried and kind, three plain instructions with a breath between each, the voice of a doctor giving orders he has already made peace with.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4e0633384aab": {
+          "shot": {
+            "id": "c2_fall_11",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo steps forward into frame from the right, fists clenched at his sides, chin jutting, eyes bright with angry tears, the bloodied cloth headband crooked. His red jersey is torn at the collar. Behind him, the kapok trunk and the smoke from the wreck rise into slanting hazy light."
+          },
+          "voice": {
+            "emotion": "fierce refusal",
+            "delivery": "Hard and fast, the first word a slammed door, voice cracking upward on the rest.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+    "c2_carry": {
+      "set": "forest",
+      "light": "Late afternoon on the forest floor: thick humid haze, green half-light, occasional low sun shafts slanting in from the left.",
+      "mood": "Stubborn solidarity, dry humour",
+      "summary": "Rosa refuses to leave Sam. She sets Teo on his left and Grant on his right to carry him between them, and takes the lead herself with the cooler strapped to her back. Grant complains, Rosa shuts him down, and they set off left to right through the ferns toward Itai.",
+      "lines": {
+        "024bee494b51": {
+          "shot": {
+            "id": "c2_carry_01",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "right",
+            "cast": ["ROSA", "SAM", "TEO", "GRANT"],
+            "frame": "In the hazy green forest, Rosa stands at the right with the white cooler strapped to her back by its orange straps, pointing sharply as she gives orders. Sam sits on a fallen trunk in the centre, splinted leg out; Teo crouches to take his left arm and Grant hesitates at his right. Moss, giant ferns and dust in the sun shafts."
+          },
+          "voice": {
+            "emotion": "decisive",
+            "delivery": "Fast and clipped like a crew briefing, the first sentence flat and final, the assignments rattled off without room for argument.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "fc9571fa49d5": {
+          "shot": {
+            "id": "c2_carry_02",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Grant waist-up beside a mossy trunk, one hand pressed to his lower back, the other raised in feeble protest, wincing like a man in a doctor's waiting room. His cream jacket is torn and filthy and there is a cut on his cheek. Giant ferns and hazy green light are soft behind him, a mosquito by his ear."
+          },
+          "voice": {
+            "emotion": "whiny excuse",
+            "delivery": "Apologetic and a little too quick, a nervous laugh at the front, trailing off weakly as he hears himself.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "bb06beba0b7f": {
+          "shot": {
+            "id": "c2_carry_03",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa from low, chest-up, cooler straps across her shoulders, staring flatly down at someone off frame left, one eyebrow arched over the scar, a smear of dried blood on her temple. Behind her through the ferns the smoking wreck of the Gull is a soft red shape in the haze."
+          },
+          "voice": {
+            "emotion": "deadpan",
+            "delivery": "Bone-dry, an unimpressed beat before the comeback, then the final word dropped like a hammer.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "5d4b55b1a4c1": {
+          "shot": {
+            "id": "c2_carry_04",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right",
+            "cast": ["SAM", "TEO", "GRANT"],
+            "frame": "Sam hoisted between Teo on the left and Grant on the right, his arms over their shoulders and his splinted leg held clear, moving left to right through waist-high ferns. Teo strains, grinning; Grant grimaces. Sam's face is lifted, tears shining behind his cracked glasses, smiling broadly. A low sun shaft lights them through the haze."
+          },
+          "voice": {
+            "emotion": "moved",
+            "delivery": "Warm, gruff insult first with a laugh in it, then a catch in the throat and a soft, heartfelt thanks.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c2_stretcher": {
+      "set": "forest",
+      "light": "Late afternoon on the forest floor: humid green haze, low sun shafts from the left, wood chips glittering.",
+      "mood": "Practical, playful",
+      "summary": "Teo cuts two poles with the machete and lashes the Gull's seat covers between them to make a stretcher, while Sam watches from a fallen trunk and teases him. In the end Sam lies on the finished stretcher with Teo grinning over him, ready to move off left to right.",
+      "lines": {
+        "2dabe47c5869": {
+          "shot": {
+            "id": "c2_stretcher_01",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "still",
+            "cast": ["TEO"],
+            "frame": "From above, Teo kneels in the leaf litter knotting a torn grey seat cover between two freshly cut saplings laid parallel, tongue between his teeth in concentration. The black-handled machete is buried in a mossy log beside him, and pale wood chips are scattered around. A low shaft of sun lights his red jersey and bloodied headband."
+          },
+          "voice": {
+            "emotion": "proud enthusiasm",
+            "delivery": "Busy and quick, the plan rattled off with pride, slowing into a storyteller's grin for the grandfather and the pig.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "a7271a8a1611": {
+          "shot": {
+            "id": "c2_stretcher_02",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["SAM"],
+            "frame": "Sam sitting on a fallen trunk, chest-up from low, peering over the top of his cracked round glasses toward the right, one eyebrow raised high, lips pressed against a smile. His torn blue shirt is mud-streaked and the stethoscope still pokes from its pocket. Hazy green forest and a low sun shaft behind him."
+          },
+          "voice": {
+            "emotion": "dry amusement",
+            "delivery": "Slow, formal and mock-serious, a doctor taking a patient history, with a rumble of laughter held under it.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "2a2dd43edcad": {
+          "shot": {
+            "id": "c2_stretcher_03",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right",
+            "cast": ["TEO", "SAM"],
+            "frame": "Sam lies on the finished stretcher of saplings and grey seat covers on the left, splinted leg strapped down, shaking with laughter. Teo crouches at the head on the right, gripping the poles, grinning wide down at him, machete through his belt. Ferns in the foreground, a low sun shaft from the left, mist beyond."
+          },
+          "voice": {
+            "emotion": "cheeky",
+            "delivery": "A matter-of-fact punchline delivered fast and bright, a little pause before the last sentence for effect, laughing at the end.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c2_leave": {
+      "set": "forest",
+      "light": "Late afternoon beside the fallen wreck: low gold sun shafts through haze, long shadows, the crushed fuselage of the Gull ticking as it cools.",
+      "mood": "Grief, anger, quiet sacrifice",
+      "summary": "Rosa kneels beside Sam where he sits against the crumpled fuselage of the Gull. She leaves him water, food and her own jacket, and the medkit and radio if they have them. Teo stands on the right, furious and in tears, refusing it, until Sam talks him round with the one argument he can't answer.",
+      "lines": {
+        "273c72e21221": {
+          "shot": {
+            "id": "c2_leave_01",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Beside the crushed red and cream fuselage of the Gull, Rosa kneels on the left and tucks her faded olive flight jacket around Sam's shoulders, a plastic water bottle and a few ration packets set by his splinted leg. Sam, on the right against the wreck, watches her face. A low gold sun shaft crosses them; her grey tank top is streaked with dirt."
+          },
+          "voice": {
+            "emotion": "restrained grief",
+            "delivery": "Quiet and practical through the list, voice tightening on the promise, the last two words almost fierce.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "8c743d78b9ef": {
+          "shot": {
+            "id": "c2_leave_02",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Close on hands: Rosa's scraped fingers press the red canvas first-aid bag with its white cross into Sam's broad brown hands, rosary bracelet on his wrist, the olive jacket draped over his knees. The cold metal skin of the wreck behind them catches a low gold sun shaft."
+          },
+          "voice": {
+            "emotion": "wry tenderness",
+            "delivery": "Gentle and low, a faint half-smile in the voice on the second sentence to keep it from breaking.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "5af911bc5991": {
+          "shot": {
+            "id": "c2_leave_03",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "85mm",
+            "move": "still",
+            "cast": ["SAM", "ROSA"],
+            "frame": "Top-down onto Sam's lap: his hand closes around the chunky yellow radio with its cracked screen as Rosa's fingers slowly let go of it. The olive jacket covers his knees, and his splinted leg stretches out on the leaf litter. A low gold sun shaft makes the yellow radio glow."
+          },
+          "voice": {
+            "emotion": "forced lightness",
+            "delivery": "Steady and deliberately bright, the last instruction pushed out with a smile that is clearly costing her.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "4cf4fbee4251": {
+          "shot": {
+            "id": "c2_leave_04",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo from low, chest-up, standing rigid beside the wreck with tears of anger streaking the dirt on his face, jaw clenched, fist wrapped round the jaguar-tooth necklace. His bloodied headband has slipped and his red jersey is torn. Behind him, the forest is dark green with a single low gold sun shaft."
+          },
+          "voice": {
+            "emotion": "furious grief",
+            "delivery": "Shaking and fast, voice cracking upward with the tears, the repeated final phrase slower and lower, like a law being quoted.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "09d5fed2e306": {
+          "shot": {
+            "id": "c2_leave_05",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["TEO", "SAM"],
+            "frame": "Over Teo's shaking shoulder and torn red jersey onto Sam, seated against the crumpled fuselage with a faded olive flight jacket around his shoulders and his splinted leg out. Sam leans forward, his eyes kind but immovable behind cracked glasses, one hand raised toward the boy. A low gold sun shaft lights his face."
+          },
+          "voice": {
+            "emotion": "tender gravity",
+            "delivery": "The name said softly to stop him, then slow and heavy, every word weighed, the mother landing with deep gentleness.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c2_night": {
+      "set": "forest_night",
+      "light": "Nine at night: deep blue-teal moonlight through gaps in the canopy, fireflies, glowing fungi on the roots, the cooler's faint blue display the only warm-cold light. No fire.",
+      "mood": "Eerie, tender, exhausted",
+      "summary": "The survivors huddle between giant buttress roots in the dark while howler monkeys scream overhead. Teo lies on his back and tells his grandmother's legend of the Mother of the River, and Grant sits bolt upright, scared. Sam, if he is with them, lies nearby; if he was left behind, Rosa thinks of him. Rosa keeps watch with the cooler.",
+      "lines": {
+        "4f9be24b96b1": {
+          "shot": {
+            "id": "c2_night_01",
+            "size": "EWS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "still",
+            "cast": ["GRANT", "TEO", "ROSA"],
+            "frame": "Wide from low in the night forest: tiny figures huddle between the massive moonlit buttress roots of a great tree, with Grant sitting bolt upright in the centre and Teo and Rosa dim shapes beside him. High above, black silhouettes of howler monkeys crouch on branches against blue-teal moonlight. Fireflies drift and fungi glow."
+          },
+          "voice": {
+            "emotion": "jittery fright",
+            "delivery": "A tight, hissed whisper that climbs and thins, the second question nearly squeaking.",
+            "pace": "fast",
+            "volume": "whisper"
+          }
+        },
+        "03dbf5c81474": {
+          "shot": {
+            "id": "c2_night_02",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "still",
+            "cast": ["TEO"],
+            "frame": "From above, Teo lies on his back along a mossy root with one hand behind his head, eyes on the canopy, a faint smile, the cloth headband pale in the moonlight. Fireflies blink around him and blue-green fungi glow on the bark beside his rubber boots. Blue-teal light falls across his torn red jersey."
+          },
+          "voice": {
+            "emotion": "amused calm",
+            "delivery": "Relaxed and easy for the first time, a soft lazy grin in the voice, translating like it is obvious.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "04246a2f13ef": {
+          "shot": {
+            "id": "c2_night_03",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Close on Grant sitting bolt upright in the dark, knees drawn up, wide pale eyes darting up toward the screaming branches, moonlight blue on his sweating face and the cut on his cheek. A firefly drifts past his nose. Behind him, the black roots and a soft glow of fungi."
+          },
+          "voice": {
+            "emotion": "nervous sarcasm",
+            "delivery": "A quick, breathy attempt at a joke that comes out too fast, with a shaky laugh underneath it.",
+            "pace": "fast",
+            "volume": "whisper"
+          }
+        },
+        "407a1effa2d5": {
+          "shot": {
+            "id": "c2_night_04",
+            "size": "MCU",
+            "angle": "ground",
+            "lens": "50mm",
+            "move": "push",
+            "cast": ["TEO"],
+            "frame": "From ground level through ferns, Teo's face in profile as he lies looking up, lips parted mid-story, eyes shining in blue-teal moonlight, the jaguar-tooth necklace resting on his collarbone. Mist curls in the canopy gap above him and fireflies hang like sparks. Glowing fungi edge the frame."
+          },
+          "voice": {
+            "emotion": "hushed reverence",
+            "delivery": "Lowered and slow, a storyteller's voice borrowed from his grandmother, a little pause before her name, half believing it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a6a6f7d44a58": {
+          "shot": {
+            "id": "c2_night_05",
+            "size": "EWS",
+            "angle": "eye",
+            "lens": "135mm",
+            "move": "rise",
+            "cast": [],
+            "frame": "A vision through the trees: above a moonlit river beyond the forest, the mist gathers into the towering shape of a woman made of water and leaves, the Mother of the River, her hair flowing into the current and her face calm and ancient, half-dissolving. Blue-teal moonlight, fireflies like stars, black trunks framing her in compressed layers."
+          },
+          "voice": {
+            "emotion": "ominous",
+            "delivery": "Very quiet and slow, almost a whisper, the warning in the second half given weight, a small shiver at the end.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "74a2cfc86dfc": {
+          "shot": {
+            "id": "c2_night_06",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam lies on the stretcher or a bed of leaves between the roots, splinted leg propped on a log, hands folded on his chest, glasses fogged and pushed up on his forehead. He smiles toward the left of frame, eyes half-closed with exhaustion and affection. Moonlight is blue on his grey beard; fireflies drift above."
+          },
+          "voice": {
+            "emotion": "warm admiration",
+            "delivery": "Sleepy, deep and gentle, a soft chuckle before it, the compliment sincere and unhurried.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "3f8206eca4ce": {
+          "shot": {
+            "id": "c2_night_07",
+            "size": "MS",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "From above, Rosa sits alone at the edge of the roots in her grey tank top, arms wrapped round her knees and jacket gone, staring back to the left into the black forest the way they came. Blue-teal moonlight on her shoulders, fireflies around her and glowing fungi at her boots. The darkness swallows the path behind her."
+          },
+          "voice": {
+            "emotion": "quiet worry",
+            "delivery": "Low and soft, the first sentence heavy with guilt, the second a dry attempt at humour that does not quite hold.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "187d4fdea9c0": {
+          "shot": {
+            "id": "c2_night_08",
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "Rosa sits watch on a root in the foreground left in her tank top, alert, head turned toward the dark. Behind her between the roots Teo curls up asleep on his side and Grant lies stiffly awake, staring upward. The white cooler sits beside her knee with its faint blue display glowing. Moonlight, fireflies, glowing fungi."
+          },
+          "voice": {
+            "emotion": "tired authority",
+            "delivery": "Firm but soft, an order wrapped in care, the last sentence quieter and more to herself.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "653eb0183e7a": {
+          "shot": {
+            "id": "c2_night_09",
+            "size": "POV",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa's own view down into her lap: her scraped hand rests on the white cooler's lid, the red cross dark, the small blue temperature display glowing softly against her fingers in shallow focus. Everything beyond, roots and sleeping shapes, melts into blue-teal moonlit blur, fireflies drifting like slow sparks."
+          },
+          "voice": {
+            "emotion": "dread",
+            "delivery": "A close murmur near the mic, slow and counting, each short phrase quieter than the one before, the last almost breathed.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+"""Pens and colour. python inker.py scene [palette]"""
+import sys, math; from pathlib import Path
+import numpy as np; from scipy import ndimage as nd; from PIL import Image
+D = Path(__file__).resolve().parent / 'out' / 'ink'; hexc = lambda s: np.array([int(s[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255
+#   ink, deep shade, shade tint, light tint, glow
+PAL = dict(lift=('0c0a18', '35206e', '3f59c9', 'ffcf4d', 'fff0a6'), ask=('0c0a18', '43196b', '0fa39a', 'ffb13b', 'ffe894'), lobby=('0c0a18', '3a1c74', '2f6fd0', 'ff9640', 'ffe08a'), door=('0a0c1c', '1c2f86', '2b8be0', 'ffd25e', 'e9fbff'), marcus1=('0c0a18', '51196b', '1f9fb0', 'ffb03f', 'ffe9a0'), dee1=('0c0a18', '5b1a58', '2a7fc4', 'ff9a3d', 'ffe39a'), dennis2=('0a0c14', '3d1470', '12b58c', 'ffbe45', 'fff0a0'))
+def noise(h, w, s, seed): g = np.random.default_rng(seed); n = nd.gaussian_filter(g.standard_normal((h, w)).astype(np.float32), s, mode='wrap'); return n / n.std()
+def ink(name, thr=.5):
+    z = np.load(D / f'{name}.npz'); im, alb, nor, dep, idx = z['Image'], z['DiffCol'], z['Normal'], z['Depth'][..., 0], np.round(z['IndexOB'][..., 0]); h, w = dep.shape; s = w / 1920; P = [hexc(c) for c in PAL.get(name, PAL['lift'])]; lum = lambda c: c @ np.array([.3, .59, .11], np.float32)
+    # a hand is never quite straight
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); wob = (yy + noise(h, w, 16 * s, 1) * 1.1 * s, xx + noise(h, w, 16 * s, 2) * 1.1 * s); W = lambda a, o=1: nd.map_coordinates(a, wob, order=o, mode='nearest') if a.ndim == 2 else np.stack([nd.map_coordinates(a[..., i], wob, order=o, mode='nearest') for i in range(a.shape[2])], -1)
+    im, alb, nor, dep, idx = W(im), W(alb), W(nor), W(dep, 0), W(idx, 0); alb = np.stack([nd.median_filter(alb[..., i], int(5 * s) | 1) for i in range(3)], -1); L = lum(im); A = lum(alb); lit = nd.gaussian_filter(np.where(A < .03, np.clip(L * 7, .0, 3), L / (A * .75 + .10)), 1.6 * s); lit = lit / np.percentile(lit, 90); loc = nd.gaussian_filter(lit, 150 * s); lit = lit / (.30 + .85 * loc / (loc.max() + 1e-6)) * .9
+    # lines: where one thing ends, where a surface folds, where it drops away
+    d = np.log(np.clip(dep, .05, 60)); gd = nd.gaussian_gradient_magnitude(d, .8 * s); e_id = (nd.maximum_filter(idx, 3) != nd.minimum_filter(idx, 3)); gn = np.sqrt(sum(nd.gaussian_gradient_magnitude(nor[..., i], 1.0 * s) ** 2 for i in range(3))); ga = np.sqrt(sum(nd.gaussian_gradient_magnitude(np.sqrt(np.clip(alb[..., i], 0, 1)), .9 * s) ** 2 for i in range(3)))
+    near = np.clip(3.2 / dep, .35, 1.5); hard = (e_id & (gd > .004)) | (gd > .05); soft = (gn > .24) | (ga > .085) | e_id
+    dh = nd.distance_transform_edt(~hard); ds = nd.distance_transform_edt(~soft); press = 1 + .45 * noise(h, w, 26 * s, 3); dark = np.clip(1.25 - lit, .3, 1.2); line = np.maximum(np.clip(1.7 * s * near * press * (.7 + dark) - dh + .6, 0, 1), np.clip(.55 * s * near * press * (.5 + dark) - ds + .5, 0, 1))
+    # black: brushed in wherever the light gives up, with a dry, feathered edge along the form
+    t = nor[..., 0] * 9 + nor[..., 2] * 23 + d * 11; feather = .055 * np.sin(yy / s * .50 + xx / s * .34 + 3 * noise(h, w, 30 * s, 5) * .4) + .035 * noise(h, w, 2.2 * s, 4); v = lit ** .60 + feather * np.clip(1.5 - lit * 1.6, 0, 1); black = np.clip(((.20 if name == 'lobby' else .285) - v) / .025, 0, 1)
+    # colour: local colour made loud, then stepped by the light, each step with its own hue
+    c = np.clip(alb, 0, 1) ** .62 * 1.06; g = c.mean(-1, keepdims=True); c = np.clip(g + (c - g) * 1.38, 0, 1); shine = np.clip((.05 - A) / .03, 0, 1)[..., None] * np.clip((L - .006) / .02, 0, 1)[..., None]; m = np.clip(im, 0, 4) / (L[..., None] + 1e-4); m = np.clip(1 + (m - 1) * 1.15, 0, 1.8) * np.clip(.30 + .42 * np.round(np.clip(L[..., None] * 3.0, 0, 1) ** .5 * 4) / 4, 0, 1); c = c * (1 - shine) + m * shine; c = np.round(c * 7) / 7 * .6 + c * .4; lc = im / (L[..., None] + 1e-4); lc = np.clip(1 + (nd.gaussian_filter(lc, (3 * s, 3 * s, 0)) - 1) * .42 * (1 - .8 * shine), .35, 1.7)
+    step = lambda x, a, b=.02: np.clip((x - a) / b, 0, 1)[..., None]; col = c * .62 * P[2] * 1.5 + P[1] * .50; mid = c * lc * .98 + .05; hi = np.clip(c * lc * 1.12 + P[3] * .13, 0, 1); col = col + (mid - col) * step(v, .50); col = col + (hi - col) * step(v, .84); em = (L > np.percentile(L, 99.3) * .9) & (A > .0); col = np.where((lit > 4.2)[..., None], P[4], col)
+    # dot screen in the half light
+    a = math.radians(22); p = 6.4 * s; u, q = (xx * math.cos(a) + yy * math.sin(a)) / p, (-xx * math.sin(a) + yy * math.cos(a)) / p; dot = np.hypot(u - np.round(u), q - np.round(q)); band = np.clip((.62 - v) / .30, 0, 1); dots = np.clip((band * .56 - dot) / .09, 0, 1) * (v > .28) * (v < .62); col = col * (1 - .62 * dots[..., None]) + P[1] * .62 * dots[..., None]
+    band2 = np.clip((v - .86) / .5, 0, 1); ld = np.clip((band2 * .40 - dot) / .09, 0, 1); col = col + (np.clip(P[4], 0, 1) - col) * (.32 * ld)[..., None]
+    # printed a hair out of register, on paper
+    col = np.stack([nd.shift(col[..., 0], (1.2 * s, -1.6 * s), order=1, mode='nearest'), col[..., 1], nd.shift(col[..., 2], (-1.0 * s, 1.4 * s), order=1, mode='nearest')], -1); k = np.maximum(black, line)[..., None]; out = col * (1 - k) + P[0] * k; paper = 1 + .022 * noise(h, w, .9, 8) + .02 * noise(h, w, 30, 9); out = np.clip(out * paper[..., None], 0, 1); Image.fromarray((out * 255).astype(np.uint8)).save(D / f'{name}.png'); print('INKED', name)
+for n in sys.argv[1].split(','): ink(n)

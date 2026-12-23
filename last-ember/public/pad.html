@@ -348,9 +348,12 @@
 
 <script src="/js/data.js"></script>
 <script src="/js/sim.js"></script>
+<script src="/js/ll-sound.js"></script>
 <script src="/js/audio.js"></script>
 <script src="/js/render.js"></script>
 <script src="/js/look-ember.js"></script>
+<script src="/js/ll-gl.js"></script>
+<script src="/js/look-lastlight.js"></script>
 <script src="/js/look-tide.js"></script>
 <script src="/js/look-whiteout.js"></script>
 <script src="/js/look-charcoal.js"></script>
@@ -480,8 +483,9 @@
     R.resize();
     mirror = new window.NetView.Mirror(id);
     icons = {};
-    for (const k of GD.STRUCT_ORDER) { try { icons[k] = R.icon(k).toDataURL(); } catch (e) { icons[k] = ''; } }
-    buildQbar();
+    const drawIcons = () => { for (const k of GD.STRUCT_ORDER) { try { icons[k] = R.icon(k).toDataURL(); } catch (e) { icons[k] = ''; } } buildQbar(); };
+    drawIcons();
+    window.addEventListener('le-look', drawIcons);       // a look that loads its art later says when it is ready
   }
   function setMode(m, quiet) {
     mode = m === 'classic' ? 'classic' : 'game';

@@ -9,9 +9,26 @@ hosting reference: keep it in step.
 - `rival-park/`: Rival Park (its own CLAUDE.md, tests, Dockerfile, session gateway).
 - `last-ember/`: Last Ember (its own CLAUDE.md, tests, Dockerfile, session gateway). It used to be its own repository
   (github.com/png-savvy/last-ember); this copy is now the one to edit.
-- `docker-compose.yml`: the whole site. Only the hub publishes a port. `test/hub.js` runs hub + both gateways without Docker
+- `zackbox-games/`: Zackbox Games, original party games for 3–12 phones.
+- `story-games/`: the choose-your-own-adventure games (TV + up to 12 phones voting, or solo). On the hub they share one card, "Bad Decisions", that
+  opens the shelf page `/story-games/` (an entry with `games: [...]` in `hub/games.json`); each still runs at `/<id>/`. They have
+  the same shape: the story is data in `story/`, `engine.js` walks it, `server.js` keeps rooms, `public/` draws. `npm test` in each
+  plays thousands of random runs and requires every node and every ending to be reachable. No narrator: only characters speak.
+  - `canopy/`: jungle survival thriller, 30 endings. Every line names its shot in `story/shots.js`, and its picture and acting are
+    directed in `direction/` (bible.js + ch*.json); a changed line needs new direction. Regenerate voices and pictures after script
+    edits as described in its README.
+  - `vesper/`: The Vesper, night-train thriller in a three.js paper theatre, 36 endings. `docs/STORY.md` is the design (spoilers).
+  - `the-cold-keeps/`: survival horror, 27 endings, mostly bad. The night has fixed rules (`docs/RULES.md`, spoilers): a changed
+    scene must not break them, and every fatal ending must point at a clue the players could have found. Pictures are rendered in
+    Blender from `render/scenes.py` in two passes of light and mixed in the browser by the torch.
+  - `72-hours/`: Canopy's whole story, 30 endings, with its own lines in a moving woodcut style drawn in code. A line is
+    `[speaker, text, shot, sound, mood]`; `story/staging*.js` says how each shot is staged. New sounds are built in `tools/audio`.
+  - `late-checkout/`: stop-motion hotel horror for one player, 14 endings, no rooms and no phones. Every shot is a Blender puppet film
+    made ahead of time (`render/`), so a changed line needs its voice, sound, shot and reel made again: the order is in its README.
+  - After changing a line in any of the other four, run its `tools/voices.py` (free Edge voices) and restart its server.
+- `docker-compose.yml`: the whole site. Only the hub publishes a port. `test/hub.js` runs the hub and every game without Docker
   (it borrows `rival-park/node_modules`).
 
 A game must work under `BASE_PATH=/<id>` and answer `/healthz`. Site folders are lower-case with dashes (`/last-ember`),
 which is what the games' `BASE_PATH` check accepts. The hub is named by `HUB_NAME` (the owner wanted a generic name, not
-"Rival Park"). The folder on disk is still called `nintendo_land`.
+"Rival Park").

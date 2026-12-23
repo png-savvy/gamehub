@@ -1,0 +1,1254 @@
+{
+  "chapter": "ch4",
+  "scenes": {
+    "c4_open": {
+      "set": "camp",
+      "light": "Day 2, 9 PM. Cold blue-teal moonlight through breaking cloud, heavy rain catching the light in silver ropes, the cooler display a small blue glow at the centre.",
+      "mood": "cold, exhausted, anxious",
+      "summary": "The survivors huddle under a leaf shelter lashed to a fallen trunk as the rain gets heavier. Rosa sits left, Teo crouches at the open edge right, Grant hunches in the back under his suit jacket, the cooler glows between them; Sam, if he is with them, lies feverish with the cooler near him. The cold and the wounds press in, and Rosa must decide whether to risk a fire.",
+      "establish": {
+        "id": "c4_open_est",
+        "size": "WS", "angle": "high", "lens": "24mm", "move": "still",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "From high in the dripping leaves, looking down into the shelter: Rosa kneels at centre left over a small pile of wet sticks and torn grey seat foam, a cheap plastic lighter unlit in her hand, wet hair loose. Teo shivers beside her in his clinging red jersey; Grant hunches at right under his cream suit jacket. The white cooler glows between them. Beyond the leaf roof, blue-black jungle and silver rain on every side."
+      },
+      "lines": {
+        "9a1bfc1e2bd3": {
+          "shot": {
+            "id": "c4_open_01",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "push",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "Night under a leaf shelter lashed to a fallen mossy trunk, rain pouring in silver ropes off the leaf edges in blue-teal moonlight. Teo crouches at the open edge right of centre, soaked red number 9 jersey clinging, cloth headband, peering out at the roaring dark. Rosa sits left, hair loose and wet, olive jacket on; Grant huddles in the back with his cream suit jacket over his head. The white cooler glows at the centre."
+          },
+          "voice": {
+            "emotion": "uneasy",
+            "delivery": "Low and flat over the rain, the usual grin gone from his voice; leans on the word for the flood like it is a fact he learned from his grandmother.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "65988b377f82": {
+          "shot": {
+            "id": "c4_open_02",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa in medium close-up on the left third, turning her head right toward someone off-frame, wet strands of dark hair stuck to her cheek, the pale scar through her left eyebrow catching a sliver of moonlight. Rain streams off the leaf edge behind her in a blurred blue curtain. Her exhausted eyes flick down toward the faint blue glow of the cooler display just below frame, which lights her chin."
+          },
+          "voice": {
+            "emotion": "controlled worry",
+            "delivery": "Quiet and precise like a radio check, not wanting the others to hear how much the answer matters; a small breath before the question.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "91b04e4d2be0": {
+          "shot": {
+            "id": "c4_open_03",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam wrapped in a crinkling gold foil blanket, splinted leg stretched out of frame, hunches over the white cooler beside him, its small blue temperature display lighting his lined face from below. His round glasses are fogged, one lens cracked; he taps the display with a thick finger, brow furrowed. Rain drips from the leaf roof in bright blue beads behind his close-cropped grey head."
+          },
+          "voice": {
+            "emotion": "concerned",
+            "delivery": "A doctor softening bad news: measured and warm, a small pause before the final word, which he lets land gently but honestly.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "be0e6ac2a8ce": {
+          "shot": {
+            "id": "c4_open_04",
+            "size": "MCU", "angle": "high", "lens": "50mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Seen from slightly above, Teo kneels over the white cooler, the blue glow of its temperature display on his face, wet fringe dripping into his quick eyes, the jaguar tooth on its cord swinging forward. He wipes rain off the display with his thumb and frowns at the number. Behind him, an empty patch of flattened leaves where Sam should be lying, silver rain beyond."
+          },
+          "voice": {
+            "emotion": "worried",
+            "delivery": "Reading the number slowly, trying to sound like Sam would, but his voice tightens on the last words and drops.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "e1075f5ebf19": {
+          "shot": {
+            "id": "c4_open_05",
+            "size": "INSERT", "angle": "top", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Top-down on the white cooler, its red cross sticker and orange ratchet straps beaded with rain, the small blue display glowing steady in the upper half of frame. Teo's brown hand, the cord of his jaguar tooth necklace dangling into view, wipes the display clean with a thumb. Wet leaf litter and a puddle around it reflect the blue glow and the moonlight."
+          },
+          "voice": {
+            "emotion": "cautious relief",
+            "delivery": "Relieved but not trusting it, a small exhale first, then a pause before the last two words that takes the comfort back.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "1c2376be6186": {
+          "shot": {
+            "id": "c4_open_06",
+            "size": "INSERT", "angle": "top", "lens": "85mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Top-down close on the white cooler lid, red cross sticker beaded with rain, its small blue display glowing steady in the upper half of frame. Sam's broad brown hand with its wooden rosary bracelet rests flat on the lid beside it, like a hand on a patient's chest; the gold foil blanket crinkles at the edge of frame in the moonlight."
+          },
+          "voice": {
+            "emotion": "gently reassuring",
+            "delivery": "Calm bedside manner, a smile in the voice, then a wry weight on the last two words that admits nothing is promised.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "45dabdb9dece": {
+          "shot": {
+            "id": "c4_open_07",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo in close-up, arms wrapped around himself, teeth chattering, the torn cloth headband dark with old blood, soaked red jersey clinging to thin shoulders. His breath steams in the blue moonlight; his glassy, frightened eyes stare at nothing. Rain beads drip from his fringe. Behind him, the leaf roof dissolves into soft blue darkness."
+          },
+          "voice": {
+            "emotion": "frightened, ashamed",
+            "delivery": "Small and young, the words broken by shivers and chattering teeth, a helpless pause in the middle as if the body will not obey.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "a207c8df0494": {
+          "shot": {
+            "id": "c4_open_08",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant in medium shot, his cream suit jacket draped over his head like a hood, presses a blood-dark rag to his body at chest height and lifts it to peek, wincing. His pale pink shirt is soaked translucent, stubbled face pale blue in the moonlight, nervous blue eyes wide. Rain sheets off the leaf edge behind him in silver lines."
+          },
+          "voice": {
+            "emotion": "shaky bravado",
+            "delivery": "Trying to sound fine and failing, each short phrase less sure than the one before, a thin nervous laugh under the last word.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "d9840b7e0541": {
+          "shot": {
+            "id": "c4_open_09",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["SAM"],
+            "frame": "Sam in close-up, sweating despite the cold, the gold foil blanket slipping off one shoulder, fogged cracked glasses, grey beard beaded with rain. He winces through a gentle smile, eyes turned left toward the listener beyond the frame, one hand lifted in a calm doctor's gesture. Blue moonlight on one side of his face, the faint blue cooler glow on the other."
+          },
+          "voice": {
+            "emotion": "pain held in",
+            "delivery": "Clinical about his own body, speaking through clenched teeth with good manners, slowing right down to put quiet weight on the need for warmth.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "340ce95ac821": {
+          "shot": {
+            "id": "c4_open_10",
+            "size": "CU", "angle": "high", "lens": "85mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "From slightly above, Grant curled tight against the mossy trunk, his cream suit jacket over his head dripping at the edges, lips blue, jaw rattling, breath steaming. Rain beads in his sandy stubble; his pale blue eyes squeeze shut against the cold. Silver rain blurs behind him in the blue moonlight."
+          },
+          "voice": {
+            "emotion": "miserable",
+            "delivery": "Teeth chattering through every word, a self-pitying whine he half hears and half laughs at, trailing off at the end.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "41de128d8bc2": {
+          "shot": {
+            "id": "c4_open_11",
+            "size": "OTS", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Over Rosa's wet shoulder and olive jacket, looking out past the dripping leaf edge into the night: a vast blue-teal valley of black canopy under moonlit cloud, rain slanting in silver lines, a pale ribbon of the swelling river far below. Not one light anywhere out there. Her profile at the left edge, jaw tight, eyes narrowed, weighing it."
+          },
+          "voice": {
+            "emotion": "grim",
+            "delivery": "Dry pilot's understatement, slow and level, a pause after the first sentence so the image sinks in before the numbers.",
+            "pace": "slow", "volume": "soft"
+          }
+        }
+      }
+    },
+    "c4_fire": {
+      "set": "fire",
+      "light": "Day 2, about 9:30 PM. A small new campfire throws warm orange light on faces and steam; blue rain and moonlight beyond the leaf edges, sparks rising.",
+      "mood": "relief, teasing warmth",
+      "summary": "Teo coaxes a fire out of wet wood, seat rubber and strips of Grant's cream suit jacket. Teo kneels at the fire at centre, Rosa sits left warming her hands, Grant sits right in his shirtsleeves. For a moment the group laughs and the cold lets go.",
+      "lines": {
+        "840dc16986ff": {
+          "shot": {
+            "id": "c4_fire_01",
+            "size": "MCU", "angle": "ground", "lens": "35mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "From floor level beside a tiny new flame, Teo kneels and blows into a tangle of wet sticks and curling black seat rubber, cheeks puffed, wet fringe falling in his eyes, a strip of cream linen in his fist ready to feed in. The first orange sparks lift past his face; thick smoke curls up into the dripping leaf roof, silver rain beyond."
+          },
+          "voice": {
+            "emotion": "busy, cheeky",
+            "delivery": "Muttering the list to himself between breaths on the flame, then a bright cheeky turn toward Grant with a grin on the jacket line.",
+            "pace": "fast", "volume": "normal"
+          }
+        },
+        "128b2085415d": {
+          "shot": {
+            "id": "c4_fire_02",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Grant in his soaked pale pink shirtsleeves, the cream suit jacket gone from his shoulders, mock-offended: one eyebrow up, mouth half open, hands held together at his chest. Orange firelight warms one side of his pale stubbled face, the other side blue in moonlight; steam rises from his wet sleeves. The leaf shelter and rain blur behind him."
+          },
+          "voice": {
+            "emotion": "mock-wounded",
+            "delivery": "A put-upon salesman's sigh, playing the victim for a laugh, letting a little real affection slip in at the end.",
+            "pace": "normal", "volume": "normal"
+          }
+        },
+        "42ef3bf71209": {
+          "shot": {
+            "id": "c4_fire_03",
+            "size": "MWS", "angle": "eye", "lens": "35mm", "move": "rise",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "A small fire crackles under the leaf shelter, sparks rising into the dripping roof. Rosa at left holds both palms out to the flames, eyes closed in bliss, steam lifting off her wet hair and jacket; Teo grins at centre feeding in a scrap of cream linen; Grant at right leans in, shirtsleeves steaming. Warm orange on every face against blue rain curtains at the edges."
+          },
+          "voice": {
+            "emotion": "blissful, wry",
+            "delivery": "A long contented exhale first, then dry deadpan affection with a half-smile, leaning on the word love as an obvious joke.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "193e54d8dff2": {
+          "shot": {
+            "id": "c4_fire_04",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant in close-up, firelight dancing on his pale face, watching something off-frame left with a tight, rueful smile, a nervous laugh in his pale blue eyes. His thinning sandy hair is plastered flat with rain; a single spark drifts across the frame. Behind him, soft blue darkness and silver drips."
+          },
+          "voice": {
+            "emotion": "rueful",
+            "delivery": "Pompous and official on the opening, then deflating into a nervous chuckle as he hears himself.",
+            "pace": "normal", "volume": "normal"
+          }
+        },
+        "39d2a75bf3b6": {
+          "shot": {
+            "id": "c4_fire_05",
+            "size": "INSERT", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Low and close on the little fire, filling the centre of frame: the sleeve of the cream linen suit jacket curls into bright orange flame, a brass button glowing, sparks streaming upward into the dark leaf roof. Teo's brown hand drops another strip of linen in from the right. Blue rain glitters out of focus behind the flames."
+          },
+          "voice": {
+            "emotion": "deadpan glee",
+            "delivery": "Copies Grant's official tone exactly, then lets the grin break through on the final words; a footballer's cheek.",
+            "pace": "normal", "volume": "normal"
+          }
+        }
+      }
+    },
+    "c4_cold": {
+      "set": "camp",
+      "light": "Day 2, about 9:30 PM. No fire: cold blue-teal moonlight only, rain pouring off the leaf edges, fireflies and pale green fungi glowing in the forest beyond, breath steaming.",
+      "mood": "cold, hidden, tense",
+      "summary": "No fire. Rosa packs the group together against a huge mossy trunk to share body heat, the cooler at their feet. Teo takes the first watch at the shelter mouth while Grant chatters with cold, and Rosa hushes him to listen to the forest.",
+      "lines": {
+        "9878faeb1442": {
+          "shot": {
+            "id": "c4_cold_01",
+            "size": "MWS", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "Cold blue darkness under the leaf shelter, rain pouring off the edges in silver ropes. Rosa at centre pulls Teo against her left side and tugs Grant in at her right, all three backs pressing to a huge mossy trunk, the white cooler glowing at their feet. Breath steams from every mouth. Rosa's face is set and calm; Teo shivers; Grant has his suit jacket over his head."
+          },
+          "voice": {
+            "emotion": "firm, practical",
+            "delivery": "Calm survival-instructor orders, three clipped instructions with a small beat between each, quiet so it does not carry.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "ffa3b0ccecc6": {
+          "shot": {
+            "id": "c4_cold_02",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo sits watch at the shelter mouth, knees drawn up, a stick across them, soaked red jersey clinging, torn headband on, staring out at silver rain and black trunks. Moonlight rims his profile in blue; fireflies blink deep in the dark beyond. His jaw trembles but his eyes are wide and fixed on the forest."
+          },
+          "voice": {
+            "emotion": "brave front",
+            "delivery": "Trying to sound grown-up and casual, but the second sentence comes out smaller and more honest.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "57f03ec1ff5c": {
+          "shot": {
+            "id": "c4_cold_03",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant in close-up, his cream suit jacket over his head dripping water past his face, lips purple, teeth visibly rattling, breath steaming in the blue moonlight. His pale blue eyes dart sideways in genuine bewilderment. Behind him, the mossy trunk and silver rain soften into blue blur."
+          },
+          "voice": {
+            "emotion": "nervous babble",
+            "delivery": "Chattering teeth chopping the words, babbling to fill the silence, the second question rising higher and faster than the first.",
+            "pace": "fast", "volume": "soft"
+          }
+        },
+        "8f90172b203a": {
+          "shot": {
+            "id": "c4_cold_04",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa at left leans her head toward Grant at right, a finger raised to her lips, her eyes turned outward to the dark forest; Grant, jacket over his head, stops mid-chatter and listens. Beyond the rain curtain behind them, the black forest glitters with fireflies and pale green glowing fungi. Cold blue moonlight on both wet faces."
+          },
+          "voice": {
+            "emotion": "soothing",
+            "delivery": "A long soft hush, then barely above a whisper, almost tender, the way she might calm a frightened passenger.",
+            "pace": "slow", "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c4_talk": {
+      "set": "camp",
+      "light": "Day 2, about 11 PM. Rain easing to drips, blue-teal moonlight through the leaf roof, a low warm glow at the centre of the shelter where the cooler sits.",
+      "mood": "restless, lonely, tender",
+      "summary": "Everyone else has bedded down under the shelter. Rosa lies awake at left, unable to sleep, looking at the sleeping shapes of her companions and deciding whom to sit with.",
+      "establish": {
+        "id": "c4_talk_est",
+        "size": "WS", "angle": "high", "lens": "24mm", "move": "still",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "Seen from above the shelter: Rosa sits awake at left hugging her knees, eyes open, wet hair loose. Teo sleeps curled at centre with his headband slipping, and Grant dozes sitting against the mossy trunk at right, head lolling. The white cooler glows between them. Rain thins to bright drips off the leaf edges in blue-teal moonlight."
+      },
+      "lines": {
+        "6c5f8fcecf8a": {
+          "shot": {
+            "id": "c4_talk_01",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Soft, shallow-focus close-up of Rosa lying on her side on a bed of leaves, eyes wide open, wet dark hair across her cheek, the pale eyebrow scar catching light. The blue glow of the cooler display shows as a tiny reflected light in her dark eyes. Drops fall from the leaf roof above in slow blurred beads; everything beyond her face dissolves into soft blue."
+          },
+          "voice": {
+            "emotion": "weary",
+            "delivery": "An inner murmur close to the mic, tired and honest, a slow breath out between the two sentences.",
+            "pace": "slow", "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c4_sam": {
+      "set": "fire",
+      "light": "Day 2, near midnight. A low amber glow from below lights the two faces warmly; blue moonlight and dripping leaves behind.",
+      "mood": "intimate, grieving, warm",
+      "summary": "Rosa sits left on a log beside Sam, who reclines against the trunk at right in his foil blanket with his splinted leg out. He tells her about his daughter Adaeze and why he carries vaccines, then presses his small notebook of doses into her hands.",
+      "lines": {
+        "980ad4057412": {
+          "shot": {
+            "id": "c4_sam_01",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Rosa at left sits on a log beside Sam at right, who reclines against the mossy trunk in a crinkled gold foil blanket, splinted leg stretched out. A low amber glow from below warms both faces; blue drips fall from the leaf roof behind. Rosa hugs her knees with a teasing half-smile, head tilted; Sam's fogged, cracked glasses catch two small points of warm light."
+          },
+          "voice": {
+            "emotion": "teasing, curious",
+            "delivery": "Light and dry to keep it casual, a half-smile on the air-conditioning tag, but real curiosity under the question.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "11cddb42a1f8": {
+          "shot": {
+            "id": "c4_sam_02",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam in medium close-up, his smile fading as he looks down and away to the right, warm amber light on his lined face and grey beard. He slowly takes off his cracked round glasses, the gold foil blanket rustling at his shoulders, his wooden rosary bracelet sliding on his wrist. Behind him, the leaf shelter dissolves into soft blue darkness."
+          },
+          "voice": {
+            "emotion": "quiet grief",
+            "delivery": "Slows right down, each short sentence its own weight, a pause after the name as if he has not said it aloud in years.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "90c871486af4": {
+          "shot": {
+            "id": "c4_sam_03",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["SAM"],
+            "frame": "Close on Sam's face without his glasses, eyes wet and shining in the amber glow, a tear tracking into his short grey beard, jaw tight. He stares into the low light as if seeing a road in Lagos. Blue moonlit drips fall soft and blurred behind his close-cropped grey head."
+          },
+          "voice": {
+            "emotion": "bitter sorrow",
+            "delivery": "Steady until the repeated time, which he lets fall twice with disbelief that has not faded in decades; the last sentence almost flat.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "836b85888789": {
+          "shot": {
+            "id": "c4_sam_04",
+            "size": "OTS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Over Sam's broad shoulder and the edge of his gold foil blanket, onto Rosa at left: she has stopped smiling, her exhausted eyes fixed on him, lips parted, a wet strand of hair across her scarred eyebrow. The amber glow lights her from below; blue rain drips in soft focus behind her."
+          },
+          "voice": {
+            "emotion": "resolute",
+            "delivery": "A small sad smile coming back into the voice, simple and certain, the weight on the last word.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "cead7c3ff608": {
+          "shot": {
+            "id": "c4_sam_05",
+            "size": "INSERT", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Close at chest height, centre of frame: Sam's broad hand with its wooden rosary bracelet presses a small, swollen, blue clothbound notebook with a pencil tucked in its spine into Rosa's scratched, open hands, her cheap digital watch on her wrist. Warm amber light on the damp cover; blue darkness and the gold foil blanket soft behind."
+          },
+          "voice": {
+            "emotion": "earnest",
+            "delivery": "Businesslike doctor's handover, brisk through the list, then slowing hard on the last sentence so it is an order, not a fear.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "4d32202d6870": {
+          "shot": {
+            "id": "c4_sam_06",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa in close-up, jaw set, eyes bright and stubborn in the amber glow, holding someone's gaze beyond the right edge of frame. Her wet hair hangs loose around her face, the scar through her left eyebrow pale. Behind her, out-of-focus blue drips fall from the dark leaf roof."
+          },
+          "voice": {
+            "emotion": "stubborn",
+            "delivery": "Low, flat and immediate, no room for argument, the kind of calm that hides fear.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "1bd2891d94cd": {
+          "shot": {
+            "id": "c4_sam_07",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam in medium close-up, his cracked glasses back on and sliding down his nose, a broad wry smile through wet eyes, one hand tapping the air toward the left edge of frame as if closing an argument. The gold foil blanket glints amber on his shoulders; blue rain glitters softly behind him."
+          },
+          "voice": {
+            "emotion": "fond, wry",
+            "delivery": "A warm chuckle on the first sentence, then gentle doctor's insistence on the second, kind but not negotiable.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "3e7183f38d44": {
+          "shot": {
+            "id": "c4_sam_08",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa in medium shot on the log, the small blue notebook held flat against her chest with both hands, head bowed slightly toward the right edge of frame, a soft unguarded look on her tired face. Amber glow below, blue moonlight rimming her wet hair, drips falling past the leaf edge behind her."
+          },
+          "voice": {
+            "emotion": "tender",
+            "delivery": "Trying the name carefully, slow and soft with open vowels, a rare moment with no joke in her voice at all.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "c05ed953d3e0": {
+          "shot": {
+            "id": "c4_sam_09",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["SAM"],
+            "frame": "Sam in close-up, laughing softly through tears, head tipped back against the mossy trunk, his eyes crinkled shut behind fogged glasses, a tear catching amber light in his grey beard. The foil blanket shifts and glints at his throat. Behind him, blue moonlight through the dripping leaves."
+          },
+          "voice": {
+            "emotion": "laughing through tears",
+            "delivery": "A proud father's warmth on the meaning, then a wet laugh breaking through on the bossy part, the grief and joy together.",
+            "pace": "slow", "volume": "soft"
+          }
+        }
+      }
+    },
+    "c4_teo": {
+      "set": "fire",
+      "light": "Day 2, near midnight. A low amber glow from below on the two faces, clouds parting around a sliver of moon through a gap in the leaf roof, blue drips.",
+      "mood": "tender, playful, hopeful",
+      "summary": "Rosa lies left and Teo lies right on a bed of leaves, looking up through a gap in the shelter roof. Teo confesses that he wants to fly; Rosa promises to teach him and flatly refuses to let him name the next plane The Catfish.",
+      "lines": {
+        "aa1d303de43e": {
+          "shot": {
+            "id": "c4_teo_01",
+            "size": "TWO", "angle": "top", "lens": "35mm", "move": "rise",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Straight down from the leaf roof: Rosa at left and Teo at right lie on their backs side by side on a bed of big wet leaves, faces in the upper half of frame. Teo turns his head toward her, eager and conspiratorial, wet fringe across his eyes, jaguar tooth on his chest; Rosa still gazes up at the camera, one arm behind her head. A low amber glow from the side, blue drips falling toward the lens."
+          },
+          "voice": {
+            "emotion": "shy, eager",
+            "delivery": "Starts in a conspiratorial whisper, then the confession tumbles out fast, his voice cracking upward on the last two words.",
+            "pace": "fast", "volume": "soft"
+          }
+        },
+        "e1f948c9dc0e": {
+          "shot": {
+            "id": "c4_teo_02",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa in medium close-up, propped on one elbow facing right, a wry half-smile tugging at one corner of her mouth, scarred eyebrow raised. Wet hair falls loose over her olive jacket; amber light warms her cheekbones, blue moonlight on her hair. Soft blurred drips behind."
+          },
+          "voice": {
+            "emotion": "dry, amused",
+            "delivery": "Deadpan big-sister deflation, a half-smile you can hear, dragging out the boring parts of the job.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "29c8a1f20891": {
+          "shot": {
+            "id": "c4_teo_03",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo in close-up, grinning shyly in the low amber light, eyes bright under his wet fringe and torn headband, a grease smudge still faint on one cheek. He glances left then away, embarrassed. Blue moonlight rims his ear and shoulder; the dark shelter is soft behind him."
+          },
+          "voice": {
+            "emotion": "teasing, affectionate",
+            "delivery": "Quick and cheeky, quoting his mother with a little impression of her, then softer and more sincere on the last sentence.",
+            "pace": "fast", "volume": "soft"
+          }
+        },
+        "5d1851d2936a": {
+          "shot": {
+            "id": "c4_teo_04",
+            "size": "OTS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Over Teo's wet shoulder and red jersey, onto Rosa at left: she rolls toward him, looking him straight in the eye with a rare open warmth, one hand gesturing as if placing him in a cockpit seat. Amber glow on her face, blue moonlight and drips soft behind her."
+          },
+          "voice": {
+            "emotion": "warm, decisive",
+            "delivery": "A deal being made, matter-of-fact and gruff, but slowing on the right seat because it means more to her than she lets on.",
+            "pace": "normal", "volume": "soft"
+          }
+        },
+        "f6eaf3c95443": {
+          "shot": {
+            "id": "c4_teo_05",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo in tight close-up, holding very still, eyes huge and wet with hope, lips pressed together, a raindrop running off his fringe. The amber glow lights one side of his face; the other side is blue moonlight. Everything behind him melts into soft darkness."
+          },
+          "voice": {
+            "emotion": "hopeful",
+            "delivery": "Very small and young, almost a child, barely daring to ask, the pitch lifting at the end.",
+            "pace": "slow", "volume": "whisper"
+          }
+        },
+        "977c122663b1": {
+          "shot": {
+            "id": "c4_teo_06",
+            "size": "ECU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Extreme close-up at the centre of frame: Rosa's scratched hand, her cheap digital watch glowing faintly, grips Teo's thinner brown hand in a firm pilot's handshake, the cord of his jaguar tooth necklace hanging just above. Warm amber light on their knuckles, blue drips falling soft and blurred behind."
+          },
+          "voice": {
+            "emotion": "solemn",
+            "delivery": "Two plain words, quiet and steady, no joke anywhere in them, like signing a logbook.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "56138cfc324a": {
+          "shot": {
+            "id": "c4_teo_07",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo bounces up to sitting, cross-legged, leaning eagerly toward the left edge of frame, both hands up as if holding a yoke, his soaked red number 9 jersey steaming in the amber glow. His grin is back at full strength. The leaf roof drips blue moonlight behind him."
+          },
+          "voice": {
+            "emotion": "excited",
+            "delivery": "Instantly bouncing back to full energy, words running together, pushing his luck with a grin.",
+            "pace": "fast", "volume": "normal"
+          }
+        },
+        "a8d4f90a75ee": {
+          "shot": {
+            "id": "c4_teo_08",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa in medium close-up, lying back on one elbow, narrowing her eyes toward the right edge of frame with deep suspicion, the scar through her left eyebrow lifting with the eyebrow. Amber glow on her face, wet hair spread on the leaves behind her, blue drips in soft focus."
+          },
+          "voice": {
+            "emotion": "suspicious",
+            "delivery": "Slow and wary, a deadpan pause after the first word as if she already knows the answer will be terrible.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "ba4dfcbd3580": {
+          "shot": {
+            "id": "c4_teo_09",
+            "size": "CU", "angle": "low", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "From slightly below, Teo in close-up, chin up, triumphant, beaming, one hand wiggling like a fish swimming beside his face, wet fringe flicked back, jaguar tooth swinging. Amber light on his grin, a gap in the leaf roof behind his head showing the sliver of moon in blue cloud."
+          },
+          "voice": {
+            "emotion": "proud",
+            "delivery": "A football commentator's announcement, savouring the name with a grand pause before it.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "d8d61be4d6f2": {
+          "shot": {
+            "id": "c4_teo_10",
+            "size": "TWO", "angle": "eye", "lens": "35mm", "move": "pull",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa at left and Teo at right sit side by side under the leaf roof, both shaking with silent laughter, Teo clutching his ribs, Rosa covering her face with one hand, wet hair falling forward. The amber glow warms them; blue rain glitters at the leaf edges as the camera draws back into the dark."
+          },
+          "voice": {
+            "emotion": "deadpan, amused",
+            "delivery": "Instant and flat, perfectly dry, but a laugh is clearly fighting to get out on the last word.",
+            "pace": "normal", "volume": "soft"
+          }
+        }
+      }
+    },
+    "c4_grant": {
+      "set": "fire",
+      "light": "Day 2, near midnight. A low amber glow from below on the two faces, blue moonlight and dripping leaves behind.",
+      "mood": "confessional, raw, fragile",
+      "summary": "Rosa sits left beside Grant, who sits right against the trunk staring at his clasped hands (bound with an orange cargo strap if she tied him). He talks about his daughter Emily and tells Rosa the ledger must go to journalist Marisol Pena, never the police.",
+      "lines": {
+        "7d9d3cee6b0a": {
+          "shot": {
+            "id": "c4_grant_01",
+            "size": "INSERT", "angle": "high", "lens": "85mm", "move": "still",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Close and slightly above, centre of frame: Rosa's scratched fingers work loose the knot of an orange ratchet cargo strap tied tight around Grant's raw, red wrists, his heavy gold watch pushed up his forearm. The pink shirt cuffs are soaked and filthy. Warm amber light on the hands, blue darkness and leaf litter soft behind."
+          },
+          "voice": {
+            "emotion": "gruff kindness",
+            "delivery": "Low and businesslike so it does not sound like forgiveness, softening slightly on the last few words.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "f2854f685d11": {
+          "shot": {
+            "id": "c4_grant_02",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa at left sits on a log beside Grant at right, who slumps against the mossy trunk in his soaked pink shirt, staring down at his hands clasped tight together at his chest. The low amber glow lights his hollow, stubbled face; Rosa watches him sideways, guarded. Blue rain drips behind them."
+          },
+          "voice": {
+            "emotion": "wistful",
+            "delivery": "Quiet and halting, no salesman in it, a sad little laugh on the bridges part.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "2d99a38badaa": {
+          "shot": {
+            "id": "c4_grant_03",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant in medium close-up, honest for once, eyes red and wet, looking toward the left edge of frame, his thinning sandy hair dried in stiff tufts, sunburn and stubble on his pale face. Amber glow from below, blue moonlight on one ear. The forest is a soft blue blur behind him."
+          },
+          "voice": {
+            "emotion": "regret",
+            "delivery": "Raw and slow, the explanation crumbling as he gives it, a long pause before the last sentence, which comes out almost bitter.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "53c38d6159e8": {
+          "shot": {
+            "id": "c4_grant_04",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant in close-up, suddenly urgent, leaning toward the camera, pale blue eyes locked on the listener beyond the left edge of frame, jaw tight, a vein standing in his temple. Amber light carves his face; a bead of rain runs down his cheek. Blue darkness behind him."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Shifts gear into a fast, low, intense whisper, spelling out the name carefully so it sticks.",
+            "pace": "fast", "volume": "whisper"
+          }
+        },
+        "9c62f54ae65a": {
+          "shot": {
+            "id": "c4_grant_05",
+            "size": "OTS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Over Grant's soaked pink shoulder, onto Rosa at left: she listens hard, eyes narrowed, lips moving slightly as she memorises, her wet hair loose around her face. The low amber glow lights her from below; blue drips fall past the leaf edge behind her."
+          },
+          "voice": {
+            "emotion": "fearful insistence",
+            "delivery": "Hard and quick on the refusal, repeating it with force, then a dark knowing drop on the last sentence.",
+            "pace": "normal", "volume": "whisper"
+          }
+        },
+        "eec5f4a17bc8": {
+          "shot": {
+            "id": "c4_grant_06",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa in close-up, eyes down and focused, committing it to memory like a radio frequency, jaw set, the scar through her left eyebrow pale in the amber glow. Wet strands of dark hair frame her face; blue moonlight and dripping leaves dissolve behind her."
+          },
+          "voice": {
+            "emotion": "focused",
+            "delivery": "Repeating it back like radio procedure, flat and precise, a clear beat between the two parts.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "ae6ebf1704f2": {
+          "shot": {
+            "id": "c4_grant_07",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["GRANT"],
+            "frame": "Grant in medium close-up, a crooked, broken smile through tears, head tipped back against the mossy trunk, looking up through the leaf roof at a sliver of moon. Amber light on his wet cheeks and sandy stubble, his loosened collar open. Blue drips fall slowly around him as the camera eases away."
+          },
+          "voice": {
+            "emotion": "raw, rueful",
+            "delivery": "Very quiet and halting, a wet laugh on the almost-true part, then the last sentence slow and broken.",
+            "pace": "slow", "volume": "soft"
+          }
+        }
+      }
+    },
+    "c4_midnight": {
+      "set": "camp",
+      "light": "Day 3, about 2 AM. The rain has stopped: dripping leaves, mist between the trunks, cold blue-teal moonlight, the cooler display a small blue glow, no fireflies.",
+      "mood": "eerie stillness, dread",
+      "summary": "Everyone else sleeps under the shelter. Rosa sits alone with the cooler, noticing that the rain and even the monkeys have stopped. She dozes, and Teo shakes her awake: something is out there.",
+      "lines": {
+        "a784fd63468c": {
+          "shot": {
+            "id": "c4_midnight_01",
+            "size": "MS", "angle": "high", "lens": "35mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "From slightly above, Rosa sits alone at the shelter mouth with the white cooler in her lap, its blue display lighting her hands and tired face, her jacket pulled tight. Behind her, dark blurred sleeping shapes under the leaf roof. Beyond, mist hangs between black trunks in blue-teal moonlight; the last drops fall from the leaf edges."
+          },
+          "voice": {
+            "emotion": "uneasy calm",
+            "delivery": "An inner murmur close to the mic, each observation slower than the last, the third one carrying a first flicker of unease.",
+            "pace": "slow", "volume": "whisper"
+          }
+        },
+        "9e500d282b3e": {
+          "shot": {
+            "id": "c4_midnight_02",
+            "size": "POV", "angle": "eye", "lens": "135mm", "move": "push",
+            "cast": [],
+            "frame": "The view from the shelter mouth, soft and shallow-focused: the black-teal canopy utterly still, mist hanging motionless between huge trunks, moonlight glinting on wet leaves, not a firefly moving. Deep in the shadow between two buttress roots, the faintest sway of ferns that should not be moving. Silent and wrong."
+          },
+          "voice": {
+            "emotion": "dawning dread",
+            "delivery": "A whispered question to herself, the pilot's instinct waking up, a held breath before it and none after.",
+            "pace": "slow", "volume": "whisper"
+          }
+        },
+        "1b2fca242651": {
+          "shot": {
+            "id": "c4_midnight_03",
+            "size": "TWO", "angle": "high", "lens": "35mm", "move": "push",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Teo crouches over Rosa, who has dozed off sitting against the mossy trunk with the white cooler beside her; he grips her shoulder, a finger pressed to his lips, his eyes huge and white in the blue moonlight, head half turned toward the dark at right. Rosa's eyes snap open, wet hair across her face. Mist curls at the shelter edge."
+          },
+          "voice": {
+            "emotion": "alarmed",
+            "delivery": "An urgent breathy whisper right at her ear, fast, the last sentence barely voiced at all.",
+            "pace": "fast", "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c4_vargas": {
+      "set": "forest_night",
+      "light": "Day 3, about 3 AM. A fine drizzle returning; hard white floodlights and yellow flashlight beams come from the right through the trunks, the group in blue-teal darkness behind buttress roots.",
+      "mood": "terror, cold menace, impossible choice",
+      "summary": "Vargas's men surround the camp; from the bonnet of a floodlit truck off to the right, Vargas offers safe passage in exchange for Grant and the ledger, and may reveal he holds Sam. Rosa, Grant and Teo crouch behind buttress roots at left looking right into the light (Sam whispers with them if he is there). Rosa shouts questions into the dark, and must decide.",
+      "establish": {
+        "id": "c4_vargas_est",
+        "size": "WS", "angle": "ground", "lens": "24mm", "move": "still",
+        "cast": ["ROSA", "GRANT", "TEO"],
+        "frame": "From the forest floor behind a giant buttress root: the white cooler and the black ledger with its red elastic band lie side by side on the root in the foreground. Behind them Rosa crouches at left, staring right toward blazing floodlights stabbing between the trunks; Grant presses against the root at centre, face grey; Teo peers over at right. Drizzle glitters in the white beams against blue darkness."
+      },
+      "lines": {
+        "10facdd656ae": {
+          "shot": {
+            "id": "c4_vargas_01",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo frozen in medium close-up behind a wet buttress root, head cocked to the right, listening, eyes wide, breath held, soaked red jersey and headband dark in the blue moonlight. Mist drifts between black trunks behind him; far off to the right, the faintest yellow pinprick of a light."
+          },
+          "voice": {
+            "emotion": "fear",
+            "delivery": "A tight whisper, short bursts with listening pauses between them, the last sentence cracking higher.",
+            "pace": "normal", "volume": "whisper"
+          }
+        },
+        "c226109adb87": {
+          "shot": {
+            "id": "c4_vargas_02",
+            "size": "POV", "angle": "eye", "lens": "24mm", "move": "push",
+            "cast": [],
+            "frame": "The view from behind the roots: dozens of yellow flashlight beams sweeping between black trunks from the right and ahead, a ring of light closing in, drizzle sparkling in every beam. Hard white floodlight glare blazes behind them; dark silhouettes of armed men and a straining dog on a leash move through the mist."
+          },
+          "voice": {
+            "emotion": "panic",
+            "delivery": "A fast frightened whisper, words tumbling, his voice cracking upward on the last sentence.",
+            "pace": "fast", "volume": "whisper"
+          }
+        },
+        "e322c2fb1ac7": {
+          "shot": {
+            "id": "c4_vargas_03",
+            "size": "WS", "angle": "low", "lens": "135mm", "move": "still",
+            "set": "vargas_night",
+            "cast": ["VARGAS", "BRITO"],
+            "frame": "Through a gap in the trees, compressed by a long lens: Aurelio Vargas stands upright on the bonnet of a black mud-splattered pickup, roll-bar floodlights blazing behind him, drizzle slanting white through the light. Still and courteous in his dark green poncho, silver hair swept back, he lifts a megaphone toward the forest at left. Brito, shaved head and mirrored sunglasses, rifle slung, stands below by the wheel."
+          },
+          "voice": {
+            "emotion": "courteous",
+            "delivery": "Unhurried and polite like a host greeting guests, every consonant placed, a faint amused pause before the apology for the weather.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "a9d9d7f82a3f": {
+          "shot": {
+            "id": "c4_vargas_04",
+            "size": "TWO", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa and Grant press against a wet buttress root in the blue dark, floodlight glare from the right throwing hard white slashes across their faces through the trunks. Grant, soaked pink shirt clinging, squeezes his eyes shut and turns his face to the bark; Rosa, hair plastered, stares toward the light, jaw clenched. Drizzle glitters in the beams above them."
+          },
+          "voice": {
+            "emotion": "matter-of-fact",
+            "delivery": "A merchant listing an invoice, calm and dry, a small pause between the two items to let each one land.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "8fab1ae9ad41": {
+          "shot": {
+            "id": "c4_vargas_05",
+            "size": "MS", "angle": "low", "lens": "135mm", "move": "push",
+            "set": "vargas_night",
+            "cast": ["VARGAS", "SAM"],
+            "frame": "In the floodlit bed of a black pickup, Sam sits with his wrists tied, splinted leg stretched out, glasses cracked and askew, a foil blanket fallen off one shoulder, chin raised in defiance. Vargas stands beside him at the tailgate, megaphone lowered, his gold signet ring hand resting lightly on Sam's shoulder, faintly amused. Drizzle streaks through the white light."
+          },
+          "voice": {
+            "emotion": "amused",
+            "delivery": "Lightly pleased with himself, the pause before guest doing the cruelty, a dry fond sigh on the final complaint.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "4520aa3e6733": {
+          "shot": {
+            "id": "c4_vargas_06",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo in close-up behind the roots, his face crumpling, mouth open, eyes brimming, the white floodlight glare from the right catching the tears and the jaguar tooth at his throat. Drizzle beads on his wet fringe; blue darkness behind him."
+          },
+          "voice": {
+            "emotion": "heartbroken",
+            "delivery": "Barely a breath, the name breaking in the middle and trailing away like a child's.",
+            "pace": "slow", "volume": "whisper"
+          }
+        },
+        "09edc61b51bf": {
+          "shot": {
+            "id": "c4_vargas_07",
+            "size": "MCU", "angle": "low", "lens": "135mm", "move": "push",
+            "set": "vargas_night",
+            "cast": ["VARGAS"],
+            "frame": "Vargas in medium close-up from below, the megaphone held to his neat white moustache, an unlit slim cigar between two fingers of the same hand, the gold signet ring gleaming. Floodlights flare behind his silver hair; drizzle runs off the hood of his dark green poncho in bright beads. His cold grey eyes look left into the forest, patient."
+          },
+          "voice": {
+            "emotion": "generous",
+            "delivery": "Reasonable and warm like a fair business offer, a faint condescending smile on the little box of medicine, a gracious weight on his word.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "b28e662bf21d": {
+          "shot": {
+            "id": "c4_vargas_08",
+            "size": "CU", "angle": "low", "lens": "135mm", "move": "push",
+            "set": "vargas_night",
+            "cast": ["VARGAS"],
+            "frame": "Vargas in close-up, megaphone lowered from his face, lit hard from below by the truck floodlights, cold grey eyes steady, a faint smile under the white moustache. Drizzle beads on his weathered tan cheek and silver hair; the white glare behind him blooms into blue rain."
+          },
+          "voice": {
+            "emotion": "cold regret",
+            "delivery": "Softer, almost sorry, a long pause before the jungle part, which he says gently, like a doctor giving a diagnosis.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "e320bc178238": {
+          "shot": {
+            "id": "c4_vargas_09",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa half rises from behind a wet buttress root, one hand cupped at her mouth, calling right toward the lights. Hard white floodlight slashes across her soaked face and loose hair; her olive jacket glistens with drizzle. Behind her at left, the blue-teal forest falls away into darkness."
+          },
+          "voice": {
+            "emotion": "cold defiance",
+            "delivery": "Projected into the dark but controlled, not a scream, cold and level like a radio call, the name hit hard.",
+            "pace": "normal", "volume": "raised"
+          }
+        },
+        "ed409625ffaf": {
+          "shot": {
+            "id": "c4_vargas_10",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant in close-up behind the roots, a floodlight slash across his pale blue eyes, mouth open, breath steaming, rain and tears on his sandy stubble, his face draining of colour as he hears it. Blue darkness and dripping ferns behind him."
+          },
+          "voice": {
+            "emotion": "silky menace",
+            "delivery": "Soft and almost kind, a long pause before the word loyalty, then a polite dismissive brush on the last sentence.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "639f2e9aa772": {
+          "shot": {
+            "id": "c4_vargas_11",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa in medium close-up, pressed back against the bark after calling out, breathing hard, eyes fixed right on the glare, white floodlight striping her wet face and the scar through her left eyebrow. Drizzle shines in the beam above her head; blue darkness behind."
+          },
+          "voice": {
+            "emotion": "hard suspicion",
+            "delivery": "Called out level and slow, the distrust in every word, no begging in it.",
+            "pace": "slow", "volume": "raised"
+          }
+        },
+        "eca0ffbcf45d": {
+          "shot": {
+            "id": "c4_vargas_12",
+            "size": "MS", "angle": "low", "lens": "135mm", "move": "still",
+            "set": "vargas_night",
+            "cast": ["VARGAS", "BRITO"],
+            "frame": "Vargas on the truck bonnet in medium shot, megaphone in one hand, rolling the unlit slim cigar between the fingers of the other, gold signet ring flashing, completely at ease. Behind his shoulder Brito stands in the floodlight glare, rifle held across his chest, mirrored sunglasses reflecting the forest. Drizzle slants white through the beams."
+          },
+          "voice": {
+            "emotion": "reasonable",
+            "delivery": "Patient explanation as if to a slow student, a dry amused beat on the policemen he has not bought, settling softly on the last three words.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "a98e0cf2c3df": {
+          "shot": {
+            "id": "c4_vargas_13",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["SAM"],
+            "frame": "Sam in close-up hunched low behind the roots, the gold foil blanket wrapped round him, his fogged cracked glasses reflecting two tiny white floodlights from the right. Sweat and drizzle on his grey beard; his kind face grave and frightened. Blue darkness and dripping ferns around him."
+          },
+          "voice": {
+            "emotion": "grave",
+            "delivery": "A deep, slow whisper, thinking aloud, the last sentence weighted and quiet with real fear.",
+            "pace": "slow", "volume": "whisper"
+          }
+        },
+        "12493e82ec95": {
+          "shot": {
+            "id": "c4_vargas_14",
+            "size": "OTS", "angle": "high", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Over Rosa's wet shoulder, looking down at Grant on his knees in the mud behind the root, his wrists bound with an orange ratchet cargo strap and lifted toward her, his soaked pink shirt torn, face streaked with rain and tears, pale blue eyes begging. Floodlight from the right cuts a white stripe across him; blue darkness all around."
+          },
+          "voice": {
+            "emotion": "desperate",
+            "delivery": "A fast frantic whisper, words tumbling and restarting, voice going thin and high on the last sentence.",
+            "pace": "fast", "volume": "whisper"
+          }
+        },
+        "4a9edcd3f353": {
+          "shot": {
+            "id": "c4_vargas_15",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Grant in medium close-up behind the roots, strangely calm, a small sad smile, looking toward the left edge of frame, his soaked pink shirt clinging, drizzle on his thinning hair. White floodlight from the right falls across half his face; the other half is blue shadow."
+          },
+          "voice": {
+            "emotion": "resigned",
+            "delivery": "Quiet and halting, a long breath after her name, the rest offered gently as a gift he is not sure he can afford.",
+            "pace": "slow", "volume": "whisper"
+          }
+        },
+        "b88d970fe471": {
+          "shot": {
+            "id": "c4_vargas_16",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Teo at left leans in hard to Rosa at right, gripping her jacket sleeve, shaking his head urgently, eyes fierce and wet; Rosa still stares right into the floodlight glare, jaw clenched, torn. Drizzle glitters in the white beams cutting between the black trunks behind them; blue darkness at the edges."
+          },
+          "voice": {
+            "emotion": "fierce",
+            "delivery": "A fierce urgent whisper, fast and certain, his grandmother's wisdom in the second sentence.",
+            "pace": "fast", "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c4_hand": {
+      "set": "forest_night",
+      "light": "Day 3, about 3 AM. Drizzle; hard white floodlights from the right swallowing a walking figure, the camp side in blue-teal darkness.",
+      "mood": "shame, cold relief, guilt",
+      "summary": "Rosa hands Grant over. He walks alone from the dark at left toward the floodlights at right, where Vargas takes him by the shoulder with Brito behind. If Vargas held Sam, he lets him go and Sam stumbles back to Rosa and Teo; Teo says what everyone feels.",
+      "lines": {
+        "f8e5f1ac17b4": {
+          "shot": {
+            "id": "c4_hand_01",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa in medium close-up turning her face away to the left, eyes shut, unable to watch, wet hair falling across her cheek. White floodlight from the right lights the back of her head and the edge of her jaw; the rest of her face is in blue shadow. Drizzle glitters in the beam behind her."
+          },
+          "voice": {
+            "emotion": "ashamed",
+            "delivery": "Very quiet and flat, cold with self-disgust, almost swallowed, no excuse in it.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "2b64fa46ba66": {
+          "shot": {
+            "id": "c4_hand_02",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "pull",
+            "cast": ["GRANT"],
+            "frame": "From behind, Grant walks alone between black trunks toward blazing floodlights at right of frame, a small dark silhouette in a soaked pink shirt, his hands held in front of him out of view. He has turned his head back over his shoulder toward the camera, his pale face lit white on one side. Drizzle slants through the light; blue darkness swallows the foreground."
+          },
+          "voice": {
+            "emotion": "bitter calm",
+            "delivery": "Quiet and steady for once, no nerves at all, the first sentence flat and the second almost gentle, which makes it worse.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "c16c2c68db99": {
+          "shot": {
+            "id": "c4_hand_03",
+            "size": "MWS", "angle": "low", "lens": "135mm", "move": "still",
+            "set": "vargas_night",
+            "cast": ["VARGAS", "GRANT", "BRITO"],
+            "frame": "In the floodlights beside the black pickup, Vargas rests his gold-ringed hand on Grant's shoulder like an old friend, megaphone lowered, looking left into the forest with satisfaction. Grant stands with his head bowed, soaked and shaking. Brito looms behind them, rifle slung, mirrored sunglasses flashing. Drizzle slants white through the glare."
+          },
+          "voice": {
+            "emotion": "gracious",
+            "delivery": "Warm and approving like a host seeing a guest out, unhurried, with a light dismissive courtesy on the final sentence.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "355ee77e9c78": {
+          "shot": {
+            "id": "c4_hand_04",
+            "size": "WS", "angle": "low", "lens": "135mm", "move": "push",
+            "set": "vargas_night",
+            "cast": ["VARGAS", "SAM", "BRITO"],
+            "frame": "Floodlit beside the black pickup: Brito shoves Sam off the tailgate, Sam stumbling on his splinted leg, foil blanket flapping, cracked glasses askew, catching himself on a branch crutch. Vargas waves him toward the forest at left with the unlit slim cigar, faintly amused, megaphone in his other hand. Drizzle slants white through the glare."
+          },
+          "voice": {
+            "emotion": "dry amusement",
+            "delivery": "A throwaway aside, lightly bored, savouring the small insult with a faint smile.",
+            "pace": "slow", "volume": "normal"
+          }
+        },
+        "0e0ba1c1bc87": {
+          "shot": {
+            "id": "c4_hand_05",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["TEO"],
+            "frame": "Teo in close-up, hollow and small, staring right at the floodlights as they dim and swing away, tears and drizzle on his cheeks, his jaguar tooth clutched in one fist at his throat. The fading white light slides off his face, leaving him in blue darkness."
+          },
+          "voice": {
+            "emotion": "hollow grief",
+            "delivery": "Very small and slow, like a child, no anger, just a plain heavy statement with a crack near the end.",
+            "pace": "slow", "volume": "soft"
+          }
+        },
+        "95c5c00c7c39": {
+          "shot": {
+            "id": "c4_hand_06",
+            "size": "MWS", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["ROSA", "TEO", "SAM"],
+            "frame": "Sam hobbles out of the floodlit trees on his branch crutch into Rosa and Teo's arms at centre, foil blanket trailing, his free arm thrown around both their shoulders, cracked glasses askew, his face breaking into tearful relief. Rosa at left holds him up; Teo at right buries his face against his shoulder. White glare behind, blue darkness around."
+          },
+          "voice": {
+            "emotion": "overwhelming relief",
+            "delivery": "Breathless, voice breaking with emotion, rising warmly on each name, then a deep shaky exhale of thanks.",
+            "pace": "normal", "volume": "raised"
+          }
+        }
+      }
+    },
+    "c4_run": {
+      "set": "forest_night",
+      "light": "Day 3, about 3 AM. Drizzle; yellow flashlight beams and white floodlight glare stabbing from behind right, muzzle flashes, the fleeing group in blue-teal darkness.",
+      "mood": "panic, flight",
+      "summary": "Rosa refuses and the group bolts for the river with the cooler, running toward camera through the black trunks while flashlights and gunfire come from behind them at right.",
+      "establish": {
+        "id": "c4_run_est",
+        "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "Running straight toward camera through black trunks and slapping ferns: Rosa in front hugging the white cooler by its orange straps, Teo at her shoulder, Grant stumbling behind in his soaked pink shirt. Behind them at right, yellow flashlight beams stab through drizzle and white floodlight glare blooms. Motion blur on the leaves at the edges, faces sharp and terrified."
+      },
+      "lines": {
+        "5972fddd0785": {
+          "shot": {
+            "id": "c4_run_01",
+            "size": "MS", "angle": "low", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "From low, Rosa hauls the white cooler up by its orange strap and twists to shout, mouth wide, wet hair whipping, while Teo already lunges past her into the dark. A bullet splinters bark from a trunk beside them in a spray of wet chips; yellow flashlight beams slash through drizzle behind at right. Motion blur at the edges, Rosa's face sharp."
+          },
+          "voice": {
+            "emotion": "urgent command",
+            "delivery": "Sharp clipped orders, the first sentence fast and low, then the last two words punched out hard.",
+            "pace": "fast", "volume": "shout"
+          }
+        }
+      }
+    },
+    "c4_run_ok": {
+      "set": "forest_night",
+      "light": "Day 3, before dawn. Heavy rain again, blue-teal moonlight, yellow flashlight beams sweeping over giant roots and then fading away.",
+      "mood": "breathless hiding, relief",
+      "summary": "The group dives into a hollow under giant tree roots with the cooler. Flashlight beams sweep over them, then the hunters move on toward the river landing.",
+      "lines": {
+        "2e07f26e57a5": {
+          "shot": {
+            "id": "c4_run_ok_01",
+            "size": "MWS", "angle": "ground", "lens": "24mm", "move": "still",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "From the mud under a cage of giant roots: Rosa, Teo and Grant press into the hollow, Rosa at centre clutching the white cooler to her chest with one arm and holding a finger to her lips. Teo's eyes are huge; Grant is shaking. A yellow flashlight beam sweeps across the roots just above their heads, heavy rain glittering in it, blue darkness beyond."
+          },
+          "voice": {
+            "emotion": "tense command",
+            "delivery": "A breathless urgent whisper, words clipped short, the last two words barely voiced.",
+            "pace": "fast", "volume": "whisper"
+          }
+        },
+        "203801117872": {
+          "shot": {
+            "id": "c4_run_ok_02",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["TEO"],
+            "frame": "Teo in close-up, peering out between wet roots, rain streaming off his fringe and torn headband, his breath steaming as he finally exhales. Far behind him, soft yellow flashlight beams recede between the trunks into the distance. Blue moonlight on his soaked red jersey."
+          },
+          "voice": {
+            "emotion": "shaky relief",
+            "delivery": "A long held breath released first, then a trembling whisper, the second sentence picking up a little hope.",
+            "pace": "slow", "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c4_run_fail": {
+      "set": "forest_night",
+      "light": "Day 3, about 3 AM. Drizzle; muzzle flashes and yellow flashlight beams from behind right, blue-teal darkness, motion blur.",
+      "mood": "chaos, pain, desperation",
+      "summary": "The hunters catch up and someone is shot: Sam if he is with them, otherwise Grant if he is free, otherwise Rosa. The others drag the wounded on through the dark toward the river.",
+      "lines": {
+        "a19bdb8f7f5e": {
+          "shot": {
+            "id": "c4_run_fail_01",
+            "size": "MS", "angle": "dutch", "lens": "35mm", "move": "shake",
+            "cast": ["SAM"],
+            "frame": "Tilted frame: Sam slams against a mossy trunk, clutching his side, his branch crutch falling, gold foil blanket flaring, cracked glasses knocked askew, face twisted in pain, yet one arm flung out waving the others on. A muzzle flash and yellow flashlight beams blaze behind at right through drizzle. Motion blur on the ferns, Sam sharp."
+          },
+          "voice": {
+            "emotion": "pain, insistence",
+            "delivery": "A sharp cry first, then speaking through gritted teeth, still calm and commanding, the repeated order growing stronger.",
+            "pace": "fast", "volume": "raised"
+          }
+        },
+        "fd81fd389de1": {
+          "shot": {
+            "id": "c4_run_fail_02",
+            "size": "MWS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO", "SAM"],
+            "frame": "Rosa at left and Teo at right haul Sam up between them, his arms over their shoulders, his splinted leg dragging, the white cooler slung on Rosa's back by its orange straps. All three lurch toward camera through black trunks; flashlight beams and drizzle slash behind at right. Rosa's face is fierce, Teo's terrified."
+          },
+          "voice": {
+            "emotion": "fierce determination",
+            "delivery": "Cold and fast, no panic, three short orders with breath between them, the last one hard.",
+            "pace": "fast", "volume": "raised"
+          }
+        },
+        "64de3738be6b": {
+          "shot": {
+            "id": "c4_run_fail_03",
+            "size": "CU", "angle": "dutch", "lens": "50mm", "move": "shake",
+            "cast": ["ROSA"],
+            "frame": "Tilted close-up: Rosa jerks sideways mid-stride, gasping, one hand clamped to her shoulder, blood dark on the olive jacket between her fingers, wet hair whipping across her face, eyes squeezed in shock. Yellow flashlight glare and a muzzle flash flare behind her at right in the drizzle."
+          },
+          "voice": {
+            "emotion": "shock, pain",
+            "delivery": "A sharp involuntary cry, then a ragged gasp, the words pushed out between breaths, low not shrill.",
+            "pace": "fast", "volume": "raised"
+          }
+        },
+        "83d17ab87d53": {
+          "shot": {
+            "id": "c4_run_fail_04",
+            "size": "MS", "angle": "dutch", "lens": "35mm", "move": "shake",
+            "cast": ["GRANT"],
+            "frame": "Tilted frame: Grant staggers mid-run, both hands clutching his side, blood spreading through his soaked pink shirt, mouth open in a cry, loafers sliding in the mud. Yellow flashlight beams and a muzzle flash blaze behind him at right through drizzle; ferns blur past the edges."
+          },
+          "voice": {
+            "emotion": "panic, pain",
+            "delivery": "A high startled cry, then thin, fast, disbelieving words, the voice cracking on the last phrase.",
+            "pace": "fast", "volume": "shout"
+          }
+        },
+        "7e5504a7c86c": {
+          "shot": {
+            "id": "c4_run_fail_05",
+            "size": "MWS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Teo at right has Rosa's good arm over his thin shoulders, holding her up as they stumble toward camera through black trunks; she clutches her bloody shoulder, the white cooler bouncing on its orange strap at his hip. His jaw is set, eyes fierce; her face is grey. Flashlight beams slash the drizzle behind at right."
+          },
+          "voice": {
+            "emotion": "frightened resolve",
+            "delivery": "Fast and breathless, voice cracking high on her name, then steadier and fierce on the promise.",
+            "pace": "fast", "volume": "raised"
+          }
+        },
+        "f183b7904340": {
+          "shot": {
+            "id": "c4_run_fail_06",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "GRANT", "TEO"],
+            "frame": "Rosa runs toward camera hugging the white cooler, twisting back to shout at Grant, who limps behind clutching his bloody side; Teo darts ahead at right of frame. Flashlight beams and drizzle slash through the black trunks behind them at right. Motion blur on the ferns, faces sharp."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Shouted over her shoulder, ragged with running breath, hard emphasis on his name.",
+            "pace": "fast", "volume": "shout"
+          }
+        }
+      }
+    },
+    "c4_flare": {
+      "set": "forest_night",
+      "light": "Day 3, about 3 AM. Blinding magenta-red flare light, then a huge orange fireball from the right among the trees, against blue-teal night and drizzle.",
+      "mood": "defiance, explosive chaos",
+      "summary": "Rosa rises from behind the roots and fires her flare into Vargas's fuel truck off to the right. The truck explodes; Vargas, singed and furious, loses his composure for the first time, and the group runs in the confusion.",
+      "lines": {
+        "1807eb69773e": {
+          "shot": {
+            "id": "c4_flare_01",
+            "size": "MCU", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "From low, Rosa rises from behind a buttress root, arm locked straight toward the right, the orange flare pistol kicking as it fires, a blinding magenta-red streak tearing away through the drizzle. The red glare floods her wet, furious face and loose hair; her eyes are cold and narrow. Blue-teal night beyond."
+          },
+          "voice": {
+            "emotion": "cold fury",
+            "delivery": "Called out hard and clear but cold rather than screamed, a grim relish on his name.",
+            "pace": "normal", "volume": "shout"
+          }
+        },
+        "dcafbbd885c8": {
+          "shot": {
+            "id": "c4_flare_02",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["TEO"],
+            "frame": "Teo silhouetted in the left foreground, arm up against the heat, as a fuel truck among the trees at right erupts in a towering orange fireball, burning debris and sparks spiralling up into the drizzle, trunks lit gold. Tiny figures scatter in the glare; blue night at the frame edges."
+          },
+          "voice": {
+            "emotion": "awed excitement",
+            "delivery": "Shouted over the blast, voice cracking upward with disbelief and wild glee.",
+            "pace": "fast", "volume": "shout"
+          }
+        },
+        "40e09a2a3fde": {
+          "shot": {
+            "id": "c4_flare_03",
+            "size": "MCU", "angle": "low", "lens": "135mm", "move": "shake",
+            "set": "vargas_night",
+            "cast": ["VARGAS"],
+            "frame": "Vargas in medium close-up from below, lit lurid orange by the burning truck, his silver hair knocked loose across his forehead, the dark green poncho singed and smoking at one shoulder, megaphone gripped hard. His calm mask has cracked: cold grey eyes blazing, teeth bared under the white moustache. Sparks and drizzle whirl past."
+          },
+          "voice": {
+            "emotion": "fury",
+            "delivery": "For the first time the control slips, louder and harder but still not a scream, the courtesy turned to ice, biting each word of the last phrase.",
+            "pace": "normal", "volume": "raised"
+          }
+        },
+        "0ff111bf2351": {
+          "shot": {
+            "id": "c4_flare_04",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "Rosa runs toward camera hugging the white cooler by its orange straps, Teo and Grant scrambling after her through black trunks and slapping ferns. Behind them at right, the burning truck lights the forest in flickering orange, smoke rolling through the drizzle. Motion blur on the leaves, faces sharp and lit gold on one side."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "A hard fast command, breathless with adrenaline, punching the first word.",
+            "pace": "fast", "volume": "shout"
+          }
+        }
+      }
+    }
+  }
+}

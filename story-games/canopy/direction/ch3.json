@@ -1,0 +1,1805 @@
+{
+  "chapter": "ch3",
+  "scenes": {
+    "c3_open": {
+      "set": "forest",
+      "light": "Day 2, just after 6 AM: pale gold dawn shafts slanting through low mist between the buttress roots, wet leaves dripping, cool blue-green shadow.",
+      "mood": "raw, wary morning; distrust creeping in",
+      "summary": "The survivors set off at first light. Teo spots bullet ants under Grant's feet, then scratches a map in the dirt among the roots: creek, ridge or logging road. Blocking around the map: Rosa crouched on the left, Teo centre with his stick, Grant on the right. Grant's denial that he knows Vargas plants Rosa's first real suspicion.",
+      "establish": {
+        "id": "c3_open_est",
+        "size": "MWS", "angle": "top", "lens": "24mm", "move": "still",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "Top-down over a patch of bare red earth between mossy buttress roots: Teo's stick has scratched a wavy creek line, a zigzag ridge and a dead-straight road all fanning right from a pebble marked as camp, a second rust-coloured stone for the mine beside the straight line. Rosa's muddy knees and scratched forearms at the left, the white cooler with its red cross glowing beside her, Teo's red number 9 jersey at the top edge, Grant's vine-tied loafer at the right. Dawn shafts cut across the map."
+      },
+      "lines": {
+        "b0dad5710418": {
+          "shot": {
+            "id": "c3_open_01",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam sits propped against a giant buttress root beside the crumpled red-and-cream wreck of the Gull, its torn wing lying in the ferns. His splinted right leg is stretched out, plane struts bound with seat fabric; a water bottle and a small pile of food sit at his side. He raises one arm high, waving, grey with pain but beaming through his cracked glasses. Out-of-focus fern fronds frame the foreground; morning mist hangs behind him."
+          },
+          "voice": {
+            "emotion": "brave, warm",
+            "delivery": "Called out across a distance with a big hearty lift, then softened into a private joke for Teo; the warmth carries the fear underneath, and he leans on the promise as if it were a prescription.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "a38279ab5d02": {
+          "shot": {
+            "id": "c3_open_02",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["TEO", "SAM"],
+            "frame": "Teo walking away, head turned back over his shoulder, wet fringe falling into his eyes, the torn-cloth headband dark with sweat, jaw clenched hard against tears. His jaguar-tooth necklace swings with the step. Far behind him, soft and tiny in the mist among the roots, Sam sits beside the red-and-cream wreck with one arm still raised. Pale gold light catches the side of Teo's face."
+          },
+          "voice": {
+            "emotion": "choked, small",
+            "delivery": "Very small and slow after a long pause, a boy holding back tears and refusing to let his voice crack; the promise barely makes it out.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "301e23b8669f": {
+          "shot": {
+            "id": "c3_open_03",
+            "size": "ECU", "angle": "ground", "lens": "50mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Ground-level extreme close-up: a marching column of huge glossy black bullet ants crossing a moss-covered root, mandibles raised. Hovering mid-step just above them is Grant's once-polished loafer, mud-caked, its sole tied on with a twist of green vine, a drop of dew falling from its toe. Behind, out of focus, the misty forest floor and his ripped cream trouser cuff."
+          },
+          "voice": {
+            "emotion": "sharp, warning",
+            "delivery": "Quick and urgent at the start, then slowing into careful instruction; a half-beat pause before naming the ants, with a hint of relish that the American is about to learn something.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "c78fd1864b24": {
+          "shot": {
+            "id": "c3_open_04",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "still",
+            "cast": ["GRANT", "TEO"],
+            "frame": "Low angle on Grant frozen like a statue, one leg lifted, arms flung out for balance, sunburned face staring straight down in horror, sweat running from his thinning sandy hair onto his filthy untucked pink shirt. Teo's muddy red jersey shoulder fills the soft left foreground. Dawn light through the mist rims Grant's head; the gold watch glints on his outstretched wrist."
+          },
+          "voice": {
+            "emotion": "nervous",
+            "delivery": "Thin and too fast, without moving a muscle, a nervous little laugh in front of it; he already suspects the answer and does not want it.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        },
+        "a92fdf19ce88": {
+          "shot": {
+            "id": "c3_open_05",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo crouched beside the ant line, forearms on his knees, a stick dangling from one hand, grinning up at someone off-frame right with raised eyebrows and pure mischief, the grease smudge still on his cheek under the mud. A shaft of pale gold sun slants through mist behind him; dew glitters on the ferns at his shoulder."
+          },
+          "voice": {
+            "emotion": "mischievous",
+            "delivery": "Deadpan and pleased with himself, a grin you can hear, landing the last word like a football commentator calling a goal.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "8162de9abdb5": {
+          "shot": {
+            "id": "c3_open_06",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa crouched on a thick root at the left, one hand resting on the lid of the white cooler beside her, the other pinching the bridge of her nose. Mud to her knees, her olive jacket tied round her waist, grey tank top dark with sweat, fresh scratches on her arms, the pale scar through her eyebrow. She looks up toward the boy off-frame right, tired and focused. Mist drifts between trunks behind."
+          },
+          "voice": {
+            "emotion": "tired, patient",
+            "delivery": "Flat and dry, three separate beats with a breath between each, the last word a weary courtesy that means enough jokes now.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "a36873110ed6": {
+          "shot": {
+            "id": "c3_open_07",
+            "size": "MWS", "angle": "high", "lens": "24mm", "move": "push",
+            "cast": ["TEO", "ROSA", "GRANT"],
+            "frame": "High angle on the three crouched in a ring among buttress roots: Teo in the centre jabbing his stick into the red dirt to mark a spot, Rosa on the left leaning in with forearms on her knees, Grant on the right hugging himself, mopping his brow. The white cooler glows at Rosa's side. Dawn shafts fall through the mist onto the scratched earth, roots curling around them like a frame."
+          },
+          "voice": {
+            "emotion": "focused",
+            "delivery": "Brisk and clear like a guide, rattling through the geography with confidence, a small warm lift on the name of home at the end.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "89957e77bf95": {
+          "shot": {
+            "id": "c3_open_08",
+            "size": "INSERT", "angle": "top", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Top-down insert of Teo's scratched brown hand dragging the stick through damp red earth, the third of three lines fanning out from a single pebble, crumbs of soil spraying. His jaguar-tooth necklace swings down into the frame on its cord. Leaf litter and a curl of moss edge the map; a gold sunbeam lies across it."
+          },
+          "voice": {
+            "emotion": "serious",
+            "delivery": "A beat of seriousness, slower, laying it out like a choice that matters, leaning on the number.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "6ce51d00fb6a": {
+          "shot": {
+            "id": "c3_open_09",
+            "size": "WS", "angle": "low", "lens": "35mm", "move": "right",
+            "cast": [],
+            "set": "creek",
+            "frame": "A narrow brown creek winding left to right under a tunnel of hanging roots and vines, a half-sunk log in the middle distance. In the foreground the water's surface is broken by two amber reptile eyes and the ridged armoured snout of a big caiman, a slow V-shaped ripple spreading from it. Humid green morning light, reflections glinting on the brown water, mist in the far bend."
+          },
+          "voice": {
+            "emotion": "tempting, wary",
+            "delivery": "Quick and eager on the fast part, then dropping lower and slower for the danger, the size of the animals stretched out like a fisherman's story.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "19a58b5be58b": {
+          "shot": {
+            "id": "c3_open_10",
+            "size": "EWS", "angle": "low", "lens": "24mm", "move": "rise",
+            "cast": [],
+            "set": "ridge",
+            "frame": "A steep forested ridge rearing up from the misty forest floor, its muddy face laddered with exposed roots and grey rocks, ferns spilling over every ledge. Cool blue mist clings to the lower slope; far above, a gap in the trees blazes with bright sunshine. A trickle of water glints down a rock channel. The scale is enormous and the climb looks endless."
+          },
+          "voice": {
+            "emotion": "reassuring",
+            "delivery": "Steadier and calmer, selling the safe option, a little lift of wonder on the view from the top.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "7deba52623dc": {
+          "shot": {
+            "id": "c3_open_11",
+            "size": "WS", "angle": "ground", "lens": "24mm", "move": "push",
+            "cast": [],
+            "set": "road",
+            "frame": "From down in a rut: an overgrown red-dirt logging road running dead straight into the hazy distance, deep tyre ruts brimming with orange water, a fallen log across one edge, dense ferns crowding both sides. Harsh sunlight bleaches the centre of the road while the ferns sink into deep shadow. A puddle in the foreground reflects a strip of white sky."
+          },
+          "voice": {
+            "emotion": "salesman-smooth",
+            "delivery": "Slick and helpful, the first time he has sounded in control all morning, pitching it like a deal and leaning on the word straight.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "7bda61957ca8": {
+          "shot": {
+            "id": "c3_open_12",
+            "size": "OTS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["TEO", "GRANT"],
+            "frame": "Over Grant's sweat-stained pink shoulder, soft in the right foreground, onto Teo crouched across the dirt map. Teo's stick is stabbed into the straight road line and he stares hard at Grant from under his fringe, grin gone, eyes narrow and accusing. Mist and gold shafts glow behind Teo; the cooler's white edge peeks in at the left."
+          },
+          "voice": {
+            "emotion": "cutting",
+            "delivery": "Flat and pointed, the joke gone out of him, a pause before the name as if it tastes bad, aimed squarely at Grant.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "dce46fa7a8ce": {
+          "shot": {
+            "id": "c3_open_13",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa's face as she looks up sharply from the map toward the right, brow furrowed so the pale scar through her left eyebrow tightens, loose strands of dark braid stuck to her damp temple beside the healing cut. Mud flecks her cheekbone. Soft green mist and a blur of gold light fill the background."
+          },
+          "voice": {
+            "emotion": "puzzled, alert",
+            "delivery": "Plain and quiet, a genuine question with a pilot's precision, no alarm yet, just a name she files away.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "2b16306555cd": {
+          "shot": {
+            "id": "c3_open_14",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "left",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Rosa's olive-jacketed waist and shoulder soft in the left foreground; beyond her Teo rises to one knee and sweeps his stick wide across the dark jungle, a bitter half-smile twisting his mouth, mud streaking his red jersey. The sweep of his arm leads the eye across towering trunks swallowed by mist and slanting dawn light."
+          },
+          "voice": {
+            "emotion": "bitter, wry",
+            "delivery": "A sour joke he has heard the grown-ups make all his life, the first half flat, then a tiny pause and a hard little twist on the punchline.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "5cabca0ab5cb": {
+          "shot": {
+            "id": "c3_open_15",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant on the right of the circle turns his sunburned face away, eyes sliding off toward the trees, a too-quick smile on his stubbled lips as he wipes sweat from his forehead with a filthy pink sleeve. His heavy gold watch catches a shaft of dawn light. Behind him the forest is a soft wall of green mist."
+          },
+          "voice": {
+            "emotion": "evasive",
+            "delivery": "A beat too late and a shade too casual, a breathy little laugh in front, the lie of a man who rehearsed being bored.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "b4fc2b592189": {
+          "shot": {
+            "id": "c3_open_16",
+            "size": "POV", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Her point of view, edges melting into a soft green haze: Grant sits sharp in the centre, his eyes darting away from her, his thumb nervously twisting the gold watch on his wrist, a bead of sweat sliding down his temple. Everything beyond him dissolves into blurred roots and mist; the light is hushed, dreamlike, intimate."
+          },
+          "voice": {
+            "emotion": "quiet suspicion",
+            "delivery": "A private murmur close to the mic, dry and certain, a half-smile of recognition on the comparison, because she has said the same lie herself.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+
+    "c3_creek": {
+      "set": "creek",
+      "light": "Day 2, about 8 AM: humid green morning light under the vines, brown water throwing wobbling reflections up onto faces and roots, steam rising off the surface.",
+      "mood": "hushed, creeping dread",
+      "summary": "The survivors wade waist-deep down the creek, moving left to right: Teo leading at the right, Rosa in the middle with the cooler held above the water, Grant lagging at the left. Teo jokes to keep Grant calm, until Rosa sees caiman eyes surface right behind him.",
+      "establish": {
+        "id": "c3_creek_est",
+        "size": "MWS", "angle": "low", "lens": "24mm", "move": "shake",
+        "cast": ["ROSA", "TEO"],
+        "frame": "Water-level chaos: a huge caiman bursting out of the brown creek, jaws wide, spray flying in sheets, lunging at Teo from the right. Rosa, centre-left, has the back of his red jersey in both fists and is hauling him toward her, her face set in a snarl of effort, the white cooler bobbing on its orange straps at her back. Teo's mouth is open in a yell. Motion blur on the splashing edges."
+      },
+      "lines": {
+        "8490fe862130": {
+          "shot": {
+            "id": "c3_creek_01",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "right",
+            "cast": ["TEO", "ROSA", "GRANT"],
+            "frame": "The three wade waist-deep down the brown creek from left to right under a tunnel of hanging roots: Teo leads at the right, arms out over the water; Rosa in the middle holds the white cooler above her head by its orange straps, the brightest thing in the green; Grant lags at the left, holding his dented silver case high. Ripples fan out from each body; a half-sunk log lies ahead."
+          },
+          "voice": {
+            "emotion": "hushed, careful",
+            "delivery": "Low and steady instructions passed back over his shoulder, almost a whisper, with a mischievous tilt on the last part to keep everyone calm.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "4658d7bebdb9": {
+          "shot": {
+            "id": "c3_creek_02",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "left",
+            "cast": ["GRANT"],
+            "frame": "Grant waist-deep in the brown water, his filthy pink shirt clinging, sunburned face slick with sweat, holding the dented silver case against his chest with both arms. His eyes dart down at the opaque water around his hips, mouth pinched. Hanging roots trail into the creek behind him and a drip falls from a vine onto his shoulder."
+          },
+          "voice": {
+            "emotion": "jittery",
+            "delivery": "Whispered but fast and thin, trying to sound conversational and failing, the question tumbling out before he can stop it.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        },
+        "eef353d07404": {
+          "shot": {
+            "id": "c3_creek_03",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo half-turned in the water, looking back over his shoulder at the camera with a perfectly deadpan face and the corner of a smirk, wet fringe plastered to his forehead, the torn-cloth headband soaked, the jaguar tooth resting on his muddy red jersey. Behind him the creek bends away under green vines, reflections dancing on his cheek."
+          },
+          "voice": {
+            "emotion": "deadpan",
+            "delivery": "Bone dry, one word, perfectly timed after a beat; the grin is in the pause, not the voice.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "cf4d0adef1ec": {
+          "shot": {
+            "id": "c3_creek_04",
+            "size": "CU", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["TEO", "ROSA"],
+            "frame": "At water level: in the sharp foreground two amber caiman eyes and a ridged snout break the brown surface, a swirl curling around them. Just beyond, soft focus, Teo's back in his red jersey, unaware. Further back Rosa stands frozen, the white cooler still lifted above her head, eyes locked on the water, lips barely parted. Green light, a single drip falling."
+          },
+          "voice": {
+            "emotion": "dead calm fear",
+            "delivery": "Quiet, slow and very precise, radio-procedure calm, every consonant placed so nothing in it can startle him; the fear is in how level it is.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_creek_ok": {
+      "set": "creek",
+      "light": "Humid green morning light, sun breaking through a gap above the bank, spray glittering.",
+      "mood": "shaking relief, giddy laughter",
+      "summary": "Rosa hauls Teo up the muddy bank by his collar as the caiman's jaws snap shut on empty water. They sit in the mud, Rosa holding him until he can breathe.",
+      "lines": {
+        "dfcb9bfd880c": {
+          "shot": {
+            "id": "c3_creek_ok_01",
+            "size": "MWS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa, on the bank at the left, heaves Teo up the slick mud slope by his jersey collar, her boots skidding and mud spraying, the cooler on her back. Teo scrambles on hands and knees, eyes huge, half laughing in shock. Behind them in the brown creek the caiman's jaws slam shut on empty water in an explosion of spray, its tail thrashing."
+          },
+          "voice": {
+            "emotion": "shocked, giddy",
+            "delivery": "Gasping and too fast, words tumbling over each other, voice cracking upward, a breathless half-laugh breaking through the terror as he makes the joke anyway.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "a39bcdd43814": {
+          "shot": {
+            "id": "c3_creek_ok_02",
+            "size": "TWO", "angle": "high", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa and Teo sit in the churned mud of the bank, soaked and filthy, Rosa on the left gripping Teo's face in both hands, her forehead nearly touching his, eyes steady. Teo pants, chest heaving, hands still trembling on her wrists, the headband askew. The white cooler lies tipped in the mud beside them; sunlight breaks through above the bank."
+          },
+          "voice": {
+            "emotion": "steadying",
+            "delivery": "Low and slow, a big sister's calm, the repeated words slowing further each time as if to set his breathing by them; only the very last one wobbles.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_creek_fail": {
+      "set": "creek",
+      "light": "Humid green morning light, the brown water churned and clouded red, spray hanging in the air.",
+      "mood": "panic, blood, fast hands",
+      "summary": "The caiman gets Teo's leg before Rosa can drag him clear. On the bank Rosa presses on the wound and shouts for something to tie it; Grant surprises everyone by pulling off his tie.",
+      "lines": {
+        "902a385214d0": {
+          "shot": {
+            "id": "c3_creek_fail_01",
+            "size": "MWS", "angle": "dutch", "lens": "24mm", "move": "shake",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Tilted, chaotic frame: Teo sprawled on his back on the muddy bank, clutching his calf where blood soaks through his torn grey leggings, his face twisted in shock and pain. Rosa, left, drags him further up by his red jersey, boots sliding. Behind them the brown creek churns where a caiman's tail slaps the surface, spray frozen in the air."
+          },
+          "voice": {
+            "emotion": "terrified pain",
+            "delivery": "High, cracking and fast, the repeated words climbing in pitch, raw shock rather than a scream, a boy whose voice breaks upward.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "e924ffcc5f2a": {
+          "shot": {
+            "id": "c3_creek_fail_02",
+            "size": "MCU", "angle": "high", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa kneeling over Teo's leg, both hands pressing hard on the bloody wound, knuckles white, her face fierce and turned up over her shoulder toward someone off-frame right, mouth open mid-command, braid swinging. Teo's mud-streaked face is soft beyond her, teeth gritted. Sweat and creek water drip from her chin; green light spills over them."
+          },
+          "voice": {
+            "emotion": "urgent command",
+            "delivery": "Clipped and controlled to start, like a rescue pilot running a checklist, then the last demand rises to a hard bark that cracks her calm.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "17ae4914808f": {
+          "shot": {
+            "id": "c3_creek_fail_03",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Low angle on Grant kneeling in the mud at the right, yanking his loosened burgundy silk tie off over his head in one jerk, his soaked pink shirt collar popping open, sunburned face pale but wearing a shaky, wry grimace. He holds the tie out toward the left. Hanging roots and the green creek bank blur behind him."
+          },
+          "voice": {
+            "emotion": "shaky gallantry",
+            "delivery": "Quick and breathless, offering it before he can think, then a nervous joke slipped in at the end to cover how scared he is.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_camp": {
+      "set": "creek",
+      "light": "Mid-morning: brighter, hazy sun on a sandy bend of the creek, green shade under the trees, flies in the light.",
+      "mood": "uneasy quiet, temptation",
+      "summary": "Downstream the survivors find an abandoned fishing camp on a sandy bend: nets drying, a cold fire, a dugout canoe pulled up on the sand. Grant sees a free boat; Teo sees somebody's livelihood. Blocking: Rosa left, the canoe centre, Teo beside it, Grant right.",
+      "establish": {
+        "id": "c3_camp_est",
+        "size": "WS", "angle": "eye", "lens": "35mm", "move": "still",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "The dark weathered dugout canoe lies on the pale sand in the centre, its single paddle across the seat, the creek glinting beyond. Teo stands by its prow with a palm on the wood, looking at Rosa; Rosa stands at the left with the white cooler at her feet, arms folded, deciding; Grant at the right gestures eagerly at the boat. Nets hang drying on poles behind them in hazy sun."
+      },
+      "lines": {
+        "cd3f1ebfcdcf": {
+          "shot": {
+            "id": "c3_camp_01",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "pull",
+            "cast": ["TEO", "ROSA", "GRANT"],
+            "frame": "High wide over a sandy bend of the brown creek: a palm-thatch lean-to, fishing nets drying on bamboo poles, a ring of blackened stones around a cold fire, a tin pot knocked over, a scatter of bare footprints running off into the trees, one sandal left behind. The three survivors are small figures stepping in from the left, the white cooler a bright dot. Hazy morning sun."
+          },
+          "voice": {
+            "emotion": "uneasy",
+            "delivery": "Quiet and observant, reading the signs; the second thought comes slower and darker, as if he is wondering who they ran from.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "1bf6f9a829a5": {
+          "shot": {
+            "id": "c3_camp_02",
+            "size": "INSERT", "angle": "ground", "lens": "35mm", "move": "push",
+            "cast": [],
+            "frame": "Ground-level on the dugout canoe pulled up on pale sand: dark weathered wood polished by years of hands, a small fish carved into the prow, a single worn paddle lying across the seat, a coil of net in the bottom. Sunlight glints off the creek beyond its stern; a dragonfly hovers over the gunwale."
+          },
+          "voice": {
+            "emotion": "opportunistic",
+            "delivery": "Bright and pleased with himself, the salesman back, a little laugh on the lucky part that he thinks is charming.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "9b1f7f9bc28e": {
+          "shot": {
+            "id": "c3_camp_03",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo with his scratched hand laid flat on the canoe's worn gunwale, looking up off-frame right at Grant with quiet reproach, brows drawn together, the fun gone from his face. His jaguar-tooth necklace hangs over the muddy red jersey. Behind him, soft, the nets sway on their poles in the hazy light."
+          },
+          "voice": {
+            "emotion": "quiet reproach",
+            "delivery": "Not angry, just heavy and plain, slower than usual, leaning on the words whole life, the name at the end like a gentle slap.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_take": {
+      "set": "creek",
+      "light": "Mid-morning hazy sun on the sandy bend, the creek glittering.",
+      "mood": "guilty hurry",
+      "summary": "Rosa and Grant shove the stolen canoe into the creek and load the cooler. Teo hangs back on the empty sand, unconvinced by Rosa's promise.",
+      "lines": {
+        "acf58bdddce6": {
+          "shot": {
+            "id": "c3_take_01",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "right",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa and Grant shove the dugout canoe down the sand into the creek from left to right, bent double, boots and loafers digging furrows, water spraying up as the prow bites the brown current. The white cooler already sits strapped in the middle of the canoe. Rosa's face is set and unhappy; Grant strains, sunburned and grinning. The fishing nets hang behind them."
+          },
+          "voice": {
+            "emotion": "uneasy resolve",
+            "delivery": "Grunted mid-shove, the promise said quickly, then a pause and a smaller, less sure afterthought that she does not quite believe.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "844a7413284f": {
+          "shot": {
+            "id": "c3_take_02",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["TEO"],
+            "frame": "Teo stands alone on the sand by the cold fire ring, arms folded tight over his muddy red jersey, staring down at the long drag mark the canoe left toward the water. His jaw is set and his eyes are dull. The empty nets sway behind him on their poles; hazy sun flattens the abandoned camp."
+          },
+          "voice": {
+            "emotion": "flat disappointment",
+            "delivery": "Low and tired, older than seventeen, said almost to himself without looking at her; no sarcasm, just certainty.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_pay": {
+      "set": "creek",
+      "light": "Mid-morning hazy sun on the sandy bend, warm light on the fire ring.",
+      "mood": "grudging fairness",
+      "summary": "Rosa makes Grant pay for the canoe with his cash, a thousand dollars under a stone by the fire pit where the fishermen will find it. Teo approves.",
+      "lines": {
+        "dce403678ae2": {
+          "shot": {
+            "id": "c3_pay_01",
+            "size": "MWS", "angle": "high", "lens": "35mm", "move": "still",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa stands at the left by the cold fire ring, arms folded, the cooler slung on her back, pointing with her chin at a flat grey stone. Grant kneels at the right, his dented silver case open on the sand, counting a fat bundle of dollars with a pained face. The canoe lies at the water's edge behind them in hazy sun."
+          },
+          "voice": {
+            "emotion": "firm, dry",
+            "delivery": "Calm, matter-of-fact orders in short pieces, the figure stated flatly like a fuel bill, a faint satisfaction that it is his money.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "85ffbbc5407a": {
+          "shot": {
+            "id": "c3_pay_02",
+            "size": "INSERT", "angle": "high", "lens": "50mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Close insert of Grant's sunburned hands, gold watch glinting, sliding a thick bundle of dollar bills under a flat grey stone beside the blackened fire ring, his fingers lingering on the cash for a reluctant moment. Ash and pale sand around the stone, a charred stick, warm sunlight across the money."
+          },
+          "voice": {
+            "emotion": "pained, wry",
+            "delivery": "A rueful accountant's sigh in front, then the complaint delivered with weak comic timing, half joke and half real grief for the money.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "e79a07116c07": {
+          "shot": {
+            "id": "c3_pay_03",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "rise",
+            "cast": ["TEO"],
+            "frame": "Teo beside the canoe's carved prow, nodding slowly, a small proud smile spreading across his mud-streaked face as he looks at the pilot off-frame left. His fringe falls into one eye; warm hazy sunlight catches the jaguar tooth on his chest. The glittering creek is soft behind him."
+          },
+          "voice": {
+            "emotion": "quiet approval",
+            "delivery": "Warm and settled, a small smile in it, the second phrase slower and gentler as if honouring the owner.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_leave": {
+      "set": "creek",
+      "light": "Mid-morning hazy sun on the sandy bend, green shade where the trail leaves the water.",
+      "mood": "tired decency",
+      "summary": "Rosa refuses to take the canoe. She shoulders the cooler and walks on along the bank, left to right, and Teo catches up to thank her.",
+      "lines": {
+        "f98653855c09": {
+          "shot": {
+            "id": "c3_leave_01",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "right",
+            "cast": ["ROSA"],
+            "frame": "Rosa hoists the white cooler onto her back by its orange straps and turns away from the canoe, stepping right toward the trail into the trees, her jaw set, braid swinging, mud to her knees. The dugout canoe lies soft and abandoned on the sand behind her at the left, nets drying beyond it in hazy sun."
+          },
+          "voice": {
+            "emotion": "decided",
+            "delivery": "Short and final, no speech, the decision already made; a tired little exhale before the second sentence.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "7787360974a6": {
+          "shot": {
+            "id": "c3_leave_02",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Teo catches up on Rosa's right as they walk into the green shade, clapping a hand on her shoulder strap, his face open and grateful, a shy smile. Rosa keeps her eyes forward with the faintest twitch of a smile, the cooler on her back. The canoe is a soft dark shape on the bright sand far behind them."
+          },
+          "voice": {
+            "emotion": "sincere gratitude",
+            "delivery": "Soft and genuine, no joke for once, the name said with real warmth and a slight shyness.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_ridge": {
+      "set": "ridge",
+      "light": "Day 2, late morning: cool grey-blue mist on the lower slope, the sun burning brighter toward the top, wet mud shining.",
+      "mood": "grinding effort, then frozen terror",
+      "summary": "The survivors climb the steep muddy ridge, the trail rising from bottom-left to top-right: Teo nimble in front, Rosa with the cooler on her back, Grant clawing behind. Near the top a jaguar steps onto a fallen log across the trail.",
+      "establish": {
+        "id": "c3_ridge_est",
+        "size": "WS", "angle": "low", "lens": "35mm", "move": "still",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "On the steep muddy trail, a full-grown jaguar stands on a moss-covered fallen log blocking the way at the upper right, head low, golden eyes locked on the climbers, one paw lifted. Below at the left the three are frozen on the slope: Teo in front with his arm flung back, Rosa behind him with the white cooler on her back, Grant clinging to a root. Mist drifts between them; sunlight glows above the log."
+      },
+      "lines": {
+        "3d4f66a8e12e": {
+          "shot": {
+            "id": "c3_ridge_01",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "rise",
+            "cast": ["GRANT", "ROSA", "TEO"],
+            "frame": "A brutal diagonal climb from bottom-left to top-right: Grant at the bottom left on hands and knees, clawing at a slick root, face scarlet, ripped trousers caked in mud, one vine-tied loafer slipping. Rosa above him hauls herself up with the white cooler strapped to her back. Teo, highest at the right, already perches on a rock. Grey mist swallows the slope below; sunlight brightens above."
+          },
+          "voice": {
+            "emotion": "breathless complaint",
+            "delivery": "Panting between every few words, wheezing and aggrieved, a tired whine with the reproach landing on the final word.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "34d73c1eddf5": {
+          "shot": {
+            "id": "c3_ridge_02",
+            "size": "MS", "angle": "high", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo crouches easily on a mossy rock above, one hand on a root, the other reaching down toward the camera, looking back with a cheeky grin, not even out of breath. His muddy red jersey and torn-cloth headband are bright against the misty valley that falls away behind him into grey-green haze."
+          },
+          "voice": {
+            "emotion": "cheerful wisdom",
+            "delivery": "Light and breezy, not even out of breath, tossed back like his grandmother's proverb with a grin.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "e19061744386": {
+          "shot": {
+            "id": "c3_ridge_03",
+            "size": "MS", "angle": "eye", "lens": "135mm", "move": "push",
+            "cast": [],
+            "frame": "Telephoto, compressed: a big jaguar stands on a moss-covered fallen log across the muddy trail, shoulders rolling, head lowered, golden eyes staring straight into the lens, lips drawn back from one fang mid-growl. Ferns and mist are soft around it; a shaft of bright sun from the ridge top lights its rosette-spotted coat."
+          },
+          "voice": {
+            "emotion": "urgent, terrified",
+            "delivery": "Hissed and fast at first, then forcing himself slower and lower to command, the repeated warning shaking at the edges as his voice tries to crack upward.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_jag_flare": {
+      "set": "ridge",
+      "light": "Late morning mist suddenly blasted by blinding magenta-red flare light, then a pale sky above the canopy.",
+      "mood": "explosive, then exposed",
+      "summary": "Rosa fires the only flare at the jaguar's log. The animal bolts, and a red trail hangs over the forest for anyone in the valley to see.",
+      "lines": {
+        "5c785ecfa24f": {
+          "shot": {
+            "id": "c3_jag_flare_01",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "Rosa, braced at the left, fires the orange flare pistol, a blinding magenta-red streak tearing across the trail and exploding against the fallen log at the right. The jaguar twists in mid-leap away into the ferns, a blur of gold and black. Teo and Grant behind Rosa throw their arms over their eyes. Red light floods the mist and every wet leaf."
+          },
+          "voice": {
+            "emotion": "commanding",
+            "delivery": "A sharp, clipped bark of warning, all air force, cut off on the last syllable as she fires.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "dd9a4b705f9e": {
+          "shot": {
+            "id": "c3_jag_flare_02",
+            "size": "EWS", "angle": "low", "lens": "16mm", "move": "rise",
+            "cast": ["TEO"],
+            "frame": "From the ridge top a long trail of magenta-red smoke arcs high over an endless sea of misty canopy and hangs there, glowing against the pale sky. Teo stands as a small dark silhouette in the left foreground, head tipped back, one hand still shading his eyes. Far below, mist fills the valley."
+          },
+          "voice": {
+            "emotion": "relief turning to dread",
+            "delivery": "Breathless relief on the first part, then a pause and a dry, sinking deadpan as he realises what they have just announced.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_jag_stand": {
+      "set": "ridge",
+      "light": "Late morning: bright sun breaking through the mist near the top, wet mud and leaves flashing.",
+      "mood": "wild bravado",
+      "summary": "Rosa stands tall on the trail and yells the jaguar down. Teo coaches, Grant waves his ruined suit jacket, and the cat finally turns and slips into the ferns.",
+      "lines": {
+        "0d5970e05b82": {
+          "shot": {
+            "id": "c3_jag_stand_01",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Low angle on Rosa standing tall on a thick root, arms flung wide and high, the white cooler on her back making her bigger, mouth wide open in a roar, tendons standing out in her scratched forearms, mud to her knees. Her braid whips sideways. Sunlight bursts through the mist behind her, rimming her in gold."
+          },
+          "voice": {
+            "emotion": "fierce bravado",
+            "delivery": "Loud, rough and deliberately huge, the first two calls building into a bellow, then the last part cocky and almost joking, as if bargaining with a neighbour.",
+            "pace": "normal",
+            "volume": "shout"
+          }
+        },
+        "419f738d7972": {
+          "shot": {
+            "id": "c3_jag_stand_02",
+            "size": "MWS", "angle": "eye", "lens": "35mm", "move": "shake",
+            "cast": ["TEO", "GRANT"],
+            "frame": "Teo, left, stands on tiptoe with his arms stretched high, yelling sideways at Grant. Grant, right, fumbles his torn cream suit jacket off one shoulder, tangled in a sleeve, eyes fixed up-trail in terror. Ferns whip around their legs; bright sun and drifting mist behind them."
+          },
+          "voice": {
+            "emotion": "frantic coaching",
+            "delivery": "Fast and loud, words running together like a coach on the touchline, voice cracking upward on the name.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "fe157bfc4408": {
+          "shot": {
+            "id": "c3_jag_stand_03",
+            "size": "MCU", "angle": "low", "lens": "50mm", "move": "shake",
+            "cast": ["GRANT"],
+            "frame": "Low angle on Grant whirling his torn cream suit jacket over his head like a flag, the fabric flaring against the bright sky, his sunburned face sweaty and mouth open in a terrified protest, gold watch flashing on his raised wrist, filthy pink shirt untucked. Mist and treetops blur behind."
+          },
+          "voice": {
+            "emotion": "panicked indignation",
+            "delivery": "Shouted and high-pitched, absurdly offended even in terror, his voice going thin on the price part.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "a060533b9812": {
+          "shot": {
+            "id": "c3_jag_stand_04",
+            "size": "OTS", "angle": "eye", "lens": "135mm", "move": "pull",
+            "cast": ["TEO"],
+            "frame": "Over Teo's muddy red shoulder and torn-cloth headband, soft in the left foreground: up the trail the jaguar turns its back, spotted haunches and long tail sliding off the fallen log into dense ferns, one last golden glance over its shoulder. Sunlit mist hangs where it stood."
+          },
+          "voice": {
+            "emotion": "awed disbelief",
+            "delivery": "Starts as a stunned whisper, the repeated words rising with relief, then breaks into a breathless laugh of admiration at the end.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_jag_back": {
+      "set": "ridge",
+      "light": "Late morning mist thickening around them on the slope, soft grey-green light.",
+      "mood": "breath-held caution",
+      "summary": "Rosa leads a slow retreat down the trail with eyes lowered, keeping herself between the jaguar and the others. They will lose two hours going around.",
+      "lines": {
+        "0fb22d5d3d3a": {
+          "shot": {
+            "id": "c3_jag_back_01",
+            "size": "MWS", "angle": "eye", "lens": "35mm", "move": "left",
+            "cast": ["ROSA", "GRANT", "TEO"],
+            "frame": "Rosa, Grant and Teo inch backward down the muddy trail toward the left, eyes lowered to their feet, Rosa nearest the danger with one arm stretched out guarding Grant, the white cooler on her back. At the upper right, soft in the mist, the jaguar watches from its log. A boot slides in the mud; ferns brush their legs."
+          },
+          "voice": {
+            "emotion": "controlled calm",
+            "delivery": "Very quiet, very slow, each instruction its own breath, steady as radio procedure; the calm is a performance for the animal.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "2b0b47cb59dc": {
+          "shot": {
+            "id": "c3_jag_back_02",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Close on Grant's face, eyes fixed rigidly on his own muddy loafers, a drop of sweat hanging from the tip of his sunburned nose, lips pressed into a thin line, stubble glistening. His shoulders are hunched up to his ears. Grey mist blurs everything behind him."
+          },
+          "voice": {
+            "emotion": "terrified sarcasm",
+            "delivery": "A tight, strangled whisper through barely moving lips, a reflex of wit under total fear.",
+            "pace": "fast",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+
+    "c3_view": {
+      "set": "ridge",
+      "light": "Day 2, near noon at the ridge top: bright sun and a fresh wind, the valley below veiled in thinning mist, sharp blue-green distance.",
+      "mood": "awe curdling into dread",
+      "summary": "At the top the trees break open on the whole valley. Back to the left a thin column of smoke rises from the wreck; ahead lies the orange scar of Vargas's mine, and black trucks crawl in from the right along the logging road toward the smoke. If Sam was left behind, Teo begs Rosa to go back.",
+      "lines": {
+        "aa3ba7c654c8": {
+          "shot": {
+            "id": "c3_view_01",
+            "size": "EWS", "angle": "high", "lens": "16mm", "move": "pull",
+            "cast": ["ROSA", "TEO", "GRANT"],
+            "frame": "From behind and above the ridge-top break: Rosa, Teo and Grant stand small on a rock lip at the lower left, wind tugging their clothes, the white cooler on Rosa's back. Before them an endless sea of rainforest canopy rolls away into blue haze, mist pooled in the valleys. Far back on the left a thin grey column of smoke rises out of the green. Bright noon sun."
+          },
+          "voice": {
+            "emotion": "sober recognition",
+            "delivery": "Quiet and clipped, spotting it like a pilot calling traffic, then a small catch on the last phrase as she looks at her own wreck.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "a6f49eb9e563": {
+          "shot": {
+            "id": "c3_view_02",
+            "size": "OTS", "angle": "high", "lens": "135mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Over Teo's outstretched pointing arm and muddy red shoulder, soft in the left foreground, the telephoto compresses the valley floor: a raw orange scar of terraced mud pits and tin shacks gouged into the green, sluice pipes glinting, a rust-coloured stream bleeding away from it. Haze softens the edges; the scar sits on the right third, ugly and bright."
+          },
+          "voice": {
+            "emotion": "dark recognition",
+            "delivery": "Trailing off in the middle as he finds it, then naming it low and heavy, anger tucked under the words.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "f383c35968fd": {
+          "shot": {
+            "id": "c3_view_03",
+            "size": "POV", "angle": "high", "lens": "135mm", "move": "left",
+            "cast": [],
+            "frame": "A point of view through the telephoto haze: far below, a thread of red-dirt logging road cuts through the canopy, and three black pickup trucks with roll bars crawl along it from right to left, sun flashing on their windscreens, a plume of orange dust behind them, heading toward a faint column of smoke rising from the forest at the left edge."
+          },
+          "voice": {
+            "emotion": "cold alarm",
+            "delivery": "Flat and very quiet, two terse reports like a radio call, the second slower as the meaning lands.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "65090d037b82": {
+          "shot": {
+            "id": "c3_view_04",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa at the ridge edge, the wind whipping loose strands of her braid across her face, her eyes turned back toward the distant smoke at the left, jaw locked, the pale scar through her eyebrow tight. Sun glares on her sweaty cheekbone. Behind her, soft, the hazy valley and the blur of the canopy."
+          },
+          "voice": {
+            "emotion": "stricken",
+            "delivery": "Almost to herself, very quiet, a long pause between the two thoughts; the last word drops like a stone.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "5f5ecdc703e2": {
+          "shot": {
+            "id": "c3_view_05",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Teo, right, grabs Rosa's forearm with both hands, his face crumpling, eyes wet and pleading, headband askew. Rosa, left, half-turned toward the distant smoke, does not pull away; her face is torn. Wind tugs at the jaguar tooth on Teo's chest. The misty valley and that thin grey column of smoke fill the soft background between them."
+          },
+          "voice": {
+            "emotion": "desperate pleading",
+            "delivery": "Fast and cracking at first, then small and broken on the last word, a boy begging his big sister, not arguing.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+
+    "c3_sam_saved": {
+      "set": "forest",
+      "light": "Day 2, early afternoon at the wreck: hot hazy green light, dust and pollen in the shafts, the far murmur of engines.",
+      "mood": "breathless joy against the clock",
+      "summary": "Rosa and Teo crash out of the ferns from the left into the clearing at the wreck, minutes ahead of the trucks. Sam, propped against a buttress root at the right beside the crumpled Gull, laughs with relief. They hoist him up between them.",
+      "lines": {
+        "a738f1760f21": {
+          "shot": {
+            "id": "c3_sam_saved_01",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "right",
+            "cast": ["TEO", "ROSA", "SAM"],
+            "frame": "Teo and Rosa burst out of the ferns at the left, leaves flying, sweat pouring, the white cooler bouncing on Rosa's back. At the right Sam sits against a giant buttress root beside the crumpled red-and-cream Gull, splinted leg out straight, head thrown back laughing through cracked glasses, both arms opened wide. Hazy shafts of afternoon sun fall between them."
+          },
+          "voice": {
+            "emotion": "overjoyed",
+            "delivery": "A big rich laugh bubbling up first, then the scolding words full of love, the insult said like a blessing, his voice cracking with relief.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "a7efce1c7a78": {
+          "shot": {
+            "id": "c3_sam_saved_02",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Rosa kneels and hauls Sam's heavy arm over her shoulder, bracing to lift him, glancing sideways toward the boy off-frame left with a wry half-smile. Sam grins at her, grey with pain, stethoscope dangling from his torn blue shirt pocket. Behind them the dented Gull fuselage and a haze of dust in the afternoon light."
+          },
+          "voice": {
+            "emotion": "dry, deflecting",
+            "delivery": "Deadpan and gruff, passing the credit off fast, a half-smile in it that gives away she does not mean the second part.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "c289c50c9b1a": {
+          "shot": {
+            "id": "c3_sam_saved_03",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo, ducking under the doctor's other arm, beams across at her, sweat and tears streaking the mud on his face, his fringe stuck to his forehead, the jaguar tooth swinging. Warm afternoon sun backlights his hair; out of focus behind him, between the trunks, a faint glint of something metal moving."
+          },
+          "voice": {
+            "emotion": "fond certainty",
+            "delivery": "Warm and teasing, a happy grin you can hear, quick and sure, calling her bluff like he has known her forever.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_sam_lost": {
+      "set": "ridge",
+      "light": "Noon at the ridge top, the sun now harsh and flat, wind dying, the smoke still rising far to the left.",
+      "mood": "grief, a rupture",
+      "summary": "Rosa chooses to keep going. At the ridge edge Teo turns his back on her, shaking, and tells her he will never forgive it. She does not argue.",
+      "lines": {
+        "9b229d55e290": {
+          "shot": {
+            "id": "c3_sam_lost_01",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Teo stands at the ridge edge with his back to Rosa, shoulders shaking, fists clenched at his sides, staring at the thin column of smoke over the canopy far away. Rosa stands soft behind him at the left, the cooler on her back, one hand half-raised toward him and stopped. Flat noon light, the hazy valley spread out below."
+          },
+          "voice": {
+            "emotion": "cold grief",
+            "delivery": "Small, slow and shaking, not shouted, a long silence before he starts; the words come out flat and final like something breaking quietly.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b16762e49459": {
+          "shot": {
+            "id": "c3_sam_lost_02",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Close on Rosa's face, eyes fixed on the far-off smoke, wet but holding, a muscle working in her jaw, mud and sweat drying on her cheek, the pale scar through her eyebrow. The wind has dropped and a loose strand of hair hangs still. Behind her the empty sky is bleached and soft."
+          },
+          "voice": {
+            "emotion": "hollow acceptance",
+            "delivery": "Barely above a breath after a long pause, no excuse in it at all, the weight of an old loss underneath.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+
+    "c3_road": {
+      "set": "road",
+      "light": "Day 2, harsh midday sun: bleached red dirt, glaring orange puddles, deep black-green shade in the ferns along the edges, heat shimmer.",
+      "mood": "exposed, sickening, then panic",
+      "summary": "The survivors walk the logging road left to right toward the river, Grant out in front pleased with his shortcut. They pass Paulo's burned, bullet-holed truck. Then an engine roars from the right and Rosa orders everyone flat into the ferns.",
+      "establish": {
+        "id": "c3_road_est",
+        "size": "MWS", "angle": "ground", "lens": "24mm", "move": "still",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "From inside the ferns at ground level: Rosa, Teo and Grant lie pressed flat among the fronds, faces half-hidden, eyes wide, the white cooler shoved under the leaves beside Rosa. Beyond the fern edge, on the bright road at the right, the huge mud-caked tyres and black bodywork of a pickup with a roll bar roll past, orange water spraying from the ruts. Harsh sun on the road, deep shadow in the ferns."
+      },
+      "lines": {
+        "ab5bbefb889f": {
+          "shot": {
+            "id": "c3_road_01",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "right",
+            "cast": ["GRANT", "ROSA", "TEO"],
+            "frame": "On the sun-bleached red logging road, Grant strides out in front at the right, pointing down the dead-straight track with a smug grin, ripped trousers flapping. Behind him at the left Rosa walks with the white cooler on her back and Teo scans the ferns warily. Orange water glares in the ruts; heat shimmer and green walls of jungle on both sides."
+          },
+          "voice": {
+            "emotion": "smug",
+            "delivery": "Breezy and pleased with himself, the salesman with a sure thing, a little chuckle on the last part.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "c249e69a94fd": {
+          "shot": {
+            "id": "c3_road_02",
+            "size": "MWS", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "A burned-out pickup sits nose-down in the roadside ferns, its paint blistered to rust, windows gone, a line of bullet holes stitched across the driver's door. Teo has stopped in front of it, one scratched hand reaching out to touch the scorched door, his face slack with recognition. Harsh midday sun throws his shadow across the twisted metal."
+          },
+          "voice": {
+            "emotion": "stunned",
+            "delivery": "Quiet and slow, recognition dawning, the facts laid out one by one in a numb voice, the last part tightening with fear.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "9f8c13d583bb": {
+          "shot": {
+            "id": "c3_road_03",
+            "size": "INSERT", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": [],
+            "frame": "Close insert through the shattered window of the burned truck: a small faded football pennant in red and white, half-charred, still hanging from the twisted rear-view mirror, swaying slightly. Bullet holes punch star-shaped light through the blackened door beside it. Hard midday sun, ferns soft beyond the glassless frame."
+          },
+          "voice": {
+            "emotion": "grief",
+            "delivery": "Very small and slow after a long silence, the voice of a child who knew him, the last word barely voiced.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "58b34e929b26": {
+          "shot": {
+            "id": "c3_road_04",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa spins toward the right in mid-step, one palm flung up flat, eyes wide and head cocked, the white cooler swinging on her back, braid whipping. Behind her, soft, the bend of the red road where a haze of orange dust is rising above the trees. Harsh sun on her sweaty face."
+          },
+          "voice": {
+            "emotion": "sudden alarm",
+            "delivery": "The first word clipped and sharp as she hears it, the order low and fast, then the last word cracking out hard.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+
+    "c3_road_ok": {
+      "set": "road",
+      "light": "Harsh midday sun, red dust drifting down through fern fronds, deep green shade.",
+      "mood": "breath-held, then cold fear",
+      "summary": "The truck roars past to the left and fades. In the ferns Rosa holds everyone down a moment longer, and Grant, ashen, names the man in the back: Brito.",
+      "lines": {
+        "8fc1daf74c9b": {
+          "shot": {
+            "id": "c3_road_ok_01",
+            "size": "CU", "angle": "ground", "lens": "85mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Ground-level close-up of Rosa's face pressed sideways into the ferns, one eye open and unblinking, sweat beading, a frond across her cheek. Red dust sifts down over the leaves. Beyond her, out of focus, a tail of orange dust hangs over the empty road toward the left where the truck has gone."
+          },
+          "voice": {
+            "emotion": "tense relief",
+            "delivery": "A barely-there whisper after a long held breath, the first part a release, the second tightening again into a careful order.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "8dc87b7da297": {
+          "shot": {
+            "id": "c3_road_ok_02",
+            "size": "MCU", "angle": "ground", "lens": "50mm", "move": "push",
+            "cast": ["GRANT", "TEO"],
+            "frame": "Grant lies flat in the ferns, face ashen under the sunburn, lips trembling as he whispers, eyes fixed on the road where the dust is settling. Teo's face is beside him, soft and slightly behind, turning to stare at Grant with sharp suspicion. Fern fronds cross the foreground; harsh light glares on the road beyond."
+          },
+          "voice": {
+            "emotion": "hushed dread",
+            "delivery": "A shaky, fast whisper, the name said like he has seen it work, the second sentence slower and colder as the truth slips out.",
+            "pace": "normal",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+
+    "c3_road_fail": {
+      "set": "road",
+      "light": "Harsh midday sun, muzzle flash, shredded ferns and red dust in the air.",
+      "mood": "violent chaos",
+      "summary": "The black pickup brakes from the right and Brito, standing in the back, spots them in the ferns. Shots tear the fronds, Grant is hit in the arm, and Rosa drags him into the trees with Teo ahead.",
+      "lines": {
+        "e044786d4259": {
+          "shot": {
+            "id": "c3_road_fail_01",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "shake",
+            "cast": ["BRITO"],
+            "frame": "Low angle on Brito standing in the back of a mud-splattered black pickup as it skids in from the right, one arm stabbing toward the ferns, the other bracing his rifle, mirrored aviator sunglasses flashing, the scar across his left cheek, gold chain swinging over his black t-shirt. Red dust and harsh sun behind him, the roll bar and floodlights above."
+          },
+          "voice": {
+            "emotion": "blunt aggression",
+            "delivery": "A flat, rough bark with no excitement in it, just a man doing his job.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "d3f72c04fc68": {
+          "shot": {
+            "id": "c3_road_fail_02",
+            "size": "MCU", "angle": "dutch", "lens": "50mm", "move": "shake",
+            "cast": ["GRANT"],
+            "frame": "Tilted frame: Grant reels back through the ferns, clutching his upper arm, blood spreading through the filthy pink sleeve between his fingers, his sunburned face white with shock, mouth open. Shredded fern fronds and red dust fly past in motion blur; harsh sun strobes through the leaves."
+          },
+          "voice": {
+            "emotion": "pain, shock",
+            "delivery": "A ragged cry, then the words coming high and thin, disbelieving, the repetition rising into panic.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "6badfe2b730a": {
+          "shot": {
+            "id": "c3_road_fail_03",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "shake",
+            "cast": ["ROSA", "GRANT", "TEO"],
+            "frame": "Rosa sprints into the dark trees dragging Grant by his collar, the white cooler bouncing on her back, Grant stumbling and clutching his bleeding arm. Teo is a red-jerseyed blur ahead, ducking under a liana. Behind them the bright road and a spray of shredded leaves; dappled sun and motion blur at the frame edges."
+          },
+          "voice": {
+            "emotion": "urgent command",
+            "delivery": "Loud and fast, driving them like a rescue crew, the repeated last words punched out with each stride.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        }
+      }
+    },
+
+    "c3_water": {
+      "set": "stream",
+      "light": "Day 2, mid-afternoon: green light filtered through the canopy, sun glinting on orange-stained water, humid and still.",
+      "mood": "thirst, quiet anger",
+      "summary": "The routes rejoin at a small forest stream stained orange by mine run-off, dead fish in the shallows. Teo stops Rosa drinking; mercury is what is poisoning Itai. They have half a bottle of clean water left and someone has to get it. Blocking: the stream runs across the frame, Rosa kneels on the left bank, Teo beside her, Grant sits on a rock to the right.",
+      "establish": {
+        "id": "c3_water_est",
+        "size": "MWS", "angle": "eye", "lens": "35mm", "move": "push",
+        "cast": ["ROSA", "TEO", "GRANT"],
+        "frame": "Rosa kneels on the mossy bank at the centre-left, holding the half-full plastic water bottle up so it catches the light, her face weighing the choice. Teo sits on a root at the left watching her, Grant sits on a rock at the right with cracked lips, his eyes on the bottle. Behind them the little stream runs rust-orange over mossy rocks, a dead fish pale in the shallows. Filtered afternoon light."
+      },
+      "lines": {
+        "228ade72520e": {
+          "shot": {
+            "id": "c3_water_01",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "still",
+            "cast": ["TEO", "ROSA"],
+            "frame": "Rosa kneels at the edge of the stream with cupped hands dipped in the water, and Teo lunges from behind to grab her wrist, his face urgent. The stream glows a sickly rust-orange as it tumbles over mossy rocks; silver dead fish lie belly-up in the shallows. A single clean trickle runs down a rock face behind them. Filtered green afternoon light."
+          },
+          "voice": {
+            "emotion": "sharp warning",
+            "delivery": "Sharp and quick on the first word, then lower and grim, making them look before he explains.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "365d8e17302d": {
+          "shot": {
+            "id": "c3_water_02",
+            "size": "ECU", "angle": "high", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Extreme close-up of Rosa's cupped, scratched hands lifting out of the stream, rust-orange water running between her fingers in glinting drips back into the current. Below them, soft, a dead fish rocks belly-up against a mossy stone. Green afternoon light makes the orange look poisonous."
+          },
+          "voice": {
+            "emotion": "quiet realisation",
+            "delivery": "Slow and low, almost to herself, the pilot's memory of the view from above clicking into place.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "69e8fba0200b": {
+          "shot": {
+            "id": "c3_water_03",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["SAM"],
+            "frame": "Sam sits on the mossy bank with his splinted leg stretched out straight, leaning forward to hold up a wet fingertip of orange water to the light, studying it through his cracked glasses with grim concentration. Mud streaks his torn pale blue shirt; his satchel lies beside him. The orange stream runs behind him under green afternoon light."
+          },
+          "voice": {
+            "emotion": "grave",
+            "delivery": "Slow and deliberate, the doctor's diagnosis: calm on the first sentence, then slowing right down so every word of the second weighs something.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "528339e5fb1f": {
+          "shot": {
+            "id": "c3_water_04",
+            "size": "MCU", "angle": "high", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Teo kneels in the shallows with both fists sunk in the orange water, his face twisted with fury and tears, fringe hanging wet, the jaguar tooth swinging over the stained current. Dead fish rock against his wrists. Green afternoon light falls on his shaking shoulders."
+          },
+          "voice": {
+            "emotion": "angry grief",
+            "delivery": "Low and trembling, each short sentence harder, the last one breaking as he understands it is his mother.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "b917914ed761": {
+          "shot": {
+            "id": "c3_water_05",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Rosa holds the crumpled plastic water bottle up against a shaft of light, squinting at the low waterline, sweat streaking the mud on her cheek, her lips parched and cracked. The orange stream glints soft behind her; leaves throw dappled shadows across her face."
+          },
+          "voice": {
+            "emotion": "practical, tired",
+            "delivery": "Even and businesslike, a pilot checking fuel, though she already knows the answer and dreads it.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "3f3d9b24e619": {
+          "shot": {
+            "id": "c3_water_06",
+            "size": "INSERT", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Insert of the plastic water bottle held in Teo's dirty, scratched hand, the clear water sloshing at the halfway line, light glinting through it. A grimy thumb rubs the label. Behind, out of focus, the orange stream and mossy rocks."
+          },
+          "voice": {
+            "emotion": "deflated",
+            "delivery": "Starts confident, then corrects himself with a sinking honesty, the second phrase smaller.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "884e33fbfe53": {
+          "shot": {
+            "id": "c3_water_07",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant on his rock leans forward with one trembling hand held out, palm up, his lips cracked and white, sunburned face peeling, pale blue eyes fixed on the bottle off-frame left. Sweat soaks his filthy pink collar. The orange stream blurs behind him in green light."
+          },
+          "voice": {
+            "emotion": "begging",
+            "delivery": "Hoarse and dry-mouthed, no salesmanship left, the plea at the end small and embarrassed.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c3edf782aff7": {
+          "shot": {
+            "id": "c3_water_08",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo sits against a mossy rock, pale and grey under the mud, sweat beading on his forehead below the headband, a stained cloth bandage visible at the edge of frame, forcing a big unconvincing grin and waving a hand off-frame. His eyes are glassy and tired. The orange stream glints soft behind him."
+          },
+          "voice": {
+            "emotion": "brave pretence",
+            "delivery": "Too bright and too fast, the cheerful lie of a feverish kid, the voice thinning and wavering on the last part.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_water_sam": {
+      "set": "stream",
+      "light": "Mid-afternoon filtered green light by the orange stream.",
+      "mood": "tender gruffness",
+      "summary": "Rosa gives the last clean water to Sam, who sits on the bank with his splinted leg out. He teases her; she brushes it off.",
+      "lines": {
+        "aa3793d92df2": {
+          "shot": {
+            "id": "c3_water_sam_01",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["ROSA", "SAM"],
+            "frame": "Rosa crouches at the left pressing the plastic water bottle into Sam's big hands; Sam sits on the mossy bank at the right with his splinted leg out, smiling up at her warmly through cracked, fogged glasses, mud on his grey beard. The orange stream runs behind them; a shaft of afternoon light falls between their faces."
+          },
+          "voice": {
+            "emotion": "warm teasing",
+            "delivery": "Rich and amused, the first half a fond jab with a chuckle, then softening to real gratitude on the second.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "c6d204aa1d8c": {
+          "shot": {
+            "id": "c3_water_sam_02",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Rosa turns her face away, looking off at the stream, gruff, licking her own cracked lips, a reluctant half-smile tugging at one corner of her mouth. Loose strands of braid stick to her sweaty neck. Dappled green light, the orange water soft behind."
+          },
+          "voice": {
+            "emotion": "gruff affection",
+            "delivery": "Dry and quick, mock-stern to hide how thirsty and how fond she is.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_water_teo": {
+      "set": "stream",
+      "light": "Mid-afternoon filtered green light by the orange stream.",
+      "mood": "sibling stubbornness, warmth",
+      "summary": "Rosa gives the last water to Teo. He refuses; she pulls rank; he drinks, and gets the last word.",
+      "lines": {
+        "78c49c2854d1": {
+          "shot": {
+            "id": "c3_water_teo_01",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo pushes the plastic water bottle back toward the left with a stubborn shake of his head, chin up, lips parched and cracked, pale under the mud, his fringe falling into his eyes. The orange stream glints behind him in soft green light."
+          },
+          "voice": {
+            "emotion": "stubborn",
+            "delivery": "Proud and a bit sulky, pushing it back, though his dry throat gives him away.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "a9dec928d6b6": {
+          "shot": {
+            "id": "c3_water_teo_02",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Rosa, left, folds Teo's fingers firmly around the bottle with both her hands, giving him a mock-stern captain's glare, one eyebrow up so the scar crinkles. Teo, right, rolls his eyes but is already smiling. The orange stream runs between mossy rocks behind them in filtered afternoon light."
+          },
+          "voice": {
+            "emotion": "mock-stern",
+            "delivery": "Firm and dry, pulling rank with a straight face, the title delivered with exaggerated authority she knows is ridiculous.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "4dd568e52b9e": {
+          "shot": {
+            "id": "c3_water_teo_03",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo tips the plastic bottle up and drinks, water running down his chin, his eyes crinkled with mischief over the bottle toward her off-frame left. The jaguar tooth glints on his muddy red jersey. Behind him the orange stream tumbles over mossy rocks in green light."
+          },
+          "voice": {
+            "emotion": "cheeky",
+            "delivery": "Quick, grinning, slightly wet from drinking, the punchline tossed off with perfect timing.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_water_grant": {
+      "set": "stream",
+      "light": "Mid-afternoon filtered green light by the orange stream.",
+      "mood": "surprised grace, resentment",
+      "summary": "Rosa gives the last water to Grant, who is moved almost to tears. Teo sits apart, bitter.",
+      "lines": {
+        "fdf3e027c5f5": {
+          "shot": {
+            "id": "c3_water_grant_01",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant holds the plastic water bottle in both hands against his chest like something holy, sunburned face crumpling, pale blue eyes wet, cracked lips parted. A drop of water runs down his stubbled chin. Dappled light falls across him; the orange stream is soft behind."
+          },
+          "voice": {
+            "emotion": "moved",
+            "delivery": "Quiet and halting, no salesmanship, the second sentence catching in his throat as if surprised by itself.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "5c26e6f4cddd": {
+          "shot": {
+            "id": "c3_water_grant_02",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": ["TEO"],
+            "frame": "Teo sits apart on a mossy rock by the orange stream, arms folded hard over his muddy red jersey, scowling sideways at the American off-frame right, lips parched and cracked, jaw jutting. A shaft of afternoon light lands on the water beside him, not on him."
+          },
+          "voice": {
+            "emotion": "sulky resentment",
+            "delivery": "Muttered and sour, half to himself, a hurt kid pretending it is a joke.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+
+    "c3_water_keep": {
+      "set": "stream",
+      "light": "Mid-afternoon filtered green light by the orange stream.",
+      "mood": "hard authority, bitterness",
+      "summary": "Rosa keeps the water for later and orders everyone to wait. Grant sneers at how much she controls.",
+      "lines": {
+        "e0b45c715dd7": {
+          "shot": {
+            "id": "c3_water_keep_01",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Low angle on Rosa standing by the orange stream, screwing the cap tight on the half-full plastic bottle and shoving it into the cargo pocket of her trousers, her face hard and unapologetic, the white cooler on her back. Green canopy and afternoon light above her."
+          },
+          "voice": {
+            "emotion": "hard command",
+            "delivery": "Cold and flat, no apology, the last part laid down like a rule nobody gets to argue with.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "5f85a7648302": {
+          "shot": {
+            "id": "c3_water_keep_02",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant sits on his rock with a bitter, crooked smile, cracked lips, sunburned face, pale blue eyes flicking toward the cooler and back, his dented silver case clutched on his knees. The orange stream blurs behind him in green light."
+          },
+          "voice": {
+            "emotion": "bitter sarcasm",
+            "delivery": "Smooth, poisonous politeness, a little mocking pause before each item in the list, the last one dripping.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_confess": {
+      "set": "stream",
+      "light": "Day 2, late afternoon: lower, warmer light slanting across the stream, long shadows between roots, the orange water glowing amber where the sun hits it.",
+      "mood": "hushed reckoning, rising fury",
+      "summary": "Resting by the stream, Rosa makes Grant talk. He sits hunched on the roots at the right with the black ledger, his dented silver case at his feet; Rosa stands over him at the left; Teo sits behind her and rises as the truth about the mercury and the camps comes out. Grant tells them about the murdered worker and the night he ran.",
+      "establish": {
+        "id": "c3_confess_est",
+        "size": "MWS", "angle": "high", "lens": "35mm", "move": "still",
+        "cast": ["ROSA", "GRANT", "TEO"],
+        "frame": "Grant sits hunched on the mossy roots at the right, the fat black ledger with its red elastic band in his lap, his dented silver case open at his feet. Rosa stands over him at the left, arms folded, the white cooler on the ground behind her. Teo stands further back, fists clenched, glaring. The orange stream glows amber behind them in long late-afternoon light."
+      },
+      "lines": {
+        "c1db7f8cc9a7": {
+          "shot": {
+            "id": "c3_confess_01",
+            "size": "OTS", "angle": "high", "lens": "35mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Over Rosa's sweaty shoulder and loose braid, looking down at Grant on the roots: he has frozen with his hand on the dented silver case, and the fat black ledger with its red elastic band is visible inside. He looks up at her, cornered. Long amber light slants across the stream behind him."
+          },
+          "voice": {
+            "emotion": "cold demand",
+            "delivery": "Low and level, listing the facts like evidence, a pause before the order, which comes cold rather than loud.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "6d03c0ca2c61": {
+          "shot": {
+            "id": "c3_confess_02",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Low angle past Grant's slumped shoulder, soft in the right foreground, up at Rosa standing over him, arms folded, mud to her knees, the jacket knotted at her waist, her eyes hard and steady under the scarred brow. Slanting late-afternoon light rims her; canopy and amber haze behind."
+          },
+          "voice": {
+            "emotion": "cold demand",
+            "delivery": "Measured and quiet, each piece of evidence laid down separately, the name a hook, and the final order flat and final.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "ed3dbb5c2b78": {
+          "shot": {
+            "id": "c3_confess_03",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant hunched on the roots, eyes down on the black ledger in his lap, his thumb working the red elastic band, two-day stubble and peeling sunburn, the filthy pink shirt hanging open. The sunlight on him has gone warm and low. The orange stream is a soft amber blur behind."
+          },
+          "voice": {
+            "emotion": "halting confession",
+            "delivery": "Quiet and slow, the first admission dragged out, then a tiny correction to the past tense that costs him, a breath before the years.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "93a2166bbb9a": {
+          "shot": {
+            "id": "c3_confess_04",
+            "size": "INSERT", "angle": "top", "lens": "50mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Top-down insert of the fat black ledger open across Grant's knees on the mossy roots, pages crammed with tight handwritten columns of names, dates and figures, some underlined in red. His sunburned forefinger with the heavy gold watch traces down one column. Late amber light falls across the pages."
+          },
+          "voice": {
+            "emotion": "hollow precision",
+            "delivery": "An accountant reciting his own crimes, each item a little heavier, a slight hollow pride slipping in on the last part before he hears it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4419a45e1eab": {
+          "shot": {
+            "id": "c3_confess_05",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Close on Grant's face lifting toward her off-frame left, eyes wide and pale and pleading to be understood, mouth half open, a sheen of sweat across his sunburned forehead. The late light catches the wet rims of his eyes; amber blur behind."
+          },
+          "voice": {
+            "emotion": "shame",
+            "delivery": "Lower and more urgent, leaning in to make her understand, the last phrase falling away into a near-whisper.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "8ed0d658e9a3": {
+          "shot": {
+            "id": "c3_confess_06",
+            "size": "MCU", "angle": "low", "lens": "50mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Low angle on Rosa standing over him, unblinking, arms folded across her sweat-dark tank top, her face cold and unreadable, a strand of hair across her scarred brow. Slanting amber light carves her cheekbones; the green canopy is soft above her."
+          },
+          "voice": {
+            "emotion": "cold",
+            "delivery": "Flat and clipped, no heat at all, the question dropped like a stone into a pond.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "7c1ca10da233": {
+          "shot": {
+            "id": "c3_confess_07",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant sits on the roots spreading both empty hands, a short ugly laugh of shame on his stubbled face, the black ledger sliding on his knee, the dented silver case open at his feet with a few bundles of cash visible. The orange stream glows amber behind him."
+          },
+          "voice": {
+            "emotion": "raw honesty",
+            "delivery": "A long pause first, then a broken half-laugh, the admissions coming in small honest pieces, the last one almost pleading.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "64704923ff41": {
+          "shot": {
+            "id": "c3_confess_08",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "rise",
+            "cast": ["TEO"],
+            "frame": "Low angle as Teo rises slowly from a root at the back, his face draining as the realisation lands, eyes fixed on the man on the roots, one hand pushing off his knee, the jaguar tooth swinging out from his muddy red jersey. Long amber light slants across him from the left; the canopy glows above."
+          },
+          "voice": {
+            "emotion": "dawning horror",
+            "delivery": "Slow and quiet, voice gone very young, each phrase a step closer to a truth he does not want, the last question barely breathed.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a1f8872af6c8": {
+          "shot": {
+            "id": "c3_confess_09",
+            "size": "OTS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["TEO", "GRANT"],
+            "frame": "Over Teo's tense shoulder and torn-cloth headband, soft in the left foreground, onto Grant on the roots: he nods slowly without being able to meet the boy's eyes, his face grey under the sunburn, the black ledger clutched against his stomach. The orange water glows behind him."
+          },
+          "voice": {
+            "emotion": "guilty",
+            "delivery": "Very quiet, forced out, the confirmation a single exhausted word after a breath, the rest said to the ground.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ee5b86722129": {
+          "shot": {
+            "id": "c3_confess_10",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["TEO"],
+            "frame": "Close on Teo's face shaking with rage, tears cutting through the mud on his cheeks, his jaw clenched, nostrils flared, eyes burning into the American off-frame right. The headband is soaked with sweat. Warm late light from the side; the background a smear of green and amber."
+          },
+          "voice": {
+            "emotion": "trembling rage",
+            "delivery": "Low and shaking, held in, the first sentence choked with grief, then the accusation rising and cracking on the last words.",
+            "pace": "slow",
+            "volume": "raised"
+          }
+        },
+        "669d18fc13d5": {
+          "shot": {
+            "id": "c3_confess_11",
+            "size": "ECU", "angle": "eye", "lens": "135mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Extreme close-up of Grant's pale blue eyes, wet and red-rimmed, lids closing slowly, a tear caught on his lashes, sunburned skin and stubble at the edges of frame. A warm sliver of late light lies across his eyes."
+          },
+          "voice": {
+            "emotion": "broken",
+            "delivery": "Barely audible, raw and halting, the repeated words with a long empty silence between them, no defence left.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "bc2cb82e3501": {
+          "shot": {
+            "id": "c3_confess_12",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa crouches down at the left to Grant's eye level, forearms on her knees, studying him closely, still cold but searching; Grant at the right flinches back against the roots, the black ledger in his lap. Their faces are level across the frame; the orange stream glows amber between and behind them."
+          },
+          "voice": {
+            "emotion": "probing",
+            "delivery": "Quieter and more searching, a detective now rather than a judge, the second question sharpened by disbelief.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b2b6c9b4e926": {
+          "shot": {
+            "id": "c3_confess_13",
+            "size": "CU", "angle": "high", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Grant stares down into the orange stream at his feet, his reflection broken in the rust-coloured ripples, his face slack and far away, mouth trembling. The late light glints on the water and catches his eyes. Mossy rocks soft around him."
+          },
+          "voice": {
+            "emotion": "haunted",
+            "delivery": "Distant and slow, as if watching it again, the plain facts laid flat; a long pause before naming Brito and the river.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c0276fb0e33d": {
+          "shot": {
+            "id": "c3_confess_14",
+            "size": "WS", "angle": "high", "lens": "135mm", "move": "still",
+            "cast": ["BRITO", "VARGAS"],
+            "set": "landing",
+            "frame": "A faded, desaturated memory: the mine's rickety wooden dock on the brown river under a grey sky. Brito walks back up the planks alone, rifle slung, mirrored sunglasses blank, the scar on his cheek. Far up on a tin-roofed veranda, small and still, Vargas in his dark green poncho lifts a coffee cup. Orange mud pits climb the hill behind; the water at the dock's end is empty."
+          },
+          "voice": {
+            "emotion": "numb horror",
+            "delivery": "Flat and hollow, horror held at arm's length; the detail about the coffee said with a sick disbelief, almost a whisper by the end.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "bc755b65600c": {
+          "shot": {
+            "id": "c3_confess_15",
+            "size": "INSERT", "angle": "high", "lens": "50mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Insert of Grant's trembling sunburned hands snapping the red elastic band shut around the fat black ledger and laying it inside the open dented silver aluminium case on the roots, the gold watch heavy on his wrist. Late amber light falls across the scuffed metal."
+          },
+          "voice": {
+            "emotion": "self-disgust",
+            "delivery": "Quiet and steady for the first time, the shame of the first half, then a small hard resolve in the second.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "6a4f1f4e9ee1": {
+          "shot": {
+            "id": "c3_confess_16",
+            "size": "TWO", "angle": "low", "lens": "35mm", "move": "push",
+            "cast": ["GRANT", "ROSA"],
+            "frame": "Grant, right, looks up at Rosa with frightened clarity and holds the black ledger out between them in both hands; Rosa, left, stands over him with her eyes on the book, her hand not yet reaching for it. The ledger is the centre of the frame. Long amber light slants across both faces; the stream glows behind."
+          },
+          "voice": {
+            "emotion": "grim clarity",
+            "delivery": "Steadier and more direct than anything he has said, the hope of the first half and the doom of the second given equal weight; he finally means it.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_protect": {
+      "set": "stream",
+      "light": "Late afternoon going golden, long shadows across the stream.",
+      "mood": "fragile trust, simmering resentment",
+      "summary": "Rosa decides Grant stays under their protection and carries his own ledger. She pulls him to his feet; he is close to tears. Teo, behind her, is furious.",
+      "lines": {
+        "f961f184e7a1": {
+          "shot": {
+            "id": "c3_protect_01",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "rise",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa, left, reaches down and clasps Grant's hand, hauling him up off the roots in one pull; Grant, right, rises with the black ledger clutched in his other arm, stumbling slightly. Her face is stern and steady, his astonished. Golden late light slants across the orange stream behind them."
+          },
+          "voice": {
+            "emotion": "stern trust",
+            "delivery": "Firm and measured, three terms laid down like a contract, the last one slower and harder than the others.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "fbc06f02001b": {
+          "shot": {
+            "id": "c3_protect_02",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "Close on Grant's face, eyes brimming, lips pressed together trying not to cry, nodding hard, sunburned cheeks wet, the black ledger held against his chest. Warm golden backlight haloes his thinning hair."
+          },
+          "voice": {
+            "emotion": "overwhelmed",
+            "delivery": "Fast and thick with tears, the vow tumbling out, then the thanks small and cracked.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "ce74f36ba4d4": {
+          "shot": {
+            "id": "c3_protect_03",
+            "size": "MCU", "angle": "low", "lens": "50mm", "move": "still",
+            "cast": ["TEO", "ROSA", "GRANT"],
+            "frame": "Teo in the right foreground, fists clenched, jaw tight, glaring past the camera; behind him at the left, soft, Rosa stands beside Grant who still clutches the black ledger. Golden late light hits Teo's angry eyes and the jaguar tooth on his chest; the orange stream glimmers beyond."
+          },
+          "voice": {
+            "emotion": "bitter anger",
+            "delivery": "Low and cold, not shouted, every word bitten off, the accusation aimed straight at her.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_hold": {
+      "set": "stream",
+      "light": "Late afternoon going golden, long shadows across the stream.",
+      "mood": "hard bargain",
+      "summary": "Rosa takes the ledger from Grant to carry herself. He resists, then lets go, and she tucks it away where he will have to stay near her.",
+      "lines": {
+        "f791f205930c": {
+          "shot": {
+            "id": "c3_hold_01",
+            "size": "INSERT", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Insert at chest height: Rosa's scratched, muddy hand closes around the fat black ledger with its red elastic band while Grant's sunburned fingers, gold watch on the wrist, still clutch the other end, neither letting go. Golden late light across the leather and their knuckles; the stream blurred behind."
+          },
+          "voice": {
+            "emotion": "flat command",
+            "delivery": "Quiet, level and absolutely non-negotiable, no raised voice, just the hand held out.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "f329452d1c61": {
+          "shot": {
+            "id": "c3_hold_02",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["GRANT"],
+            "frame": "Close on Grant's face, panic flaring in his pale blue eyes, mouth tight, sweat running from his hairline, his gaze darting between her face off-frame left and the book. Golden light from the side; the green forest dissolves behind."
+          },
+          "voice": {
+            "emotion": "frightened pleading",
+            "delivery": "Fast and thin, a desperate half-laugh of disbelief, the last phrase almost begging.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "44b28d72bb7a": {
+          "shot": {
+            "id": "c3_hold_03",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "still",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Rosa tucks the black ledger into the back of her waistband under the knotted olive jacket, holding Grant's stare with a cool, level look. Grant, soft at the right edge, stands empty-handed and deflated. Golden late light rims Rosa; the orange stream glows behind."
+          },
+          "voice": {
+            "emotion": "cool, wry",
+            "delivery": "Dry and even, a faint half-smile in it; the threat and the protection are the same sentence and she knows it.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+
+    "c3_bind": {
+      "set": "stream",
+      "light": "Late afternoon going golden, long shadows, the light turning harsh on faces.",
+      "mood": "cold, ugly justice",
+      "summary": "Rosa ties Grant's wrists with an orange cargo strap and takes the ledger. He kneels and begs; she is merciless. If Sam is with them, he quietly tells her this is not who she is.",
+      "lines": {
+        "da8eaca1262c": {
+          "shot": {
+            "id": "c3_bind_01",
+            "size": "MS", "angle": "high", "lens": "35mm", "move": "still",
+            "cast": ["ROSA", "GRANT"],
+            "frame": "Grant kneels on the mossy roots at the right holding his wrists out, head bowed. Rosa stands over him at the left winding an orange ratchet cargo strap around his wrists and yanking it tight, her face hard and closed. The black ledger lies on the ground beside the dented silver case. Golden late light, the orange stream behind."
+          },
+          "voice": {
+            "emotion": "ice cold",
+            "delivery": "Two flat words with a breath between them, no anger shown at all, which is the frightening part.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "32a0652694b8": {
+          "shot": {
+            "id": "c3_bind_02",
+            "size": "CU", "angle": "high", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "frame": "High close-up of Grant on his knees looking up, his face desperate and wet, mouth open mid-plea, his bound wrists raised under his chin, the orange cargo strap cutting into his sunburned skin beside the heavy gold watch. Golden light falls across him; mossy roots blurred below."
+          },
+          "voice": {
+            "emotion": "desperate terror",
+            "delivery": "Fast, high and breaking, falling over his own words, the last phrase dropping to a terrified whisper as he pictures it.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "fc1fb6fab5bf": {
+          "shot": {
+            "id": "c3_bind_03",
+            "size": "MCU", "angle": "low", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Low angle on Rosa's face, cold and unmoved, jaw set, looking down at the kneeling man off-frame right as she gives the orange strap one last hard tug, the end of it taut in her fist at chest height. The golden light turns harsh on her scarred brow; the canopy is dark above her."
+          },
+          "voice": {
+            "emotion": "cold anger",
+            "delivery": "Quiet, slow and precise, real anger coming out as ice, the last words about her plane the only heat in it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "96116c7ec345": {
+          "shot": {
+            "id": "c3_bind_04",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["SAM"],
+            "frame": "Sam sits on the mossy bank with his splinted leg stretched out, slowly shaking his head, his kind lined face heavy with disappointment behind cracked glasses, one hand resting on the wooden rosary bracelet at his wrist. Golden late light falls on him; the orange stream runs behind."
+          },
+          "voice": {
+            "emotion": "gentle disappointment",
+            "delivery": "Slow, deep and quiet, no reproach in the volume, the weight of the words carried by a long pause and a gentle stress on who.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    }
+  }
+}

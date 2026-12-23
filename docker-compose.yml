@@ -2,6 +2,9 @@
 #   https://games.example.com/             the hub page (hub/)
 #   https://games.example.com/rival-park/  Rival Park   (rival-park/)
 #   https://games.example.com/last-ember/  Last Ember   (last-ember/)
+#   https://games.example.com/zackbox-games/  Zackbox Games (zackbox-games/)
+#   https://games.example.com/story-games/ the shelf of story games (a page of the hub); each game has its own address:
+#     /canopy/ /vesper/ /the-cold-keeps/ /72-hours/ /late-checkout/   (story-games/<id>/)
 # Only the hub has a port. It passes each game's folder to that game's container, so the games cannot be reached any
 # other way (which is what lets them trust the visitor address the hub hands them).
 x-locked: &locked            # the games need nothing from the host
@@ -32,6 +35,11 @@ services:
       - rival-park
       - last-ember
       - zackbox-games
+      - canopy
+      - vesper
+      - the-cold-keeps
+      - 72-hours
+      - late-checkout
 
   rival-park:
     <<: *locked
@@ -79,6 +87,77 @@ services:
     mem_limit: 256m
     cpus: "1.0"
 
+  # the story games: one shelf on the hub, one container each
+  canopy:
+    <<: *locked
+    build: ./story-games/canopy
+    image: canopy:latest
+    container_name: canopy
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      BASE_PATH: /canopy
+      TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"
+      MAX_ROOMS: "16"
+    mem_limit: 256m
+    cpus: "1.0"
+
+  vesper:
+    <<: *locked
+    build: ./story-games/vesper
+    image: vesper:latest
+    container_name: vesper
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      BASE_PATH: /vesper
+      TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"
+      MAX_ROOMS: "16"
+    mem_limit: 256m
+    cpus: "1.0"
+
+  the-cold-keeps:
+    <<: *locked
+    build: ./story-games/the-cold-keeps
+    image: the-cold-keeps:latest
+    container_name: the-cold-keeps
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      BASE_PATH: /the-cold-keeps
+      TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"
+      MAX_ROOMS: "16"
+    mem_limit: 256m
+    cpus: "1.0"
+
+  72-hours:
+    <<: *locked
+    build: ./story-games/72-hours
+    image: 72-hours:latest
+    container_name: 72-hours
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      BASE_PATH: /72-hours
+      TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"
+      MAX_ROOMS: "16"
+    mem_limit: 256m
+    cpus: "1.0"
+
+  late-checkout:
+    <<: *locked
+    build: ./story-games/late-checkout
+    image: late-checkout:latest
+    container_name: late-checkout
+    environment:
+      BASE_PATH: /late-checkout
+      TRUST_PROXY: "1"
+      DATA_DIR: /data
+    volumes:
+      - late-checkout-picks:/data          # how many people chose what: only counts, nothing about anybody
+    mem_limit: 256m
+    cpus: "1.0"
+
   # Cloudflare Tunnel in this file (skip it if a tunnel already runs on this machine: point that one at http://localhost:8080):
   #  1. Cloudflare dashboard > Zero Trust > Networks > Tunnels > create a tunnel, copy its token into .env as TUNNEL_TOKEN=...
   #  2. Give the tunnel ONE public hostname:  games.example.com  ->  http://hub:8080   (no path rules needed)
@@ -98,3 +177,4 @@ volumes:
     # Last Ember's saved runs. If it ran before from its own folder, its saves are in a volume named
     # "last-ember_last-ember-data": keep using that one by setting EMBER_VOLUME in .env (docker volume ls shows the name).
     name: "${EMBER_VOLUME:-gamehub_last-ember-data}"
+  late-checkout-picks:

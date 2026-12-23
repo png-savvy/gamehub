@@ -1,0 +1,919 @@
+{
+ "ch": 0,
+ "title": "Puerto Lume",
+ "where": "Puerto Lume airstrip",
+ "when": "Day 1 · 6:40 AM",
+ "nodes": [
+  {
+   "id": "c1_open",
+   "amb": "airstrip",
+   "place": "strip",
+   "choice": "Teo strapped down the vaccine box. Check his work?",
+   "lines": [
+    {
+     "key": "8454fa0aa3bf",
+     "who": "ROSA",
+     "text": "Come on, Gull. One more trip, and I'll buy you a new carburetor. I promise.",
+     "sfx": "wrench",
+     "now": "rosa_engine: Rosa under the open engine cowling of the plane, wrench in hand, talking to the engine affectionately"
+    },
+    {
+     "key": "d0a4b824dc45",
+     "who": "TEO",
+     "text": "Are you talking to the plane again, Rosa?",
+     "now": "teo_cart: Teo grinning, wheeling a white medical cooler box with a small blue temperature display across the airstrip on a hand cart"
+    },
+    {
+     "key": "c84c7aa9b7be",
+     "who": "ROSA",
+     "text": "She listens better than people do, Teo.",
+     "now": "rosa_engine: Rosa under the open engine cowling of the plane, wrench in hand, talking to the engine affectionately"
+    },
+    {
+     "key": "2b37e9333022",
+     "who": "TEO",
+     "text": "That's because she's deaf. Where do you want the vaccine?",
+     "now": "teo_cart: Teo grinning, wheeling a white medical cooler box with a small blue temperature display across the airstrip on a hand cart"
+    },
+    {
+     "key": "33fa82f7dec2",
+     "who": "ROSA",
+     "text": "Behind my seat. Strapped down twice.",
+     "now": "cooler_strap: close on hands strapping a white medical cooler box with a small blue temperature display behind the pilot seat with two yellow straps"
+    },
+    {
+     "key": "ce5cc525dcf5",
+     "who": "TEO",
+     "text": "Twice. Every week you say twice.",
+     "now": "cooler_strap: close on hands strapping a white medical cooler box with a small blue temperature display behind the pilot seat with two yellow straps"
+    },
+    {
+     "key": "3217a9471289",
+     "who": "ROSA",
+     "text": "And every week you do it once.",
+     "now": "rosa_teo_grin: Rosa and Teo trading grins beside the plane door, easy friendship"
+    },
+    {
+     "key": "d54e7b003872",
+     "who": "TEO",
+     "text": "I did it twice today. Want to check?",
+     "now": "cooler_strap: close on hands strapping a white medical cooler box with a small blue temperature display behind the pilot seat with two yellow straps"
+    }
+   ]
+  },
+  {
+   "id": "c1_strap_check",
+   "amb": "airstrip",
+   "place": "cabin",
+   "lines": [
+    {
+     "key": "ced3daa13bc0",
+     "who": "ROSA",
+     "text": "Move. Let me see.",
+     "sfx": "wrench",
+     "now": "cooler_strap: close on hands strapping a white medical cooler box with a small blue temperature display behind the pilot seat with two yellow straps"
+    },
+    {
+     "key": "6526b3a666fd",
+     "who": "TEO",
+     "text": "It is fine, Rosa. I know how to tie a strap.",
+     "now": "teo_low: Teo leaning in to whisper to Rosa, suspicious glance at Grant"
+    },
+    {
+     "key": "be9ae5510ffb",
+     "who": "ROSA",
+     "text": "Now it is fine. Now it is three times.",
+     "now": "cooler_strap: close on hands strapping a white medical cooler box with a small blue temperature display behind the pilot seat with two yellow straps"
+    }
+   ]
+  },
+  {
+   "id": "c1_strap_trust",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "c6a2c84159a3",
+     "who": "ROSA",
+     "text": "No. If you say twice, it is twice.",
+     "now": "rosa_teo_grin: Rosa and Teo trading grins beside the plane door, easy friendship"
+    },
+    {
+     "key": "4826d1294f8a",
+     "who": "TEO",
+     "text": "Write that down. Rosa Vega trusts me.",
+     "now": "teo_cart: Teo grinning, wheeling a white medical cooler box with a small blue temperature display across the airstrip on a hand cart"
+    }
+   ]
+  },
+  {
+   "id": "c1_letter",
+   "amb": "airstrip",
+   "place": "strip",
+   "choice": "Teo has read the bank letter. What do you tell him?",
+   "lines": [
+    {
+     "key": "c565dc4d8e5d",
+     "who": "TEO",
+     "text": "What is this? On your seat. It says final notice.",
+     "sfx": "paper",
+     "now": "bank_letter: Teo holding up a crumpled bank letter stamped FINAL NOTICE in red, eyebrows raised"
+    },
+    {
+     "key": "50cfc234cf3c",
+     "who": "TEO",
+     "text": "It says they take the plane on the first of the month.",
+     "now": "bank_letter: Teo holding up a crumpled bank letter stamped FINAL NOTICE in red, eyebrows raised"
+    }
+   ]
+  },
+  {
+   "id": "c1_letter_truth",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "22511686eb7a",
+     "who": "ROSA",
+     "text": "Twenty-six days, Teo. Then the Gull belongs to a man in a suit who has never flown.",
+     "now": "rosa_snatch_letter: Rosa snatching the letter from Teo and stuffing it in her jacket, embarrassed"
+    },
+    {
+     "key": "0856aa5e913c",
+     "who": "TEO",
+     "text": "Then we fly a lot in twenty-six days. I will work for free.",
+     "now": "teo_cart: Teo grinning, wheeling a white medical cooler box with a small blue temperature display across the airstrip on a hand cart"
+    },
+    {
+     "key": "7eab60b90a6c",
+     "who": "ROSA",
+     "text": "You already work for free.",
+     "now": "rosa_teo_grin: Rosa and Teo trading grins beside the plane door, easy friendship"
+    },
+    {
+     "key": "2097ef3fc394",
+     "who": "TEO",
+     "text": "Then I will work for free, faster. Strap the box, I know.",
+     "now": "teo_cart: Teo grinning, wheeling a white medical cooler box with a small blue temperature display across the airstrip on a hand cart"
+    }
+   ]
+  },
+  {
+   "id": "c1_letter_hide",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "7158c0c84ccf",
+     "who": "ROSA",
+     "text": "Give me that. It is nothing. The bank being dramatic.",
+     "sfx": "paper",
+     "now": "rosa_snatch_letter: Rosa snatching the letter from Teo and stuffing it in her jacket, embarrassed"
+    },
+    {
+     "key": "d65230b57f11",
+     "who": "TEO",
+     "text": "It did not sound like nothing.",
+     "now": "teo_worried: Teo looking down, worried about his sick mother, quiet moment"
+    },
+    {
+     "key": "335a37efc0d0",
+     "who": "ROSA",
+     "text": "A house does not fly, Teo. Go and get the coffee.",
+     "now": "rosa_teo_grin: Rosa and Teo trading grins beside the plane door, easy friendship"
+    }
+   ]
+  },
+  {
+   "id": "c1_sam",
+   "amb": "airstrip",
+   "place": "strip",
+   "choice": "Teo wants his mother to get the first dose. Sam says children first.",
+   "lines": [
+    {
+     "key": "8191272bc27d",
+     "who": "SAM",
+     "text": "Good morning, my friends! Tell me the box is still cold.",
+     "sfx": "steps",
+     "now": "sam_arrives: Dr. Sam striding out of the hangar shade with a leather doctor bag, big warm smile"
+    },
+    {
+     "key": "7291d6f1909a",
+     "who": "ROSA",
+     "text": "Good morning, Sam. Coffee is in the hangar. It is terrible.",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    },
+    {
+     "key": "7c2c5137837c",
+     "who": "SAM",
+     "text": "Your coffee is a crime against my country, Rosa. I will have two cups.",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    },
+    {
+     "key": "c25651964ff9",
+     "who": "TEO",
+     "text": "Four degrees, Doctor Sam. Like you said.",
+     "now": "cooler_display: close-up: Sam tapping the blue display of a white medical cooler box with a small blue temperature display, it reads 4.0 C"
+    },
+    {
+     "key": "de7e229c40aa",
+     "who": "SAM",
+     "text": "Good. Seventy-two hours. After that, this box is just very expensive water.",
+     "now": "cooler_display: close-up: Sam tapping the blue display of a white medical cooler box with a small blue temperature display, it reads 4.0 C"
+    },
+    {
+     "key": "2418a92b1bd6",
+     "who": "ROSA",
+     "text": "Seventy-two hours for a two-hour flight. We'll be in Itai by lunch.",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    },
+    {
+     "key": "6d9aaf3610d6",
+     "who": "SAM",
+     "text": "Lunch! Teo, you hear that? Your mother gets her vaccine before lunch.",
+     "now": "sam_teo: Sam with a fatherly hand on Teo's shoulder, both smiling"
+    },
+    {
+     "key": "01a085b04e14",
+     "who": "TEO",
+     "text": "She'll still make you eat her fish soup.",
+     "now": "sam_teo: Sam with a fatherly hand on Teo's shoulder, both smiling"
+    },
+    {
+     "key": "1ccfcccf80c1",
+     "who": "SAM",
+     "text": "That is the real reason I am going.",
+     "now": "sam_teo: Sam with a fatherly hand on Teo's shoulder, both smiling"
+    },
+    {
+     "key": "2f38e2f122da",
+     "who": "ROSA",
+     "text": "How bad is it up there, Sam?",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    },
+    {
+     "key": "154271b51abc",
+     "who": "SAM",
+     "text": "Eleven children with the fever. Two old men already buried.",
+     "now": "sam_serious: Sam close-up, smile gone, grave and serious, glasses catching the light"
+    },
+    {
+     "key": "b18e3239b9dd",
+     "who": "SAM",
+     "text": "If we don't stop it in Itai, it goes down the river to every village on the Serpa.",
+     "now": "sam_serious: Sam close-up, smile gone, grave and serious, glasses catching the light"
+    },
+    {
+     "key": "9fcf0021a115",
+     "who": "TEO",
+     "text": "My mother has it. She says it is only a cold. She always says it is only a cold.",
+     "now": "teo_worried: Teo looking down, worried about his sick mother, quiet moment"
+    },
+    {
+     "key": "44274351ca97",
+     "who": "TEO",
+     "text": "Rosa... when we land, can she have the first dose? Please?",
+     "now": "teo_worried: Teo looking down, worried about his sick mother, quiet moment"
+    },
+    {
+     "key": "1a59f4a269df",
+     "who": "SAM",
+     "text": "Teo. The doses go to the children first. That is how it works.",
+     "now": "sam_serious: Sam close-up, smile gone, grave and serious, glasses catching the light"
+    }
+   ]
+  },
+  {
+   "id": "c1_promise",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "1173e91cff65",
+     "who": "ROSA",
+     "text": "She goes first, Teo. I promise.",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    },
+    {
+     "key": "a7bec75adcb3",
+     "who": "SAM",
+     "text": "Rosa, you cannot promise him that.",
+     "now": "sam_serious: Sam close-up, smile gone, grave and serious, glasses catching the light"
+    },
+    {
+     "key": "20ec352ab5e4",
+     "who": "ROSA",
+     "text": "I just did.",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    },
+    {
+     "key": "c25c490c7f35",
+     "who": "TEO",
+     "text": "Thank you. Thank you, Rosa.",
+     "now": "teo_worried: Teo looking down, worried about his sick mother, quiet moment"
+    }
+   ]
+  },
+  {
+   "id": "c1_children",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "fa0b0e5cbd49",
+     "who": "ROSA",
+     "text": "Sam is right, Teo. The children first. Your mother would say the same.",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    },
+    {
+     "key": "c615fb964893",
+     "who": "TEO",
+     "text": "She would. That is the worst part.",
+     "now": "teo_worried: Teo looking down, worried about his sick mother, quiet moment"
+    },
+    {
+     "key": "40c7f99553b0",
+     "who": "SAM",
+     "text": "She will be second, Teo. I will give it to her myself. And we will prove her right about the cold.",
+     "now": "sam_teo: Sam with a fatherly hand on Teo's shoulder, both smiling"
+    }
+   ]
+  },
+  {
+   "id": "c1_luz",
+   "amb": "airstrip",
+   "place": "cabin",
+   "lines": [
+    {
+     "key": "c4a2c026207d",
+     "who": "LUZ",
+     "radio": true,
+     "text": "Gull, Gull, this is Lume tower. Rosa, you awake out there?",
+     "sfx": "radio",
+     "now": "cockpit_radio: close-up of an old cockpit radio, glowing dial, a handset on a coiled cord"
+    },
+    {
+     "key": "a227e1f1b210",
+     "who": "ROSA",
+     "text": "Go ahead, Luz.",
+     "now": "rosa_radio: Rosa in the pilot seat holding the radio handset to her mouth, looking out at the sky"
+    },
+    {
+     "key": "38a7b4382f9c",
+     "who": "LUZ",
+     "radio": true,
+     "text": "Weather is turning. Big front coming in off the western hills. You have an hour. Maybe less.",
+     "now": "storm_hills: black storm clouds piling over green western hills, lightning flicker, the windsock stiff"
+    },
+    {
+     "key": "f95265ed9126",
+     "who": "ROSA",
+     "text": "Copy that. We'll beat it.",
+     "now": "rosa_radio: Rosa in the pilot seat holding the radio handset to her mouth, looking out at the sky"
+    }
+   ]
+  },
+  {
+   "id": "c1_grant",
+   "amb": "airstrip",
+   "place": "strip",
+   "choice": "Grant wants a seat. What do you do?",
+   "lines": [
+    {
+     "key": "1ac7dfb91a81",
+     "who": "GRANT",
+     "text": "Excuse me! Excuse me. Which one of you is the pilot?",
+     "sfx": "car_door",
+     "now": "grant_arrives: Grant hurrying across the airstrip in his cream suit, sweating, clutching a silver aluminum briefcase"
+    },
+    {
+     "key": "e0522526f7c2",
+     "who": "ROSA",
+     "text": "Depends on who is asking.",
+     "now": "rosa_wary: Rosa folding her arms, sizing up a stranger, unimpressed"
+    },
+    {
+     "key": "a4b9a28607f4",
+     "who": "GRANT",
+     "text": "Grant Holloway. Geologist. I need a seat on whatever this is. Today. Right now.",
+     "now": "grant_arrives: Grant hurrying across the airstrip in his cream suit, sweating, clutching a silver aluminum briefcase"
+    },
+    {
+     "key": "2792e23a9e07",
+     "who": "ROSA",
+     "text": "This is a medical flight, Mister Holloway. Not a taxi.",
+     "now": "rosa_wary: Rosa folding her arms, sizing up a stranger, unimpressed"
+    },
+    {
+     "key": "a23c9121248e",
+     "who": "GRANT",
+     "text": "Five thousand dollars says it is a taxi.",
+     "now": "grant_cash: Grant fanning a thick stack of US dollars, forced smile"
+    },
+    {
+     "key": "81079c13a5cc",
+     "who": "TEO",
+     "text": "Five thousand...",
+     "now": "teo_stare: Teo staring wide-eyed"
+    },
+    {
+     "key": "accdf37ebc13",
+     "who": "ROSA",
+     "thought": true,
+     "text": "Five thousand pays the bank for three months. Maybe four.",
+     "now": "rosa_cash_look: Rosa looking at the money, tempted, the bank letter visible in her jacket pocket"
+    },
+    {
+     "key": "a4d77c381d0c",
+     "who": "SAM",
+     "text": "Rosa. Look at his hands. The man is shaking.",
+     "now": "grant_hands: close-up of Grant's hands trembling on the handle of the silver briefcase"
+    }
+   ]
+  },
+  {
+   "id": "c1_cash",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "4498019e4723",
+     "who": "ROSA",
+     "text": "Five thousand. Cash. And you sit where I tell you.",
+     "now": "rosa_takes_cash: Rosa taking the stack of cash from Grant, pointing him to the plane"
+    },
+    {
+     "key": "ebe4ab841526",
+     "who": "GRANT",
+     "text": "Wherever you like. On the wing, if you want.",
+     "now": "grant_relief: Grant exhaling with relief, eyes closed"
+    },
+    {
+     "key": "68016bb20b8a",
+     "who": "TEO",
+     "text": "You didn't even ask him why.",
+     "now": "teo_low: Teo leaning in to whisper to Rosa, suspicious glance at Grant"
+    },
+    {
+     "key": "3b64c1924b50",
+     "who": "ROSA",
+     "text": "Money doesn't need a reason, Teo.",
+     "now": "rosa_takes_cash: Rosa taking the stack of cash from Grant, pointing him to the plane"
+    }
+   ]
+  },
+  {
+   "id": "c1_ask",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "3f52308feeb6",
+     "who": "ROSA",
+     "text": "What's in the case, Mister Holloway?",
+     "now": "rosa_wary: Rosa folding her arms, sizing up a stranger, unimpressed"
+    },
+    {
+     "key": "3a716669809c",
+     "who": "GRANT",
+     "text": "Rock samples. Very boring rocks.",
+     "sfx": "clink",
+     "now": "grant_case: Grant holding the silver briefcase close to his chest, defensive"
+    },
+    {
+     "key": "d77d3c09befe",
+     "who": "TEO",
+     "text": "Rocks don't clink.",
+     "now": "teo_stare: Teo staring wide-eyed"
+    },
+    {
+     "key": "21def250b976",
+     "who": "GRANT",
+     "text": "Expensive rocks.",
+     "now": "grant_smile: Grant giving a too-smooth salesman smile"
+    },
+    {
+     "key": "927c23d6bcd4",
+     "who": "ROSA",
+     "text": "Fine. Five thousand. But that case rides where I can see it.",
+     "now": "rosa_takes_cash: Rosa taking the stack of cash from Grant, pointing him to the plane"
+    }
+   ]
+  },
+  {
+   "id": "c1_open_case",
+   "amb": "airstrip",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "b9bc424b7ea6",
+     "who": "ROSA",
+     "text": "Open it.",
+     "now": "rosa_wary: Rosa folding her arms, sizing up a stranger, unimpressed"
+    },
+    {
+     "key": "a2224674528e",
+     "who": "GRANT",
+     "text": "I'm sorry?",
+     "now": "grant_case: Grant holding the silver briefcase close to his chest, defensive"
+    },
+    {
+     "key": "57eca250422e",
+     "who": "ROSA",
+     "text": "Nobody brings a locked box onto my plane. Open it, or walk home.",
+     "now": "rosa_wary: Rosa folding her arms, sizing up a stranger, unimpressed"
+    },
+    {
+     "key": "707966b64112",
+     "who": "GRANT",
+     "text": "...Fine.",
+     "sfx": "latch",
+     "now": "case_open: the silver briefcase opened a crack on the wing of the plane: bundles of cash and a thick black leather ledger"
+    },
+    {
+     "key": "29b52b8777d0",
+     "who": "SAM",
+     "text": "That is a great deal of money for a geologist.",
+     "now": "case_open: the silver briefcase opened a crack on the wing of the plane: bundles of cash and a thick black leather ledger"
+    },
+    {
+     "key": "8d6c4aa70908",
+     "who": "GRANT",
+     "text": "It's my savings. And that book is my notes. I'm leaving the country. That's all.",
+     "now": "grant_case: Grant holding the silver briefcase close to his chest, defensive"
+    },
+    {
+     "key": "44b6c40a5212",
+     "who": "ROSA",
+     "text": "Keep your money. You fly because the doctor says so. Not because you paid.",
+     "now": "rosa_wary: Rosa folding her arms, sizing up a stranger, unimpressed"
+    },
+    {
+     "key": "517d91270fb3",
+     "who": "SAM",
+     "text": "The doctor says so.",
+     "now": "sam_rosa: Sam and Rosa talking beside the plane, Sam holding a tin coffee cup"
+    }
+   ]
+  },
+  {
+   "id": "c1_storm",
+   "amb": "airstrip_wind",
+   "place": "strip",
+   "choice": "The storm is coming. Fly now, or wait?",
+   "lines": [
+    {
+     "key": "a9d25c4c0618",
+     "who": "LUZ",
+     "radio": true,
+     "text": "Rosa, that front just jumped. I'm seeing lightning over the Serpa.",
+     "sfx": "thunder_far",
+     "now": "storm_hills: black storm clouds piling over green western hills, lightning flicker, the windsock stiff"
+    },
+    {
+     "key": "905e1d5aee45",
+     "who": "ROSA",
+     "text": "How long have we got?",
+     "now": "rosa_radio: Rosa in the pilot seat holding the radio handset to her mouth, looking out at the sky"
+    },
+    {
+     "key": "092f31e8e86c",
+     "who": "LUZ",
+     "radio": true,
+     "text": "Go now and you fly into the edge of it. Wait an hour and it might blow past. Might not.",
+     "now": "cockpit_radio: close-up of an old cockpit radio, glowing dial, a handset on a coiled cord"
+    },
+    {
+     "key": "b242f1927a00",
+     "who": "SAM",
+     "text": "Every hour we wait is an hour off the box, Rosa.",
+     "now": "cooler_display: close-up: Sam tapping the blue display of a white medical cooler box with a small blue temperature display, it reads 4.0 C"
+    },
+    {
+     "key": "69d42fed36cb",
+     "who": "GRANT",
+     "text": "I'd... really prefer we went now.",
+     "now": "grant_road: Grant glancing back nervously at the dirt road into town"
+    }
+   ]
+  },
+  {
+   "id": "c1_wait",
+   "amb": "rain",
+   "place": "hangar",
+   "lines": [
+    {
+     "key": "f552d619bfc2",
+     "who": "ROSA",
+     "text": "We wait. I'm not flying a doctor into lightning.",
+     "sfx": "rain_start",
+     "now": "hangar_rain: the four of them sheltering in the hangar mouth as rain begins"
+    },
+    {
+     "key": "c2d37e589765",
+     "who": "TEO",
+     "text": "Rosa. That black truck. It's driven past three times.",
+     "sfx": "truck",
+     "now": "black_truck: a black pickup truck rolling slowly onto the rainy airstrip, armed men in the back"
+    },
+    {
+     "key": "629712b09344",
+     "who": "GRANT",
+     "text": "Please. Please don't tell them I'm here.",
+     "now": "grant_hides: Grant crouching behind the plane fuselage, terrified, hugging the briefcase"
+    },
+    {
+     "key": "158ec29e5281",
+     "who": "BRITO",
+     "text": "Morning, pilot. We're looking for an American. Pale suit. Silver case.",
+     "now": "brito_window: Brito leaning out of the black truck window in the rain, mirrored sunglasses, menacing smile"
+    },
+    {
+     "key": "5b60bd901ad4",
+     "who": "ROSA",
+     "text": "Nobody here but me and my cargo.",
+     "now": "rosa_lies: Rosa standing in the rain facing the truck, calm poker face"
+    },
+    {
+     "key": "5b1561551d16",
+     "who": "BRITO",
+     "text": "Senor Vargas is very generous to people who help him find things.",
+     "now": "brito_window: Brito leaning out of the black truck window in the rain, mirrored sunglasses, menacing smile"
+    },
+    {
+     "key": "9aaac7cc31de",
+     "who": "BRITO",
+     "text": "...Fly safe, pilot.",
+     "sfx": "truck",
+     "now": "truck_leaves: the black truck driving away through the rain, red tail lights"
+    },
+    {
+     "key": "89ca0cbbf563",
+     "who": "ROSA",
+     "text": "Everybody in. Now. Storm or no storm.",
+     "now": "rosa_lies: Rosa standing in the rain facing the truck, calm poker face"
+    }
+   ]
+  },
+  {
+   "id": "c1_now",
+   "amb": "airstrip_wind",
+   "place": "strip",
+   "lines": [
+    {
+     "key": "8583eef91186",
+     "who": "ROSA",
+     "text": "Then we go now. Everybody in. Teo, is the prop clear?",
+     "now": "rosa_cockpit_start: Rosa flicking switches in the cockpit, headset on, determined"
+    },
+    {
+     "key": "101c1ceb3f58",
+     "who": "TEO",
+     "text": "Clear!",
+     "now": "teo_prop: Teo stepping back from the propeller, giving a thumbs up"
+    }
+   ]
+  },
+  {
+   "id": "c1_takeoff",
+   "amb": "cockpit",
+   "place": "sky",
+   "choice": "Grant wants to cut north over the valley.",
+   "lines": [
+    {
+     "key": "8dc5bb48264b",
+     "who": "ROSA",
+     "text": "Here we go, old girl. Don't embarrass me.",
+     "sfx": "engine_start",
+     "now": "takeoff: an old red-and-white single-engine bush plane with GULL painted on the tail lifting off the red airstrip, river and tin roofs below, storm clouds ahead"
+    },
+    {
+     "key": "0d1f80e67e0f",
+     "who": "TEO",
+     "text": "There. That bend in the river. My uncle drowned there trying to catch a catfish bigger than him.",
+     "now": "teo_window: Teo with his face near the window, pointing down at a bend in the river"
+    },
+    {
+     "key": "b8056a5d0cb8",
+     "who": "SAM",
+     "text": "Did he catch it?",
+     "now": "cabin_wide: wide shot of the cabin: Rosa flying, Sam beside her, Teo and Grant behind, the cooler strapped between them"
+    },
+    {
+     "key": "abcc16d3611e",
+     "who": "TEO",
+     "text": "The catfish caught him.",
+     "now": "teo_window: Teo with his face near the window, pointing down at a bend in the river"
+    },
+    {
+     "key": "921deb44b2d5",
+     "who": "SAM",
+     "text": "Rosa. Teo tells me you flew rescue helicopters. In the Air Force.",
+     "now": "sam_copilot: Sam in the co-pilot seat, turning to Rosa with a gentle question"
+    },
+    {
+     "key": "8c2b9abbcd1c",
+     "who": "ROSA",
+     "text": "Teo talks too much.",
+     "now": "rosa_flying: Rosa at the controls, sunglasses on, wry half-smile"
+    },
+    {
+     "key": "7852d5b92380",
+     "who": "SAM",
+     "text": "Why did you stop?",
+     "now": "sam_copilot: Sam in the co-pilot seat, turning to Rosa with a gentle question"
+    },
+    {
+     "key": "10475b76a2a4",
+     "who": "ROSA",
+     "text": "A flood on the coast. A girl on a roof. I had her by the wrist, and the winch jammed.",
+     "now": "rosa_memory: Rosa close-up, staring ahead, haunted by a memory, jaw tight"
+    },
+    {
+     "key": "088da8ae1c46",
+     "who": "ROSA",
+     "text": "I held on as long as I could. It was not long enough.",
+     "now": "rosa_memory: Rosa close-up, staring ahead, haunted by a memory, jaw tight"
+    },
+    {
+     "key": "90b66fd160f8",
+     "who": "SAM",
+     "text": "I am sorry.",
+     "now": "sam_copilot: Sam in the co-pilot seat, turning to Rosa with a gentle question"
+    },
+    {
+     "key": "029292705f99",
+     "who": "ROSA",
+     "text": "Now I fly boxes. Boxes do not let go of you.",
+     "now": "rosa_flying: Rosa at the controls, sunglasses on, wry half-smile"
+    },
+    {
+     "key": "8d469d5a79e6",
+     "who": "GRANT",
+     "text": "So this plane. How old is she, exactly?",
+     "now": "grant_nervous_seat: Grant gripping his seat, eyeing the rattling cabin"
+    },
+    {
+     "key": "dda1150501ae",
+     "who": "ROSA",
+     "text": "Older than you, Mister Holloway. And in better shape.",
+     "now": "rosa_flying: Rosa at the controls, sunglasses on, wry half-smile"
+    },
+    {
+     "key": "3cb276069644",
+     "who": "GRANT",
+     "text": "Captain. If we went north, up this valley, we would save forty minutes. Wouldn't we?",
+     "now": "grant_map: Grant leaning forward between the seats, showing Rosa a folded map"
+    },
+    {
+     "key": "b77e3a243607",
+     "who": "ROSA",
+     "text": "We'd also fly right over the gold country. People up there don't like visitors.",
+     "now": "rosa_flying: Rosa at the controls, sunglasses on, wry half-smile"
+    },
+    {
+     "key": "253e87d376bd",
+     "who": "GRANT",
+     "text": "Forty minutes is forty minutes. For the vaccine.",
+     "now": "grant_map: Grant leaning forward between the seats, showing Rosa a folded map"
+    },
+    {
+     "key": "388905da93fb",
+     "who": "SAM",
+     "text": "He is not wrong about the minutes.",
+     "now": "cabin_wide: wide shot of the cabin: Rosa flying, Sam beside her, Teo and Grant behind, the cooler strapped between them"
+    },
+    {
+     "key": "16bb73690a2a",
+     "who": "TEO",
+     "text": "He's not wrong about the people either.",
+     "now": "teo_window: Teo with his face near the window, pointing down at a bend in the river"
+    }
+   ]
+  },
+  {
+   "id": "c1_mine",
+   "amb": "cockpit",
+   "place": "sky",
+   "lines": [
+    {
+     "key": "89a999109f2c",
+     "who": "SAM",
+     "text": "My God. Look at the river. It is orange.",
+     "now": "mine_aerial: aerial view: a huge brown scar of mud in the green jungle, mining pits, pumps, shacks, and a river turned bright orange"
+    },
+    {
+     "key": "3d2e4d4688e7",
+     "who": "TEO",
+     "text": "That's the Serpa. That water goes straight down to Itai.",
+     "now": "teo_window: Teo with his face near the window, pointing down at a bend in the river"
+    },
+    {
+     "key": "948278062d70",
+     "who": "ROSA",
+     "text": "Mercury. They use it to pull the gold out of the mud.",
+     "now": "rosa_flying: Rosa at the controls, sunglasses on, wry half-smile"
+    },
+    {
+     "key": "a9184340835d",
+     "who": "GRANT",
+     "text": "They've seen us. Keep going. Please, just keep going.",
+     "now": "mine_men_point: aerial view: tiny men at the gold mine pointing up at the plane, one raising a rifle"
+    },
+    {
+     "key": "05673ca6663b",
+     "who": "SAM",
+     "text": "I am taking pictures. Somebody should see this.",
+     "sfx": "camera",
+     "now": "sam_camera: Sam pressing a small camera to the window, taking photos, horrified"
+    }
+   ]
+  },
+  {
+   "id": "c1_river",
+   "amb": "cockpit",
+   "place": "cabin",
+   "lines": [
+    {
+     "key": "b4d5761cf16f",
+     "who": "ROSA",
+     "text": "We stay on the river. My plane, my route.",
+     "now": "rosa_flying: Rosa at the controls, sunglasses on, wry half-smile"
+    },
+    {
+     "key": "7295d0866f7a",
+     "who": "GRANT",
+     "text": "Of course. Of course.",
+     "now": "grant_sweat: Grant in the back seat sweating, clutching the briefcase, glancing out the rear window"
+    },
+    {
+     "key": "fd910affa2fa",
+     "who": "TEO",
+     "text": "Rosa. He keeps looking behind us. Like someone is following.",
+     "now": "teo_low_cabin: Teo leaning forward to murmur to Rosa, watching Grant"
+    }
+   ]
+  },
+  {
+   "id": "c1_crash",
+   "amb": "storm",
+   "place": "storm",
+   "action": "hold: PULL UP",
+   "lines": [
+    {
+     "key": "75ef1dfb90e5",
+     "who": "LUZ",
+     "radio": true,
+     "text": "Gull... front is right on top of you... climb if you...",
+     "sfx": "static",
+     "now": "storm_cockpit: Rosa fighting the controls as rain hammers the windshield, lightning flash"
+    },
+    {
+     "key": "029b7747c288",
+     "who": "ROSA",
+     "text": "Hold on to something!",
+     "sfx": "thunder",
+     "now": "storm_cockpit: Rosa fighting the controls as rain hammers the windshield, lightning flash"
+    },
+    {
+     "key": "fefce92c202e",
+     "who": "TEO",
+     "text": "Rosa! The engine!",
+     "sfx": "engine_cough",
+     "now": "engine_smoke: the plane engine coughing black smoke, propeller stuttering, seen through the rain-streaked windshield"
+    },
+    {
+     "key": "f7f1c6684364",
+     "who": "ROSA",
+     "text": "I see it! I see it.",
+     "now": "rosa_yoke: close-up on Rosa's hands white-knuckled on the yoke, warning lights flashing"
+    },
+    {
+     "key": "a05ad7859312",
+     "who": "ROSA",
+     "text": "Mayday, mayday, mayday. Lume, this is Gull. Engine failure. Going down over the Serpa.",
+     "sfx": "alarm",
+     "now": "rosa_mayday: Rosa shouting a mayday into the radio, red warning light on her face"
+    },
+    {
+     "key": "2c14f9054bcc",
+     "who": "GRANT",
+     "text": "Oh God. Oh God, oh God.",
+     "now": "grant_panic: Grant panicking in the back, eyes shut, praying"
+    },
+    {
+     "key": "a1f758996cf4",
+     "who": "TEO",
+     "text": "Doctor Sam, hold the box! Hold the box!",
+     "now": "teo_holds_cooler: Teo and Sam bracing the white cooler box together as the cabin shakes"
+    },
+    {
+     "key": "b3d0b67f98e4",
+     "who": "SAM",
+     "text": "Rosa. The trees!",
+     "now": "trees_rush: giant rainforest trees rushing up at the windshield, about to hit"
+    }
+   ]
+  }
+ ]
+}

@@ -187,7 +187,8 @@
     const my = block ? 0 : ((h('s') || h('arrowdown') ? 1 : 0) - (h('w') || h('arrowup') ? 1 : 0));
     const st = states[KB];
     const building = !!(st && st.build);
-    send({ t: 'in', p: KB, mx, my, aim: Math.atan2(mouse.y - p.y, mouse.x - p.x), fire: mouse.down && !block && !building, assist: false,
+    const lift = R.lk && R.lk.gl && R.lk.active() ? R.lk.aimLift : 0;      // 3D look: the mouse is on the body, the shot is worked out on the ground below it
+    send({ t: 'in', p: KB, mx, my, aim: Math.atan2(mouse.y + lift - p.y, mouse.x - p.x), fire: mouse.down && !block && !building, assist: false,
       bx: building ? mouse.x : undefined, by: building ? mouse.y : undefined });
   }
   const shop = window.ShopUI.create($('kbShopBody'), (a, v) => act(KB, a, v), () => closeShop());
@@ -605,7 +606,7 @@
     cinders.appendChild(spark);
   }
   const controls = document.querySelector('.controls');
-  function syncControls() { controls.open = !['ember', 'tide', 'whiteout'].includes(document.documentElement.dataset.look); }
+  function syncControls() { controls.open = !['ember', 'lastlight', 'tide', 'whiteout'].includes(document.documentElement.dataset.look); }
   new MutationObserver(syncControls).observe(document.documentElement, { attributes: true, attributeFilter: ['data-look'] });
   syncControls();
 

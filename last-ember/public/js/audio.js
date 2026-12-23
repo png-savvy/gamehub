@@ -1,4 +1,5 @@
-// Last Ember - sound + music, all synthesized (no audio files).
+// Last Ember - sound + music, all synthesized. The exception is the recorded pair, guns 'field' and music 'lastlight':
+// ll-sound.js plays those from files, and the synthesized ones stand in until they have loaded.
 // Separate outdoor and hall spaces keep effects close and the score behind them.
 // The soundtrack is generated live in D minor and locked to the server's clock, so every device
 // in the room plays the same bar at the same time.
@@ -428,6 +429,11 @@
       turret: (d) => snap(d, { vol: 0.12, f: 4500 }),
     } },
   };
+  // recorded: ll-sound.js plays it, together with recorded effects for everything else; GUNS fills in until it has loaded
+  GUN_STYLES.field = { name: 'Field recordings', desc: 'Real shots, creatures, timber and wind, recorded outdoors. The other effects change with it.', set: {} };
+  const kit = { ac: () => ac, sfx: () => sfx, mus: () => mus, dest, hash, err: (e) => { dbg.err = String(e && e.message || e).slice(0, 120); } };
+  const field = root.LLSound ? root.LLSound(kit) : null;
+  const fieldPlay = (name, pan, gain) => { try { return !!field && field.effect(name, pan, gain); } catch (e) { kit.err(e); return false; } };
   let gunStyle = 'real';
   try { const g = localStorage.getItem('le_gunstyle'); if (GUN_STYLES[g]) gunStyle = g; } catch (e) { /* defaults */ }
   const gunFn = (name, style) => { const st = GUN_STYLES[style || gunStyle] || GUN_STYLES.real; return st.set[name] || GUNS[name]; };
@@ -584,8 +590,10 @@
       if (!fn) return;
       dbg.played++;
       if (vol.sfx && focus.has(name)) makeRoom(now);
+      const loud = !KEY_SFX[name] || name === 'explosion' ? crowdGain(name, now) : 1;
+      if (gunStyle === 'field' && fieldPlay(name, pan, loud)) return;
       const d = dest(sfx, pan, WET[name] || 0.08);
-      if (!KEY_SFX[name] || name === 'explosion') d.gain.value = crowdGain(name, now);
+      if (loud !== 1) d.gain.value = loud;
       fn(d);
     } catch (e) { dbg.err = String(e); }
   }
@@ -929,7 +937,8 @@
   // Independent of the score so the fire still sounds alive with music off.
   let nextPop = 0, nextGust = 0, ambience = null;
   function landscape() {
-    const active = !muted && vol.sfx && !music.paused && !preview && music.mode !== 'over';
+    let active = !muted && !!vol.sfx && !music.paused && !preview && music.mode !== 'over';
+    if (field && field.landscape(active && gunStyle === 'field', music) && gunStyle === 'field') active = false;      // recorded wind and fire instead
     if (!active) {
       if (ambience) ambience.gain.setTargetAtTime(0, ac.currentTime, 0.09);
       ambience = null;
@@ -975,6 +984,10 @@
     abyss: { name: 'Abyss', desc: 'Almost nothing: a sub drone and far-off choir swells, the heartbeat at night, huge slow taiko for a boss.', fn: abyssVoice },
     funeral: { name: 'Funeral march', desc: 'A slow procession: war drums in a march, low choir and a bell, tightening as the night gets worse.', fn: funeralVoice },
   };
+  // recorded instruments, played live (ll-sound.js); Afterglow fills in until they have loaded
+  MUSIC_STYLES.lastlight = { name: 'Last Light', desc: 'A small recorded orchestra. Harp and a lone cello by day; at night the strings and drums close in with the horde.', fn: (t, step, mode) => {
+    if (!field || !field.score(t, step, mode, music, BPM[mode])) emberVoice(t, step, mode);
+  } };
   let musicStyle = 'ember';
   try { const g = localStorage.getItem('le_musicstyle'); if (MUSIC_STYLES[g]) musicStyle = g; } catch (e) { /* defaults */ }
   function voiceAt(t, step, mode) { (MUSIC_STYLES[(preview && preview.style) || musicStyle] || MUSIC_STYLES.synth).fn(t, step, mode); }
@@ -1085,7 +1098,7 @@
   }
   // fire a short demo volley in a gun style: pistol, rifle, shotgun, sniper, an SMG burst and a turret burst
   let volley = 0;
-  function previewGuns(id) {
+  function previewGuns(id, tries) {
     const token = ++volley;
     init();
     if (!ac) return;
@@ -1093,7 +1106,10 @@
     const seq = [['pistol', 0], ['pistol', 0.25], ['rifle', 0.7], ['rifle', 0.82], ['rifle', 0.94], ['shotgun', 1.4], ['sniper', 2.5]];
     for (let i = 0; i < 8; i++) seq.push(['smg', 3.7 + i * 0.075]);
     for (let i = 0; i < 6; i++) seq.push(['turret', 4.6 + i * 0.12]);
-    for (const [g, at] of seq) setTimeout(() => { if (token !== volley) return; try { gunFn(g, id)(dest(sfx, 0, WET[g] || 0.08)); } catch (e) { /* ignore */ } }, at * 1000);
+    if (id === 'field' && field && !field.ready('field') && !(tries > 40)) {              // hear the recordings, not their stand-ins
+      field.load('field'); setTimeout(() => { if (token === volley) previewGuns(id, (tries || 0) + 1); }, 150); return;
+    }
+    for (const [g, at] of seq) setTimeout(() => { if (token !== volley) return; if (id === 'field' && fieldPlay(g, 0, 1)) return; try { gunFn(g, id)(dest(sfx, 0, WET[g] || 0.08)); } catch (e) { /* ignore */ } }, at * 1000);
   }
   // hear a soundtrack style for a while. keep: also make it this device's choice (otherwise just an audition)
   function previewMusic(id, mode, keep, seconds) {
@@ -1115,6 +1131,7 @@
     volley++;
     init();
     if (muted) setMuted(false);
+    if (style === 'field' && fieldPlay(name, 0, 1)) return;
     try { gunFn(name, style)(dest(sfx, 0, WET[name] || 0.08)); } catch (e) { /* ignore */ }
   }
 
@@ -1131,6 +1148,7 @@
     isMuted: () => muted, isMusicOn: () => musicOn,
     debug: () => ({ dbg, muted, musicOn, vol, rate: ac ? ac.sampleRate : 0, t: ac ? +ac.currentTime.toFixed(1) : 0, sink: ac && ac.sinkId !== undefined ? String(ac.sinkId && ac.sinkId.type || ac.sinkId) : '?',
       gains: master ? [+master.gain.value.toFixed(2), +sfx.gain.value.toFixed(2), +mus.gain.value.toFixed(2)] : null, state: ac ? ac.state : 'none', mode: music.mode, intensity: music.intensity, step: music.nextStep }),
+    fieldInfo: () => (field ? field.info() : null),
     setAmbient: () => {},     // kept for older callers; the soundtrack replaces the old ambience
   };
 })(window);

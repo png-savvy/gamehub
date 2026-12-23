@@ -25,7 +25,7 @@ window into it. README.md is the player-facing reference (controls, enemies, gea
 - `public/js/sim.js` — the rules (server-side, no DOM): flow-field pathing, zombie behaviours, builds, nights, saves.
 - `public/js/netview.js` — snapshot encode (server) and `Mirror` (client stand-in for the sim) + `Replay`.
 - `public/js/render.js` — canvas renderer: ground, decal layer (blood/corpses), sprites, particles, lighting, HUD.
-- `public/js/audio.js` — all sound and music synthesized (gun-sound and music styles are selectable per device).
+- `public/js/audio.js` — all sound and music synthesized, except the recorded pair in `ll-sound.js` (gun-sound and music styles are selectable per device).
 - `public/js/host.js` + `host.html` — big screen (`/screen`): keyboard/mouse and gamepad players, lobby, terminal.
 - `public/pad.html` — phone view and controller. `public/js/shopui.js` — shop shared by both. `sounds.html` — sound test.
 - `server.js` — networking, saves (`saves/`, lost runs in `saves/lost/`), admin terminal, live updates, hand-over.
@@ -56,7 +56,8 @@ window into it. README.md is the player-facing reference (controls, enemies, gea
 - Economy: Scavenger was removed and Engineer no longer discounts turrets because together they doubled late-game
   money. Supply drops unlock gear every 5 nights (start kit is deliberately small). No "pick a reward" screens.
 - v3 balance (owner's brief): fewer, tougher zombies so players can dodge between them (`GD.HORDE` = 0.6 scales count;
-  health and bounty are divided by it; bosses untouched), hand guns a little stronger than turrets early, turrets
+  health and bounty are divided by it; bosses untouched, except that the night-5 Abomination has 20% less health for a
+  lone survivor, owner's request; teams keep theirs, already lower per head), hand guns a little stronger than turrets early, turrets
   expensive enough that each is a big deal, gun upgrades compounding (`GD.UPG`: +20% damage and +20% price a level) so
   a heavily upgraded hand gun stays as good value as turrets late on (he wants hand guns very relevant late), a tight economy, and
   every gun viable and distinct late (per-gun upgrade prices `GD.UPG.first`; new abilities at Mk 6/11/16 in
@@ -99,6 +100,24 @@ window into it. README.md is the player-facing reference (controls, enemies, gea
   `STYLES[].more` hides a look behind "View more" in the Graphics panel (woodcut, watercolour).
   A device with no stored look gets `Renderer.DEFAULT_STYLE` (`charcoal`, owner's choice) and, if it has never chosen a
   sound either, that look's music and guns. He rejected a choose-your-look screen on first load.
+- **Last Light** (`lastlight`, on trial: the owner tests it before any default changes; do not touch `DEFAULT_STYLE` for it). A real-time 3D
+  look: `ll-gl.js` is the WebGL2 deferred renderer (oblique camera, screenY = y - K*z with K = 0.62, up to 200 lights, shadows, fog,
+  blood and corpses baked into a cached ground), `look-lastlight.js` poses and stages it. It is one more look, but render.js asks
+  `lk.gl` and then skips the 2D ground, darkness and world drawing (`paintGrid`/`paintWorld`/`paintOverlay`); names, bars and HUD stay 2D
+  and are lifted by `zombieLift`/`labelLift`; mouse aim is lifted by `aimLift` in host.js. No WebGL2, art that fails to load, or more than
+  20 draw errors: it behaves as Ember. Quality follows `R.ar.lvl` (soft shadows off at 1, moon shadows at 2). Keep it hitch-free:
+  `G.warm()` draws every program and mesh once on the first frame (add new ones there), the ground is repainted a strip per frame, and
+  each shadow map draws only what stands in its light (`castersFor`).
+  Art is baked by `tools/lastlight/` (`build.py` models from the SDF sculpts in `sculpt/horde/abomination/things.py`, `skin.py` the bodies'
+  texture sheets `skin*.webp` (needs `pip install xatlas`; one 4096x2048 sheet for all, `-s` = half size for phones; looks are set in
+  `horde.SKIN`; keep the total within 2048 rows or video memory grows by half), `textures.py` ground,
+  `icons.js` shop icons, `sound.py` sound) into `public/ll/`; **run `stamp.py` after any bake**, browsers keep those files for a year.
+  A new zombie or build needs a sculpt there. To stage a scene without a server copy `tools/lastlight/lab/` into `public/` (never commit
+  it there): `lab.html?scene=night|day|empty&s=lastlight&boss=boss&view=560&at=960,540`, then `step(1, true); draw()`.
+- Its sound: `ll-sound.js` plays `ll/field.pak` (gun style `field`, which also replaces every effect) and `ll/score.pak` (music style
+  `lastlight`, sequenced live in D minor by `score()`; layers enter by `heat`, a slow follower of intensity). audio.js calls it and
+  plays the synthesized version whenever it answers false. Levels in `FX` were set by measuring each sound against the `real` set
+  through a 150 Hz high-pass (what a TV passes), so keep a new sound near its neighbours. CC0 sources only.
 - `lk.bloodMul` multiplies a look's flying blood and ground marks (Charcoal: 4, owner asked for double twice).
 - Blood is per look: `lk.splat(R, decalsCtx, x, y, r, bile, alpha, ang)` replaces the classic ground blood for that look
   (and switches off classic pools and landing drops); `lk.tick` runs each frame (watercolour drips). The owner singled

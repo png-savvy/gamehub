@@ -36,6 +36,7 @@ const codeHash = () => {
   return h.digest('hex').slice(0, 10);
 };
 let BUILD = codeHash();
+let binGz = { key: '', body: null };
 
 const MIME = {
   '.woff2': 'font/woff2',
@@ -45,6 +46,7 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.json': 'application/json',
   '.ico': 'image/x-icon',
 };
@@ -110,13 +112,20 @@ const server = http.createServer(async (req, res) => {
   if (file !== PUBLIC && !file.startsWith(PUBLIC + path.sep)) {
     res.writeHead(403); res.end('Forbidden'); return;
   }
+  // Last Light's art (public/ll) is asked for with its own fingerprint (?v=...), so browsers may keep it for good; the
+  // model file is also squeezed on the way out (3 MB -> 2 MB)
+  const art = urlPath.startsWith('/ll/') && /[?&]v=\w+/.test(req.url), gz = art && file.endsWith('.bin') && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); return; }
     res.writeHead(200, {
       'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
-      'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
+      'Cache-Control': art ? 'public, max-age=31536000, immutable' : 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
+      ...(gz ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {}),
     });
-    res.end(data);
+    if (!gz) { res.end(data); return; }
+    const key = data.length + ':' + req.url;
+    if (binGz.key !== key) binGz = { key, body: require('zlib').gzipSync(data, { level: 7 }) };
+    res.end(binGz.body);
   });
 });
 

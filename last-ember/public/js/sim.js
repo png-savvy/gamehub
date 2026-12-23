@@ -1122,7 +1122,10 @@
     spawnZombie(type, x, y) {
       const def = GD.ZOMBIES[type], d = this.diff(), n = Math.max(1, this.night);
       let hp = def.hp * this.hpMul(n) * d.hp * (def.cost > 0 ? 1 : GD.HORDE);      // bosses and other one-offs come in the same numbers as before, so they keep their old health
-      if (type === 'boss') hp *= (0.6 + 0.4 * Math.max(1, this.active().length)) * Math.sqrt(n / 5);
+      if (type === 'boss') {
+        const team = Math.max(1, this.active().length); hp *= (0.6 + 0.4 * team) * Math.sqrt(n / 5);
+        if (team === 1 && n === 5) hp *= 0.8;          // the first one, met alone, is 20% weaker. A team already has less of it each: 70% for two, 60% for three, 48% for eight
+      }
       if (type === 'juggernaut' || type === 'broodmother' || def.wyrmHead || def.seg || type === 'colossus') hp *= 0.7 + 0.3 * Math.max(1, this.active().length);
       // Champions (from night 15): a growing share of ordinary zombies come out tougher, with one trait
       let champ = null;

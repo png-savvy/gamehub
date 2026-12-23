@@ -1,0 +1,633 @@
+[
+ {
+  "id": "c1_open_est",
+  "scene": "c1_open",
+  "size": "MWS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Rosa stands at frame left in the open cabin door of the Gull, a rag in her hand, sunglasses pushed up in her braid, peering in. Teo leans on the red-striped fuselage at frame right, arms folded, grinning a challenge. Between them, through the door, the white cooler sits strapped behind the pilot seat under two orange ratchet straps, its blue display glowing. Golden dawn light rakes across the cream paint."
+ },
+ {
+  "id": "c1_open_01",
+  "scene": "c1_open",
+  "size": "EWS",
+  "angle": "eye",
+  "lens": "24mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "The red-dirt airstrip at dawn beside the wide brown Serpa, mist curling off the water, tin roofs of the town below. The Gull, faded red and cream with GULL on its tail and fat balloon tyres, sits in a puddle shining gold. Rosa, tiny, stands on an oil drum at its nose with the cowling open, wrench raised, a windsock lazy behind her and the jungle wall dark beyond."
+ },
+ {
+  "id": "c1_open_02",
+  "scene": "c1_open",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Teo enters from frame right pushing a squeaky hand cart over the wet red dirt, the white cooler with its red cross and blue display riding on top. His red number 9 jersey glows in the low sun, red flip-flops flicking mud, grease smudge on his cheek, a wide grin aimed at someone off left. The Gull's tail is soft in the background."
+ },
+ {
+  "id": "c1_open_03",
+  "scene": "c1_open",
+  "size": "MCU",
+  "angle": "low",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Low angle from beside the Gull's balloon tyre: Rosa half inside the open engine cowling, glancing back over her shoulder with a deadpan look, a wrench in one oily hand, loose strands of her braid catching gold backlight. Her olive flight jacket shows the worn rescue patch. Pipes and the dented cowling frame her face in the upper third."
+ },
+ {
+  "id": "c1_open_04",
+  "scene": "c1_open",
+  "size": "TWO",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Two-shot beside the Gull's nose: Rosa at frame left wiping her hands on a rag, Teo at frame right parking the hand cart and patting the white cooler on top, its blue display glowing. Teo grins sideways at her, eyebrows up; she fights a smile. Long dawn shadows stretch across the puddles toward the jungle wall."
+ },
+ {
+  "id": "c1_open_05",
+  "scene": "c1_open",
+  "size": "INSERT",
+  "angle": "high",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [],
+  "desc": "Inside the Gull's cramped cabin: the white medical cooler, red cross sticker on the lid, set on the floor behind the worn leather pilot seat. Two orange ratchet straps hang loose across it, buckles swinging. Its small blue temperature display glows, the cleanest bright white thing in the frame, dawn light slanting through the scratched side window."
+ },
+ {
+  "id": "c1_open_06",
+  "scene": "c1_open",
+  "size": "MCU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Teo kneels in the open cabin door, ratcheting an orange strap tight over the white cooler with both hands, rolling his eyes theatrically toward frame left. His long black fringe falls into his eyes, the jaguar tooth on its cord swings forward from his red jersey. Warm sun on his cheek, soft cabin shadow behind."
+ },
+ {
+  "id": "c1_open_07",
+  "scene": "c1_open",
+  "size": "OTS",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Over Teo's shoulder and red jersey in soft foreground right, onto Rosa at frame left leaning on the door frame of the Gull, arms folded, sunglasses up in her hair, a wry half-smile tugging at the scar through her left eyebrow. Mist and the gold river glitter behind her."
+ },
+ {
+  "id": "c1_open_08",
+  "scene": "c1_open",
+  "size": "CU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Close on Teo, chin up, slapping the cooler lid with his palm at the bottom edge of frame, grin wide and daring, eyes bright under his fringe. The grease smudge on his cheek catches the golden light; the Gull's red stripe blurs behind him. A challenge and a little hope in his face."
+ },
+ {
+  "id": "c1_strap_check_01",
+  "scene": "c1_strap_check",
+  "size": "MWS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "At the Gull's open cabin door, Rosa shoulders past Teo from frame left, already reaching inside toward the white cooler with one hand, wrench in the other. Teo steps back to frame right, flip-flops sliding on wet red dirt, hands half raised in protest. Dawn light floods the cream fuselage; the cooler's blue display glows inside."
+ },
+ {
+  "id": "c1_strap_check_02",
+  "scene": "c1_strap_check",
+  "size": "CU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Close on Teo outside the plane, arms crossed tight over his red number 9 jersey, chin tucked, eyes sliding away to frame right. His fringe hides one eye; his jaw works. The grin is gone. Behind him the airstrip mist glows gold and soft."
+ },
+ {
+  "id": "c1_strap_check_03",
+  "scene": "c1_strap_check",
+  "size": "INSERT",
+  "angle": "top",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Top-down inside the Gull's cabin: Rosa's strong oily hands yank a third orange ratchet strap tight across the white cooler, crossing the other two, the buckle clicking. The red cross on the lid and the glowing blue display sit sharp in the centre of frame; worn leather and floor rivets surround it."
+ },
+ {
+  "id": "c1_strap_trust_01",
+  "scene": "c1_strap_trust",
+  "size": "TWO",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Rosa at frame left steps back from the Gull's open cabin door, wiping her hands on a rag, and gives Teo a short nod. Teo at frame right, mid-turn, stops with a strap buckle in his hand, surprised. The white cooler glows inside the door between them. Dawn sun rims both their faces with gold."
+ },
+ {
+  "id": "c1_strap_trust_02",
+  "scene": "c1_strap_trust",
+  "size": "MCU",
+  "angle": "low",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Low angle on Teo puffing out his chest, both thumbs jabbing at the white number 9 on his red jersey, jaguar tooth swinging, an enormous grin. The rising sun flares behind his head and the Gull's red-and-cream wing cuts across the sky above him."
+ },
+ {
+  "id": "c1_letter_est",
+  "scene": "c1_letter",
+  "size": "MWS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Rosa stands at frame left beside the Gull's wing strut, a wrench hanging forgotten in her hand. Teo at frame right leans out of the open pilot door holding out a crumpled cream bank letter with a red stamp, his face asking. The Gull fills the middle ground between them, dented cowling and red stripe in warm morning light, the jungle wall soft behind."
+ },
+ {
+  "id": "c1_letter_01",
+  "scene": "c1_letter",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Teo leans out of the Gull's pilot door at frame right, holding up a crumpled cream bank letter with a red stamp across it, unfolding it with a flick of the wrist. His eyebrows lift, half grin still on his face, the jaguar tooth hanging forward. Morning sun on the patched windshield behind him."
+ },
+ {
+  "id": "c1_letter_02",
+  "scene": "c1_letter",
+  "size": "CU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Close on Rosa at frame left, frozen mid-step by the wing strut, sunglasses pushed up in her braid. Her jaw tightens and her eyes drop for a second; the scar through her eyebrow catches the low sun. A loose strand of hair lifts in the breeze. The Gull's faded red stripe blurs behind her."
+ },
+ {
+  "id": "c1_letter_truth_01",
+  "scene": "c1_letter_truth",
+  "size": "MCU",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Rosa at frame left folds the cream bank letter in half and slides it into her olive jacket pocket, her eyes lifting past camera to the Gull's tail and the hand-painted GULL. A rueful, tired set to her mouth. Morning light warms one side of her face; the dented cowling is soft behind."
+ },
+ {
+  "id": "c1_letter_truth_02",
+  "scene": "c1_letter_truth",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Teo at frame right snatches up a wrench from the oil drum and spins it in his hand, grinning, already heading for the plane. Red jersey, grease smudge, flip-flops kicking up a little red mud. Behind him the hangar's rusting corrugated door and the jungle wall catch gold light."
+ },
+ {
+  "id": "c1_letter_truth_03",
+  "scene": "c1_letter_truth",
+  "size": "TWO",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Rosa at frame left and Teo at frame right lean side by side against the Gull's wing strut. Rosa gives him a sidelong smirk, arms folded; Teo grins back with his chin up. The white cooler glows through the open door behind them, the river misty and gold beyond."
+ },
+ {
+  "id": "c1_letter_truth_04",
+  "scene": "c1_letter_truth",
+  "size": "WS",
+  "angle": "eye",
+  "lens": "24mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Wide on the airstrip: Teo jogs away toward frame right along the Gull's fuselage, pointing back at Rosa with a grin, flip-flops flicking red mud. Rosa stays at frame left by the wing, shaking her head with a laugh she is trying to hide. The windsock, the hangar and the misty river spread out around them in morning gold."
+ },
+ {
+  "id": "c1_letter_hide_01",
+  "scene": "c1_letter_hide",
+  "size": "MWS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Mid-motion: Rosa at frame left snatches the cream bank letter out of Teo's hand, the paper crumpling in her fist as she shoves it into her olive jacket pocket. Teo at frame right is left with his hand still raised, mouth open. The Gull's open pilot door frames them; dawn light flares off the patched windshield."
+ },
+ {
+  "id": "c1_letter_hide_02",
+  "scene": "c1_letter_hide",
+  "size": "CU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Close on Teo at frame right, his grin fading, eyes dropping to the pocket where the letter went, then lifting again to look at someone off left. His long fringe moves in the breeze. The light is soft gold, the background a blur of red dirt and green."
+ },
+ {
+  "id": "c1_letter_hide_03",
+  "scene": "c1_letter_hide",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Rosa at frame left turns back to the Gull's open engine cowling, waving the wrench over her shoulder as if to shoo someone away, a forced easy smile on her face that does not reach her eyes. The jacket pocket bulges with crumpled paper. Gold light, mist rising off the river behind."
+ },
+ {
+  "id": "c1_sam_est",
+  "scene": "c1_sam",
+  "size": "MWS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO",
+   "SAM"
+  ],
+  "desc": "Beside the Gull: Rosa at frame left, arms folded and torn; Teo in the centre looking up at her, pleading, his fist closed round the jaguar tooth; Sam at frame right in his pale blue shirt, one hand gently raised, grave behind his round glasses. Through the open cabin door between them the white cooler glows. Bright morning light, the river shining behind."
+ },
+ {
+  "id": "c1_sam_01",
+  "scene": "c1_sam",
+  "size": "WS",
+  "angle": "eye",
+  "lens": "24mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM"
+  ],
+  "desc": "Sam strides up the red-dirt track from the town at frame right toward the Gull, battered leather satchel swinging, one arm raised in greeting, a huge warm smile under his neat grey beard. Pale blue linen shirt with rolled sleeves, stethoscope in his breast pocket. Tin roofs and the shining Serpa spread out below him in the morning light."
+ },
+ {
+  "id": "c1_sam_02",
+  "scene": "c1_sam",
+  "size": "TWO",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "SAM"
+  ],
+  "desc": "By the Gull's nose: Rosa at frame left jerks her thumb back toward the rusting hangar with a wry face, sunglasses up in her braid. Sam at frame right is already laughing, satchel on his shoulder, glasses glinting. The open cowling and a fuel bowser sit in the warm, bright middle ground."
+ },
+ {
+  "id": "c1_sam_03",
+  "scene": "c1_sam",
+  "size": "MCU",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM"
+  ],
+  "desc": "Sam at frame right holds a dented tin coffee cup under his nose and pulls a theatrical grimace, eyes twinkling behind round wire-rimmed glasses, steam curling up past his grey beard. A wooden rosary bracelet on his wrist. The Gull's cream fuselage is soft and bright behind him."
+ },
+ {
+  "id": "c1_sam_04",
+  "scene": "c1_sam",
+  "size": "INSERT",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Close on the side of the white cooler strapped in the Gull's cabin: Teo's grease-marked finger taps its small glowing blue display. The red cross on the lid, orange straps across it, the cleanest white in frame. Warm cabin shadow and worn leather fall away soft behind."
+ },
+ {
+  "id": "c1_sam_05",
+  "scene": "c1_sam",
+  "size": "OTS",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM",
+   "TEO"
+  ],
+  "desc": "Over Teo's shoulder and red jersey in soft foreground left, onto Sam leaning into the Gull's open cabin door at frame right, one broad hand resting on the white cooler's lid, a doctor's finger raised. His smile is still there but his eyes behind the glasses have turned careful."
+ },
+ {
+  "id": "c1_sam_06",
+  "scene": "c1_sam",
+  "size": "MS",
+  "angle": "low",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Low angle: Rosa at frame left leans on the Gull's wing strut and points away upriver toward frame right with easy confidence, sunglasses up in her braid, a cocky half-smile. Bright morning sky and a few towering white clouds behind her, the red-striped wing slicing across the top of frame."
+ },
+ {
+  "id": "c1_sam_07",
+  "scene": "c1_sam",
+  "size": "TWO",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM",
+   "TEO"
+  ],
+  "desc": "Sam claps a big fatherly hand on Teo's shoulder, both of them laughing, Teo staggering a half-step under it. Sam's glasses catch the sun; Teo's fringe flops into his eyes over a wide grin. Behind them the Gull's open door shows the glowing white cooler."
+ },
+ {
+  "id": "c1_sam_08",
+  "scene": "c1_sam",
+  "size": "MCU",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Teo wags a warning finger with a lopsided grin, eyebrows raised, the jaguar tooth on its cord at his collar. Grease smudge on his cheek, sunlight on his face, the cream fuselage and red stripe soft behind him."
+ },
+ {
+  "id": "c1_sam_09",
+  "scene": "c1_sam",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM",
+   "TEO"
+  ],
+  "desc": "Sam pats his stomach and throws his head back in a big laugh, the tin cup tilting in his other hand. Teo in the soft background at frame left grins at him. Bright morning light, the hangar and oil drums blurred behind."
+ },
+ {
+  "id": "c1_sam_10",
+  "scene": "c1_sam",
+  "size": "CU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Close on Rosa at frame left, the smile fading as she turns toward the doctor, eyes narrowing slightly against the sun. The thin scar through her left eyebrow, loose strands of braid, sunglasses in her hair. Behind her the jungle wall is a soft green blur."
+ },
+ {
+  "id": "c1_sam_11",
+  "scene": "c1_sam",
+  "size": "CU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM"
+  ],
+  "desc": "Close on Sam at frame right, his smile gone, round wire-rimmed glasses catching a hard white glint of sun that hides his eyes for a moment. Lines deepen in his kind face; his grey beard is neat. The bright airstrip blurs into a pale haze behind him."
+ },
+ {
+  "id": "c1_sam_12",
+  "scene": "c1_sam",
+  "size": "EWS",
+  "angle": "high",
+  "lens": "24mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM"
+  ],
+  "desc": "High and wide from above the airstrip edge: Sam stands small at the lip of the red dirt looking out over the enormous brown Serpa as it winds away into green distance, tiny stilt villages on its banks. His pale blue shirt is the only bright note. The world is huge and he is one man."
+ },
+ {
+  "id": "c1_sam_13",
+  "scene": "c1_sam",
+  "size": "MCU",
+  "angle": "high",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Slightly high on Teo, head bowed, his fringe hiding his eyes, one fist closed tight round the jaguar tooth on its cord. His shoulders curl forward inside the red jersey. The bright red dirt behind him is out of focus and the light feels suddenly flat."
+ },
+ {
+  "id": "c1_sam_14",
+  "scene": "c1_sam",
+  "size": "OTS",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Over Rosa's shoulder and olive jacket in soft foreground left, onto Teo looking up at her from frame right, eyes wet and wide, hands open. His usual grin is gone; he looks seventeen. Bright sky and the Gull's wing are soft behind him."
+ },
+ {
+  "id": "c1_sam_15",
+  "scene": "c1_sam",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM",
+   "TEO"
+  ],
+  "desc": "Sam at frame right lays a gentle hand on Teo's shoulder; Teo at frame left half turns away from it, jaw tight. Sam's face is kind but immovable behind his round glasses, stethoscope in his pocket. The open cabin door with the glowing cooler sits between and behind them."
+ },
+ {
+  "id": "c1_promise_01",
+  "scene": "c1_promise",
+  "size": "TWO",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Rosa at frame left crouches to Teo's eye level, one hand gripping his forearm, her face steady and certain under the sunglasses pushed up in her braid. Teo at frame right stares at her, hope breaking through. Warm morning light, the Gull's red stripe a blur behind them."
+ },
+ {
+  "id": "c1_promise_02",
+  "scene": "c1_promise",
+  "size": "MCU",
+  "angle": "low",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "SAM"
+  ],
+  "desc": "Low angle on Sam at frame right stepping forward, frowning, round glasses pulled off and held in one hand, the other palm open in protest. The bright sky and a towering white cloud fill the space behind his grey head."
+ },
+ {
+  "id": "c1_promise_03",
+  "scene": "c1_promise",
+  "size": "CU",
+  "angle": "eye",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Close on Rosa at frame left turning her head to meet the doctor's look, cool and level, chin lifted, the thin scar through her eyebrow sharp in the sunlight. Loose strands of braid lift on a breeze. The background is warm, soft green."
+ },
+ {
+  "id": "c1_promise_04",
+  "scene": "c1_promise",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO",
+   "SAM"
+  ],
+  "desc": "Teo throws his arms round Rosa in a quick hard hug, face pressed to her shoulder; Rosa at frame left stiffens, then pats his back awkwardly. At frame right in soft focus, Sam puts his glasses back on and shakes his head slowly. The Gull and the bright airstrip spread behind them."
+ },
+ {
+  "id": "c1_children_01",
+  "scene": "c1_children",
+  "size": "TWO",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO"
+  ],
+  "desc": "Rosa at frame left rests a steady hand on Teo's shoulder and looks him in the eye, her face sorry but sure. Teo at frame right stares at the red dirt, jaw tight, fringe falling forward. Warm morning light; the Gull's open door and the glowing white cooler are soft behind them."
+ },
+ {
+  "id": "c1_children_02",
+  "scene": "c1_children",
+  "size": "CU",
+  "angle": "high",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "TEO"
+  ],
+  "desc": "Slightly high close-up on Teo, a wet half-laugh on his lips as he looks up through his fringe, eyes glistening. The jaguar tooth cord at his throat. The background is a warm, soft blur of red and gold."
+ },
+ {
+  "id": "c1_children_03",
+  "scene": "c1_children",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "35mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA",
+   "TEO",
+   "SAM"
+  ],
+  "desc": "Sam pulls Teo into a warm side hug from frame right, his big smile returning under his grey beard, glasses bright in the sun. Teo leans into him, wiping his nose with a wrist. Rosa watches from frame left with arms folded and a softened face. The Gull and the high morning sky open up behind them."
+ },
+ {
+  "id": "c1_luz_01",
+  "scene": "c1_luz",
+  "size": "MS",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "tower",
+  "cast": [
+   "LUZ"
+  ],
+  "desc": "Luz at her old radio desk in the cramped tower room, leaning into the boom mic of her headset, reading glasses on a beaded chain, curly grey hair pinned up, a flowered blouse. A steaming coffee cup in one hand, a warm smile. Behind her the window shows the airstrip far below with the tiny red-and-cream Gull in morning sun. Glowing dials, a desk fan, a saint's picture."
+ },
+ {
+  "id": "c1_luz_02",
+  "scene": "c1_luz",
+  "size": "MCU",
+  "angle": "eye",
+  "lens": "50mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Rosa in the pilot seat of the parked Gull, cabin door open, the chunky yellow handheld radio raised to her mouth, thumb on the key. Sunglasses pushed up in her braid, a relaxed half-smile. Through the windshield beyond the dented cowling, sunlit red dirt and the jungle wall. A hula-girl figure sits on the dash."
+ },
+ {
+  "id": "c1_luz_03",
+  "scene": "c1_luz",
+  "size": "POV",
+  "angle": "eye",
+  "lens": "24mm",
+  "place": "airstrip",
+  "cast": [],
+  "desc": "Through the Gull's patched windshield from the pilot seat: the yellow handheld radio lies on the dash in the foreground beside the hula-girl figure. Beyond the dented cowling and the sunlit airstrip, a wall of black storm cloud piles up over the green western hills at frame right, a flicker of lightning inside it, the windsock beginning to stiffen."
+ },
+ {
+  "id": "c1_luz_04",
+  "scene": "c1_luz",
+  "size": "CU",
+  "angle": "low",
+  "lens": "85mm",
+  "place": "airstrip",
+  "cast": [
+   "ROSA"
+  ],
+  "desc": "Low close-up on Rosa in the pilot seat lowering the yellow radio from her lips, eyes fixed on the dark hills to frame right, jaw set. The bright morning sun from the left lights half her face; the other half is cooled by the grey reflected off the storm. A strand of hair stirs in the first gust through the open door."
+ }
+]

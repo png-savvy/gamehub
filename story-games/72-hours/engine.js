@@ -1,0 +1,310 @@
+'use strict';
+// Plays the story: walks the nodes, stages each line, counts votes. One TV (seat -1) and up to 12 phones.
+// Stages: lobby > title > scene > choose > result | action > actionDone > ... > end.
+// With no phone online the TV itself votes and plays the action moments. Ties go to whoever holds the compass,
+// which passes to the next player each chapter.
+const STORY = require('./story');
+const { at } = STORY;
+
+const CAP = 12;
+const TIMERS = [45, 25, 0]; // seconds to choose; 0 waits for everyone
+const PACES = [0.9, 1, 1.12];
+const GAP = 560;
+// Big sounds get the room to finish before anybody speaks again.
+const HOLD = { engine_start: 2600, thunder: 700, engine_cough: 500, truck: 700, creak_big: 700, fall_crash: 1500, plane_crash: 4600, howlers: 1500, growl: 900, dogs: 900, explosion: 2200, crash_wood: 1800, shots: 700, shot: 500, splash: 400, dive_in: 700, fire_start: 900, flare: 900, rain_start: 900, dolphin: 700, wave: 500, chains_drop: 600 };
+let timings = {};
+try {
+  timings = require('./public/voice/timing.json');
+} catch {}
+
+class Party {
+  constructor(clock = Date.now, rand = Math.random) {
+    Object.assign(this, { clock, rand, people: [], stage: 'lobby', seq: 0, settings: { timer: 0, pace: 1 }, deadline: 0, cur: {}, paused: null, s: null, log: [], scene: null });
+  }
+
+  // ---------- people ----------
+  join(name) {
+    if (this.people.length >= CAP) return -1;
+    this.people.push({ name, online: true, votes: 0, agree: 0 });
+    return this.people.length - 1;
+  }
+  remove(seat) {
+    this.people.splice(seat, 1);
+    const shift = (i) => (i > seat ? i - 1 : i);
+    for (const k of ['votes', 'results', 'live']) {
+      if (this.cur[k]) this.cur[k] = new Map([...this.cur[k]].filter(([i]) => i !== seat).map(([i, v]) => [shift(i), v]));
+    }
+    if (this.cur.skips) this.cur.skips = new Set([...this.cur.skips].filter((i) => i !== seat).map(shift));
+    if (this.cur.voters) this.cur.voters = this.cur.voters.filter((i) => i !== seat).map(shift);
+  }
+  online() {
+    return this.people.map((p, i) => (p.online ? i : -1)).filter((i) => i >= 0);
+  }
+  solo() {
+    return !this.online().length;
+  }
+  voters() {
+    return this.solo() ? [-1] : this.online();
+  }
+  waiting(done) {
+    return this.voters().some((i) => !done(i));
+  }
+  lantern() {
+    const on = this.online();
+    return on.length ? on[Math.max(0, this.s?.ch || 0) % on.length] : -1;
+  }
+  // Somebody left or came back mid-question: nobody should wait for a phone that is gone.
+  presence() {
+    if (this.stage === 'choose' && this.cur.votes.size) this.hurryVote();
+    else if (this.stage === 'action') this.checkAction();
+    else if (this.stage === 'scene' && this.cur.skips.size) this.checkSkip();
+  }
+
+  // ---------- flow ----------
+  setStage(stage, cur, ms) {
+    Object.assign(this, { stage, cur, deadline: ms ? this.clock() + ms : 0, paused: null });
+    this.seq++;
+  }
+  ms(n) {
+    return Math.round(n / PACES[this.settings.pace]);
+  }
+  start() {
+    this.s = Object.assign(STORY.initial(), { node: null, ch: -1, seen: {} });
+    this.log = [];
+    this.moods = {};
+    this.scene = { ...STORY.stage.tableau('strip_dawn', null, null, this.s, {}), amb: 'airstrip' };
+    for (const p of this.people) Object.assign(p, { votes: 0, agree: 0 });
+    this.go(STORY.start);
+  }
+  go(id) {
+    const node = STORY.nodes[id];
+    if (!node) throw new Error('Missing story node: ' + id);
+    if (node.ch !== undefined && node.ch !== this.s.ch) {
+      this.s.ch = node.ch;
+      this.s.hours -= STORY.chapters[node.ch].cost;
+      return this.setStage('title', { ...STORY.chapters[node.ch], id }, this.ms(5600));
+    }
+    this.enter(id);
+  }
+  enter(id) {
+    const node = STORY.nodes[id],
+      s = this.s;
+    s.node = id;
+    s.seen[id] = 1;
+    if (node.fx) node.fx(s);
+    this.scene.amb = at(node.amb, s);
+    this.after = () => this.afterRead(node);
+    const lines = STORY.lines(node, s);
+    if (!lines.length) {
+      this.compose(at(node.shot, s));
+      return this.after();
+    }
+    this.setStage('scene', { lines, i: 0, skips: new Set() });
+    this.direct();
+  }
+  // The stage picture is kept here, so a TV that reloads mid-scene is handed the whole tableau.
+  compose(shot, who, mood) {
+    this.scene = { ...STORY.stage.tableau(shot, who, mood, this.s, this.moods), amb: this.scene.amb };
+  }
+  direct() {
+    const l = this.cur.lines[this.cur.i];
+    if (l.mood) this.moods[l.who] = l.mood;
+    this.compose(l.shot, l.who, l.mood);
+    // the first time somebody speaks, the subtitle says who they are
+    if (!l.role && !this.s.met[l.who]) ((this.s.met[l.who] = 1), (l.role = STORY.cast[l.who].role));
+    this.deadline = this.clock() + this.lineTime(l);
+  }
+  lineTime(l) {
+    return this.ms((timings[l.clip] || 1200 + 58 * l.text.length) + GAP + (/[?!]$|\.\.\.$/.test(l.text) ? 240 : 0) + (HOLD[l.fx] || 0));
+  }
+  nextLine() {
+    const c = this.cur;
+    if (++c.i >= c.lines.length) return this.after();
+    c.skips.clear();
+    this.seq++;
+    this.direct();
+  }
+  afterRead(node) {
+    if (node.end) return this.finish(node);
+    if (node.choice) return this.openChoice(node);
+    if (node.action) return this.openAction(node);
+    this.go(at(node.next, this.s));
+  }
+
+  // ---------- choices ----------
+  openChoice(node) {
+    const s = this.s,
+      options = node.choice.options.filter((o) => !o.if || o.if(s));
+    const limit = TIMERS[this.settings.timer] * 1000;
+    this.setStage(
+      'choose',
+      { ask: at(node.choice.ask, s), options, labels: options.map((o) => at(o.t, s)), no: options.map((o) => (o.no && o.no(s)) || ''), votes: new Map(), lantern: this.lantern(), limit },
+      limit,
+    );
+  }
+  vote(seat, o) {
+    const c = this.cur;
+    if (this.paused || this.stage !== 'choose' || !Number.isInteger(o) || !c.options[o] || c.no[o]) return false;
+    if (seat < 0 && !this.solo()) return false;
+    c.votes.set(seat, o);
+    this.hurryVote();
+    return true;
+  }
+  hurryVote() {
+    if (this.waiting((i) => this.cur.votes.has(i))) return;
+    const soon = this.clock() + 1400;
+    if (!this.deadline || this.deadline > soon) this.deadline = soon;
+  }
+  resolveChoice() {
+    const c = this.cur,
+      s = this.s;
+    const votes = [...c.votes];
+    const tally = c.options.map((_, i) => votes.filter(([, v]) => v === i).length);
+    const top = Math.max(...tally);
+    const tied = c.options.map((_, i) => i).filter((i) => tally[i] === top && !c.no[i]);
+    const held = c.votes.get(c.lantern);
+    const tie = votes.length > 0 && tied.length > 1;
+    const o = tie && tied.includes(held) ? held : tied[Math.floor(this.rand() * tied.length)];
+    const option = c.options[o];
+    for (const [seat, v] of votes) {
+      const p = this.people[seat];
+      if (!p) continue;
+      p.votes++;
+      if (v === o) p.agree++;
+    }
+    const hours = s.hours;
+    if (option.fx) option.fx(s);
+    this.log.push({ ch: s.ch, picked: c.labels[o], after: option.after });
+    this.setStage(
+      'result',
+      { ask: c.ask, labels: c.labels, no: c.no, picked: o, tally, tie, byLantern: tie && tied.includes(held) ? c.lantern : -1, silent: !votes.length, note: at(option.note, s), hours: s.hours - hours, votes: c.votes },
+      this.ms(4200),
+    );
+    this.after = () => this.go(at(option.to, s));
+  }
+
+  // ---------- action moments ----------
+  openAction(node) {
+    const a = node.action;
+    if (a.shot) this.compose(a.shot);
+    this.setStage('action', { node: node.id, kind: a.kind, label: a.label, ms: a.ms, results: new Map(), live: new Map(), voters: this.voters() }, a.ms + 1500);
+  }
+  progress(seat, v) {
+    if (this.stage !== 'action' || !(v >= 0 && v <= 1) || !this.cur.voters.includes(seat)) return false;
+    this.cur.live.set(seat, v);
+    return true;
+  }
+  act(seat, score) {
+    const c = this.cur;
+    if (this.stage !== 'action' || c.results.has(seat) || !(score >= 0 && score <= 1) || !c.voters.includes(seat)) return false;
+    c.results.set(seat, score);
+    c.live.set(seat, score);
+    this.checkAction();
+    return true;
+  }
+  playing() {
+    return this.cur.voters.filter((v) => v < 0 || this.people[v]?.online);
+  }
+  checkAction() {
+    if (this.playing().every((v) => this.cur.results.has(v))) this.deadline = this.clock() + 250;
+  }
+  resolveAction() {
+    const c = this.cur,
+      s = this.s,
+      a = STORY.nodes[c.node].action,
+      hours = s.hours;
+    const scores = c.voters.filter((v) => c.results.has(v) || v < 0 || this.people[v]?.online).map((v) => c.results.get(v) ?? c.live.get(v) ?? 0);
+    const score = scores.length ? scores.reduce((x, y) => x + y, 0) / scores.length : 0;
+    const ok = score >= at(a.need, s);
+    (ok ? a.okFx : a.failFx)?.(s);
+    this.log.push({ ch: s.ch, picked: a.label, after: a.after });
+    this.setStage('actionDone', { ok, label: a.label, note: at(ok ? a.okNote : a.failNote, s), lost: s.hours - hours }, this.ms(ok ? 3000 : 4600));
+    this.after = () => this.go(ok ? a.ok : a.fail);
+  }
+
+  finish(node) {
+    const { n, title, kicker, text } = node.end;
+    this.setStage('end', { ending: { n, title, kicker, text: at(text, this.s) }, total: 30, fates: STORY.fates(this.s).map(([who, text]) => ({ name: STORY.cast[who].name, color: STORY.cast[who].color, text })), log: this.log.map((l) => ({ ch: l.ch, after: at(l.after, this.s) })), agree: this.people.map((p) => ({ name: p.name, agree: p.votes ? Math.round((100 * p.agree) / p.votes) : 0 })) });
+  }
+
+  // ---------- controls ----------
+  advance() {
+    if (this.paused) return false;
+    if (this.stage === 'scene') this.nextLine();
+    else if (this.stage === 'title') this.enter(this.cur.id);
+    else if (this.stage === 'result' || this.stage === 'actionDone') this.after();
+    else if (this.stage === 'choose' && this.cur.votes.size) this.resolveChoice();
+    else return false;
+    return true;
+  }
+  skip(seat) {
+    if (this.paused || this.stage !== 'scene') return false;
+    this.cur.skips.add(seat);
+    this.checkSkip();
+    return true;
+  }
+  checkSkip() {
+    const on = this.online();
+    if (on.length && on.every((i) => this.cur.skips.has(i))) this.nextLine();
+  }
+  pause() {
+    if (this.paused) {
+      // a line that was interrupted is spoken again from its beginning
+      const left = this.stage === 'scene' ? this.lineTime(this.cur.lines[this.cur.i]) : this.paused.left;
+      if (left) this.deadline = this.clock() + left;
+      this.paused = null;
+    } else if (!['lobby', 'end', 'action'].includes(this.stage)) {
+      this.paused = { left: this.deadline ? Math.max(800, this.deadline - this.clock()) : 0 };
+      this.deadline = 0;
+    } else return false;
+    this.seq++;
+    return true;
+  }
+  tick() {
+    if (!this.deadline || this.clock() < this.deadline) return false;
+    this.deadline = 0;
+    if (this.stage === 'choose') this.resolveChoice();
+    else if (this.stage === 'action') this.resolveAction();
+    else this.advance();
+    return true;
+  }
+
+  // ---------- what each screen sees ----------
+  view(me) {
+    const c = this.cur,
+      s = this.s,
+      tv = me < 0;
+    const v = {
+      stage: this.stage,
+      seq: this.seq,
+      me,
+      cap: CAP,
+      solo: this.solo(),
+      paused: !!this.paused,
+      left: this.paused ? this.paused.left : this.deadline ? Math.max(0, this.deadline - this.clock()) : 0,
+      settings: this.settings,
+      people: this.people.map((p) => ({ name: p.name, online: p.online })),
+      lantern: this.stage === 'lobby' ? -1 : this.lantern(),
+      hours: s ? s.hours : 0,
+      goal: s && s.ch >= 0 ? STORY.chapters[s.ch].goal : '',
+      ch: s ? s.ch : -1,
+    };
+    if (tv && this.scene && this.stage !== 'lobby') v.scene = this.scene;
+    const cast = (l) => ({ who: l.who, name: STORY.cast[l.who].name, color: STORY.cast[l.who].color, text: l.text, clip: l.clip });
+    if (this.stage === 'title') Object.assign(v, { title: c.title, where: c.where, when: c.when, goal: c.goal });
+    else if (this.stage === 'scene') {
+      const l = c.lines[c.i];
+      Object.assign(v, { line: { ...cast(l), role: l.role, fx: l.fx, radio: l.radio, thought: l.thought }, next: c.lines[c.i + 1]?.clip, skipped: c.skips.has(me), skips: c.skips.size });
+    } else if (this.stage === 'choose')
+      Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, mine: c.votes.has(me) ? c.votes.get(me) : -1, votes: [...c.votes].map(([seat, o]) => ({ seat, o })), limit: c.limit });
+    else if (this.stage === 'result')
+      Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, picked: c.picked, tally: c.tally, tie: c.tie, byLantern: c.byLantern, silent: c.silent, note: c.note, hoursBy: c.hours, votes: [...c.votes].map(([seat, o]) => ({ seat, o })) });
+    else if (this.stage === 'action') {
+      const live = [...c.live.values()];
+      Object.assign(v, { kind: c.kind, label: c.label, ms: c.ms, mine: c.voters.includes(me), done: c.results.has(me), live: live.length ? live.reduce((a, b) => a + b, 0) / Math.max(1, this.playing().length) : 0 });
+    } else if (this.stage === 'actionDone' || this.stage === 'end') Object.assign(v, c);
+    return v;
+  }
+}
+
+module.exports = { Party, CAP, TIMERS, PACES };

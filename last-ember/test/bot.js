@@ -487,6 +487,10 @@ for (const k of GD.STRUCT_ORDER.concat(Object.keys(GD.TOOLS), ['drop'])) if (!(G
   A.x = 200; A.y = 200; boss.x = 1700; boss.y = 900;
   for (let i = 0; i < 60 * 6; i++) { A.hp = A.maxhp; boss.x = 1700; boss.y = 900; sim.update(1 / 60); }
   assert(boss.hp > boss.maxhp * 0.5 + 1, 'Abomination regenerates when left alone');
+  {                                             // night 5: 20% weaker for one survivor alone, unchanged for a team, and as strong as ever later on
+    const hpOf = (team, night) => { const q = new Sim(); for (let i = 0; i < team; i++) q.addPlayer('bossy' + i, 'P' + i); q.startGame(); q.night = night; return q.spawnZombie('boss', 100, 100).maxhp / (GD.ZOMBIES.boss.hp * q.hpMul(night) * GD.HORDE * Math.sqrt(night / 5) ); }, k = hpOf(2, 5) / 1.4;
+    assert(Math.abs(hpOf(1, 5) / k - 0.8) < 0.01 && Math.abs(hpOf(1, 10) / k - 1) < 0.01 && Math.abs(hpOf(8, 5) / k - 3.8) < 0.02, 'first Abomination is 20% weaker solo only');
+  }
   console.log('abomination OK');
 }
 

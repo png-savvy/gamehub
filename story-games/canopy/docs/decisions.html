@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canopy: decision map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --panel: var(--card, #f6f4ee); --line: var(--border, #ddd8cc); --ink: var(--foreground, #1d211e); --dim: var(--muted-foreground, #5e665f); --faint: var(--muted-foreground, #7d857e);
+    --hours: var(--info, #2f7fc1); --danger: var(--destructive, #c8492c); --teo: var(--success, #3f9a3a); --sam: var(--warning, #b8860b); --grant: var(--chart-4, #8a5cc7); --item: var(--chart-5, #9a7b19); --end: var(--primary, #c2477a);
+    --r: var(--radius, 10px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 14px/1.4 var(--font-sans, system-ui, sans-serif); }
+  .wrap { max-width: 1480px; margin: 0 auto; }
+  .sub { color: var(--dim); margin: 0 0 12px; font-size: 13.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 18px; color: var(--dim); font-size: 12.5px; }
+  .chip { display: inline-flex; align-items: center; gap: 3px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; border: 1px solid currentColor; line-height: 18px; }
+  .h { color: var(--hours); } .d { color: var(--danger); } .t { color: var(--teo); } .s { color: var(--sam); } .g { color: var(--grant); } .i { color: var(--item); }
+  .e { color: var(--primary-foreground, #fff); background: var(--end); border-color: var(--end); }
+  .chapter { margin-bottom: 18px; }
+  .chname { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+  .chname b { color: var(--sam); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  .chname span { font-weight: 800; font-size: 18px; letter-spacing: .3px; }
+  .chname small { color: var(--faint); font-size: 12px; }
+  .flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 8px; counter-reset: step; }
+  .arrow { display: none; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 10px 7px; counter-increment: step; }
+  .card.action { border-style: dashed; border-color: var(--danger); }
+  .card .k { font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--faint); font-weight: 700; }
+  .card .k::before { content: counter(step) " · "; }
+  .card.action .k { color: var(--danger); }
+  .card .q { font-weight: 700; margin: 2px 0 6px; font-size: 13px; }
+  .opt { border-top: 1px solid var(--line); padding: 4px 0 3px; }
+  .opt .o { font-size: 12.5px; }
+  .opt .o em { color: var(--faint); font-style: normal; font-size: 11px; }
+  .opt .fx { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+  .split { grid-column: 1 / -1; display: grid; gap: 8px; padding: 8px; border: 1px dashed var(--line); border-radius: var(--r); }
+  .split::before { content: 'Route splits here, then joins again'; font-size: 11px; color: var(--faint); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+  .lane { display: grid; grid-template-columns: 58px repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; align-items: start; }
+  .lane .tag { color: var(--dim); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding-top: 10px; }
+  .section { margin-top: 26px; }
+  .section h2 { font-weight: 800; font-size: 18px; margin: 0 0 4px; }
+  .section p.lead { color: var(--dim); margin: 0 0 12px; font-size: 13.5px; }
+  .engine { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .rules { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+  .rule { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: start; padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+  .rule .ar { display: none; }
+  .rule .eff small { color: var(--faint); display: block; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 12.5px; }
+  th { text-align: left; color: var(--faint); font-size: 10.5px; letter-spacing: 1.3px; text-transform: uppercase; padding: 0 8px 2px; font-weight: 700; }
+  td { background: var(--panel); padding: 6px 8px; vertical-align: top; }
+  td:first-child { border-radius: var(--r) 0 0 var(--r); width: 26px; color: var(--faint); font-weight: 700; text-align: center; }
+  td:last-child { border-radius: 0 var(--r) var(--r) 0; }
+  td.name { width: 42%; } td.name b { display: block; } td.name small { color: var(--dim); }
+  td.how { color: var(--dim); font-size: 12px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .tierbox { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid; border-radius: var(--r); padding: 8px 10px; }
+  .tierbox b { display: block; font-size: 13px; } .tierbox span { color: var(--dim); font-size: 12px; }
+  .tierbox.saved { border-left-color: var(--teo); } .tierbox.late { border-left-color: var(--sam); } .tierbox.lost { border-left-color: var(--danger); }
+  .note { color: var(--faint); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="sub">Every decision in story order, numbered within each chapter, with what it changes. At the end, these changes pick one of 30 endings.</p>
+  <div class="legend">
+    <span class="chip h">±h</span> cold-box hours
+    <span class="chip d">±⚠</span> danger (Vargas closing in)
+    <span class="chip t">Teo</span><span class="chip s">Sam</span><span class="chip g">Grant</span> trust up / down
+    <span class="chip i">item</span> items carried
+    <span class="chip e">→ ending</span> directly sets up an ending
+    <span>Red dashed card = action moment, no warning</span>
+  </div>
+  <div id="chapters"></div>
+
+  <div class="section">
+    <h2>How it becomes one of 30 endings</h2>
+    <p class="lead">Two things are worked out on arrival in Itai: how many hours the cold box has left (the <b>tier</b>), and which <b>outcome</b> comes first in the list below. 10 outcomes × 3 tiers = 30 endings.</p>
+    <div class="tiers">
+      <div class="tierbox saved"><b>Itai was saved</b><span>8 or more hours left on the cold box</span></div>
+      <div class="tierbox late"><b>Help came too late for some</b><span>1–7 hours left: some doses spoiled</span></div>
+      <div class="tierbox lost"><b>The vaccine never arrived</b><span>0 hours left, or the cooler was lost in the rapids</span></div>
+    </div>
+    <div class="engine">
+      <div class="rules">
+        <div style="font-weight:700;margin-bottom:4px">What the meters decide</div>
+        <div class="rule"><span><span class="chip h">hours</span></span><span class="ar">→</span><span class="eff">Sets the tier. Every chapter costs hours too: 5, 19, 13, 8, 8.</span></div>
+        <div class="rule"><span><span class="chip d">danger ≥ 3</span></span><span class="ar">→</span><span class="eff">Vargas's men find Sam if you left him behind. Lights surround the camp.<small>Danger ≥ 4 makes the night run harder.</small></span></div>
+        <div class="rule"><span><span class="chip t">Teo ≥ 3</span></span><span class="ar">→</span><span class="eff">If ramming Vargas fails, Teo takes the blow instead of Rosa.<small>Low trust: Rosa dies, giving "Rosa did not come home".</small></span></div>
+        <div class="rule"><span><span class="chip s">Sam ≥ 2</span></span><span class="ar">→</span><span class="eff">If Sam survives, he keeps the badly wounded alive (+1 wound tolerance, stacks with the medkit).</span></div>
+        <div class="rule"><span><span class="chip g">Grant ≥ 2</span></span><span class="ar">→</span><span class="eff">Unlocks "Let Grant go to him" in the river chase. A failed ram can also become his sacrifice.</span></div>
+        <div class="rule"><span><span class="chip g">Grant ≤ 0</span></span><span class="ar">→</span><span class="eff">Unbound and unhappy, Grant runs off in Itai with the ledger. <span class="chip e">→ Thief</span></span></div>
+        <div class="rule"><span><span class="chip i">wounds</span></span><span class="ar">→</span><span class="eff">Wounds pile up from failed actions and the cold camp. Too many and that person dies on arrival.<small>Rosa dies at 2 wounds, the others at 3. The medkit and a trusting Sam each add 1.</small></span></div>
+        <div class="rule"><span><span class="chip i">ledger</span></span><span class="ar">→</span><span class="eff">Whoever holds it at the end decides: police, journalist, burn, or sell. Without it: tell the truth, or keep quiet.</span></div>
+        <div class="rule"><span><span class="chip i">radio</span></span><span class="ar">→</span><span class="eff">With the radio, Luz gets the ledger to a journalist. Without it, you carry it to the newspapers yourself.</span></div>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>#</th><th>Outcome (first match wins)</th><th>What causes it</th></tr></thead>
+          <tbody id="outcomes"></tbody>
+        </table>
+        <p class="note">Each outcome has a saved / late / lost version with its own title, picture and voiced epilogue. The ending screen lists every decision under "Because you…".</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// chips: h hours, d danger, t/s/g trust, i item, e ending link. Text after ':' is the label.
+const C = (spec) => spec.split('|').filter(Boolean).map((x) => { const [k, ...v] = x.trim().split(':'); return `<span class="chip ${k}">${v.join(':')}</span>`; }).join('');
+const opt = (o, fx, when) => `<div class="opt"><div class="o">${o}${when ? ` <em>(${when})</em>` : ''}</div><div class="fx">${C(fx)}</div></div>`;
+const card = (kind, q, opts, cls = '') => `<div class="card ${cls}"><div class="k">${kind}</div><div class="q">${q}</div>${opts.join('')}</div>`;
+const A = '<div class="arrow">→</div>';
+const ch = (n, name, where, cost, flow) => `<div class="chapter"><div class="chname"><b>Chapter ${n}</b><span>${name}</span><small>${where}· chapter costs ${cost}h</small></div><div class="flow">${flow.join(A)}</div></div>`;
+
+const chapters = [
+  ch(1, 'Puerto Lume', 'The airstrip', 0, [
+    card('Decision', 'Teo strapped the vaccine box. Check his work?', [
+      opt('Check the straps yourself', 't:Teo −1|h:hard crash costs 2h, not 4'),
+      opt('Trust Teo', 't:Teo +1'),
+    ]),
+    card('Decision', 'Teo read the bank letter.', [
+      opt('Tell him the truth', 't:Teo +1'),
+      opt("It's nothing", 't:Teo −1'),
+    ]),
+    card('Decision', 'First dose: Teo\'s mother, or the children?', [
+      opt('Promise his mother goes first', 't:Teo +1|s:Sam −1|i:pays off in Itai'),
+      opt('Back Sam: children first', 's:Sam +1|t:Teo −1'),
+    ]),
+    card('Decision', 'Grant wants a seat.', [
+      opt('Take the money', 'g:Grant +1|i:cash'),
+      opt("Ask what's in the case", 'i:cash'),
+      opt('Make him open it', 'g:Grant −1|s:Sam +1|i:know the ledger'),
+    ]),
+    card('Decision', 'The storm is coming.', [
+      opt('Fly now', 'd:crash harder to save'),
+      opt('Wait an hour', 'h:−2h|d:+1⚠|g:Grant +1'),
+    ]),
+    card('Decision', 'Shortcut over the valley?', [
+      opt('Take it (over the mine)', 'h:+2h|d:+2⚠'),
+      opt('River route', 'g:Grant −1'),
+    ]),
+    card('Action · hold', 'PULL UP', [
+      opt('Make it', 'i:soft landing'),
+      opt('Fail', 'h:−4h (−2h if you checked the straps)|s:Sam badly hurt'),
+    ], 'action'),
+  ]),
+  ch(2, 'The Crash', 'A kapok tree, 60 m up', 19, [
+    card('Decision', 'The plane is slipping. Save first:', [
+      opt('The vaccine', 'g:Grant −1|t:Teo +1|i:Grant\'s case falls'),
+      opt('Grant', 'h:−8h|g:Grant +2|t:Teo −1'),
+      opt('Send Teo for the box', 'i:action: CATCH HIM'),
+    ]),
+    card('Action · tap', 'CATCH HIM <em style="color:var(--faint);font-weight:400">(only if you sent Teo)</em>', [
+      opt('Make it', 't:Teo +2'),
+      opt('Fail', 't:Teo +1|d:Teo wounded'),
+    ], 'action'),
+    card('Search · pick 2', 'Salvage the wreck', [
+      opt('Radio', 'i:radio|e:→ journalist via Luz'),
+      opt('Flare', 'i:flare|e:→ burn Vargas\'s truck'),
+      opt('Machete', 'i:machete|i:unlocks stretcher'),
+      opt('Medkit', 'i:medkit|i:+1 wound tolerance'),
+      opt("Grant's case", 'i:know the ledger'),
+    ], 'search'),
+    card('Decision', "Sam can't walk.", [
+      opt('Carry him', 'h:−6h|s:Sam +1|t:Teo +1'),
+      opt('Build a stretcher', 'h:−3h|s:Sam +2', 'needs machete'),
+      opt('Leave him with supplies', 't:Teo −2|s:Sam +1|e:→ Sam may die'),
+    ]),
+  ]),
+  ch(3, 'The Green', 'Jungle floor to the river', 13, [
+    card('Decision · map', 'Which way to the river?', [
+      opt('Creek', 'i:fast, caiman'),
+      opt('Ridge', 'h:−4h|i:safe, jaguar'),
+      opt('Logging road', 'h:+2h|d:+2⚠'),
+    ]),
+    `<div class="split">
+      <div class="lane"><div class="tag">Creek</div>${card('Action · mash', 'PULL HIM OUT (caiman)', [opt('Fail', 'd:Teo bitten')], 'action')}${A}${card('Decision', 'Take the canoe?', [opt('Take it', 't:Teo −1|i:canoe'), opt('Take it, leave the cash', 't:Teo +1|i:canoe', 'if cash'), opt('Leave it', 't:Teo +1')])}</div>
+      <div class="lane"><div class="tag">Ridge</div>${card('Decision', 'A jaguar on the trail', [opt('Fire the flare', 'd:+1⚠|i:lose flare'), opt('Stand tall', 't:Teo +1'), opt('Back away', 'h:−2h')])}${A}${card('Decision', 'Go back for Sam? <em style="color:var(--faint);font-weight:400">(if left)</em>', [opt('Go back', 'h:−5h|t:Teo +2|s:Sam +2'), opt('Keep going', 't:Teo −2|e:→ Vargas takes Sam')])}</div>
+      <div class="lane"><div class="tag">Road</div>${card('Action · still', "DON'T MOVE (trucks)", [opt('Fail', 'd:+1⚠|g:Grant wounded')], 'action')}</div>
+    </div>`,
+    card('Decision', 'Who gets the last clean water?', [
+      opt('Sam', 's:Sam +1|i:heals 1 wound'),
+      opt('Teo', 't:Teo +1|i:heals 1 wound'),
+      opt('Grant', 'g:Grant +1|i:heals 1 wound'),
+      opt('Ration it', 'i:—'),
+    ]),
+    card('Decision', 'Grant confesses: the ledger.', [
+      opt('Protect him', 'g:Grant +2|t:Teo −1|d:+1⚠|i:Grant keeps ledger'),
+      opt('Rosa carries the ledger', 'g:Grant −1|i:Rosa holds ledger'),
+      opt('Tie his hands', 'g:Grant −3|t:Teo +1|s:Sam −1|e:→ can\'t flee'),
+    ]),
+  ]),
+  ch(4, 'Night', 'Camp in the rain', 8, [
+    card('Decision', 'Light a fire?', [
+      opt('Light it', 'd:+1⚠'),
+      opt('Stay hidden', 'i:the wounded get worse'),
+    ]),
+    card('Decision', 'Who does Rosa sit with?', [
+      opt('Sam', 's:Sam +2|i:his notebook'),
+      opt('Teo', 't:Teo +2|i:flying lessons'),
+      opt('Grant', 'g:Grant +2|i:journalist\'s name'),
+    ]),
+    card('Decision', 'Vargas wants Grant and the ledger.', [
+      opt('Give him both', 'd:danger → 0|g:Grant −3|e:→ Judas'),
+      opt('Give Grant, hide the ledger', 'g:Grant −3|e:→ Judas', 'if Rosa holds it'),
+      opt('Refuse and run', 'd:+1⚠|i:action: RUN'),
+      opt('Flare into his fuel truck', 'd:−1⚠|i:lose flare|e:→ Fire', 'needs flare'),
+    ]),
+    card('Action · swipe', 'RUN', [
+      opt('Fail', 'd:Sam, Grant or Rosa wounded'),
+    ], 'action'),
+  ]),
+  ch(5, 'The River', 'Down the Serpa', 8, [
+    card('Decision', 'The landing: workers in chains.', [
+      opt('Slip past', 'h:+3h (boat)|e:→ Sam / Grant left to die'),
+      opt('Free the workers', 'h:−2h|d:+2⚠|t:Teo +1|s:Sam +1|e:→ Uprising'),
+      opt('Get Sam out', 'i:mash, fail = Sam dies', 'if taken'),
+      opt('Get Grant back', 'i:mash, fail = Grant dies', 'if handed over'),
+    ]),
+    card('Action · swipe', 'STEER the rapids', [
+      opt('Fail', 'i:cooler overboard'),
+    ], 'action'),
+    card('Decision', 'The vaccine is in the river!', [
+      opt('Dive (mash)', 'h:−1h|i:fail = lost + Rosa wounded'),
+      opt('Let it go', 'e:→ tier "lost"'),
+    ]),
+    card('Decision', "Vargas's boat closes in.", [
+      opt('Throw him the ledger', 'i:ledger gone'),
+      opt('Ram him (mash)', 'e:→ Fire|t:Teo ≥3 saves Rosa if it fails'),
+      opt('Hide in the trees (still)', 'h:fail −2h|d:fail = wounds'),
+      opt('Let Grant go to him', 'e:→ Sacrifice', 'Grant trust ≥2'),
+    ]),
+  ]),
+  ch(6, 'Itai', 'The village', 8, [
+    card('Arrival', 'Wounds are counted', [
+      opt('Too many wounds → that person dies', 'i:medkit +1|s:Sam ≥2 +1|e:→ Rosa / Teo / Sam'),
+      opt('Grant trust ≤ 0, not tied', 'e:→ Thief'),
+      opt('Hours left → tier', 'h:≥8 saved · 1–7 late · 0 lost'),
+    ], 'search'),
+    card('Decision', 'What happens to the ledger?', [
+      opt('Police captain', 'i:he is Vargas\'s man'),
+      opt('Journalist / newspapers', 'e:→ Justice'),
+      opt('Burn it', 'i:—'),
+      opt('Sell it to Vargas', 'i:cash|i:cancels Uprising'),
+      opt('No ledger: tell the truth / keep quiet', 'e:→ Silence'),
+    ]),
+  ]),
+];
+document.getElementById('chapters').innerHTML = chapters.join('');
+
+const outcomes = [
+  ['Rosa did not come home', 'Rosa dies', 'Too many wounds, a failed dive, or a failed ram without Teo\'s trust ≥ 3'],
+  ['Teo did not come home', 'Teo dies', 'Caiman bite, a cold camp, a failed hide, or taking the blow for Rosa'],
+  ['Sam did not come home', 'Sam dies', 'Left with no radio or medkit, taken and abandoned, a failed rescue, or wounds'],
+  ['Grant ran with the ledger', 'Thief', 'Grant trust ≤ 0, not tied up, and someone else alive in Itai'],
+  ['Grant gave his life', 'Sacrifice', 'Grant trust ≥ 2: "Let Grant go to him", or he takes a failed ram'],
+  ['You gave Grant to Vargas', 'Judas', 'Handed Grant over at night and never got him back'],
+  ['Vargas is dead', 'Fire', 'A successful ram, or Grant\'s sacrifice. The flare into his truck sets it up'],
+  ['The workers spoke', 'Uprising', 'Freed the workers at the landing, and didn\'t sell the ledger'],
+  ['The ledger was published', 'Justice', 'Got the ledger to Itai and gave it to a journalist (Luz radios it if you have the radio)'],
+  ['Vargas is still out there', 'Silence', 'Nothing above happened: the ledger was burned, thrown, given to the police, or never held'],
+];
+document.getElementById('outcomes').innerHTML = outcomes
+  .map((o, i) => `<tr><td>${i + 1}</td><td class="name"><b>${o[0]}</b><small>${o[1]}</small></td><td class="how">${o[2]}</td></tr>`)
+  .join('');
+</script>
+</body>
+</html>

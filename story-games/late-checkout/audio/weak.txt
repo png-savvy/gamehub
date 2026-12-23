@@ -1,0 +1,1 @@
+open2 open4 in2 in3 in4 in5 hall2 case3 room2 room3 room4 money2 secret2 knock2 clean3 leave1 leave2 leave3 wed4 song3 object3 object4 dinner1 dinner2 dinner4 togo3 taste5 bags2 bill1 bill2 deal3 deal5 last3 e_left3 e_room1 e_room2 e_vacancy1 e_shift1 e_new2

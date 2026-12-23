@@ -1,0 +1,112 @@
+{
+"HALLORAN_in": {
+"HALLORAN": [
+0.2283,
+0.4919,
+0.9846
+]
+},
+"HALLORAN_out": {
+"HALLORAN": [
+0.2283,
+0.4919,
+0.9846
+]
+},
+"IDRIS_in": {
+"IDRIS": [
+0.2283,
+0.4919,
+0.9846
+]
+},
+"IDRIS_out": {
+"IDRIS": [
+0.2283,
+0.4919,
+0.9846
+]
+},
+"TAM_in": {
+"TAM": [
+0.2283,
+0.4919,
+0.9846
+]
+},
+"TAM_out": {
+"TAM": [
+0.2283,
+0.4919,
+0.9846
+]
+},
+"boatcrush": {},
+"bunk": {},
+"bunkfire": {},
+"burnt": {},
+"burst": {},
+"cellar": {},
+"comes": {},
+"cook": {},
+"corridor": {},
+"dark": {},
+"dawn": {},
+"doctor": {
+"HALLORAN": [
+0.5399,
+0.3452,
+1.8474
+]
+},
+"doctordead": {},
+"door": {},
+"drawn": {},
+"drum": {},
+"finger": {},
+"fingers": {},
+"freezer": {},
+"frozen": {},
+"gas": {},
+"genhut": {},
+"hand": {},
+"handburn": {},
+"handcut": {},
+"handfreeze": {},
+"handhome": {},
+"handsalt": {},
+"horn": {},
+"iced": {},
+"jetty": {},
+"ladder": {},
+"lamps": {},
+"launch": {},
+"launches": {},
+"log": {},
+"lungs": {},
+"map": {},
+"mess": {},
+"meters": {},
+"nest": {},
+"painted": {},
+"passenger": {},
+"player": {},
+"poster": {},
+"prints": {},
+"radio": {},
+"remains": {},
+"ring": {},
+"room": {},
+"rowing": {},
+"salted": {},
+"sea": {},
+"shed": {},
+"ship": {},
+"store": {},
+"storedoor": {},
+"stove": {},
+"taken": {},
+"tape": {},
+"tide": {},
+"window": {}
+}

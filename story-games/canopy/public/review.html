@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CANOPY — Cast, Voice Direction &amp; Opening 2-Minute Review</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #0b0e12;
+    --panel: #131820;
+    --panel-2: #1a212c;
+    --border: #263140;
+    --text: #edf1f7;
+    --muted: #98a4b5;
+    --gold: #eab34b;
+    --emerald: #34d399;
+    --sky: #58b8e8;
+    --rose: #f27263;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14.5px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(11, 14, 18, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .brand h1 span { color: var(--gold); }
+  .brand small { color: var(--muted); display: block; font-size: 12px; }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .tab-btn, .play-link {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .15s, background .15s;
+  }
+  .tab-btn.active {
+    background: rgba(234, 179, 75, 0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .play-link {
+    background: linear-gradient(135deg, #256f54, #1c5340);
+    border-color: rgba(52, 211, 153, 0.5);
+    color: #e8fff6;
+  }
+  main {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 20px 24px 64px;
+  }
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat b { display: block; font-size: 18px; color: var(--gold); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .panel-view { display: none; }
+  .panel-view.active { display: block; }
+
+  /* Cast side-by-side cards */
+  .cast-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cast-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(360px, 1.15fr) minmax(340px, 1fr);
+  }
+  @media (max-width: 960px) {
+    .cast-card { grid-template-columns: 1fr; }
+  }
+  .cast-visual {
+    background: #0d1117;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid var(--border);
+  }
+  .ref-frame {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2b3646;
+    cursor: zoom-in;
+    aspect-ratio: 16/9;
+    background: #171d26;
+  }
+  .ref-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ref-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(11, 14, 18, 0.82);
+    border: 1px solid rgba(234, 179, 75, 0.55);
+    color: var(--gold);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .cast-id-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .face-thumb {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .cast-id-row h2 { margin: 0; font-size: 19px; }
+  .cast-id-row .role { color: var(--sky); font-size: 12.5px; font-weight: 600; }
+  .look-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  .cast-voice {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .voice-meta {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+  }
+  .voice-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(88, 184, 232, 0.14);
+    color: var(--sky);
+    border: 1px solid rgba(88, 184, 232, 0.35);
+  }
+  .pill.gold { background: rgba(234, 179, 75, 0.14); color: var(--gold); border-color: rgba(234, 179, 75, 0.45); }
+  .pill.green { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border-color: rgba(52, 211, 153, 0.45); }
+  .pill.rose { background: rgba(242, 114, 99, 0.14); color: var(--rose); border-color: rgba(242, 114, 99, 0.45); }
+  .pill.muted { background: rgba(255,255,255,0.06); color: var(--muted); border-color: var(--border); }
+
+  .sample-card {
+    background: #10151c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sample-quote {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .sample-dir {
+    margin: 0;
+    font-size: 12px;
+    color: #c7d1df;
+  }
+  .sample-dir b { color: var(--gold); }
+  audio {
+    width: 100%;
+    height: 34px;
+    margin-top: 2px;
+  }
+
+  /* Opening 2-Minute Animatic Stage */
+  .animatic-box {
+    background: #080b0f;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    max-height: 62vh;
+    background: #070a0e;
+    overflow: hidden;
+  }
+  .stage-wrap img#stage-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.35s ease, transform 5s ease-out;
+  }
+  .stage-hud-top {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+  .stage-subs {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 24px 18px;
+    background: linear-gradient(transparent, rgba(5, 8, 12, 0.92) 48%);
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .stage-subs img {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .stage-subs .sub-who {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .stage-subs .sub-text {
+    margin: 2px 0 0;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 600;
+    text-shadow: 0 2px 8px #000;
+  }
+  .stage-subs .sub-dir {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #c2d0e3;
+  }
+  .animatic-controls {
+    padding: 12px 16px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ctrl-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn.primary {
+    background: var(--gold);
+    color: #111;
+    border-color: var(--gold);
+  }
+  select.branch-pick {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+
+  /* Storyboard scene blocks */
+  .scene-block {
+    margin-bottom: 26px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .scene-head {
+    padding: 14px 18px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .scene-head h3 { margin: 0; font-size: 16px; color: var(--gold); }
+  .scene-head small { color: var(--muted); display: block; margin-top: 2px; }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 14px;
+    padding: 16px;
+  }
+  .shot-card {
+    background: #10151c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .shot-card.is-2k { border-color: rgba(234, 179, 75, 0.6); }
+  .shot-media {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #0a0d12;
+    cursor: zoom-in;
+  }
+  .shot-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .shot-media .no-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .shot-media .q-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .q-badge.q-2k { background: rgba(234, 179, 75, 0.92); color: #111; }
+  .q-badge.q-local { background: rgba(11, 14, 18, 0.8); color: #a7b4c7; border: 1px solid #39475b; }
+  .shot-body {
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .shot-speaker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .shot-speaker img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--gold);
+  }
+  .shot-speaker b { font-size: 13px; color: var(--gold); }
+  .shot-speaker span { font-size: 11px; color: var(--muted); display: block; }
+  .shot-line { margin: 0; font-size: 13.5px; font-weight: 600; color: #fff; }
+  .shot-frame-desc { margin: 0; font-size: 11.5px; color: var(--muted); }
+  .choice-banner {
+    margin: 0 16px 16px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    font-size: 13px;
+  }
+  .choice-banner b { color: var(--emerald); }
+
+  /* Props Grid */
+  .props-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 18px;
+  }
+  .prop-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prop-card h2 { margin: 0; font-size: 18px; color: var(--gold); }
+  .prop-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+  /* Lightbox */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(4, 6, 9, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    border: 1px solid #354255;
+    box-shadow: 0 24px 60px #000;
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1><span>CANOPY</span> · Voice &amp; Visual Review Studio</h1>
+    <small>Side-by-side character casting, emotional voice direction &amp; first 2 minutes opening reel</small>
+  </div>
+  <nav class="nav">
+    <button class="tab-btn active" data-tab="cast">1. Cast &amp; Voices Side-by-Side (8)</button>
+    <button class="tab-btn" data-tab="opening">2. First 2 Minutes Reel &amp; Shots</button>
+    <button class="tab-btn" data-tab="props">3. Aircraft &amp; Prop Sheets</button>
+    <a class="play-link" href="/">▶ Open Live Game</a>
+  </nav>
+</header>
+
+<main>
+  <section class="status-strip" id="stats"></section>
+  <section class="panel-view active" id="view-cast"></section>
+  <section class="panel-view" id="view-opening"></section>
+  <section class="panel-view" id="view-props"></section>
+</main>
+
+<div id="lightbox"><img id="lightbox-img" alt=""></div>
+<script src="review.js?v=2"></script>
+</body>
+</html>

@@ -2,7 +2,8 @@
 // GameHub - the front door of the games site. It serves the page that lists the games and passes every request under
 // /<game id>/ to that game's own server (web pages and WebSockets), so one address and one tunnel carry everything.
 // The games live in hub/games.json: { id, name, blurb, players, needs, upstream }. A game is served under /<id>, so it
-// must be started with BASE_PATH=/<id>. No dependencies.
+// must be started with BASE_PATH=/<id>. An entry with "games": [...] in place of "upstream" is a shelf: one card that
+// opens its own page of games at /<id>/. No dependencies.
 //   PORT (8080)  HUB_NAME (GameHub)  TRUST_PROXY=1 (a Cloudflare Tunnel / reverse proxy is the only way in: keep its
 //   visitor-address headers; otherwise they are replaced with the address the hub itself sees)
 //   UPSTREAM_<ID> (e.g. UPSTREAM_RIVAL_PARK=http://127.0.0.1:4600) overrides a game's address, for running without Docker
@@ -11,10 +12,14 @@ const http = require('http'), net = require('net'), fs = require('fs'), path = r
 const PORT = parseInt(process.env.PORT, 10) || 8080, NAME = String(process.env.HUB_NAME || 'GameHub').slice(0, 40), TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const PUB = path.join(__dirname, 'public');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const GAMES = JSON.parse(fs.readFileSync(path.join(__dirname, 'games.json'), 'utf8')).filter((g) => /^[a-z0-9][a-z0-9-]{0,40}$/.test(g.id)).map((g) => {
+const okId = (g) => /^[a-z0-9][a-z0-9-]{0,40}$/.test(g.id);
+const game = (g) => {
+  if (g.games) return { ...g, games: g.games.filter(okId).map(game) };
   const u = new URL(process.env['UPSTREAM_' + g.id.toUpperCase().replace(/-/g, '_')] || g.upstream);
-  return Object.assign({}, g, { host: u.hostname, port: +u.port || 80, up: null });
-});
+  return { ...g, host: u.hostname, port: +u.port || 80, up: null };
+};
+const SHELF = JSON.parse(fs.readFileSync(path.join(__dirname, 'games.json'), 'utf8')).filter(okId).map(game);
+const GAMES = SHELF.flatMap((g) => g.games || g);
 const gameFor = (p) => GAMES.find((g) => p === '/' + g.id || p.startsWith('/' + g.id + '/'));
 
 // is each game answering? (the page marks the ones that are not)
@@ -34,39 +39,41 @@ const icons = {
   expand: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
   leave: '<path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
+  back: '<path d="M19 12H5m7 7-7-7 7-7"/>',
   group: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/>',
   screen: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/>',
   phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
   play: '<path d="M5 3v18l15-9z" fill="currentColor" stroke="none"/>',
 };
 const icon = id => `<svg aria-hidden="true" class="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
-function page() {
-  const cards = GAMES.map(g => {
-    const offline = g.up === false;
+function page(shelf) {
+  const cards = (shelf ? shelf.games : SHELF).map(g => {
+    const offline = g.games ? g.games.every(x => x.up === false) : g.up === false;
     const cover = fs.existsSync(path.join(PUB, g.id + '.webp')) ? 'webp' : 'jpg';
-    return `<a class="game ${g.id}${offline ? ' off' : ''}" href="/${g.id}/" aria-label="${offline ? 'Offline' : 'Play'} ${esc(g.name)}, ${esc(g.players || '')}">
+    return `<a class="game ${g.id}${offline ? ' off' : ''}" href="/${g.id}/" aria-label="${offline ? 'Offline' : g.games ? 'Open' : 'Play'} ${esc(g.name)}, ${esc(g.players || '')}">
       <div class="art"><img src="/${g.id}.${cover}" alt="" width="960" height="540"></div>
       <div class="details"><h2>${esc(g.name)}</h2><p>${esc(g.blurb)}</p>
         <div class="actions">
           ${g.players ? `<span class="players">${icon('group')}${esc(g.players.replace('-', '–'))}</span>` : ''}
-          <span class="play-button">${offline ? 'Offline right now' : icon('play') + 'Play'}</span>
+          <span class="play-button">${offline ? 'Offline right now' : g.games ? 'Open' : icon('play') + 'Play'}</span>
         </div>
       </div>
     </a>`;
   }).join('\n');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#120c3a"><title>${esc(NAME)}</title>
+<meta name="theme-color" content="#120c3a"><title>${shelf ? esc(shelf.name) + ' · ' : ''}${esc(NAME)}</title>
 <link rel="icon" href="/controller.svg"><link rel="preload" as="font" href="/jersey.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/hub.css"><script src="/hub.js" defer></script></head>
 <body>
-<header><div class="brand"><img src="/controller.svg" width="48" height="32" alt="">${esc(NAME)}</div>
+<header><a class="brand" href="/"><img src="/controller.svg" width="48" height="32" alt="">${esc(NAME)}</a>
 <nav aria-label="GameHub controls" hidden>
   <button id="help" aria-haspopup="dialog">${icon('help')}How to play</button>
   <button id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen" hidden>${icon('expand')}${icon('leave')}</button>
 </nav></header>
 <main>
-  <h1><i></i>Choose your game<i></i></h1>
+  ${shelf ? `<a class="back" href="/">${icon('back')}All games</a>` : ''}
+  <h1><i></i>${shelf ? esc(shelf.name) : 'Choose your game'}<i></i></h1>
   <div class="games">${cards}</div>
 </main>
 <footer>${icon('screen')}<span>+</span>${icon('phone')}<p>Play on the big screen. Join with your phone.</p></footer>
@@ -96,7 +103,9 @@ const server = http.createServer((req, res) => {
     req.pipe(up); return;
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, HEAD); res.end(); return; }
-  if (p === '/') { const html = page(); res.writeHead(200, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }, HEAD)); res.end(req.method === 'HEAD' ? undefined : html); return; }
+  const shelf = SHELF.find((x) => x.games && (p === '/' + x.id || p === '/' + x.id + '/'));
+  if (shelf && p === '/' + shelf.id) { res.writeHead(301, { ...HEAD, Location: p + '/' }); res.end(); return; }
+  if (p === '/' || shelf) { const html = page(shelf); res.writeHead(200, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }, HEAD)); res.end(req.method === 'HEAD' ? undefined : html); return; }
   // Only flat files in the public directory are homepage assets.
   const m = /^\/([a-z0-9-]{1,41}\.(jpg|png|webp|svg|woff2|css|js))$/.exec(p);
   if (m && fs.existsSync(path.join(PUB, m[1]))) {

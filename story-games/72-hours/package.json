@@ -1,0 +1,13 @@
+{
+  "name": "72-hours",
+  "version": "0.1.0",
+  "private": true,
+  "description": "72 Hours: the Canopy story as a live paper theatre. The couch decides.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test.js",
+    "vendor": "esbuild tools/three-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=public/vendor/three.js"
+  },
+  "dependencies": { "qrcode": "^1.5.4", "ws": "^8.22.0" },
+  "devDependencies": { "esbuild": "^0.27.0", "three": "^0.180.0" }
+}
