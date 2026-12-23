@@ -75,6 +75,8 @@
     { id: 'swirl', name: 'Swirling night', blurb: 'Ropes of paint that curl round the campfire. The dark is violet streaked with cream, and it moves.', sound: { music: 'requiem', guns: 'real' } },
     { id: 'stitch', name: 'Cross-stitch sampler', blurb: 'The whole game embroidered on linen, one X of thread at a time. Every kill leaves a loose red thread on the cloth.', sound: { music: 'musicbox', guns: 'cap' } },
   ];
+  // Last Light: the whole scene in real-time 3D (look-lastlight.js + ll-gl.js). Opt-in: pick it in the Graphics panel.
+  STYLES.splice(1, 0, { id: 'lastlight', name: 'Last Light', blurb: 'The clearing in real-time 3D. Every light casts real shadows, the dead come apart, and beyond your torch there is only what it touches.', sound: { music: 'lastlight', guns: 'field' } });
   const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
   // The look is more than the picture: menus (looks.css keys off <html data-look>) and, if wanted, the sound follow it.
@@ -278,6 +280,7 @@
       this.lk = (Renderer.LOOKS && Renderer.LOOKS[this.style]) || null;     // a style's own drawing code (look-<style>.js)
       this.sprites = {};
       if (!this.layered) return;
+      { const LL = Renderer.LOOKS && Renderer.LOOKS.lastlight; if (LL && LL.attach) { if (this.lk === LL) LL.attach(this); else LL.detach(this); } }
       const ch = this.style === 'charcoal';
       this.canvas.style.filter = ch ? 'grayscale(1) contrast(1.18)' : (this.lk && this.lk.filter) || '';
       this.ground.style.filter = (this.lk && this.lk.filter && this.lk.filterGround) ? this.lk.filter : '';
@@ -376,7 +379,7 @@
       if (this.paper && this.style === 'charcoal') { const bj = Math.floor(this.time * 6); if (bj !== this.boilJ) { this.boilJ = bj; this.paper.style.transform = this.lastTf + ` translate(${(bj * 37) % 23 - 11}px,${(bj * 53) % 19 - 9}px)`; } }
       if ((this.visT = (this.visT || 0) + 1) % 20 === 1) {
         const disp = root.getComputedStyle ? root.getComputedStyle(this.canvas).display : '';
-        for (const el of [this.ground, this.decals, this.light, this.fx, this.paper, this.lkLayer, this.lkTop]) if (el && el.style.display !== disp) el.style.display = disp;
+        for (const el of [this.ground, this.decals, this.light, this.fx, this.paper, this.lkLayer, this.lkTop, this.lk && this.lk.canvas]) if (el && el.style.display !== disp) el.style.display = disp;
       }
     }
     // The ground becomes a fixed image: fast to draw and it cannot be wiped by the browser.
@@ -1272,7 +1275,9 @@
     }
 
     updateFx(dt, sim) {
+      this.simRef = sim;
       if (this.lk && this.lk.tick) this.lk.tick(this, dt);
+      if (this.lk && this.lk.gl && this.lk.active()) this.parts.length = 0;      // a 3D look flies its own sparks and blood
       this.time += dt;
       this.shake = Math.max(0, this.shake - dt * 40);
       const pitch = sim.phase === 'night' && !!(sim.forecast && sim.forecast.dark);
@@ -2220,24 +2225,34 @@
       const shakeK = 1 / (1 + Math.max(0, (sim.night || 1) - 6) / 7), amp = Math.min(this.shake, 14) * shakeK;
       const sx = amp > 0.05 ? rand(-1, 1) * amp * this.scale : 0, sy = amp > 0.05 ? rand(-1, 1) * amp * this.scale : 0;
       this.placeLayers(sx, sy);
-      const worldTf = () => c.setTransform(this.scale, 0, 0, this.scale, this.ox - this.camX * this.scale, this.oy - this.camY * this.scale);
-      worldTf();
+      const worldTf = (c) => c.setTransform(this.scale, 0, 0, this.scale, this.ox - this.camX * this.scale, this.oy - this.camY * this.scale);
+      const builders = sim.players.filter((p) => !p.away && !p.down && p.build && !p.noGhost);
+      // a look with its own 3D scene draws the world itself; the 2D layers under it are switched off
+      const gl = !!(this.layered && this.lk && this.lk.gl && this.lk.active() && this.lk.scene(this, sim, sx, sy));
+      if (this.layered && this.glOn !== gl) { this.glOn = gl; this.ground.style.visibility = this.decals.style.visibility = gl ? 'hidden' : ''; if (gl) this.light.style.visibility = 'hidden'; }
+      worldTf(c);
       c.save();
       c.beginPath(); c.rect(0, 0, W, H); c.clip();
       c.translate(sx / this.scale, sy / this.scale);
+      if (gl) { if (builders.length || (ui && ui.grid)) this.paintGrid(c); }
+      else this.paintWorld(c, sim, ui, inkStyle, builders);
+      this.paintOverlay(c, sim, ui, inkStyle, builders, gl, sx, sy, worldTf);
+    }
+    paintGrid(c) {
+      c.strokeStyle = 'rgba(255,255,255,0.05)'; c.lineWidth = 1;
+      c.beginPath();
+      for (let x = CELL; x < W; x += CELL) { c.moveTo(x, CELL); c.lineTo(x, H - CELL); }
+      for (let y = CELL; y < H; y += CELL) { c.moveTo(CELL, y); c.lineTo(W - CELL, y); }
+      c.stroke();
+    }
+    // the ground, everything standing on it and everything flying over it, as flat pictures
+    paintWorld(c, sim, ui, inkStyle, builders) {
       if (!this.layered) {
         c.drawImage(this.groundImg || this.ground, 0, 0);
         c.drawImage(this.decals, 0, 0);
       }
 
-      const builders = sim.players.filter((p) => !p.away && !p.down && p.build && !p.noGhost);
-      if (builders.length || (ui && ui.grid)) {
-        c.strokeStyle = 'rgba(255,255,255,0.05)'; c.lineWidth = 1;
-        c.beginPath();
-        for (let x = CELL; x < W; x += CELL) { c.moveTo(x, CELL); c.lineTo(x, H - CELL); }
-        for (let y = CELL; y < H; y += CELL) { c.moveTo(CELL, y); c.lineTo(W - CELL, y); }
-        c.stroke();
-      }
+      if (builders.length || (ui && ui.grid)) this.paintGrid(c);
 
       // Tarborn tar: glossy black puddles with an oily sheen (burning tar is drawn as fire, below)
       if (sim.tar && sim.tar.length) {
@@ -2388,9 +2403,7 @@
         }
       }
       // campfire flames (shrink as the horde beats the fire down)
-      const fireK = sim.fireMax ? clamp(sim.fireHp / sim.fireMax, 0, 1) : 1;
-      const fireS = sim.phase === 'over' && fireK <= 0 ? 0 : 0.45 + 0.55 * fireK;
-      if (!inkStyle) this.drawHot(c, fireS);
+      if (!inkStyle) this.drawHot(c, this.fireSize(sim));
       // Fortress campfires burn like the main fire (smaller, guttering as they are beaten down) and throw embers
       for (const st of sim.structs) {
         if (st.id !== 'camp' || st.dead) continue;
@@ -2415,6 +2428,11 @@
           c.beginPath(); c.moveTo(mk.x - q, mk.y); c.lineTo(mk.x + q, mk.y); c.moveTo(mk.x, mk.y - q); c.lineTo(mk.x, mk.y + q); c.stroke();
         }
       }
+    }
+    fireSize(sim) { const k = sim.fireMax ? clamp(sim.fireHp / sim.fireMax, 0, 1) : 1; return sim.phase === 'over' && k <= 0 ? 0 : 0.45 + 0.55 * k; }
+    // what the players need to read: health, labels, ghosts of what is being built, and (for flat looks) the darkness and its lights
+    paintOverlay(c, sim, ui, inkStyle, builders, gl, sx, sy, worldTf) {
+      const fireK = sim.fireMax ? clamp(sim.fireHp / sim.fireMax, 0, 1) : 1, fireS = this.fireSize(sim), up = gl ? this.lk.labelLift : 0;
       // Fortress mode: only the strip is in play; the rest of the map is shut off
       if (GD.live.fort && sim.phase !== 'lobby') {
         const F = GD.FORT, fx = F.x0 * CELL, fy0 = F.y0 * CELL, fy1 = (F.y1 + 1) * CELL;
@@ -2439,7 +2457,7 @@
       }
 
       // darkness
-      if (this.dark > 0.02) {
+      if (this.dark > 0.02 && !gl) {
         this.drawLighting(sim);
         if (this.layered) { if (this.light.style.visibility) this.light.style.visibility = ''; }
         else c.drawImage(this.light, 0, 0, W, H);
@@ -2451,7 +2469,7 @@
         c = this.fctx;
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.clearRect(0, 0, this.fx.width, this.fx.height);
-        worldTf();
+        worldTf(c);
         c.save();
         c.beginPath(); c.rect(0, 0, W, H); c.clip();
         c.translate(sx / this.scale, sy / this.scale);
@@ -2468,7 +2486,7 @@
         this.drawHot(c, fireS);
       }
       // dropped cash: a small bundle of notes with a glint, bright enough to find in the dark (it blinks when about to rot away)
-      if (sim.cash && sim.cash.length) {
+      if (sim.cash && sim.cash.length && !gl) {
         for (const k of sim.cash) {
           if (k.old && Math.sin(this.time * 14) < 0) continue;
           const bob = Math.sin(this.time * 4 + k.id) * 1.5, s2 = k.v >= 200 ? 1.35 : 1;
@@ -2480,7 +2498,8 @@
           c.restore();
         }
       }
-      if (this.lk && this.lk.over) this.lk.over(this, c, sim);
+      if (this.lk && this.lk.over && !gl) this.lk.over(this, c, sim);
+      if (!gl) {
       // things that glow through the dark
       c.globalCompositeOperation = 'lighter';
       const eyeA = clamp(this.dark * 1.1, 0, 0.95);
@@ -2538,8 +2557,10 @@
         c.beginPath(); c.arc(r.x, r.y, r.r * (1 - t * 0.75), 0, TAU); c.stroke();
       }
       c.setLineDash([]);
+      }
       c.globalCompositeOperation = 'source-over';
 
+      if (gl && this.lk.labels) this.lk.labels(this, c, sim);
       // weak points: walls touching only at a corner leave a diagonal gap zombies claw through (clearest by day)
       { const solid = (x, y) => { const q = sim.structAt(x, y); return !!q && GD.STRUCTS[q.id].block && !GD.STRUCTS[q.id].husk; };
         const a = (sim.phase === 'day' ? 0.9 : 0.4) * (0.65 + 0.35 * Math.sin(this.time * 5));
@@ -2577,8 +2598,8 @@
       for (const z of sim.zombies) {
         if (z.burrowed || z.hp >= z.maxhp || !(z.r >= 17) || z.vis < 0.4) continue;
         const w = z.r > 25 ? 90 : 36, f = clamp(z.hp / z.maxhp, 0, 1);
-        c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(z.x - w / 2, z.y - z.r - 12, w, 5);
-        c.fillStyle = '#ff5a4f'; c.fillRect(z.x - w / 2 + 1, z.y - z.r - 11, (w - 2) * f, 3);
+        c.fillStyle = 'rgba(0,0,0,0.6)'; const zu = gl ? this.lk.zombieLift(z) : 0; c.fillRect(z.x - w / 2, z.y - z.r - 12 - zu, w, 5);
+        c.fillStyle = '#ff5a4f'; c.fillRect(z.x - w / 2 + 1, z.y - z.r - 11 - zu, (w - 2) * f, 3);
       }
 
       // build ghosts
@@ -2647,8 +2668,9 @@
         if (p.away) continue;
         c.font = 'bold 15px "Segoe UI", sans-serif';
         if (this.lk && this.lk.nameplate) this.lk.nameplate(c, p);
-        c.fillStyle = 'rgba(0,0,0,0.75)'; c.fillText(p.name, p.x + 1, p.y - 27);
-        c.fillStyle = p.color; c.fillText(p.name, p.x, p.y - 28);
+        const nu = p.down ? 0 : up;
+        c.fillStyle = 'rgba(0,0,0,0.75)'; c.fillText(p.name, p.x + 1, p.y - 27 - nu);
+        c.fillStyle = p.color; c.fillText(p.name, p.x, p.y - 28 - nu);
         if (p.down) {
           c.font = 'bold 14px "Segoe UI", sans-serif';
           c.fillStyle = '#ff5a4f'; c.fillText(Math.sin(this.time * 6) > 0 ? 'REVIVE ME!' : 'stand close', p.x, p.y + 34);
@@ -2663,8 +2685,8 @@
             c.fillStyle = '#9fd4ff'; c.fillText('carrying ' + GD.STRUCTS[p.carry.id].name, p.x, p.y + 34);
           }
           const f = clamp(p.hp / p.maxhp, 0, 1);
-          c.fillStyle = 'rgba(0,0,0,0.65)'; c.fillRect(p.x - 19, p.y - 23, 38, 5);
-          c.fillStyle = f > 0.5 ? '#6ee36a' : f > 0.25 ? '#ffd23f' : '#ff5a4f'; c.fillRect(p.x - 18, p.y - 22, 36 * f, 3);
+          c.fillStyle = 'rgba(0,0,0,0.65)'; c.fillRect(p.x - 19, p.y - 23 - up, 38, 5);
+          c.fillStyle = f > 0.5 ? '#6ee36a' : f > 0.25 ? '#ffd23f' : '#ff5a4f'; c.fillRect(p.x - 18, p.y - 22 - up, 36 * f, 3);
           if (p.reloadT > 0) {
             const w = GD.WEAPONS[p.cur], tot = w.reload * (1 - 0.12 * (p.perks.hands || 0));
             c.strokeStyle = 'rgba(0,0,0,0.5)'; c.lineWidth = 5; c.beginPath(); c.arc(p.x, p.y, 22, 0, TAU); c.stroke();

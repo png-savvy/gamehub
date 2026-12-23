@@ -1,6 +1,6 @@
 /* Last Ember - menus follow the graphics style. render.js sets <html data-look="...">; Classic has no overrides.
    Each look only sets variables; one shared rule set below applies them to every menu on both pages. */
-html[data-look="ember"] {
+html:is([data-look="ember"],[data-look="lastlight"]) {
   --lk-veil: rgba(8,8,12,0.82); --lk-panel: rgba(16,15,18,0.82); --lk-btn: rgba(34,29,28,0.92); --lk-ink: #f4ead6; --lk-dim: #b4a690; --lk-line: rgba(255,165,70,0.42);
   --lk-border: 1.5px solid rgba(255,156,64,0.36); --lk-radius: 12px;
   --lk-accent: #e05a1e; --lk-accent-ink: #fff8ec; --lk-money: #ffd260; --lk-bad: #ff4a38;
@@ -125,19 +125,19 @@ html[data-look="stitch"] :is(.btn, .pbtn, .seg button, .sbtn, .gfx-seg button, .
 html[data-look]:not([data-look="classic"]) #gfxBody .gfx-card.on :is(b, p, small) { color: var(--lk-accent-ink) !important; opacity: 1 !important; }
 html[data-look="puppet"] h1 { color: #f6cf86 !important; font-style: italic; text-shadow: 0 0 30px rgba(246,190,100,0.7) !important; }
 html[data-look="kid"] :is(#lobby, .cover, .panel, #kbshop, #audioPanel, #gfxPanel, #pause, #over) { background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(90,140,220,0.35) 27px 28px) !important; }
-html[data-look="ember"]:not([data-look="classic"]) .cover {
+html:is([data-look="ember"],[data-look="lastlight"]):not([data-look="classic"]) .cover {
   background: linear-gradient(180deg, rgba(6,7,11,0.52) 0%, rgba(10,8,9,0.28) 46%, rgba(8,6,6,0.68) 100%), url('img/ember/lobby-bg.jpg') center/cover no-repeat !important;
 }
-html[data-look="ember"] :is(.panel, .shop .card, .shop .tile, #plist li, .gpmenu, .gphelp, .gfx-card) {
+html:is([data-look="ember"],[data-look="lastlight"]) :is(.panel, .shop .card, .shop .tile, #plist li, .gpmenu, .gphelp, .gfx-card) {
   background: rgba(14,13,16,0.74) !important;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-html[data-look="ember"]:not([data-look="classic"]) h1 {
+html:is([data-look="ember"],[data-look="lastlight"]):not([data-look="classic"]) h1 {
   color: #ffc56c !important;
   text-shadow: 0 0 38px rgba(255,112,28,0.78), 0 4px 14px rgba(0,0,0,0.95), 0 2px 0 #5a2208 !important;
   letter-spacing: 0.1em;
 }
-html[data-look="ember"]:not([data-look="classic"]) .btn.go {
+html:is([data-look="ember"],[data-look="lastlight"]):not([data-look="classic"]) .btn.go {
   background: linear-gradient(180deg, #ef6d24 0%, #b33812 100%) !important;
   border-color: #ff9c48 !important;
   box-shadow: 0 0 24px rgba(255,110,36,0.45), inset 0 1px 0 rgba(255,220,160,0.35) !important;
@@ -151,86 +151,86 @@ html[data-look]:not([data-look="classic"]) :is(li, .keys, .help) :is(b, kbd, str
 /* Ember & Iron — local type so a LAN game works offline. */
 @font-face { font-family: Cinzel; font-weight: 900; font-display: swap; src: url('fonts/cinzel-latin-900-normal.woff2') format('woff2'); }
 @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
-html[data-look="ember"] {
+html:is([data-look="ember"],[data-look="lastlight"]) {
   --lk-title: Cinzel, Georgia, serif; --lk-radius: 4px; --lk-line: #af8450;
   --lk-btn: #172027; --lk-panel: #0d151bf5; --lk-border: 1px solid #a08b6d70;
   --lk-accent: #aa411a; --lk-money: #ffcc79; --lk-dim: #c5c7c4;
 }
-html[data-look="ember"] #soundHint {
+html:is([data-look="ember"],[data-look="lastlight"]) #soundHint {
   animation: none; background: #091016cc; color: #f8e6c6; border: 1px solid #ad93705e;
   border-radius: 3px; font: 600 15px Barlow, sans-serif; letter-spacing: .08em; text-transform: uppercase;
 }
-html[data-look="ember"]:not([data-look="classic"]) #lobby {
+html:is([data-look="ember"],[data-look="lastlight"]):not([data-look="classic"]) #lobby {
   background: linear-gradient(#030a12b8, transparent 39%, transparent 68%, #02070afc),
     linear-gradient(90deg,#040b10a6,transparent 38% 62%,#040b10a6),url('img/ember/lobby-bg.jpg') center/cover !important;
   gap: 1.5vh; padding: 5vh 3vw 2vh; isolation: isolate;
 }
-html[data-look="ember"] body #lobby::before {
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 20% 32% at 50% 68%,#ff681363,transparent);
   mix-blend-mode: screen; animation: coalPulse 2.3s ease-in-out infinite alternate;
 }
 @keyframes coalPulse { 0%,57% { opacity:.46 } 36%,88% { opacity:.96 } 100% { opacity:.68 } }
-html[data-look="ember"]:not([data-look="classic"]) #lobby h1 {
+html:is([data-look="ember"],[data-look="lastlight"]):not([data-look="classic"]) #lobby h1 {
   display:flex; align-items:center; font-size:clamp(34px,min(8.5vw,12vh),148px);
   line-height:1.12; letter-spacing:.046em; gap:.15em;
   background:linear-gradient(#fffdeb 20%,#f9e2bd 54%,#c88b54 82%,#ffdd94);
   background-clip:text; -webkit-text-fill-color:transparent; color:transparent !important; text-shadow:none !important;
   filter:drop-shadow(0 3px 0 #3b2015) drop-shadow(0 6px 14px #000);
 }
-html[data-look="ember"] body #lobby .sigil { display:block; width:.91em; height:1.25em; background:url(img/ember/sigil.svg) center/contain no-repeat; filter:drop-shadow(0 0 13px #ff6506a6); }
-html[data-look="ember"] body #lobby .wsub {
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .sigil { display:block; width:.91em; height:1.25em; background:url(img/ember/sigil.svg) center/contain no-repeat; filter:drop-shadow(0 0 13px #ff6506a6); }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .wsub {
   color:#ffdab0 !important; font:600 clamp(14px,2.1vh,24px) Barlow,sans-serif;
   letter-spacing:.48em; text-shadow:0 2px 4px #000; display:flex; align-items:center; gap:1.2em;
 }
-html[data-look="ember"] .wsub::before, html[data-look="ember"] .wsub::after {
+html:is([data-look="ember"],[data-look="lastlight"]) .wsub::before, html:is([data-look="ember"],[data-look="lastlight"]) .wsub::after {
   content:''; width:9vw; height:1px; background:linear-gradient(90deg,transparent,#efb472);
 }
-html[data-look="ember"] .wsub::after { transform:rotate(180deg); }
-html[data-look="ember"] body #lobby .cols { flex:1 0 auto; justify-content:space-between; align-items:center; max-width:1800px; padding:2vh 0; }
-html[data-look="ember"]:not([data-look="classic"]) #lobby .panel {
+html:is([data-look="ember"],[data-look="lastlight"]) .wsub::after { transform:rotate(180deg); }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .cols { flex:1 0 auto; justify-content:space-between; align-items:center; max-width:1800px; padding:2vh 0; }
+html:is([data-look="ember"],[data-look="lastlight"]):not([data-look="classic"]) #lobby .panel {
   background:linear-gradient(110deg,#17232ce8,#070e14eb) !important;
   border-top-color:#c89556 !important; padding:clamp(14px,1.4vw,26px);
   box-shadow:0 15px 32px #0007,inset 0 2px #ffffff0a !important;
 }
-html[data-look="ember"] body #lobby .left, html[data-look="ember"] body #lobby .roster { flex:0 0 31%; max-width:31%; min-width:315px; }
-html[data-look="ember"] body #lobby .join { gap:1.2vw; }
-html[data-look="ember"] body #lobby .join img { width:clamp(104px,10vw,195px); height:auto; border-radius:3px; }
-html[data-look="ember"] body #lobby :is(h2,h3) { font-size:clamp(16px,1.46vw,27px); }
-html[data-look="ember"] body #lobby .join p, html[data-look="ember"] body #lobbyStatus { font-size:clamp(13px,1.03vw,18px); line-height:1.45; margin:.5em 0 0; }
-html[data-look="ember"] body #lobby .url { background:none; padding:0; border:0; color:#ffbd62; font-size:clamp(13px,1.04vw,20px); }
-html[data-look="ember"] body #lobby .rhead { justify-content:space-between; border-bottom:1px solid #e5c39538; padding-bottom:1vh; }
-html[data-look="ember"] body #lobby #plist { grid-template-columns:1fr; gap:4px; max-height:34vh; overflow-y:auto; }
-html[data-look="ember"] body #lobby #plist li { min-height:46px; padding:5px 8px; background:#182732 !important; box-shadow:none !important; }
-html[data-look="ember"] body #lobby #plist li.ready { border-color:#6eb788 !important; }
-html[data-look="ember"] body #lobby #plist .open { display:none; }
-html[data-look="ember"] body #lobby #plist .next:first-child {
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .left, html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .roster { flex:0 0 31%; max-width:31%; min-width:315px; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .join { gap:1.2vw; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .join img { width:clamp(104px,10vw,195px); height:auto; border-radius:3px; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby :is(h2,h3) { font-size:clamp(16px,1.46vw,27px); }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .join p, html:is([data-look="ember"],[data-look="lastlight"]) body #lobbyStatus { font-size:clamp(13px,1.03vw,18px); line-height:1.45; margin:.5em 0 0; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .url { background:none; padding:0; border:0; color:#ffbd62; font-size:clamp(13px,1.04vw,20px); }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .rhead { justify-content:space-between; border-bottom:1px solid #e5c39538; padding-bottom:1vh; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby #plist { grid-template-columns:1fr; gap:4px; max-height:34vh; overflow-y:auto; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby #plist li { min-height:46px; padding:5px 8px; background:#182732 !important; box-shadow:none !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby #plist li.ready { border-color:#6eb788 !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby #plist .open { display:none; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby #plist .next:first-child {
   display:flex; background:none !important; border:0 !important; color:#ffcf88 !important;
   font:600 20px Barlow,sans-serif; letter-spacing:.04em;
 }
-html[data-look="ember"] body #lobby .bar { max-width:1800px; padding:1.5vh 1.2vw; gap:1vw; }
-html[data-look="ember"] body #lobby .bar :is(.btn,input) {
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar { max-width:1800px; padding:1.5vh 1.2vw; gap:1vw; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar :is(.btn,input) {
   font:600 clamp(15px,1.22vw,22px) Barlow,sans-serif !important; padding:.58em .78em; text-transform:uppercase;
   transition:filter .15s, border-color .15s;
 }
-html[data-look="ember"] body #lobby #kbName { width:9vw; min-width:95px; text-transform:none; }
-html[data-look="ember"] body #lobby .bar .btn:hover:enabled, html[data-look="ember"] body #lobby .bar :focus-visible { border-color:#fdbc68 !important; filter:brightness(1.3); }
-html[data-look="ember"]:not([data-look="classic"]) #lobby .bar .btn.on { background:#52321d !important; border-color:#f8a54c !important; color:#ffce8e !important; }
-html[data-look="ember"] body #lobby .bar .go { flex:1 1 175px; font-size:clamp(17px,1.5vw,26px) !important; }
-html[data-look="ember"] body #lobby .bar .go:disabled { background:#24282b !important; color:#aeafb0 !important; box-shadow:none !important; opacity:1; border-color:#6e675d !important; }
-html[data-look="ember"] body #lobby .bar #kbBtn:not(.on) { background:linear-gradient(#ce591e,#9b310e) !important; border-color:#ffae55 !important; }
-html[data-look="ember"] body #lobby .controls { display:block; text-align:center; }
-html[data-look="ember"] body #lobby summary { display:list-item; cursor:pointer; font:600 15px Barlow,sans-serif; text-transform:uppercase; letter-spacing:.14em; color:#d0c3b0; }
-html[data-look="ember"] body #lobby .keys { margin-top:10px; font-size:14px; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby #kbName { width:9vw; min-width:95px; text-transform:none; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar .btn:hover:enabled, html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar :focus-visible { border-color:#fdbc68 !important; filter:brightness(1.3); }
+html:is([data-look="ember"],[data-look="lastlight"]):not([data-look="classic"]) #lobby .bar .btn.on { background:#52321d !important; border-color:#f8a54c !important; color:#ffce8e !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar .go { flex:1 1 175px; font-size:clamp(17px,1.5vw,26px) !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar .go:disabled { background:#24282b !important; color:#aeafb0 !important; box-shadow:none !important; opacity:1; border-color:#6e675d !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar #kbBtn:not(.on) { background:linear-gradient(#ce591e,#9b310e) !important; border-color:#ffae55 !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .controls { display:block; text-align:center; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby summary { display:list-item; cursor:pointer; font:600 15px Barlow,sans-serif; text-transform:uppercase; letter-spacing:.14em; color:#d0c3b0; }
+html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .keys { margin-top:10px; font-size:14px; }
 @media (max-width: 1000px) {
-  html[data-look="ember"] body #lobby .cols { gap:12px; flex-wrap:wrap; justify-content:center; }
-  html[data-look="ember"] body #lobby .left, html[data-look="ember"] body #lobby .roster { flex:1 1 310px; min-width:0; max-width:100%; }
-  html[data-look="ember"] body #lobby .bar, html[data-look="ember"] body #lobby .grp { flex-wrap:wrap; justify-content:center; }
-  html[data-look="ember"] body #lobby { padding-top:62px; }
+  html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .cols { gap:12px; flex-wrap:wrap; justify-content:center; }
+  html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .left, html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .roster { flex:1 1 310px; min-width:0; max-width:100%; }
+  html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .bar, html:is([data-look="ember"],[data-look="lastlight"]) body #lobby .grp { flex-wrap:wrap; justify-content:center; }
+  html:is([data-look="ember"],[data-look="lastlight"]) body #lobby { padding-top:62px; }
 }
-@media (prefers-reduced-motion:reduce) { html[data-look="ember"] body #lobby::before { animation:none; } }
+@media (prefers-reduced-motion:reduce) { html:is([data-look="ember"],[data-look="lastlight"]) body #lobby::before { animation:none; } }
 @media (prefers-reduced-motion:no-preference) {
-  html[data-look="ember"] .cinders { display:block; position:fixed; left:45%; top:71%; width:10%; pointer-events:none; z-index:-1; }
+  html:is([data-look="ember"],[data-look="lastlight"]) .cinders { display:block; position:fixed; left:45%; top:71%; width:10%; pointer-events:none; z-index:-1; }
   .cinders i { position:absolute; width:2px; height:5px; background:#ffdc8b; box-shadow:0 0 5px 1px #ff5505; animation:liftSpark linear infinite; }
   @keyframes liftSpark {
     0% { opacity:0; }
@@ -239,15 +239,31 @@ html[data-look="ember"] body #lobby .keys { margin-top:10px; font-size:14px; }
     100% { opacity:0; transform:translate(var(--drift), -57vh) rotate(-40deg) scale(.4); }
   }
 }
-html[data-look="ember"] #join {
+html:is([data-look="ember"],[data-look="lastlight"]) #join {
   background:linear-gradient(#03070b55,#081219a6 45%,#05080cec),url(img/ember/lobby-bg.jpg) center/cover;
   justify-content:safe center;
 }
-html[data-look="ember"] #join h1 { font-size:clamp(26px,8.5vw,44px); text-shadow:0 3px 10px #000 !important; }
-html[data-look="ember"] #join h1::before {
+html:is([data-look="ember"],[data-look="lastlight"]) #join h1 { font-size:clamp(26px,8.5vw,44px); text-shadow:0 3px 10px #000 !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) #join h1::before {
   content:''; display:block; height:min(15vh,105px); margin-bottom:8px;
   background:url(img/ember/sigil.svg) center/contain no-repeat; filter:drop-shadow(0 0 10px #ff75276b);
 }
-html[data-look="ember"] #join #joinBtn { background:linear-gradient(#e66b21,#a9350c) !important; border-color:#ffac5c !important; }
-html[data-look="ember"] #join #name:focus { border-color:#ffbc67 !important; }
-@media (max-height:500px) { html[data-look="ember"] #join h1::before { display:none; } }
+html:is([data-look="ember"],[data-look="lastlight"]) #join #joinBtn { background:linear-gradient(#e66b21,#a9350c) !important; border-color:#ffac5c !important; }
+html:is([data-look="ember"],[data-look="lastlight"]) #join #name:focus { border-color:#ffbc67 !important; }
+@media (max-height:500px) { html:is([data-look="ember"],[data-look="lastlight"]) #join h1::before { display:none; } }
+
+/* Last Light - Ember's layout, in cold ash and one flame. The backdrop is a frame of the game itself. */
+html[data-look="lastlight"] {
+  --lk-veil: rgba(5,7,11,0.86); --lk-panel: #0b0f15f2; --lk-btn: #151b23; --lk-ink: #ece7dc; --lk-dim: #a9afb6; --lk-line: #5a6470;
+  --lk-border: 1px solid #56616d66; --lk-radius: 2px; --lk-accent: #d5602a; --lk-accent-ink: #fff6ea; --lk-money: #f2c46a; --lk-bad: #e2412f;
+  --lk-shadow: 0 18px 44px rgba(0,0,0,0.7);
+}
+html[data-look="lastlight"]:not([data-look="classic"]) :is(#lobby, .cover) {
+  background: linear-gradient(#03050a8c, transparent 34%, transparent 62%, #020408f2), linear-gradient(90deg,#04070cd9,transparent 40% 60%,#04070cd9), url('img/lastlight-bg.jpg') center/cover !important;
+}
+html[data-look="lastlight"] #join { background: linear-gradient(#03060a55,#060a11b0 45%,#04060aee), url('img/lastlight-bg.jpg') center/cover; }
+html[data-look="lastlight"]:not([data-look="classic"]) h1 { color: #f0eadf !important; text-shadow: 0 0 34px rgba(255,120,40,0.35), 0 3px 12px #000 !important; }
+html[data-look="lastlight"]:not([data-look="classic"]) #lobby h1 { background: linear-gradient(#aab4be 12%,#eef0ee 44%,#ffd9a4 74%,#ff8a3a); background-clip: text; -webkit-background-clip: text; filter: drop-shadow(0 2px 0 #0a0c10) drop-shadow(0 10px 22px #000); }
+html[data-look="lastlight"] :is(.panel, .shop .card, .shop .tile, #plist li, .gpmenu, .gphelp, .gfx-card) { background: rgba(9,13,19,0.82) !important; }
+html[data-look="lastlight"] body #lobby #plist li { background: #111922 !important; }
+html[data-look="lastlight"]:not([data-look="classic"]) .btn.go { background: linear-gradient(180deg,#e2692c,#a83a14) !important; border-color: #f09a5c !important; box-shadow: 0 0 30px rgba(255,110,36,0.28) !important; }

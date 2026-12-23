@@ -216,6 +216,11 @@ Each device has its own settings: **Graphics** button on the big screen (waiting
 - **The Drowned Sun**. Lantern keepers defend a flooded shrine from masked spirits.
   The central lantern is the campfire. At night, the gold ring around it fills as you clear the wave.
 - **Ember & Iron** is the default. It places the camp in a dark forest with painted survivors and defenses.
+- **Last Light** (new, on trial, not the default) draws the camp in real 3D on the graphics card: every zombie is a sculpted, jointed body
+  with its own painted skin (rot, veins, torn flesh, ripped cloth, rust) that loses limbs. The Abomination is a furnace of sewn-together
+  corpses that burns hotter as it is cut down and rears up inside a red ring before it slams the ground. The fire,
+  torches and muzzle flashes are the only lights and throw real shadows. It needs WebGL 2; a device
+  without it gets Ember & Iron. It brings its own recorded sound (see below).
 - **Whiteout** takes the fight to a frozen offshore rig. Select it in Graphics. Full gore adds dismemberment,
   drag marks and spreading pools. Reduced keeps lighter blood effects. Off disables combat gore.
 - **Classic**: the painted look.
@@ -235,13 +240,15 @@ gun-sound styles to suit it. Going back to Classic restores the sound styles you
 ## Sound
 
 Audio button (big screen) or the gear menu (phone): volumes, plus a choice of **gun sounds** (Realistic, Arcade
-punch, Cinematic heavy, Retro 8-bit, Suppressed, Sci-fi laser, Old West, Cartoon, Cap gun) and **music** (Afterglow, Dark synth,
+punch, Cinematic heavy, Retro 8-bit, Suppressed, Sci-fi laser, Old West, Cartoon, Cap gun, Field recordings) and **music** (Afterglow, Dark synth,
 Dread drone, War drums, Horror strings, Chiptune, Synthwave, Creepy music box, Industrial, Dark choir, Requiem, Ritual,
-Cathedral, Abyss, Funeral march). Choices are
+Cathedral, Abyss, Funeral march, Last Light). Choices are
 kept per device. The **sound test page** (`/sounds`, no longer linked from the lobby: type the address) plays every gun
 one shot at a time and every soundtrack's day, night and boss music without changing your choice.
 Play individual game cues over a preview to check the balance. **Afterglow** is the default for new devices
 using Charcoal and ember. Its percussion builds with the horde, with extra parts for bosses and blood moons.
+**Field recordings** and **Last Light** are recorded, not synthesized: real shots, creatures, timber and wind, and a small orchestra
+played live to the state of the fight. Field recordings also replaces the other effects. The files (3 MB) load only when chosen.
 Wind and campfire sounds follow the effects slider. Saved music choices stay in place.
 
 ## Saving
@@ -260,7 +267,8 @@ Wind and campfire sounds follow the effects slider. Saved music choices stay in 
 ## Enemies
 
 Endless nights, scaling every night, with a new enemy almost every night early on. All melee - nothing shoots.
-Shambler (1), Sprinter (2), Crawler (3, slow, ignores razor wire), Brute (4, almost no knockback), Bloater (5, explodes), Abomination boss
+Shambler (1), Sprinter (2), Crawler (3, slow, ignores razor wire), Brute (4, almost no knockback), Bloater (5, explodes), Abomination boss (the first one, on night 5, has 20% less health when you play alone; with a team its health per
+survivor is lower still: 70% of the usual for two, 60% for three, 48% for eight)
 (every 5th night: spares walls, half damage from turrets, heals if left alone, hurls survivors), Screamer (6, enrages others), Leaper (7, vaults single walls), Ironhide (8, armour), Splitter
 (9), Tarborn (11, leaves tar that slows you; the tar burns, and fire runs along the trail), Gorefly (14, swarms of 8 that fly over walls and wire to your turrets), Disruptor (16, an EMP every 6 s knocks turrets within 280 offline
 for 2.5 s), Colossus (22, more later: an armoured giant whose stomp batters every build around it; can't be stunned, chilled or
