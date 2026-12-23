@@ -1,0 +1,144 @@
+"""The whole company, jointed. Adds the people the full story needs and turns every puppet into something that can act:
+arms and legs that bend at the joints, so a pose costs nothing to set. Finished puppets are kept in out/cast/<who>.blend."""
+import sys, math, random; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent))
+import puppets as U, numpy as np, bpy, sculpt as S, craft as K, stage as G
+from mathutils import Vector, Matrix, Euler
+CAST = U.CAST; pale = lambda c, k=.75, g=(.36, .42, .30): tuple(a + (b - a) * k for a, b in zip(c, g)); DEADC = dict(lipc=(.20, .10, .11), under=(.13, .08, .11))
+CAST['chef'] = dict(head=dict(skull=(.150, .155, .128), jaw=(.160, .128, .118), jz=-.086, cheek=.070, cx=.092, cz=-.046, chz=-.165, chin=.056, nose=(.022, .042), nl=.052, nw=.027, nz=-.034, eye=.038, ex=.058, mz=-.112, mw=.060, neck=.088, ear=.046, lines=.7, tooth=.0165, skin=(.44, .44, .33), lipc=(.24, .10, .10), blush=(.42, .22, .17), under=(.17, .10, .12)), iris=(.26, .22, .06), lids=(34, -30, -6), brow=(.026, .0135, .012), browcol=(.05, .04, .035), shoulders=.225, belly=.10, tall=1.10, dead=1, haircol=(.05, .04, .035))
+CAST['vane'] = dict(head=dict(skull=(.112, .138, .146), jaw=(.080, .094, .112), jz=-.080, cheek=.040, cx=.066, cz=-.022, chz=-.160, chin=.034, nose=(.012, .021), nl=.058, nw=.013, nz=-.030, eye=.036, ex=.052, mz=-.100, mw=.042, lip=.0062, lines=.7, neck=.046, necklen=.19, skin=(.70, .44, .34), lipc=(.46, .18, .17), blush=(.72, .26, .21), under=(.46, .26, .26)), iris=(.16, .26, .34), lids=(14, -26, -4), brow=(.024, .0070, .012), browcol=(.36, .34, .33), shoulders=.165, belly=.0, tall=1.09, haircol=(.46, .45, .46))
+CAST['pruitt'] = dict(head=dict(skull=(.132, .142, .132), jaw=(.118, .108, .100), jz=-.066, cheek=.060, cx=.078, cz=-.040, chz=-.138, chin=.036, nose=(.015, .028), nl=.044, nw=.018, nz=-.028, eye=.037, ex=.054, mz=-.090, mw=.044, lines=.9, neck=.052, skin=(.46, .46, .38), lipc=(.36, .12, .13), blush=(.52, .24, .20), under=(.20, .13, .15)), iris=(.46, .46, .28), lids=(26, -28, 10), brow=(.030, .0065, .011), browcol=(.42, .40, .38), shoulders=.175, belly=.07, tall=.92, dead=1, haircol=(.50, .48, .46))
+CAST['bride'] = dict(head=dict(skull=(.116, .136, .142), jaw=(.078, .090, .088), jz=-.060, cheek=.044, cx=.064, cz=-.030, chz=-.130, chin=.026, nose=(.0105, .018), nl=.036, nw=.012, nz=-.022, eye=.042, ex=.054, mz=-.084, mw=.044, lip=.0088, neck=.038, skin=(.50, .52, .46), lipc=(.52, .03, .05), blush=(.56, .30, .29), under=(.16, .12, .17)), iris=(.44, .48, .40), lids=(36, -34, 4), brow=(.028, .0055, .010), browcol=(.34, .24, .11), shoulders=.140, belly=-.01, tall=1.0, dead=1, haircol=(.62, .43, .17))
+CAST['groom'] = dict(head=dict(skull=(.124, .140, .140), jaw=(.096, .096, .100), jz=-.070, cheek=.044, cx=.070, cz=-.036, chz=-.146, chin=.034, nose=(.0135, .024), nl=.044, nw=.016, nz=-.026, eye=.041, ex=.055, mz=-.090, mw=.044, ear=.050, neck=.046, skin=(.60, .34, .23), lipc=(.46, .17, .14), blush=(.70, .20, .15), under=(.38, .19, .18)), iris=(.07, .05, .025), lids=(52, -48, 14), brow=(.034, .0085, .012), browcol=(.03, .02, .015), shoulders=.160, belly=.0, tall=1.04, haircol=(.030, .020, .016))
+CAST['gary'] = dict(CAST['dennis'], head=dict(CAST['dennis']['head'], skull=(.128, .142, .136), jaw=(.108, .102, .098), nose=(.017, .030), nl=.046, chz=-.150, lines=.2, skin=(.40, .43, .36), ear=.055), lids=(16, -24, 0), tall=1.02, shoulders=.175, belly=.01, haircol=(.10, .05, .02))
+CAST['guest'] = dict(CAST[U.guest(3, False)], tall=1.04, robe=(.88, .64, .30), lids=(36, -30, 4)); CAST['guest']['head'] = dict(CAST['guest']['head'], skin=(.45, .47, .40), lines=.8)
+for a, b in (('marcusx', 'marcus'), ('deex', 'dee'), ('vanex', 'vane')): CAST[a] = dict(CAST[b], head=dict(CAST[b]['head'], skin=pale(CAST[b]['head']['skin'], .62 if b != 'dee' else .45), blush=pale(CAST[b]['head']['blush'], .6, (.28, .26, .22)), **DEADC), iris=(.42, .44, .26), dead=1, lids=(30, -28, 6), base=b)
+BASE = lambda who: CAST[who].get('base', who)
+# ---- hair and clothes for the newcomers
+_hair, _dress = U.hair, U.Puppet.dress
+def cap_(c, h, mat, f0, b0): k = c['skull']; fn = lambda P: S.smax(S.ell(P, (0, .024, c['skz']), tuple(q + .009 for q in k)), c['skz'] + f0 + (b0 - f0) * np.clip((P[..., 1] + k[1] * .92) / (k[1] * 1.7), 0, 1) ** .75 - P[..., 2], .012) + S.lumps(P, .003, 60, 8); return U.mesh('scalp', S.make(fn, (-.2, -.2, -.16), (.2, .2, .24), .005), mat, h)
+def hair(who, c, h):
+    b = BASE(who); g = random.Random(b); col = CAST[who]['haircol']; st = []
+    if b in ('chef', 'gary'): b = 'dennis'
+    if b not in ('vane', 'pruitt', 'bride', 'groom'):
+        if CAST[who].get('towel') is not None or b in ('dee', 'marcus', 'rosalind', 'toby', 'dennis'):
+            keep = CAST.get(b); CAST[b] = CAST[who]; r = _hair(b, c, h); CAST[b] = keep; return r
+    m = K.wool(col, 1.7); sc = U.scalp
+    if b in ('vane', 'groom'): # combed back, or parted and sweaty
+        cap_(c, h, m, .086, -.09)
+        for i in range(120 if b == 'groom' else 90):
+            az = g.uniform(-112, 112) if i < 74 else g.uniform(112, 248); e0 = 50 - abs(az if az < 180 else az - 360) * .30 + g.uniform(-3, 4); back = 1 if az > 0 else -1; pts = []
+            if abs(az) <= 112:
+                for t in range(7): u = t / 6; pts.append(sc(c, az + (back * 178 - az) * u ** 1.3 * (.8 if b == 'vane' else .35) + (22 * u if b == 'groom' else 0), e0 + math.sin(u * 2.3) * (42 - abs(az) * .24) - u * 38, .002 + (.020 if b == 'vane' else .030) * math.sin(min(1, u * 1.6) * 1.9)))
+            else:
+                for t in range(4): u = t / 3; pts.append(sc(c, az, 30 - 48 * u, .008 + .006 * u))
+            st.append(pts)
+        o = [U.locks('hair', st, .0100 if b == 'vane' else .0108, K.wool(col, 1.8), h, .4)]
+        if b == 'vane': y = lambda x, z: U.front_y(lambda P: S.face(P, c), x, z); zz = c['mz'] + .026; o.append(U.locks('moustache', [[(s * (.004 + .034 * u), y(.004 + .034 * u, zz - .004 * u) - .003, zz - .006 * u * u) for u in (0, .33, .66, 1)] for s in (-1, 1)], .0042, K.wool((.30, .29, .29), 1.7), h, .4))
+        return o
+    if b == 'pruitt': # scraped into a bun, with a cap on top
+        cap_(c, h, m, .078, -.10)
+        for i in range(84): az = -180 + i * 360 / 84 + g.uniform(-2, 2); f = abs(az); e = 44 - f * .30; st.append([sc(c, az, e + (88 - e) * u, .006 + .012 * math.sin(u * 3)) for u in (0, .3, .6, .85, 1)])
+        top = Vector((0, .055, c['skz'] + c['skull'][2] + .030)); st2 = [U.corkscrew(top + Vector((0, 0, -.02 + .014 * k)), (0, .1, 1), .012, .048 - .010 * k, 1.1, k) for k in range(4)]; w = K.cloth('rough_linen', (.95, .92, .86), .25, .5, grey=.6)
+        band = S.make(lambda P: S.smax(np.abs(S.ell(P, (0, .018, c['skz']), tuple(q + .020 for q in c['skull']))) - .006, np.abs(P[..., 1] + .045 + (P[..., 2] - c['skz'] - .10) * .5) - .020, .006) + .004 * np.sin(P[..., 0] * 150), (-.2, -.2, c['skz'] + .055), (.2, .12, .26), .0045)
+        return [U.locks('hair', st, .0095, m, h, .6), U.locks('bun', st2, .017, m, h, .8), U.mesh('cap', band, w, h)]
+    cap_(c, h, m, .080, -.10) # the bride: curls, and a veil
+    for el in range(-34, 91, 9):
+        for i in range(max(1, int(30 * math.cos(math.radians(el))))):
+            n = max(1, int(30 * math.cos(math.radians(el)))); az = i * 360 / n + g.uniform(-5, 5); f = abs((az + 180) % 360 - 180)
+            if f < 70 and el < 36 - f * .28 or f < 98 and el < 4: continue
+            p = sc(c, az, el, -.004); d = (p - Vector((0, .02, c['skz'] - .02))).normalized(); st.append(U.corkscrew(p, d * .55 + Vector((0, .10, -1.0)), g.uniform(.10, .17) if f > 80 else .05, .0145, g.uniform(1.8, 2.8), g.uniform(0, 6)))
+    gz = K.G('veil'); gz.set(Base_Color=(.96, .95, .92), Roughness=.6, Alpha=.55, Sheen_Weight=.6); gz.m.surface_render_method = 'DITHERED' if hasattr(gz.m, 'surface_render_method') else None; ve = lambda P: S.smax(np.abs(S.smin(S.ell(P, (0, .040, c['skz'] + .01), tuple(q + .045 for q in c['skull'])), S.cap(P, (0, .10, .05), (0, .20, -.42), .15, .20), .06)) - .0022, -.030 - P[..., 1] + .5 * np.maximum(0, -P[..., 2]), .01) + .004 * np.sin(np.arctan2(P[..., 1], P[..., 0]) * 13)
+    fl = [U.mesh('flower', S.make(lambda P, x=x: S.ell(P, (x, -.055 + abs(x) * .5, c['skz'] + c['skull'][2] + .012 - abs(x) * .55), (.022, .022, .016)) + .004 * np.sin(np.arctan2(P[..., 1] + .055, P[..., 0] - x) * 5), (-.14, -.11, .10), (.14, .06, .26), .004), K.cloth('rough_linen', (.95, .86, .80), .25, .4, grey=.6), h) for x in (-.085, -.045, 0, .045, .085)]
+    return [U.locks('hair', st, .0085, m, h, .6), U.mesh('veil', S.make(ve, (-.30, -.12, -.46), (.30, .42, .30), .008), gz.m, h)] + fl
+def dress(s):
+    b = BASE(s.who)
+    if b in ('dee', 'marcus', 'rosalind', 'toby', 'dennis') and b != s.who: w = s.who; s.who = b; _dress(s); s.who = w; return
+    if b == 'gary': # the valet: Dennis's uniform in green, and a flat cap
+        s.who = 'dennis'; keep = K.cloth; K.cloth = lambda tex, tint=(1, 1, 1), *a, **k: keep(tex, (.05, .17, .10) if tint == (.40, .022, .024) else tint, *a, **k); _dress(s); K.cloth = keep; s.who = 'gary'; return
+    _dress(s)
+    if b not in ('chef', 'vane', 'pruitt', 'bride', 'groom'): return
+    d, T, sw, be = s.d, s.d['tall'], s.d['shoulders'], s.d['belly']; z = lambda q: q * T; w = sw / .155; torso = s.torso; lo, hi = (-.40, -.36, z(.58)), (.40, .34, z(1.18)); nb = s.sz + .02; nk = s.c['neck']; fy = lambda x, q: U.front_y(torso, x, q); A = lambda pts, r=.007, t=.005, m=False: U.applique(torso, pts, r, t, m); collar = lambda r, h, k=.007: (lambda P: S.smax(np.abs(np.hypot(P[..., 0], P[..., 1] - .012) - r - (P[..., 2] - nb) * .1) - k, np.abs(P[..., 2] - nb - h * .3) - h, .006)); cb = ((-.20, -.20, nb - .07), (.20, .20, nb + .08), .004)
+    white = K.cloth('rough_linen', (.95, .92, .84), .3, .5, grey=.55); black = K.cloth('velour_velvet', (.035, .03, .038), .32, .5, .8, .4, .5); s.gold = K.brass(.45)
+    if b == 'chef':
+        m = K.cloth('rough_linen', (.92, .89, .80), .34, .55, grey=.55, stain=((-.08, -.22, z(.86)), .11)); s.sleeve = s.cuff = m; s.trouser = K.cloth('poly_wool_herringbone', (.30, .30, .32), .22); s.part('jacket', torso, m, lo, hi, furry=(m, 16000, .004)); s.part('flap', A([(-.10, z(1.12)), (.085, z(1.12)), (.12, z(.84)), (-.12, z(.84))]), m, lo, hi, .005); red = K.cloth('velour_velvet', (.46, .03, .03), .3, .5, .7, .4, .5)
+        for sx in (-.085, .085):
+            for q in (1.05, .985, .92): s.ball((sx, fy(sx, z(q)) - .015, z(q)), .014, black, (1, .6, 1))
+        s.part('scarf', lambda P: S.cap(P, (-nk * .9, .0, nb - .005), (nk * .9, .0, nb - .005), .034) + S.lumps(P, .004, 60, 3), red, (-.18, -.14, nb - .07), (.18, .16, nb + .06), .0045); s.part('scarf', lambda P: S.smin(S.cap(P, (0, fy(0, z(1.10)) - .03, nb - .03), (.03, fy(0, z(1.05)) - .03, z(1.03)), .020, .012), S.cap(P, (0, fy(0, z(1.10)) - .03, nb - .03), (-.035, fy(0, z(1.05)) - .03, z(1.045)), .020, .012), .01), red, (-.10, -.34, z(.98)), (.10, 0, nb + .03), .004)
+        ap = K.cloth('rough_linen', (.80, .77, .68), .28, .6, grey=.55, stain=((.04, -.27, z(.70)), .10)); s.part('apron', A([(-.20, z(.82)), (.20, z(.82)), (.24, z(.60)), (-.24, z(.60))], .012), ap, lo, hi, .005)
+        c = s.c; e = U.empty('hat', (0, .02, c['skz'] + c['skull'][2] * .52), s.head); e.rotation_euler = (math.radians(-6), math.radians(-7), 0); r = c['skull'][0] + .012; s.part('hat', lambda P: S.smax(np.abs(np.hypot(P[..., 0], P[..., 1] * .93) - r) - .010, np.abs(P[..., 2] - .055) - .060, .01), white, (-.20, -.22, -.02), (.20, .22, .13), .005, e); s.part('hat', lambda P: S.ell(P, (.012, .01, .19), (.205, .205, .105)) + .009 * np.sin(np.arctan2(P[..., 1], P[..., 0]) * 11) + S.lumps(P, .010, 18, 6), white, (-.27, -.27, .06), (.27, .27, .33), .006, e)
+        fc = lambda x, q: U.front_y(lambda P: S.face(P, s.c), x, q); U.locks('drip', [[(x, fc(x, a) - .001, a), (x + .002, fc(x, (a + q) / 2) - .002, (a + q) / 2), (x, fc(x, q) - .003, q)] for x, a, q in ((.036, -.128, -.175), (-.030, -.126, -.160))], .0058, K.wax((.13, .003, .004)), s.head, 1.25)
+        U.locks('stache', [[(sg * (.006 + i * .0065), fc(.006 + i * .0065, c['mz'] + .030) - .006, c['mz'] + .036 - i * .0004), (sg * (.016 + i * .0075), fc(.02 + i * .006, c['mz'] + .022) - .010, c['mz'] + .024), (sg * (.026 + i * .0085), fc(min(.075, .03 + i * .006), c['mz'] + .024) - .006, c['mz'] + .020 + i * .0022)] for sg in (-1, 1) for i in range(8)], .0072, K.wool((.045, .036, .03), 1.9), s.head, .4)
+    if b in ('vane', 'groom'):
+        m = K.cloth('poly_wool_herringbone', (.86, .78, .62), .26, .5, .8, .3, .5) if b == 'vane' else K.cloth('velour_velvet', (.040, .040, .055), .32, .5, .8, .4, .5); s.sleeve = m; s.cuff = white; s.trouser = m; s.part('jacket', torso, m, lo, hi, furry=(m, 20000, .0035)); s.part('shirt', A([(-.060, z(1.13)), (.060, z(1.13)), (.006, z(.88)), (-.006, z(.88))], .002), white, lo, hi, .004); lap = m if b == 'vane' else K.cloth('floral_jacquard', (.10, .10, .13), .3, .5, sheen=.4)
+        s.part('lapel', A([(.052, z(1.14)), (.112, z(1.07)), (.092, z(1.02)), (.108, z(1.0)), (.010, z(.85)), (.004, z(.88))], .009, .005, True), lap, lo, hi, .004); s.part('collar', collar(nk + .016, .030), white, *cb); [s.ball((x, fy(x, z(q)) - .010, z(q)), .0125, s.gold if b == 'vane' else black, (1, .5, 1)) for x in ((-.035, .035) if b == 'vane' else (0,)) for q in (.83, .76)]
+        if b == 'vane': cr = K.cloth('quatrefoil_jacquard_fabric', (.55, .10, .16), .14, .5, .6, .4, .5); s.part('cravat', lambda P: S.smin(S.ell(P, (0, fy(0, z(1.07)) - .012, z(1.085)), (.034, .024, .030)), S.ell(P, (0, fy(0, z(1.0)) - .004, z(1.015)), (.040, .016, .060)), .02) + .002 * np.sin(P[..., 0] * 260), cr, (-.08, -.28, z(.92)), (.08, 0, z(1.15)), .0035); s.part('square', lambda P: S.poly2(P[..., 0], P[..., 2], [(.092, z(.985)), (.135, z(.985)), (.128, z(1.02)), (.112, z(1.005)), (.098, z(1.025))]) * 1.0 if False else S.smax(np.abs(torso(P) - .010) - .004, S.poly2(P[..., 0], P[..., 2], [(.092, z(.985)), (.135, z(.985)), (.128, z(1.02)), (.112, z(1.005)), (.098, z(1.025))]), .003), cr, (.05, -.30, z(.95)), (.17, 0, z(1.06)), .0035)
+        else: yb = fy(0, z(1.075)) - .022; s.part('bow', lambda P: S.smin(np.minimum(S.ell(P, (.034, yb, z(1.088)), (.034, .012, .021)), S.ell(P, (-.034, yb, z(1.088)), (.034, .012, .021))), S.ell(P, (0, yb - .004, z(1.088)), (.012, .012, .013)), .004), black, (-.09, yb - .05, z(1.05)), (.09, yb + .05, z(1.13)), .0033); s.ball((.108, fy(.108, z(1.0)) - .018, z(1.0)), .020, K.cloth('rough_linen', (.95, .80, .78), .2, .4, grey=.6), (1, .7, 1)); sw_ = K.glass((.9, .97, 1), .02); [U.mesh('sweat', S.make(lambda P, a=a, b_=b_: S.ell(P, (a, U.front_y(lambda Q: S.face(Q, s.c), a, b_) - .001, b_), (.0055, .004, .009)), (a - .02, -.24, b_ - .02), (a + .02, -.04, b_ + .02), .002), sw_, s.head) for a, b_ in ((.050, .105), (-.030, .118), (-.078, .070), (.090, .010), (-.092, -.030))]
+    if b in ('pruitt', 'bride'):
+        m = K.cloth('velour_velvet', (.050, .045, .070), .32, .5, .8, .35, .5) if b == 'pruitt' else K.cloth('rough_linen', (1, .95, .90), .24, .5, grey=.85, sheen=.6); s.sleeve = m; s.cuff = white; s.trouser = K.clay('skin' + s.who, s.c['skin']); s.part('dress', torso, m, lo, hi, furry=(m, 18000, .0035) if b == 'pruitt' else None); wide = .225 if b == 'pruitt' else .27
+        sk = lambda P: S.smax(S.cap(P, (0, .01, z(.72)), (0, .01, z(.10)), .155 * w + be * .4, wide * w), np.maximum(z(.12) - P[..., 2], P[..., 2] - z(.80)), .015) + .008 * np.sin(np.arctan2(P[..., 1], P[..., 0]) * 11) * np.clip((z(.74) - P[..., 2]) * 4, 0, 1); s.skirt = s.part('skirt', sk, m, (-.46, -.46, z(.08)), (.46, .46, z(.82)), .008); s.part('collar', collar(nk + .016, .020, .008), white, *cb)
+        if b == 'pruitt':
+            ap = lambda P: S.smax(np.abs(np.minimum(torso(P), sk(P)) - .010) - .005, np.maximum(S.poly2(P[..., 0], P[..., 2], [(-.075, z(1.05)), (.075, z(1.05)), (.105, z(.80)), (.175, z(.70)), (.19, z(.24)), (-.19, z(.24)), (-.175, z(.70)), (-.105, z(.80))]), P[..., 1]), .004); s.part('apron', ap, K.cloth('rough_linen', (.93, .90, .82), .28, .6, grey=.55, stain=((.08, -.26, z(.52)), .10)), (-.24, -.46, z(.2)), (.24, .02, z(1.08)), .006); s.badge(.108, z(.99), 'PRUITT'); s.ball((0, fy(0, z(1.08)) - .016, z(1.085)), .015, s.gold, (1, .5, 1))
+        else: s.part('sash', lambda P: S.smax(np.abs(np.minimum(torso(P), sk(P)) - .010) - .006, np.abs(P[..., 2] - z(.765)) - .022, .006), K.cloth('velour_velvet', (.80, .60, .58), .3, .5, .8, .5, .5), (-.36, -.34, z(.72)), (.36, .34, z(.81)), .005); pr = K.paint((.85, .80, .74), .15, 1); [s.ball((.070 * math.cos(a), fy(.070 * math.cos(a), z(1.085) + .055 * math.sin(a)) - .008, z(1.085) + .055 * math.sin(a)), .0075, pr) for a in (math.radians(200 + i * 140 / 16) for i in range(17))]
+U.hair = hair; U.Puppet.dress = dress
+ALLM = ('rest', 'smile', 'sad', 'M', 'A', 'E', 'I', 'O', 'U', 'F', 'L', 'grit', 'grin', 'scream'); HANDS = ('open', 'relaxed', 'grip', 'claw', 'point', 'flat')
+DOWN = Vector((0, 0, -1))
+class Actor(U.Puppet):
+    """A puppet with joints. Built once, then kept."""
+    def __init__(s, who, tag=''):
+        s.who = who; f = G.OUT / 'cast' / f'{who}.blend'
+        if not f.exists(): raise SystemExit('build first: ' + who)
+        with bpy.data.libraries.load(str(f)) as (a, b): b.objects = list(a.objects)
+        d = {}
+        for o in b.objects: U.link(o); d.setdefault(o['part'], []).append(o)
+        s.d = CAST[who]; s.c = {**S.BASE, **s.d['head']}; s.sz = 1.07 * s.d['tall']; s.T = s.d['tall']; s.p = d; one = lambda k: d[k][0]; s.root, s.hip, s.body, s.neck, s.head = (one(k) for k in ('root', 'hip', 'body', 'neck', 'head')); s.mouths = {k[6:]: v for k, v in d.items() if k.startswith('mouth:')}; s.eyes = [one('eye0'), one('eye1')]; s.brows = [one('brow0'), one('brow1')]; s.browrest = [tuple(o['rest']) for o in s.brows]; s.lidsets = {}; s.skinmat = s.mouths['rest'][0].data.materials[0]; s.hidden = None; s.sleeved = None
+        s.limbs = [dict(up=one(f'up{i}'), fo=one(f'fo{i}'), hands={k[6:]: v[0] for k, v in d.items() if k.startswith(f'hand{i}:')}, thigh=one(f'thigh{i}') if f'thigh{i}' in d else None, shin=one(f'shin{i}') if f'shin{i}' in d else None, shoe=one(f'shoe{i}') if f'shoe{i}' in d else None) for i in (0, 1)]; s.props = {}
+        for L in s.limbs: L['grip'] = U.empty('grip', (0, 0, 0), s.body); L['grip'].rotation_mode = 'QUATERNION'
+        s.lid(*s.d['lids']); s.mouth('rest'); [s.hand(i, 'relaxed') for i in (0, 1)]
+    def give(s, name, objs, hand=None, at=(0, 0, 0), rot=(0, 0, 0)):
+        """Put something in a hand (0 left, 1 right), or hang it on the body. It shows when the performance says so."""
+        e = U.empty(name, at, s.body if hand is None else s.head if hand == 'head' else s.limbs[hand]['grip']); e.rotation_euler = [math.radians(v) for v in rot]
+        for o in objs:
+            if o.parent is None: o.parent = e
+        s.props[name] = list(objs); return e
+    def mouth(s, m):
+        m = m if m in s.mouths else 'rest'
+        for k, ps in s.mouths.items():
+            for p in ps: p.hide_render = k != m
+    def lid(s, up, low, slant=0): super().lid(up, low, slant); [o.__setitem__('part', 'lid') for v in s.lidsets.values() for o in v if 'part' not in o]
+    def hand(s, i, pose):
+        for k, o in s.limbs[i]['hands'].items(): o.hide_render = k != pose
+    def show(s, on):
+        if s.hidden == (not on): return
+        s.hidden = not on
+        for o in s.root.children_recursive: o.hide_render = not on
+        s.lidkey = None
+def build(who, mouths=ALLM):
+    """Sculpts one puppet, takes it apart at the joints and stores it."""
+    G.reset(); far = (((.3, 0, .8), (.3, 0, .5), 'relaxed', (0, -1, 0)), ((-.3, 0, .8), (-.3, 0, .5), 'relaxed', (0, -1, 0))); p = U.Puppet(who, mouths=mouths, arms=far, legs=False); T = p.d['tall']; sw = p.d['shoulders']; W = {'marcus': 1.22, 'chef': 1.34, 'pruitt': 1.10}.get(BASE(who), 1.0)
+    for v in p.armcache.values():
+        for o in v: bpy.data.objects.remove(o)
+    for v in p.lidsets.values():
+        for o in v: bpy.data.objects.remove(o)
+    p.lidsets = {}; hz = .64 * T; hip = U.empty('hip', (0, 0, hz), p.root); p.body.parent = hip; p.body.location = (0, 0, -hz); tag = lambda o, k: o.__setitem__('part', k); [tag(o, 'thing') for o in bpy.data.objects]
+    for o, k in ((p.root, 'root'), (hip, 'hip'), (p.body, 'body'), (p.neck, 'neck'), (p.head, 'head'), (p.eyes[0], 'eye0'), (p.eyes[1], 'eye1'), (p.brows[0], 'brow0'), (p.brows[1], 'brow1')): tag(o, k)
+    for o, r in zip(p.brows, p.browrest): o['rest'] = r
+    for m, ps in p.mouths.items(): [tag(o, 'mouth:' + m) for o in ps]
+    A, B = .275 * T, .235 * T; fz = {'dee': (14000, .006), 'dennis': (14000, .0042), 'marcus': (13000, .006), 'gary': (14000, .0042), 'toby': (9000, .005), 'chef': (6000, .004), 'vane': (8000, .0035), 'groom': (8000, .0035), 'pruitt': (8000, .0035)}.get(BASE(who)) or ((12000, .009) if p.d.get('towel') is not None and who != 'halloran' else None)
+    for i, sx in enumerate((1, -1)):
+        up = p.part('up', lambda P: S.cap(P, (0, 0, 0), (0, 0, -A), .064 * W, .053 * W) + S.lumps(P, .0032, 34, 11 + i) + .003 * np.sin(P[..., 2] * 130) * np.exp(-((P[..., 2] + A) / .05) ** 2), p.sleeve, (-.12, -.12, -A - .1), (.12, .12, .1), furry=(p.sleeve, fz[0], fz[1]) if fz else None); fo = p.part('fo', lambda P: S.cap(P, (0, 0, 0), (0, 0, -B + .024), .0535 * W, .047 * W) + S.lumps(P, .0032, 34, 13 + i) + .003 * np.sin(P[..., 2] * 130) * np.exp(-(P[..., 2] / .05) ** 2), p.sleeve, (-.12, -.12, -B - .1), (.12, .12, .1), furry=(p.sleeve, fz[0], fz[1]) if fz else None); cu = p.part('cuff', lambda P: S.cap(P, (0, 0, -B + .030), (0, 0, -B + .006), .0480 * W) + S.lumps(P, .001, 50), p.cuff, (-.1, -.1, -B - .06), (.1, .1, -B + .1), .004); cu.parent = fo; tag(up, f'up{i}'); tag(fo, f'fo{i}'); tag(cu, 'thing')
+        for h in HANDS: v, fc, _ = S.hand(h, 1.0 * {'marcus': 1.12, 'chef': 1.2, 'rosalind': .92, 'bride': .92}.get(BASE(who), 1.0)); v = v * S.V(sx, 1, 1); fc = fc if sx > 0 else fc[:, ::-1].copy(); mat = p.skinmat if BASE(who) not in ('dennis', 'gary') else K.cloth('knitted_fleece', (.85, .82, .72), .22, .5, grey=.55, stain=((.0, -.02, -.085), .050) if i == 1 else None); o = U.mesh('hand', (v.astype(np.float32), fc, np.tile(S.V(*p.c['skin']), (len(v), 1))), mat, p.body); o.rotation_mode = 'QUATERNION'; tag(o, f'hand{i}:{h}')
+        w = sw / .155; l1, l2 = .30 * T, .29 * T
+        a = p.part('thigh', lambda P: S.cap(P, (0, 0, 0), (0, 0, -l1), .083 * w, .068 * w) + S.lumps(P, .004, 24, 9 + i), p.trouser, (-.18, -.18, -l1 - .12), (.18, .18, .14), .007, p.root); b = p.part('shin', lambda P: S.cap(P, (0, 0, 0), (0, 0, -l2 + .03), .068 * w, .060 * w) + S.lumps(P, .004, 24, 8), p.trouser, (-.15, -.15, -l2 - .1), (.15, .15, .12), .007, p.root); c = p.part('shoe', lambda P: S.smax(S.smin(S.ell(P, (0, -.055, .030), (.050, .098, .044)), S.ell(P, (0, .03, .04), (.044, .055, .046)), .02), .004 - P[..., 2], .004), K.paint((.030, .014, .010), .22, .8), (-.08, -.18, -.01), (.08, .12, .12), .005, p.root); tag(a, f'thigh{i}'); tag(b, f'shin{i}'); tag(c, f'shoe{i}')
+    for i in (0, 1):
+        for o in bpy.data.objects:
+            if o.get('part') in (f'up{i}', f'fo{i}', f'thigh{i}', f'shin{i}'): o.rotation_mode = 'QUATERNION'
+    if BASE(who) == 'toby': K_ = K.cloth('rough_linen', (.95, .92, .84), .2, .6, grey=.5, stain=((0, -.05, -.12), .04)); fo = next(o for o in bpy.data.objects if o.get('part') == 'fo1'); o = p.part('bandage', lambda P: S.cap(P, (0, 0, -.05), (0, 0, -B + .055), .058) + .003 * np.sin(P[..., 2] * 230 + P[..., 0] * 60), K_, (-.1, -.1, -B - .02), (.1, .1, .04), .004); o.parent = fo; tag(o, 'bandage')
+    if BASE(who) == 'halloran':
+        rd = K.cloth('brown_leather', p.d['robe'], .5, .35, .28, 0, .6, stain=((0, -.03, -.12), .17))
+        for o in bpy.data.objects:
+            if o.get('part') in ('up1', 'fo1'): o.data.materials.clear(); o.data.materials.append(rd)
+    f = G.OUT / 'cast'; f.mkdir(exist_ok=True); bpy.data.libraries.write(str(f / f'{who}.blend'), set(bpy.data.objects), fake_user=True); print('CAST', who, flush=True)
+if __name__ == '__main__':
+    for w in sys.argv[sys.argv.index('--') + 1].split(','):
+        if w.startswith('guest') and w != 'guest': U.guest(int(w[5:]), int(w[5:]) not in (21, 25, 27))
+        build(w, ALLM if not (w.startswith('guest') and w != 'guest') else ('rest', 'smile', 'grin'))

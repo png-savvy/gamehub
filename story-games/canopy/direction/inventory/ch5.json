@@ -1,0 +1,818 @@
+{
+ "ch": 4,
+ "title": "The River",
+ "where": "The Serpa, in flood",
+ "when": "Day 3 · 5:30 AM",
+ "nodes": [
+  {
+   "id": "c5_open",
+   "amb": "river_flood",
+   "place": "river",
+   "lines": [
+    {
+     "key": "96366ddd61c0",
+     "who": "TEO",
+     "text": "Look at it. The Serpa ate the whole forest overnight.",
+     "sfx": "river_roar",
+     "now": "flood_dawn: the flooded river at dawn, drowned trees, a churning brown current"
+    },
+    {
+     "key": "762d7d9a7ccb",
+     "who": "ROSA",
+     "text": "How far to Itai from here?",
+     "now": "rosa_river: Rosa at the river edge, looking downstream"
+    },
+    {
+     "key": "78f20f8942b9",
+     "who": "TEO",
+     "text": "On a normal day, by canoe, one day. On this river? Half a day. If it does not kill us.",
+     "now": "teo_points: Teo pointing downstream"
+    },
+    {
+     "key": "db090b22b42e",
+     "who": "SAM",
+     "text": "Then let us be quick, and let it not kill us.",
+     "now": "sam_river: Sam leaning on a stick at the water edge",
+     "only": "plays in 77% of visits"
+    },
+    {
+     "key": "ae6f6518777c",
+     "who": "ROSA",
+     "text": "Good thing we have a canoe. Everybody in. The box goes in the middle.",
+     "now": "canoe_launch: the canoe pushed into the flood, the cooler in the middle",
+     "only": "plays in 20% of visits"
+    },
+    {
+     "key": "9a0d8dddfccd",
+     "who": "ROSA",
+     "text": "We need a boat. Teo, where is the nearest one?",
+     "now": "rosa_river: Rosa at the river edge, looking downstream",
+     "only": "plays in 80% of visits"
+    },
+    {
+     "key": "6dc3fa560fd6",
+     "who": "TEO",
+     "text": "Vargas's landing. Just downstream. Boats, fuel. And guards.",
+     "now": "teo_points: Teo pointing downstream",
+     "only": "plays in 80% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c5_landing",
+   "amb": "landing",
+   "place": "landing",
+   "choice": "What do you do at the landing?",
+   "lines": [
+    {
+     "key": "0a69d3dd6b43",
+     "who": "ROSA",
+     "text": "There it is. The landing.",
+     "sfx": "generator",
+     "now": "mine_landing: wide: the gold-mine landing, dock, motorboats, guards, smoke"
+    },
+    {
+     "key": "83fd1d9c7ccf",
+     "who": "TEO",
+     "text": "Those people carrying sacks. Look at their ankles. Chains.",
+     "sfx": "chains",
+     "now": "workers_chains: workers in rags hauling sacks, chains on their ankles"
+    },
+    {
+     "key": "35046ff6c4d9",
+     "who": "ROSA",
+     "text": "Children. Some of them are children.",
+     "now": "workers_kids: children among the workers, carrying buckets"
+    },
+    {
+     "key": "64e104d67c7b",
+     "who": "TEO",
+     "text": "And Grant. They're putting him on Vargas's boat.",
+     "now": "grant_boat: Grant being shoved onto a motorboat by guards",
+     "only": "plays in 56% of visits"
+    },
+    {
+     "key": "8bd9513de672",
+     "who": "TEO",
+     "text": "Rosa. There. Tied to the post. It's Sam!",
+     "now": "sam_post: Sam tied to a wooden post at the landing, bruised",
+     "only": "plays in 12% of visits"
+    },
+    {
+     "key": "b094bb81715c",
+     "who": "GRANT",
+     "text": "...Rosa?",
+     "now": "grant_sees_rosa: Grant on the boat, spotting Rosa in the trees, hope and fear",
+     "only": "plays in 56% of visits"
+    },
+    {
+     "key": "912060c8ab76",
+     "who": "ROSA",
+     "text": "Two boats at the end of the dock. One guard. He is asleep.",
+     "now": "boats_dock: two motorboats at the end of the dock, a guard dozing",
+     "only": "plays in 80% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c5_slip",
+   "amb": "river_flood",
+   "place": "landing",
+   "lines": [
+    {
+     "key": "9c5d0c61ff1a",
+     "who": "ROSA",
+     "text": "Nobody breathe. Let the current do the work.",
+     "sfx": "water_lap",
+     "now": "slip_past: the survivors gliding silently past the landing in the morning mist"
+    },
+    {
+     "key": "da01b1617bb3",
+     "who": "ROSA",
+     "thought": true,
+     "text": "Don't look at him. Don't look back.",
+     "now": "grant_watches_go: Grant on the dock watching them slip away, betrayed",
+     "only": "plays in 49% of visits"
+    },
+    {
+     "key": "7818f6aa86f5",
+     "who": "TEO",
+     "text": "We just left him there. Sam. We left him.",
+     "now": "teo_tears: Teo crying silently in the boat",
+     "only": "plays in 10% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c5_free",
+   "amb": "landing_riot",
+   "place": "landing",
+   "lines": [
+    {
+     "key": "0aaac10ccba3",
+     "who": "ROSA",
+     "text": "The key ring. On the guard. Teo, now!",
+     "sfx": "keys",
+     "now": "teo_keys: Teo snatching a key ring from a guard's belt"
+    },
+    {
+     "key": "85628a55ef8a",
+     "who": "TEO",
+     "text": "Run! All of you, run! Into the forest!",
+     "sfx": "chains_drop",
+     "now": "free_workers: chains falling, workers running for the forest, Teo shouting"
+    },
+    {
+     "key": "688f4e1a696f",
+     "who": "SAM",
+     "text": "Rosa! I knew you would come. I told them you would come!",
+     "now": "sam_freed: Sam freed, rubbing his wrists, beaming",
+     "only": "plays in 17% of visits"
+    },
+    {
+     "key": "9e01218ad198",
+     "who": "GRANT",
+     "text": "You came back. Why did you come back?",
+     "now": "grant_freed: Rosa cutting Grant loose",
+     "only": "plays in 49% of visits"
+    },
+    {
+     "key": "121229283a66",
+     "who": "ROSA",
+     "text": "Don't make me regret it.",
+     "now": "grant_freed: Rosa cutting Grant loose",
+     "only": "plays in 49% of visits"
+    },
+    {
+     "key": "98771a8d0848",
+     "who": "BRITO",
+     "text": "They are loose! Stop them!",
+     "sfx": "shots",
+     "now": "brito_landing: Brito running down the dock, rifle up"
+    }
+   ]
+  },
+  {
+   "id": "c5_get_sam",
+   "amb": "landing",
+   "place": "landing",
+   "action": "mash: CUT THE ROPES",
+   "lines": [
+    {
+     "key": "31b4d731aa98",
+     "who": "ROSA",
+     "text": "Hold still, Sam. These ropes are wet.",
+     "sfx": "rope",
+     "now": "cut_sam: Rosa sawing at Sam's ropes with a knife"
+    }
+   ]
+  },
+  {
+   "id": "c5_sam_ok",
+   "amb": "landing",
+   "place": "landing",
+   "lines": [
+    {
+     "key": "f4e2911019d1",
+     "who": "SAM",
+     "text": "Oh, my knees. My beautiful knees. Go, go, go!",
+     "now": "sam_freed: Sam freed, rubbing his wrists, beaming"
+    },
+    {
+     "key": "25d9655da054",
+     "who": "ROSA",
+     "text": "Into the boat! Now!",
+     "sfx": "motor",
+     "now": "boat_escape: the motorboat roaring away from the landing"
+    }
+   ]
+  },
+  {
+   "id": "c5_sam_fail",
+   "amb": "landing",
+   "place": "landing",
+   "lines": [
+    {
+     "key": "00c2fd06f7ae",
+     "who": "BRITO",
+     "text": "Hey! Get away from him!",
+     "sfx": "shots",
+     "now": "brito_landing: Brito running down the dock, rifle up"
+    },
+    {
+     "key": "1d890b712389",
+     "who": "SAM",
+     "text": "Rosa... go. Take the box. Go...",
+     "now": "sam_shot_post: Sam slumped against the post, shot"
+    },
+    {
+     "key": "55d95ace4797",
+     "who": "TEO",
+     "text": "No! Sam! NO!",
+     "now": "teo_pulled: Teo being dragged into the boat, screaming"
+    }
+   ]
+  },
+  {
+   "id": "c5_get_grant",
+   "amb": "landing",
+   "place": "landing",
+   "action": "mash: PULL HIM IN",
+   "lines": [
+    {
+     "key": "7263aa6b7107",
+     "who": "ROSA",
+     "text": "Grant! Jump! Jump into the water!",
+     "sfx": "shots",
+     "now": "run_dock: Rosa sprinting down the dock under fire"
+    }
+   ]
+  },
+  {
+   "id": "c5_grant_ok",
+   "amb": "landing",
+   "place": "river",
+   "lines": [
+    {
+     "key": "47ab8b83fbb2",
+     "who": "GRANT",
+     "text": "You came back. You actually came back.",
+     "sfx": "splash",
+     "now": "grant_pulled: Rosa hauling Grant out of the water into the boat"
+    },
+    {
+     "key": "376e858484bf",
+     "who": "ROSA",
+     "text": "I gave you away. I could at least take you back.",
+     "now": "grant_pulled: Rosa hauling Grant out of the water into the boat"
+    }
+   ]
+  },
+  {
+   "id": "c5_grant_fail",
+   "amb": "landing",
+   "place": "landing",
+   "lines": [
+    {
+     "key": "adcb1b5682e4",
+     "who": "ROSA",
+     "text": "Agh!",
+     "sfx": "shots",
+     "now": "rosa_hit_dock: Rosa clipped by a bullet, spinning"
+    },
+    {
+     "key": "0e4ef89be1b3",
+     "who": "GRANT",
+     "text": "Rosa... the ledger... Marisol...",
+     "now": "grant_falls_dock: Grant falling into the water from the dock"
+    },
+    {
+     "key": "dd3f1ddacc46",
+     "who": "TEO",
+     "text": "He's gone. Rosa, he's gone. Get in the boat!",
+     "now": "teo_pulled: Teo being dragged into the boat, screaming"
+    }
+   ]
+  },
+  {
+   "id": "c5_drift",
+   "amb": "river_calm",
+   "place": "calm",
+   "lines": [
+    {
+     "key": "9da0813ba38e",
+     "who": "ROSA",
+     "thought": true,
+     "text": "For one hour the river is kind. Nobody talks. The forest slides past like a dream.",
+     "sfx": "birds_river",
+     "now": "drift_wide: the boat drifting on the calm river, mist, quiet"
+    },
+    {
+     "key": "a30e086c53a5",
+     "who": "TEO",
+     "text": "When I was small, my mother brought me here to watch the river dolphins. Pink ones.",
+     "now": "teo_drift: Teo trailing his hand in the water, peaceful"
+    },
+    {
+     "key": "e9ecfef1583e",
+     "who": "ROSA",
+     "text": "Pink dolphins. You are making that up.",
+     "now": "rosa_drift: Rosa leaning back, the first smile in days"
+    },
+    {
+     "key": "a229d2d75f22",
+     "who": "TEO",
+     "text": "Look. Over there.",
+     "sfx": "dolphin",
+     "now": "pink_dolphin: a pink river dolphin surfacing beside the boat in the mist"
+    },
+    {
+     "key": "15c613d53f19",
+     "who": "ROSA",
+     "text": "...I will never call you a liar again.",
+     "now": "rosa_drift: Rosa leaning back, the first smile in days"
+    },
+    {
+     "key": "0f341bb822d3",
+     "who": "SAM",
+     "text": "Adaeze would have loved this. She loved anything pink. And anything that splashed.",
+     "now": "sam_drift: Sam smiling at the dolphin, tears",
+     "only": "plays in 83% of visits"
+    },
+    {
+     "key": "c244a2ae700e",
+     "who": "GRANT",
+     "text": "Six years I lived up here, and I never once looked at it.",
+     "now": "grant_drift: Grant watching the jungle slide past, softened",
+     "only": "plays in 71% of visits"
+    },
+    {
+     "key": "e5a264a1ddae",
+     "who": "TEO",
+     "text": "Nobody is talking about what happened at the landing.",
+     "now": "teo_drift: Teo trailing his hand in the water, peaceful",
+     "only": "plays in 35% of visits"
+    },
+    {
+     "key": "17dbc2f74bf9",
+     "who": "TEO",
+     "text": "Do you think they made it? The people from the landing?",
+     "now": "teo_drift: Teo trailing his hand in the water, peaceful",
+     "only": "plays in 39% of visits"
+    },
+    {
+     "key": "e038ef807fb9",
+     "who": "ROSA",
+     "text": "Not yet. Get us home first. Then we talk about it.",
+     "now": "rosa_drift: Rosa leaning back, the first smile in days",
+     "only": "plays in 35% of visits"
+    },
+    {
+     "key": "8177062c5d06",
+     "who": "ROSA",
+     "text": "Some of them. I hope most of them.",
+     "now": "rosa_drift: Rosa leaning back, the first smile in days",
+     "only": "plays in 39% of visits"
+    },
+    {
+     "key": "63245483b0dc",
+     "who": "TEO",
+     "text": "Rosa. Listen. Hear that roaring?",
+     "sfx": "rapids_far",
+     "now": "teo_listens_river: Teo sitting up sharply, listening"
+    }
+   ]
+  },
+  {
+   "id": "c5_rapids",
+   "amb": "rapids",
+   "place": "rapids",
+   "action": "swipe: STEER",
+   "lines": [
+    {
+     "key": "403a53411166",
+     "who": "TEO",
+     "text": "Rapids! The whole river is white!",
+     "sfx": "rapids",
+     "now": "rapids_ahead: white-water rapids ahead, the boat rushing toward them"
+    },
+    {
+     "key": "736f5b65220b",
+     "who": "ROSA",
+     "text": "Hold the box! Hold on to everything!",
+     "now": "rapids_ride: the boat bucking through rapids, Rosa steering, Teo clutching the cooler"
+    }
+   ]
+  },
+  {
+   "id": "c5_rapids_ok",
+   "amb": "river_flood",
+   "place": "river",
+   "lines": [
+    {
+     "key": "91dc3391cd91",
+     "who": "TEO",
+     "text": "Ha! HA! Did you see that? Did anybody see that?",
+     "sfx": "water_calm",
+     "now": "rapids_through: Teo whooping as the boat shoots out of the rapids"
+    }
+   ]
+  },
+  {
+   "id": "c5_overboard",
+   "amb": "rapids",
+   "place": "rapids",
+   "choice": "The vaccine is in the river!",
+   "lines": [
+    {
+     "key": "d18a18d2ac7d",
+     "who": "TEO",
+     "text": "The box! The box is in the water!",
+     "sfx": "splash",
+     "now": "cooler_overboard: the white cooler bobbing away in the white water"
+    }
+   ]
+  },
+  {
+   "id": "c5_dive",
+   "amb": "underwater",
+   "place": "rapids",
+   "action": "mash: SWIM",
+   "lines": [
+    {
+     "key": "8d72df579765",
+     "who": "ROSA",
+     "text": "Keep the boat steady!",
+     "sfx": "dive",
+     "now": "rosa_dives: Rosa diving into the churning river"
+    }
+   ]
+  },
+  {
+   "id": "c5_dive_ok",
+   "amb": "river_flood",
+   "place": "river",
+   "lines": [
+    {
+     "key": "e94b4c2afcf7",
+     "who": "ROSA",
+     "text": "Got it! Pull me in! Pull me in!",
+     "sfx": "splash",
+     "now": "rosa_cooler_surface: Rosa bursting up through the water holding the cooler"
+    },
+    {
+     "key": "b605302e6499",
+     "who": "TEO",
+     "text": "You're crazy. You're completely crazy.",
+     "now": "teo_pulls_rosa: Teo hauling Rosa into the boat"
+    }
+   ]
+  },
+  {
+   "id": "c5_dive_fail",
+   "amb": "river_flood",
+   "place": "river",
+   "lines": [
+    {
+     "key": "ee5df95eca49",
+     "who": "TEO",
+     "text": "I've got you! Rosa, breathe! Breathe!",
+     "sfx": "cough",
+     "now": "rosa_gasping: Rosa gasping in the bottom of the boat, Teo holding her"
+    },
+    {
+     "key": "395c7c3f0b12",
+     "who": "ROSA",
+     "text": "It's gone. The box is gone.",
+     "now": "rosa_gasping: Rosa gasping in the bottom of the boat, Teo holding her"
+    }
+   ]
+  },
+  {
+   "id": "c5_letgo",
+   "amb": "river_flood",
+   "place": "river",
+   "lines": [
+    {
+     "key": "805d66076e26",
+     "who": "TEO",
+     "text": "No. No, no, no. That was for my mother. That was for everyone!",
+     "now": "cooler_drifts: the white cooler drifting away downstream, getting smaller"
+    },
+    {
+     "key": "a21c2eb01ad4",
+     "who": "ROSA",
+     "text": "I couldn't lose you too, Teo.",
+     "now": "rosa_holds_teo: Rosa holding a sobbing Teo"
+    }
+   ]
+  },
+  {
+   "id": "c5_chase_check",
+   "amb": "river_flood",
+   "place": "river",
+   "lines": []
+  },
+  {
+   "id": "c5_chase",
+   "amb": "boat_chase",
+   "place": "river",
+   "choice": "Vargas's boat is closing in.",
+   "lines": [
+    {
+     "key": "fcf8a0294455",
+     "who": "TEO",
+     "text": "Motor! Behind us! It is Vargas!",
+     "sfx": "motor_chase",
+     "now": "vargas_boat: a fast motorboat racing up behind them, spray flying"
+    },
+    {
+     "key": "d8d218a0e984",
+     "who": "VARGAS",
+     "text": "I was polite, pilot. I gave you every chance.",
+     "now": "vargas_bow: Vargas standing in the bow of his speeding boat, poncho whipping",
+     "only": "plays in 65% of visits"
+    },
+    {
+     "key": "71265f407075",
+     "who": "VARGAS",
+     "text": "You burned my truck, pilot! I am going to enjoy this.",
+     "now": "vargas_bow: Vargas standing in the bow of his speeding boat, poncho whipping",
+     "only": "plays in 10% of visits"
+    },
+    {
+     "key": "ef24cd1c61e8",
+     "who": "VARGAS",
+     "text": "The book, pilot. Grant told me everything before the end. Where is my book?",
+     "now": "vargas_bow: Vargas standing in the bow of his speeding boat, poncho whipping",
+     "only": "plays in 26% of visits"
+    },
+    {
+     "key": "3e2856e0202d",
+     "who": "ROSA",
+     "text": "He's faster than us. He'll be on us in a minute.",
+     "now": "rosa_looks_back: Rosa looking back over her shoulder at the pursuing boat"
+    },
+    {
+     "key": "85fe2bc6e6ca",
+     "who": "TEO",
+     "text": "Rosa, he has a rifle. He is aiming at the box!",
+     "sfx": "shot_single",
+     "now": "vargas_rifle: Vargas raising a hunting rifle, aiming"
+    }
+   ]
+  },
+  {
+   "id": "c5_throw",
+   "amb": "boat_chase",
+   "place": "river",
+   "lines": [
+    {
+     "key": "37841fe8ba3a",
+     "who": "ROSA",
+     "text": "You want it? Go and get it!",
+     "sfx": "splash",
+     "now": "ledger_thrown: Rosa hurling the black ledger into the river"
+    },
+    {
+     "key": "8cff43a5285b",
+     "who": "TEO",
+     "text": "He's stopping! He's stopping for it!",
+     "now": "vargas_fishes: Vargas leaning over the side of his boat to grab the ledger from the water"
+    },
+    {
+     "key": "2782210c61d2",
+     "who": "GRANT",
+     "text": "Six years of my life. Floating down the river.",
+     "now": "grant_watches_ledger: Grant watching the ledger float away, strange relief",
+     "only": "plays in 82% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c5_ram",
+   "amb": "boat_chase",
+   "place": "river",
+   "action": "mash: RAM",
+   "lines": [
+    {
+     "key": "de4dad5cbbbd",
+     "who": "ROSA",
+     "text": "Hold on! We are going straight at him!",
+     "sfx": "motor_rev",
+     "now": "ram_turn: Rosa swinging the boat around to face Vargas head-on"
+    }
+   ]
+  },
+  {
+   "id": "c5_ram_ok",
+   "amb": "boat_chase",
+   "place": "river",
+   "lines": [
+    {
+     "key": "ff920caa1cbf",
+     "who": "VARGAS",
+     "text": "No! NO!",
+     "sfx": "crash_wood",
+     "now": "boats_collide: the two boats colliding, Vargas thrown into the air"
+    },
+    {
+     "key": "ce7aefa8521b",
+     "who": "TEO",
+     "text": "He's in the water. The current has him. He's gone.",
+     "now": "vargas_swept: Vargas swept away in the brown current, one hand reaching"
+    },
+    {
+     "key": "ca39993b8782",
+     "who": "ROSA",
+     "text": "The jungle kept him.",
+     "now": "rosa_river: Rosa at the river edge, looking downstream"
+    }
+   ]
+  },
+  {
+   "id": "c5_ram_fail",
+   "amb": "underwater",
+   "place": "river",
+   "lines": [
+    {
+     "key": "adcb1b5682e4",
+     "who": "ROSA",
+     "text": "Agh!",
+     "sfx": "splash",
+     "now": "rosa_overboard: Rosa thrown into the water, going under"
+    },
+    {
+     "key": "8b20ddd5a718",
+     "who": "GRANT",
+     "text": "Rosa! Take my hand! Take it!",
+     "now": "grant_dives: Grant diving in after Rosa",
+     "only": "plays in 24% of visits"
+    },
+    {
+     "key": "ac0a028f880b",
+     "who": "TEO",
+     "text": "I've got you! Hold on to me! Hold on!",
+     "now": "teo_dives: Teo diving in after Rosa",
+     "only": "plays in 32% of visits"
+    },
+    {
+     "key": "3bd1c29c2064",
+     "who": "TEO",
+     "text": "Rosa! ROSA!",
+     "now": "teo_screams: Teo screaming Rosa's name over the water",
+     "only": "plays in 44% of visits"
+    },
+    {
+     "key": "a7bd15acc58b",
+     "who": "GRANT",
+     "text": "Get her in! Get her in! I am... right behind...",
+     "now": "grant_pushes_rosa: Grant pushing Rosa up to the boat as the current takes him",
+     "only": "plays in 24% of visits"
+    },
+    {
+     "key": "41e0b44fb1a6",
+     "who": "ROSA",
+     "text": "Teo... your arm... you are bleeding...",
+     "now": "teo_pulls_rosa: Teo hauling Rosa into the boat",
+     "only": "plays in 32% of visits"
+    },
+    {
+     "key": "dc99d325c1f0",
+     "who": "TEO",
+     "text": "She's gone. She went under and she didn't come up.",
+     "now": "empty_water: empty churning water where Rosa went under",
+     "only": "plays in 44% of visits"
+    },
+    {
+     "key": "98dd020100c7",
+     "who": "TEO",
+     "text": "Grant! GRANT!",
+     "now": "grant_swept: Grant's cream jacket disappearing under the brown water",
+     "only": "plays in 24% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c5_hide",
+   "amb": "flooded_trees",
+   "place": "river",
+   "action": "still: DON'T MOVE",
+   "lines": [
+    {
+     "key": "e68bc52fb7f3",
+     "who": "ROSA",
+     "text": "In there. Under the branches. Not a sound.",
+     "sfx": "water_lap",
+     "now": "flooded_trees: the boat tucked under the branches of flooded trees"
+    }
+   ]
+  },
+  {
+   "id": "c5_hide_ok",
+   "amb": "flooded_trees",
+   "place": "river",
+   "lines": [
+    {
+     "key": "304b9b782715",
+     "who": "VARGAS",
+     "text": "You cannot hide forever, pilot. This is my river.",
+     "sfx": "motor_pass",
+     "now": "vargas_passes: Vargas's boat cruising slowly past, him scanning the trees"
+    },
+    {
+     "key": "aee018fa2fe3",
+     "who": "TEO",
+     "text": "...He's gone downstream. Toward Itai.",
+     "now": "teo_hide: Teo peering out from the branches"
+    }
+   ]
+  },
+  {
+   "id": "c5_hide_fail",
+   "amb": "boat_chase",
+   "place": "river",
+   "lines": [
+    {
+     "key": "a7f3d55796c3",
+     "who": "VARGAS",
+     "text": "There you are.",
+     "sfx": "shots",
+     "now": "vargas_finds: Vargas pulling back the branches, smiling"
+    },
+    {
+     "key": "112e6ead0911",
+     "who": "ROSA",
+     "text": "Go! Paddle! Through the trees!",
+     "now": "escape_trees: the boat bursting out through the flooded trees"
+    },
+    {
+     "key": "cad5d15dc4f9",
+     "who": "TEO",
+     "text": "We lost him! We lost him. Rosa, you're bleeding.",
+     "now": "teo_hide: Teo peering out from the branches"
+    }
+   ]
+  },
+  {
+   "id": "c5_grant_goes",
+   "amb": "boat_chase",
+   "place": "river",
+   "lines": [
+    {
+     "key": "3916ae4e7f1f",
+     "who": "GRANT",
+     "text": "It's me he wants. It was always me.",
+     "now": "grant_stands: Grant standing up in the boat, calm for the first time"
+    },
+    {
+     "key": "78cc5564fe32",
+     "who": "GRANT",
+     "text": "Tell Emily I built bridges, Rosa. Tell her I built a good one today.",
+     "now": "grant_goodbye: Grant close-up, a sad smile, saying goodbye"
+    },
+    {
+     "key": "6722bb028d66",
+     "who": "ROSA",
+     "text": "Grant, no!",
+     "sfx": "splash",
+     "now": "grant_jumps: Grant leaping across onto Vargas's boat"
+    },
+    {
+     "key": "89ac9ba08fd3",
+     "who": "VARGAS",
+     "text": "Grant! You fool, what are you...",
+     "sfx": "struggle",
+     "now": "grant_wheel: Grant wrestling Vargas for the wheel"
+    },
+    {
+     "key": "90b311acd3c6",
+     "who": "TEO",
+     "text": "The rocks! He is driving them into the rocks!",
+     "sfx": "crash_wood",
+     "now": "boat_rocks: Vargas's boat smashing into the rocks"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2000 @@
+{
+  "generatedAt": "2026-12-20T01:12:29.114Z",
+  "stats": {
+    "refSheetsReady": 10,
+    "opening2KShots": 17,
+    "openingTotalLines": 48,
+    "voiceMode": "gemini-2.5 (9/722 studio clips)",
+    "geminiVoicesReady": 9
+  },
+  "props": [
+    {
+      "id": "GULL",
+      "name": "The Gull (1960s Bush Plane)",
+      "refSheet": "refs/GULL.webp",
+      "desc": "Faded red and cream 1960s single-engine bush plane with balloon tundra tyres and GULL painted on the tail."
+    },
+    {
+      "id": "COOLER",
+      "name": "The Vaccine Cold Box",
+      "refSheet": "refs/COOLER.webp",
+      "desc": "White hard-plastic medical cooler with red cross sticker, blue digital temperature display, and orange ratchet straps."
+    }
+  ],
+  "cast": [
+    {
+      "id": "ROSA",
+      "name": "Rosa Vega",
+      "role": "Bush pilot, owner of the Gull. The player character.",
+      "look": "Woman, 34, Colombian, sun-browned olive skin, strong cheekbones, dark brown eyes, a thin pale scar through her left eyebrow, thick dark brown hair in a messy low braid with loose strands, athletic and wiry. Faded olive-green canvas flight jacket with a small worn Air Force rescue patch on the left shoulder, grey tank top, tan cargo trousers, scuffed brown work boots, a cheap digital watch.",
+      "personality": "Dry, wry, proud, stubborn. Hides fear behind jokes and understatement, and gets quieter, not louder, when things are bad. Talks to her plane like an old friend. Ex-Air Force rescue pilot who lost someone once and never says so outright. Loyal to the bone, terrible with money, allergic to being told what to do. Warm with Teo in a gruff big-sister way.",
+      "voice": {
+        "gemini": "Despina",
+        "candidates": [
+          "Despina",
+          "Aoede",
+          "Kore"
+        ],
+        "why": "A 34-year-old wiry ex-military pilot with a scar and a braid: unmistakably feminine, warm and grounded with quiet grit \u2014 tough through composure rather than a harsh voice. Despina (smooth, warm feminine) first; Aoede (breezy, expressive) or Kore (firmer/lower) as alternates.",
+        "accent": "Light Colombian Spanish accent on fluent English: soft, clipped consonants, open vowels, an occasional rolled r. Never cartoonish.",
+        "register": "Warm, clearly feminine mezzo-alto. Relaxed and dry in calm moments.",
+        "style": "Short sentences, deadpan understatement, a warm half-smile in the voice when joking. Under stress she becomes slower, quieter and very precise, like radio procedure. Real anger comes out cold, not shouted. Her thoughts (~) are softer, closer to the mic, almost a murmur.",
+        "avoid": "Never melodramatic, never sing-song, never harsh or masculine."
+      },
+      "refSheet": "refs/ROSA.webp",
+      "portrait": "refs/ROSA_face.webp",
+      "samples": [
+        {
+          "key": "10475b76a2a4",
+          "who": "ROSA",
+          "text": "A flood on the coast. A girl on a roof. I had her by the wrist, and the winch jammed.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Kore",
+          "scene": "c1_takeoff",
+          "shot": "c1_takeoff_08",
+          "emotion": "haunted",
+          "delivery": "Flat and precise like a report, short phrases with pauses between; the last detail almost swallowed.",
+          "pace": "slow",
+          "volume": "soft"
+        },
+        {
+          "key": "6d03c0ca2c61",
+          "who": "ROSA",
+          "text": "The men on the road. The truck at the airstrip. They are looking for you, Grant. Start talking.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Kore",
+          "scene": "c3_confess",
+          "shot": "c3_confess_02",
+          "emotion": "cold demand",
+          "delivery": "Measured and quiet, each piece of evidence laid down separately, the name a hook, and the final order flat and final.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "5d1851d2936a",
+          "who": "ROSA",
+          "text": "Tell you what. We get out of this, you sit in the right seat. I teach you everything.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Kore",
+          "scene": "c4_teo",
+          "shot": "c4_teo_04",
+          "emotion": "warm, decisive",
+          "delivery": "A deal being made, matter-of-fact and gruff, but slowing on the right seat because it means more to her than she lets on.",
+          "pace": "normal",
+          "volume": "soft"
+        }
+      ]
+    },
+    {
+      "id": "TEO",
+      "name": "Teo",
+      "role": "Rosa's seventeen-year-old mechanic, from Itai. His mother has the fever.",
+      "look": "Boy, 17, Indigenous Amazonian, lean and wiry, warm brown skin, short black hair with a long fringe falling into his eyes, quick bright eyes, a wide grin. Bright red football jersey with a white number 9, faded black shorts over grey leggings, red flip-flops traded for borrowed rubber boots after the crash, a cord necklace with a jaguar tooth, a grease smudge on one cheek.",
+      "personality": "Bright, funny, restless, endlessly optimistic. Football-mad (calls himself \"The Catfish\" because he is slippery). Hero-worships Rosa and teases her constantly. Pretends to be braver than he is. Under the jokes he is terrified for his mother and hates feeling helpless. Knows the forest legends from his grandmother and half believes them.",
+      "voice": {
+        "gemini": "Puck",
+        "candidates": [
+          "Puck",
+          "Sadachbia",
+          "Achird"
+        ],
+        "why": "A lean, grinning 17-year-old boy in a football jersey: clearly a teenager \u2014 light, quick, youthful high tenor that sounds unmistakably younger than the adult men. Puck (bright, youthful) first; Sadachbia or Achird as alternates.",
+        "accent": "Amazonian Spanish accent on quick, confident English learned from football commentators and pilots. Light Portuguese/Spanish musicality, rising intonation.",
+        "register": "Light, youthful teenage tenor (clearly 17, never a mature adult baritone) that rises when he is scared or excited.",
+        "style": "Fast, runs words together when excited, repeats words for effect (\"Twice. Every week you say twice.\"), lots of boyish energy. Jokes land with a grin you can hear. When frightened he speeds up and gets higher; when grieving he goes very small and slow, like a kid.",
+        "avoid": "Never deep or adult-sounding, never a cartoon kid voice, never an American teen drawl."
+      },
+      "refSheet": "refs/TEO.webp",
+      "portrait": "refs/TEO_face.webp",
+      "samples": [
+        {
+          "key": "9fcf0021a115",
+          "who": "TEO",
+          "text": "My mother has it. She says it is only a cold. She always says it is only a cold.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Puck",
+          "scene": "c1_sam",
+          "shot": "c1_sam_13",
+          "emotion": "small",
+          "delivery": "Small and young, almost talking to himself, a crack of a laugh on the repeat that is really fear.",
+          "pace": "slow",
+          "volume": "soft"
+        },
+        {
+          "key": "0d1f80e67e0f",
+          "who": "TEO",
+          "text": "There. That bend in the river. My uncle drowned there trying to catch a catfish bigger than him.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Puck",
+          "scene": "c1_takeoff",
+          "shot": "c1_takeoff_02",
+          "emotion": "storytelling",
+          "delivery": "Eager and pointing, running the words together, building the tall tale with a grin toward the punchline about the catfish.",
+          "pace": "fast",
+          "volume": "normal"
+        },
+        {
+          "key": "73252efe2b12",
+          "who": "TEO",
+          "text": "You landed a plane in a tree, Rosa. Nobody died. My uncle would call that a good day.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Puck",
+          "scene": "c2_guilt",
+          "shot": "c2_guilt_03",
+          "emotion": "teasing warmth",
+          "delivery": "Bright and quick, building it up like a football commentator, a grin you can hear on the last sentence.",
+          "pace": "fast",
+          "volume": "normal"
+        }
+      ]
+    },
+    {
+      "id": "SAM",
+      "name": "Dr. Samuel Okoro",
+      "role": "Nigerian doctor who has worked on the river for twenty years. Carries the knowledge of the vaccine.",
+      "look": "Man, 56, Nigerian, deep brown skin, kind lined face, close-cropped grey hair and a short neat grey beard, round wire-rimmed glasses, broad and solid. Pale blue linen shirt with rolled sleeves, khaki trousers, a stethoscope in his breast pocket, a battered leather doctor's satchel, a wooden rosary bracelet.",
+      "personality": "Warm, wise, wry and unshakeable. Treats terror with gentle jokes and good manners. Formal English, loves a proverb, calls people \"my friend\". Deeply moral: children first, always. Complains about Rosa's coffee. Has seen too many villages lose too many children and refuses to lose another. Never self-pitying, even with a broken leg.",
+      "voice": {
+        "gemini": "Charon",
+        "candidates": [
+          "Charon",
+          "Sadaltager",
+          "Algieba"
+        ],
+        "why": "A broad, grey-bearded 56-year-old doctor with round glasses: the deepest, warmest, slowest voice in the cast, a voice you trust with your life. Charon (deep, informative) first; Sadaltager (knowledgeable) or Algieba (smooth) as alternates.",
+        "accent": "Nigerian (Igbo, Lagos-educated) English: rich rhythm, precise and slightly formal diction, warm rounded vowels, gentle stress on unexpected syllables.",
+        "register": "Deep, warm bass-baritone. Unhurried.",
+        "style": "Measured and kind, a smile in the voice, a doctor's calm authority. Laughs easily. In pain he keeps talking through clenched teeth and makes jokes. When serious (the fever, the children) he slows right down and every word weighs something.",
+        "avoid": "Never a stereotype, never shouty, never rushed."
+      },
+      "refSheet": "refs/SAM.webp",
+      "portrait": "refs/SAM_face.webp",
+      "samples": [
+        {
+          "key": "b18e3239b9dd",
+          "who": "SAM",
+          "text": "If we don't stop it in Itai, it goes down the river to every village on the Serpa.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Charon",
+          "scene": "c1_sam",
+          "shot": "c1_sam_12",
+          "emotion": "grave",
+          "delivery": "Measured and quiet, the warning growing as the list of the river widens; a doctor stating a fact, not a fear.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "40c7f99553b0",
+          "who": "SAM",
+          "text": "She will be second, Teo. I will give it to her myself. And we will prove her right about the cold.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Charon",
+          "scene": "c1_children",
+          "shot": "c1_children_03",
+          "emotion": "warm",
+          "delivery": "Fatherly and sure, a smile growing through it, ending in a soft chuckle at the joke about the cold.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "15c5884cd3bf",
+          "who": "SAM",
+          "text": "I have delivered four hundred babies. Not one of them complained as much as I am about to.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Charon",
+          "scene": "c2_down",
+          "shot": "c2_down_02",
+          "emotion": "wry pain",
+          "delivery": "Through clenched teeth but unhurried, a formal storyteller's build in the first sentence, then a pained chuckle before the punchline.",
+          "pace": "normal",
+          "volume": "normal"
+        }
+      ]
+    },
+    {
+      "id": "GRANT",
+      "name": "Grant Holloway",
+      "role": "American accountant for Vargas's mine, running with the ledger that proves everything. Claims to be a geologist.",
+      "look": "Man, 45, pale white American, soft-bodied, thinning sandy-blond hair, nervous pale blue eyes, a two-day stubble. Expensive cream linen suit, pale pink shirt, loosened burgundy tie, a heavy gold watch, polished loafers that are completely wrong for the jungle.",
+      "personality": "Nervous, chatty, self-justifying, a salesman with no product left but himself. Smooth when he thinks he is in control, falls apart when he is not. A coward who keeps almost being brave. Haunted by a worker he watched Brito kill. Wants forgiveness without asking for it.",
+      "voice": {
+        "gemini": "Fenrir",
+        "candidates": [
+          "Fenrir",
+          "Enceladus",
+          "Zubenelgenubi"
+        ],
+        "why": "A soft, sweating 45-year-old American in a ruined linen suit: mid-pitch, quick and slightly thin, a salesman losing his nerve. Fenrir (excitable) first; Enceladus (breathy) for the confession-heavy feel, Zubenelgenubi (casual) for the smooth bargaining side.",
+        "accent": "General American (Ohio), educated, corporate.",
+        "register": "Mid-range tenor-baritone that goes thin and fast under pressure.",
+        "style": "Talks too much and too fast, over-explains, nervous laughs, sentences that trail off or restart. Slick and charming when bargaining (\"Five thousand dollars says it is a taxi\"). In confession he goes quiet, halting and raw.",
+        "avoid": "Never a villain voice, never confident for long."
+      },
+      "refSheet": "refs/GRANT.webp",
+      "portrait": "refs/GRANT_face.webp",
+      "samples": [
+        {
+          "key": "b2b6c9b4e926",
+          "who": "GRANT",
+          "text": "Last week he made me watch. A man asked for his wages. Brito took him down to the river.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Fenrir",
+          "scene": "c3_confess",
+          "shot": "c3_confess_13",
+          "emotion": "haunted",
+          "delivery": "Distant and slow, as if watching it again, the plain facts laid flat; a long pause before naming Brito and the river.",
+          "pace": "slow",
+          "volume": "soft"
+        },
+        {
+          "key": "6a4f1f4e9ee1",
+          "who": "GRANT",
+          "text": "If that ledger reaches the right people, Vargas goes to prison. If it reaches him, we're all dead.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Fenrir",
+          "scene": "c3_confess",
+          "shot": "c3_confess_16",
+          "emotion": "grim clarity",
+          "delivery": "Steadier and more direct than anything he has said, the hope of the first half and the doom of the second given equal weight; he finally means it.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "2d99a38badaa",
+          "who": "GRANT",
+          "text": "I wanted to go home with enough money that she would never need anything. That was the whole plan.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Fenrir",
+          "scene": "c4_grant",
+          "shot": "c4_grant_03",
+          "emotion": "regret",
+          "delivery": "Raw and slow, the explanation crumbling as he gives it, a long pause before the last sentence, which comes out almost bitter.",
+          "pace": "slow",
+          "volume": "soft"
+        }
+      ]
+    },
+    {
+      "id": "VARGAS",
+      "name": "Aurelio Vargas",
+      "role": "Owner of the illegal gold mine. The antagonist.",
+      "look": "Man, 60, Latin American, silver hair swept straight back, neat white moustache, weathered tan face, calm cold grey eyes, very upright and still. Dark green waxed rain poncho over a crisp white shirt, a heavy gold signet ring, a slim cigar he rarely lights. Often lit from below by floodlights or from the side by a searchlight.",
+      "personality": "Courteous, cultured, patient and utterly without mercy. Never raises his voice because he never needs to. Treats murder as bookkeeping. Enjoys politeness as a weapon. Quotes prices, not threats.",
+      "voice": {
+        "gemini": "Algenib",
+        "candidates": [
+          "Algenib",
+          "Schedar",
+          "Rasalgethi"
+        ],
+        "why": "A still, silver-haired 60-year-old boss in a poncho: low, dry, gravelly and unhurried, older than everyone but Luz and Sam. Algenib (gravelly) first; Schedar (even) or Rasalgethi as alternates.",
+        "accent": "Educated upper-class Latin American (Lima/Bogot\u00e1) English: precise, slow, every consonant placed.",
+        "register": "Low, dry, gravelly baritone.",
+        "style": "Slow, calm, courteous, faintly amused. Pauses before the cruel part of a sentence. Over the megaphone he is just as calm: the menace is that he never shouts.",
+        "avoid": "Never shouting, never a cackle, never a cartoon accent."
+      },
+      "refSheet": "refs/VARGAS.webp",
+      "portrait": "refs/VARGAS_face.webp",
+      "samples": [
+        {
+          "key": "09edc61b51bf",
+          "who": "VARGAS",
+          "text": "Send me the man and the book, and you may walk to Itai with your little box of medicine. You have my word.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Algenib",
+          "scene": "c4_vargas",
+          "shot": "c4_vargas_07",
+          "emotion": "generous",
+          "delivery": "Reasonable and warm like a fair business offer, a faint condescending smile on the little box of medicine, a gracious weight on his word.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "eca0ffbcf45d",
+          "who": "VARGAS",
+          "text": "Because a dead pilot is a story, and a story brings policemen I have not bought yet. I prefer quiet.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Algenib",
+          "scene": "c4_vargas",
+          "shot": "c4_vargas_12",
+          "emotion": "reasonable",
+          "delivery": "Patient explanation as if to a slow student, a dry amused beat on the policemen he has not bought, settling softly on the last three words.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "8fab1ae9ad41",
+          "who": "VARGAS",
+          "text": "And I have something of yours. Your doctor is my guest tonight. He talks too much.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Algenib",
+          "scene": "c4_vargas",
+          "shot": "c4_vargas_05",
+          "emotion": "amused",
+          "delivery": "Lightly pleased with himself, the pause before guest doing the cruelty, a dry fond sigh on the final complaint.",
+          "pace": "slow",
+          "volume": "normal"
+        }
+      ]
+    },
+    {
+      "id": "BRITO",
+      "name": "Brito",
+      "role": "Vargas's enforcer.",
+      "look": "Man, 40, heavyset, shaved head, a long scar across his left cheek, mirrored aviator sunglasses even in rain, black t-shirt, black cargo trousers, a rifle on a sling, a gold chain.",
+      "personality": "Bored, blunt, few words. Violence is his job and he is good at his job.",
+      "voice": {
+        "gemini": "Alnilam",
+        "candidates": [
+          "Alnilam",
+          "Orus",
+          "Umbriel"
+        ],
+        "why": "A heavyset, shaven-headed 40-year-old enforcer behind mirrored glasses: naturally deep, heavy, grounded masculine voice \u2014 blunt and intimidating without sounding weird or forced. Alnilam (deep, firm) first; Orus or Umbriel as alternates.",
+        "accent": "Heavy rural Latin American Spanish accent.",
+        "register": "Deep, heavy, naturally masculine baritone. Blunt and flat.",
+        "style": "Short, flat, bored menace. Says the minimum.",
+        "avoid": "Never theatrical, never warbly or artificially pitch-dropped."
+      },
+      "refSheet": "refs/BRITO.webp",
+      "portrait": "refs/BRITO_face.webp",
+      "samples": [
+        {
+          "key": "5b1561551d16",
+          "who": "BRITO",
+          "text": "Senor Vargas is very generous to people who help him find things.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Orus",
+          "scene": "c1_wait",
+          "shot": "c1_wait_06",
+          "emotion": "insinuating",
+          "delivery": "Slow and quiet, the offer of reward as a threat; a pause before the generous part.",
+          "pace": "slow",
+          "volume": "soft"
+        },
+        {
+          "key": "158ec29e5281",
+          "who": "BRITO",
+          "text": "Morning, pilot. We're looking for an American. Pale suit. Silver case.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Orus",
+          "scene": "c1_wait",
+          "shot": "c1_wait_04",
+          "emotion": "menacing",
+          "delivery": "Bored and flat, a heavy accent, listing the details like a shopping list.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "98771a8d0848",
+          "who": "BRITO",
+          "text": "They are loose! Stop them!",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Orus",
+          "scene": "c5_free",
+          "shot": "c5_free_06",
+          "emotion": "angry, blunt",
+          "delivery": "A rough bark, flat and loud, more irritated than alarmed; the minimum words, the second order heavier.",
+          "pace": "fast",
+          "volume": "shout"
+        }
+      ]
+    },
+    {
+      "id": "LUZ",
+      "name": "Luz Marina Ortega",
+      "role": "Radio operator at Puerto Lume tower. Heard over the radio almost always.",
+      "look": "Woman, 60, plump, warm brown skin, curly grey hair pinned up, reading glasses on a beaded chain, a flowered blouse, a headset with a boom mic. Her tower room: an old radio desk with glowing dials, a fan, a saint's picture, a thermos, rain on the window behind her.",
+      "personality": "Motherly, chatty, brave, has known Rosa for years and scolds her like a daughter. Strict radio procedure that breaks when she is frightened.",
+      "voice": {
+        "gemini": "Sulafat",
+        "candidates": [
+          "Sulafat",
+          "Vindemiatrix",
+          "Aoede"
+        ],
+        "why": "A plump, curly-haired 60-year-old radio operator who mothers everyone: warm, quick, mature female voice. Sulafat (warm) first; Vindemiatrix (gentle) or Aoede (breezy).",
+        "accent": "Latin American Spanish accent, warm and quick.",
+        "register": "Warm mid-range alto.",
+        "style": "Crisp radio procedure (\"Gull, Gull, this is Lume tower\") with warmth leaking through; the professional voice cracks when she is scared. Always processed as radio afterwards: do not imitate radio static with the voice.",
+        "avoid": "Never robotic."
+      },
+      "refSheet": "refs/LUZ.webp",
+      "portrait": "refs/LUZ_face.webp",
+      "samples": [
+        {
+          "key": "092f31e8e86c",
+          "who": "LUZ",
+          "text": "Go now and you fly into the edge of it. Wait an hour and it might blow past. Might not.",
+          "radio": true,
+          "thought": false,
+          "geminiVoice": "Sulafat",
+          "scene": "c1_storm",
+          "shot": "c1_storm_03",
+          "emotion": "torn",
+          "delivery": "Measured, giving both options fairly; a reluctant drop on the last two words that admits she does not know.",
+          "pace": "normal",
+          "volume": "normal"
+        },
+        {
+          "key": "42cc51dde9d7",
+          "who": "LUZ",
+          "text": "But the box did. Every child in Itai got their shot, and the fever stopped at the riverbank.",
+          "radio": true,
+          "thought": false,
+          "geminiVoice": "Sulafat",
+          "scene": "last_delivery",
+          "shot": "end_last_delivery_2",
+          "emotion": "proud relief",
+          "delivery": "Warmth breaks through the procedure on the first words, a lift of real pride as she lists what was saved, then a small easing breath at the end as if a weight has been set down.",
+          "pace": "normal",
+          "volume": "soft"
+        },
+        {
+          "key": "dafa4f96ccee",
+          "who": "LUZ",
+          "text": "The search boats found a cooler in the reeds, empty, and a flight jacket with her name stitched inside.",
+          "radio": true,
+          "thought": false,
+          "geminiVoice": "Sulafat",
+          "scene": "gull_come_in",
+          "shot": "end_gull_come_in_2",
+          "emotion": "numb report",
+          "delivery": "She reads it as a report because that is the only way she can get through it; flat and careful, until the last detail, where her breath catches and the voice thins.",
+          "pace": "slow",
+          "volume": "soft"
+        }
+      ]
+    },
+    {
+      "id": "ANA",
+      "name": "Ana",
+      "role": "Teo's mother, in Itai. Has the fever.",
+      "look": "Woman, 50, Indigenous Amazonian, long black hair streaked with grey, a strong proud face hollowed by fever, a faded yellow cotton dress, a woven bead bracelet that matches Teo's necklace cord.",
+      "personality": "Proud, dry-humoured, bossy, tough. Insists it is only a cold. Loves her son ferociously and would never say so plainly.",
+      "voice": {
+        "gemini": "Gacrux",
+        "candidates": [
+          "Gacrux",
+          "Achernar",
+          "Erinome"
+        ],
+        "why": "A proud 50-year-old village mother thinned by fever: a mature, low, slightly hoarse female voice that must sound older and rougher than Rosa. Gacrux (mature) first; Achernar (soft) or Erinome (clear).",
+        "accent": "Indigenous Amazonian Spanish accent, careful English.",
+        "register": "Low, hoarse from fever.",
+        "style": "Dry, slow, commanding, teasing. Grief or relief comes out as a crack in an otherwise steady voice.",
+        "avoid": "Never frail-sounding for long."
+      },
+      "refSheet": "refs/ANA.webp",
+      "portrait": "refs/ANA_face.webp",
+      "samples": [
+        {
+          "key": "4b6f7659d42e",
+          "who": "ANA",
+          "text": "Only a cold, I said. And look. My son brought half the world to fix a cold.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Gacrux",
+          "scene": "c6_clinic",
+          "shot": "c6_clinic_21",
+          "emotion": "wry tenderness",
+          "delivery": "Slow, hoarse and dry, teasing all the way, a pause before the last sentence where the steady voice finally cracks with love.",
+          "pace": "slow",
+          "volume": "normal"
+        },
+        {
+          "key": "2cfcf99b6a7e",
+          "who": "ANA",
+          "text": "Line up! You heard the doctor. Little Davi, stop crying, it is only a pinch.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Gacrux",
+          "scene": "c6_clinic",
+          "shot": "c6_clinic_11",
+          "emotion": "bossy",
+          "delivery": "Hoarse and commanding, loud on the first order, then dropping into dry teasing tenderness for the little boy, a smile you can hear.",
+          "pace": "normal",
+          "volume": "raised"
+        },
+        {
+          "key": "3e84b8fa8533",
+          "who": "ANA",
+          "text": "The river takes everything here. It took the fish. Now it takes the children.",
+          "radio": false,
+          "thought": false,
+          "geminiVoice": "Gacrux",
+          "scene": "c6_mourn",
+          "shot": "c6_mourn_06",
+          "emotion": "bitter sorrow",
+          "delivery": "Slow, hoarse and steady like a proverb, the list of losses flat, the last phrase quieter and breaking.",
+          "pace": "slow",
+          "volume": "soft"
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c1_open",
+      "set": "airstrip",
+      "light": "Dawn: low golden sun from frame left, mist lifting off the Serpa, long shadows, last night's puddles shining on the red dirt.",
+      "mood": "easy, teasing, unhurried warmth",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "8454fa0aa3bf",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Come on, Gull. One more trip, and I'll buy you a new carburetor. I promise.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_01",
+          "art": "art/c1_open_01.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "EWS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push"
+          },
+          "frame": "The red-dirt airstrip at dawn beside the wide brown Serpa, mist curling off the water, tin roofs of the town below. The Gull, faded red and cream with GULL on its tail and fat balloon tyres, sits in a puddle shining gold. Rosa, tiny, stands on an oil drum at its nose with the cowling open, wrench raised, a windsock lazy behind her and the jungle wall dark beyond.",
+          "voiceDir": {
+            "emotion": "affectionate",
+            "delivery": "Coaxing and low, like bargaining with an old horse; a half-smile on the promise, and she clearly does not believe herself.",
+            "pace": "normal",
+            "volume": "soft"
+          },
+          "audio": "voice/8454fa0aa3bf.mp3",
+          "voiceEngine": "gemini-2.5",
+          "durationMs": 5590
+        },
+        {
+          "key": "d0a4b824dc45",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Are you talking to the plane again, Rosa?",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_02",
+          "art": "art/c1_open_02.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "left"
+          },
+          "frame": "Teo enters from frame right pushing a squeaky hand cart over the wet red dirt, the white cooler with its red cross and blue display riding on top. His red number 9 jersey glows in the low sun, red flip-flops flicking mud, grease smudge on his cheek, a wide grin aimed at someone off left. The Gull's tail is soft in the background.",
+          "voiceDir": {
+            "emotion": "teasing",
+            "delivery": "Bright and singsong-free, a grin you can hear, leaning on the last word as if catching her at something embarrassing.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/d0a4b824dc45.mp3",
+          "voiceEngine": "gemini-2.5",
+          "durationMs": 2821
+        },
+        {
+          "key": "c84c7aa9b7be",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "She listens better than people do, Teo.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_03",
+          "art": "art/c1_open_03.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Low angle from beside the Gull's balloon tyre: Rosa half inside the open engine cowling, glancing back over her shoulder with a deadpan look, a wrench in one oily hand, loose strands of her braid catching gold backlight. Her olive flight jacket shows the worn rescue patch. Pipes and the dented cowling frame her face in the upper third.",
+          "voiceDir": {
+            "emotion": "dry",
+            "delivery": "Deadpan, not turning round much, the joke delivered flat with a tiny lift at the end that admits she means it.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/c84c7aa9b7be.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 2664
+        },
+        {
+          "key": "2b37e9333022",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "That's because she's deaf. Where do you want the vaccine?",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_04",
+          "art": "art/c1_open_04.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right"
+          },
+          "frame": "Two-shot beside the Gull's nose: Rosa at frame left wiping her hands on a rag, Teo at frame right parking the hand cart and patting the white cooler on top, its blue display glowing. Teo grins sideways at her, eyebrows up; she fights a smile. Long dawn shadows stretch across the puddles toward the jungle wall.",
+          "voiceDir": {
+            "emotion": "cheeky",
+            "delivery": "The insult tossed off quick with a laugh under it, then a straight, practical turn on the question as he pats the box.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/2b37e9333022.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 2377
+        },
+        {
+          "key": "33fa82f7dec2",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Behind my seat. Strapped down twice.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_05",
+          "art": "art/c1_open_05.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push"
+          },
+          "frame": "Inside the Gull's cramped cabin: the white medical cooler, red cross sticker on the lid, set on the floor behind the worn leather pilot seat. Two orange ratchet straps hang loose across it, buckles swinging. Its small blue temperature display glows, the cleanest bright white thing in the frame, dawn light slanting through the scratched side window.",
+          "voiceDir": {
+            "emotion": "firm",
+            "delivery": "Ritual instructions she has given a hundred times, clipped and calm, a little extra weight on the number at the end.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/33fa82f7dec2.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 3030
+        },
+        {
+          "key": "ce5cc525dcf5",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Twice. Every week you say twice.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_06",
+          "art": "art/c1_open_06.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still"
+          },
+          "frame": "Teo kneels in the open cabin door, ratcheting an orange strap tight over the white cooler with both hands, rolling his eyes theatrically toward frame left. His long black fringe falls into his eyes, the jaguar tooth on its cord swings forward from his red jersey. Warm sun on his cheek, soft cabin shadow behind.",
+          "voiceDir": {
+            "emotion": "exasperated",
+            "delivery": "Mock-weary, repeating the word for comic effect; the first word is a sigh and the rest tumbles out quick.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/ce5cc525dcf5.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 2220
+        },
+        {
+          "key": "3217a9471289",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "And every week you do it once.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_07",
+          "art": "art/c1_open_07.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Over Teo's shoulder and red jersey in soft foreground right, onto Rosa at frame left leaning on the door frame of the Gull, arms folded, sunglasses up in her hair, a wry half-smile tugging at the scar through her left eyebrow. Mist and the gold river glitter behind her.",
+          "voiceDir": {
+            "emotion": "wry",
+            "delivery": "A dry little jab, quick and affectionate, with the smile showing only on the last word.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/3217a9471289.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 2168
+        },
+        {
+          "key": "d54e7b003872",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "I did it twice today. Want to check?",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_open_08",
+          "art": "art/c1_open_08.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push"
+          },
+          "frame": "Close on Teo, chin up, slapping the cooler lid with his palm at the bottom edge of frame, grin wide and daring, eyes bright under his fringe. The grease smudge on his cheek catches the golden light; the Gull's red stripe blurs behind him. A challenge and a little hope in his face.",
+          "voiceDir": {
+            "emotion": "daring",
+            "delivery": "Proud and quick, voice cracking up slightly on the question, half dare and half wanting her to say no.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/d54e7b003872.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 1855
+        }
+      ]
+    },
+    {
+      "id": "c1_strap_check",
+      "set": "airstrip",
+      "light": "Dawn: low golden sun from frame left, mist lifting off the Serpa, long shadows, last night's puddles shining on the red dirt.",
+      "mood": "brisk, a small sting of hurt pride",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "ced3daa13bc0",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Move. Let me see.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_strap_check_01",
+          "art": "art/c1_strap_check_01.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push"
+          },
+          "frame": "At the Gull's open cabin door, Rosa shoulders past Teo from frame left, already reaching inside toward the white cooler with one hand, wrench in the other. Teo steps back to frame right, flip-flops sliding on wet red dirt, hands half raised in protest. Dawn light floods the cream fuselage; the cooler's blue display glows inside.",
+          "voiceDir": {
+            "emotion": "brusque",
+            "delivery": "Two clipped orders with no malice, already moving; she is not asking.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/ced3daa13bc0.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 1750
+        },
+        {
+          "key": "6526b3a666fd",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "It is fine, Rosa. I know how to tie a strap.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_strap_check_02",
+          "art": "art/c1_strap_check_02.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still"
+          },
+          "frame": "Close on Teo outside the plane, arms crossed tight over his red number 9 jersey, chin tucked, eyes sliding away to frame right. His fringe hides one eye; his jaw works. The grin is gone. Behind him the airstrip mist glows gold and soft.",
+          "voiceDir": {
+            "emotion": "hurt",
+            "delivery": "Defensive and a bit sulky, quieter than usual, the joke gone out of him; a little pride on the last phrase.",
+            "pace": "normal",
+            "volume": "soft"
+          },
+          "audio": "voice/6526b3a666fd.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 2482
+        },
+        {
+          "key": "be9ae5510ffb",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Now it is fine. Now it is three times.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_strap_check_03",
+          "art": "art/c1_strap_check_03.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Top-down inside the Gull's cabin: Rosa's strong oily hands yank a third orange ratchet strap tight across the white cooler, crossing the other two, the buckle clicking. The red cross on the lid and the glowing blue display sit sharp in the centre of frame; worn leather and floor rivets surround it.",
+          "voiceDir": {
+            "emotion": "satisfied",
+            "delivery": "Flat and pleased with herself, the second sentence a dry little peace offering with a smile at the end.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/be9ae5510ffb.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 3344
+        }
+      ]
+    },
+    {
+      "id": "c1_strap_trust",
+      "set": "airstrip",
+      "light": "Dawn: low golden sun from frame left, mist lifting off the Serpa, long shadows, last night's puddles shining on the red dirt.",
+      "mood": "warm, proud, a small gift",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "c6a2c84159a3",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "No. If you say twice, it is twice.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_strap_trust_01",
+          "art": "art/rosa_teo_grin.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Rosa at frame left steps back from the Gull's open cabin door, wiping her hands on a rag, and gives Teo a short nod. Teo at frame right, mid-turn, stops with a strap buckle in his hand, surprised. The white cooler glows inside the door between them. Dawn sun rims both their faces with gold.",
+          "voiceDir": {
+            "emotion": "trusting",
+            "delivery": "Plain and steady, said lightly so it does not become a big moment, but she means every word.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/c6a2c84159a3.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 3109
+        },
+        {
+          "key": "4826d1294f8a",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Write that down. Rosa Vega trusts me.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_strap_trust_02",
+          "art": "art/rosa_teo_grin.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MCU",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "rise"
+          },
+          "frame": "Low angle on Teo puffing out his chest, both thumbs jabbing at the white number 9 on his red jersey, jaguar tooth swinging, an enormous grin. The rising sun flares behind his head and the Gull's red-and-cream wing cuts across the sky above him.",
+          "voiceDir": {
+            "emotion": "triumphant",
+            "delivery": "Delighted, like a commentator announcing a goal, voice jumping up on her full name.",
+            "pace": "fast",
+            "volume": "raised"
+          },
+          "audio": "voice/4826d1294f8a.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 2116
+        }
+      ]
+    },
+    {
+      "id": "c1_letter",
+      "set": "airstrip",
+      "light": "Early morning: golden sun from frame left, mist thinning off the river, the red dirt starting to steam.",
+      "mood": "the joke stops; a secret comes out",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "c565dc4d8e5d",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "What is this? On your seat. It says final notice.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_01",
+          "art": "art/bank_letter.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push"
+          },
+          "frame": "Teo leans out of the Gull's pilot door at frame right, holding up a crumpled cream bank letter with a red stamp across it, unfolding it with a flick of the wrist. His eyebrows lift, half grin still on his face, the jaguar tooth hanging forward. Morning sun on the patched windshield behind him.",
+          "voiceDir": {
+            "emotion": "curious",
+            "delivery": "Starts nosy and playful, then slows and drops as he reads the last words aloud and realises what they are.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/c565dc4d8e5d.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 3213
+        },
+        {
+          "key": "50cfc234cf3c",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "It says they take the plane on the first of the month.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_02",
+          "art": "art/bank_letter.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push"
+          },
+          "frame": "Close on Rosa at frame left, frozen mid-step by the wing strut, sunglasses pushed up in her braid. Her jaw tightens and her eyes drop for a second; the scar through her eyebrow catches the low sun. A loose strand of hair lifts in the breeze. The Gull's faded red stripe blurs behind her.",
+          "voiceDir": {
+            "emotion": "worried",
+            "delivery": "Quiet, almost reading to himself, the brightness drained out; a small catch before the date.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/50cfc234cf3c.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 2403
+        }
+      ]
+    },
+    {
+      "id": "c1_letter_truth",
+      "set": "airstrip",
+      "light": "Early morning: golden sun from frame left, mist thinning off the river, the red dirt starting to steam.",
+      "mood": "honest, rueful, then loyal",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "22511686eb7a",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Twenty-six days, Teo. Then the Gull belongs to a man in a suit who has never flown.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_truth_01",
+          "art": "art/c1_letter_truth_01.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Rosa at frame left folds the cream bank letter in half and slides it into her olive jacket pocket, her eyes lifting past camera to the Gull's tail and the hand-painted GULL. A rueful, tired set to her mouth. Morning light warms one side of her face; the dented cowling is soft behind.",
+          "voiceDir": {
+            "emotion": "rueful",
+            "delivery": "Low and honest, a short pause after the number; a dry, bitter edge on the man in the suit.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/22511686eb7a.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 6740
+        },
+        {
+          "key": "0856aa5e913c",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Then we fly a lot in twenty-six days. I will work for free.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_truth_02",
+          "art": "art/c1_letter_truth_02.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right"
+          },
+          "frame": "Teo at frame right snatches up a wrench from the oil drum and spins it in his hand, grinning, already heading for the plane. Red jersey, grease smudge, flip-flops kicking up a little red mud. Behind him the hangar's rusting corrugated door and the jungle wall catch gold light.",
+          "voiceDir": {
+            "emotion": "determined",
+            "delivery": "Instantly upbeat, runs the words together, the offer thrown out like it costs nothing.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/0856aa5e913c.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 3135
+        },
+        {
+          "key": "7eab60b90a6c",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "You already work for free.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_truth_03",
+          "art": "art/rosa_snatch_letter.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still"
+          },
+          "frame": "Rosa at frame left and Teo at frame right lean side by side against the Gull's wing strut. Rosa gives him a sidelong smirk, arms folded; Teo grins back with his chin up. The white cooler glows through the open door behind them, the river misty and gold beyond.",
+          "voiceDir": {
+            "emotion": "wry",
+            "delivery": "Deadpan, a beat of silence before it, the warmth hidden right under the dryness.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/7eab60b90a6c.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 1593
+        },
+        {
+          "key": "2097ef3fc394",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Then I will work for free, faster. Strap the box, I know.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_truth_04",
+          "art": "art/rosa_snatch_letter.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "pull"
+          },
+          "frame": "Wide on the airstrip: Teo jogs away toward frame right along the Gull's fuselage, pointing back at Rosa with a grin, flip-flops flicking red mud. Rosa stays at frame left by the wing, shaking her head with a laugh she is trying to hide. The windsock, the hangar and the misty river spread out around them in morning gold.",
+          "voiceDir": {
+            "emotion": "playful",
+            "delivery": "Tossed over his shoulder on the move, a laugh in it, the last bit a mock-weary impression of her.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/2097ef3fc394.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 3344
+        }
+      ]
+    },
+    {
+      "id": "c1_letter_hide",
+      "set": "airstrip",
+      "light": "Early morning: golden sun from frame left, mist thinning off the river, the red dirt starting to steam.",
+      "mood": "brittle, deflecting, a crack between them",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "7158c0c84ccf",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Give me that. It is nothing. The bank being dramatic.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_hide_01",
+          "art": "art/c1_letter_hide_01.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push"
+          },
+          "frame": "Mid-motion: Rosa at frame left snatches the cream bank letter out of Teo's hand, the paper crumpling in her fist as she shoves it into her olive jacket pocket. Teo at frame right is left with his hand still raised, mouth open. The Gull's open pilot door frames them; dawn light flares off the patched windshield.",
+          "voiceDir": {
+            "emotion": "dismissive",
+            "delivery": "Too quick and too light, a forced breezy laugh on the last phrase that does not quite land.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/7158c0c84ccf.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 3605
+        },
+        {
+          "key": "d65230b57f11",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "It did not sound like nothing.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_hide_02",
+          "art": "art/c1_letter_hide_02.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still"
+          },
+          "frame": "Close on Teo at frame right, his grin fading, eyes dropping to the pocket where the letter went, then lifting again to look at someone off left. His long fringe moves in the breeze. The light is soft gold, the background a blur of red dirt and green.",
+          "voiceDir": {
+            "emotion": "doubtful",
+            "delivery": "Quiet and level, not arguing, just letting her know he is not fooled; a small hurt underneath.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/d65230b57f11.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 1489
+        },
+        {
+          "key": "335a37efc0d0",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "A house does not fly, Teo. Go and get the coffee.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_letter_hide_03",
+          "art": "art/rosa_snatch_letter.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "pull"
+          },
+          "frame": "Rosa at frame left turns back to the Gull's open engine cowling, waving the wrench over her shoulder as if to shoo someone away, a forced easy smile on her face that does not reach her eyes. The jacket pocket bulges with crumpled paper. Gold light, mist rising off the river behind.",
+          "voiceDir": {
+            "emotion": "deflecting",
+            "delivery": "Breezy on the surface and a little too loud, changing the subject fast; the order for coffee is a door closing.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/335a37efc0d0.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 4284
+        }
+      ]
+    },
+    {
+      "id": "c1_sam",
+      "set": "airstrip",
+      "light": "Full morning: sun higher from frame left, mist gone from the river, warm bright light, steam rising off the puddles.",
+      "mood": "cheerful banter that drops into grave stakes",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "8191272bc27d",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "Good morning, my friends! Tell me the box is still cold.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_01",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "left"
+          },
+          "frame": "Sam strides up the red-dirt track from the town at frame right toward the Gull, battered leather satchel swinging, one arm raised in greeting, a huge warm smile under his neat grey beard. Pale blue linen shirt with rolled sleeves, stethoscope in his breast pocket. Tin roofs and the shining Serpa spread out below him in the morning light.",
+          "voiceDir": {
+            "emotion": "jovial",
+            "delivery": "Big and warm, calling out across the strip with a laugh in it; the second sentence a teasing doctor's order.",
+            "pace": "normal",
+            "volume": "raised"
+          },
+          "audio": "voice/8191272bc27d.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 4441
+        },
+        {
+          "key": "7291d6f1909a",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Good morning, Sam. Coffee is in the hangar. It is terrible.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_02",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still"
+          },
+          "frame": "By the Gull's nose: Rosa at frame left jerks her thumb back toward the rusting hangar with a wry face, sunglasses up in her braid. Sam at frame right is already laughing, satchel on his shoulder, glasses glinting. The open cowling and a fuel bowser sit in the warm, bright middle ground.",
+          "voiceDir": {
+            "emotion": "dry",
+            "delivery": "Friendly and deadpan, the warning about the coffee given like a weather report.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/7291d6f1909a.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 4519
+        },
+        {
+          "key": "7c2c5137837c",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "Your coffee is a crime against my country, Rosa. I will have two cups.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_03",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push"
+          },
+          "frame": "Sam at frame right holds a dented tin coffee cup under his nose and pulls a theatrical grimace, eyes twinkling behind round wire-rimmed glasses, steam curling up past his grey beard. A wooden rosary bracelet on his wrist. The Gull's cream fuselage is soft and bright behind him.",
+          "voiceDir": {
+            "emotion": "amused",
+            "delivery": "Mock outrage in formal diction, a rolling chuckle before the punchline about having more.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/7c2c5137837c.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 4833
+        },
+        {
+          "key": "c25651964ff9",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Four degrees, Doctor Sam. Like you said.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_04",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "gemini",
+          "camera": {
+            "size": "INSERT",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still"
+          },
+          "frame": "Close on the side of the white cooler strapped in the Gull's cabin: Teo's grease-marked finger taps its small glowing blue display. The red cross on the lid, orange straps across it, the cleanest white in frame. Warm cabin shadow and worn leather fall away soft behind.",
+          "voiceDir": {
+            "emotion": "proud",
+            "delivery": "Reporting like a good assistant, crisp and pleased with himself, a little bow in the title he gives the doctor.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/c25651964ff9.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 2351
+        },
+        {
+          "key": "de7e229c40aa",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "Good. Seventy-two hours. After that, this box is just very expensive water.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_05",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push"
+          },
+          "frame": "Over Teo's shoulder and red jersey in soft foreground left, onto Sam leaning into the Gull's open cabin door at frame right, one broad hand resting on the white cooler's lid, a doctor's finger raised. His smile is still there but his eyes behind the glasses have turned careful.",
+          "voiceDir": {
+            "emotion": "measured",
+            "delivery": "Approving first, then each number placed carefully; the joke at the end is gentle but it carries a warning.",
+            "pace": "slow",
+            "volume": "normal"
+          },
+          "audio": "voice/de7e229c40aa.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 7393
+        },
+        {
+          "key": "2418a92b1bd6",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Seventy-two hours for a two-hour flight. We'll be in Itai by lunch.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_06",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "right"
+          },
+          "frame": "Low angle: Rosa at frame left leans on the Gull's wing strut and points away upriver toward frame right with easy confidence, sunglasses up in her braid, a cocky half-smile. Bright morning sky and a few towering white clouds behind her, the red-striped wing slicing across the top of frame.",
+          "voiceDir": {
+            "emotion": "confident",
+            "delivery": "Easy and cocky, a little scoff at the long number, promising lunch like it is already done.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/2418a92b1bd6.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 4441
+        },
+        {
+          "key": "6d9aaf3610d6",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "Lunch! Teo, you hear that? Your mother gets her vaccine before lunch.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_07",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still"
+          },
+          "frame": "Sam claps a big fatherly hand on Teo's shoulder, both of them laughing, Teo staggering a half-step under it. Sam's glasses catch the sun; Teo's fringe flops into his eyes over a wide grin. Behind them the Gull's open door shows the glowing white cooler.",
+          "voiceDir": {
+            "emotion": "delighted",
+            "delivery": "Bursting with good news, first word nearly a shout of joy, then warm and teasing toward the boy.",
+            "pace": "normal",
+            "volume": "raised"
+          },
+          "audio": "voice/6d9aaf3610d6.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 6165
+        },
+        {
+          "key": "01a085b04e14",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "She'll still make you eat her fish soup.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_08",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Teo wags a warning finger with a lopsided grin, eyebrows raised, the jaguar tooth on its cord at his collar. Grease smudge on his cheek, sunlight on his face, the cream fuselage and red stripe soft behind him.",
+          "voiceDir": {
+            "emotion": "teasing",
+            "delivery": "Mischievous, a grin you can hear, a fond threat about his mother's cooking.",
+            "pace": "fast",
+            "volume": "normal"
+          },
+          "audio": "voice/01a085b04e14.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 1698
+        },
+        {
+          "key": "1ccfcccf80c1",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "That is the real reason I am going.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_09",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Sam pats his stomach and throws his head back in a big laugh, the tin cup tilting in his other hand. Teo in the soft background at frame left grins at him. Bright morning light, the hangar and oil drums blurred behind.",
+          "voiceDir": {
+            "emotion": "hearty",
+            "delivery": "Rich and conspiratorial, a deep chuckle running under the whole line.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/1ccfcccf80c1.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 1829
+        },
+        {
+          "key": "2f38e2f122da",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "How bad is it up there, Sam?",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_10",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push"
+          },
+          "frame": "Close on Rosa at frame left, the smile fading as she turns toward the doctor, eyes narrowing slightly against the sun. The thin scar through her left eyebrow, loose strands of braid, sunglasses in her hair. Behind her the jungle wall is a soft green blur.",
+          "voiceDir": {
+            "emotion": "serious",
+            "delivery": "The joking stops; a quiet direct question, slower, asking for the truth.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/2f38e2f122da.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 2011
+        },
+        {
+          "key": "154271b51abc",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "Eleven children with the fever. Two old men already buried.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_11",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push"
+          },
+          "frame": "Close on Sam at frame right, his smile gone, round wire-rimmed glasses catching a hard white glint of sun that hides his eyes for a moment. Lines deepen in his kind face; his grey beard is neat. The bright airstrip blurs into a pale haze behind him.",
+          "voiceDir": {
+            "emotion": "grave",
+            "delivery": "Very slow and heavy, each number weighed; a small breath before the old men.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/154271b51abc.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 5042
+        },
+        {
+          "key": "b18e3239b9dd",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "If we don't stop it in Itai, it goes down the river to every village on the Serpa.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_12",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "EWS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "pull"
+          },
+          "frame": "High and wide from above the airstrip edge: Sam stands small at the lip of the red dirt looking out over the enormous brown Serpa as it winds away into green distance, tiny stilt villages on its banks. His pale blue shirt is the only bright note. The world is huge and he is one man.",
+          "voiceDir": {
+            "emotion": "grave",
+            "delivery": "Measured and quiet, the warning growing as the list of the river widens; a doctor stating a fact, not a fear.",
+            "pace": "slow",
+            "volume": "normal"
+          },
+          "audio": "voice/b18e3239b9dd.mp3",
+          "voiceEngine": "gemini-2.5",
+          "durationMs": 6296
+        },
+        {
+          "key": "9fcf0021a115",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "My mother has it. She says it is only a cold. She always says it is only a cold.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_13",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MCU",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "still"
+          },
+          "frame": "Slightly high on Teo, head bowed, his fringe hiding his eyes, one fist closed tight round the jaguar tooth on its cord. His shoulders curl forward inside the red jersey. The bright red dirt behind him is out of focus and the light feels suddenly flat.",
+          "voiceDir": {
+            "emotion": "small",
+            "delivery": "Small and young, almost talking to himself, a crack of a laugh on the repeat that is really fear.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/9fcf0021a115.mp3",
+          "voiceEngine": "gemini-2.5",
+          "durationMs": 5538
+        },
+        {
+          "key": "44274351ca97",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Rosa... when we land, can she have the first dose? Please?",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_14",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push"
+          },
+          "frame": "Over Rosa's shoulder and olive jacket in soft foreground left, onto Teo looking up at her from frame right, eyes wet and wide, hands open. His usual grin is gone; he looks seventeen. Bright sky and the Gull's wing are soft behind him.",
+          "voiceDir": {
+            "emotion": "pleading",
+            "delivery": "A hesitant pause after her name, then rushed; the last word goes high and cracks.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/44274351ca97.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 4075
+        },
+        {
+          "key": "1a59f4a269df",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "Teo. The doses go to the children first. That is how it works.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_sam_15",
+          "art": "art/sam_arrives.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Sam at frame right lays a gentle hand on Teo's shoulder; Teo at frame left half turns away from it, jaw tight. Sam's face is kind but immovable behind his round glasses, stethoscope in his pocket. The open cabin door with the glowing cooler sits between and behind them.",
+          "voiceDir": {
+            "emotion": "gentle",
+            "delivery": "Kind but final; a pause after the boy's name, then every word placed like a rule he has kept for twenty years.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/1a59f4a269df.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 6400
+        }
+      ]
+    },
+    {
+      "id": "c1_promise",
+      "set": "airstrip",
+      "light": "Full morning: sun higher from frame left, warm bright light, steam rising off the puddles.",
+      "mood": "defiant, loyal, a line crossed",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "1173e91cff65",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "She goes first, Teo. I promise.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_promise_01",
+          "art": "art/sam_teo.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push"
+          },
+          "frame": "Rosa at frame left crouches to Teo's eye level, one hand gripping his forearm, her face steady and certain under the sunglasses pushed up in her braid. Teo at frame right stares at her, hope breaking through. Warm morning light, the Gull's red stripe a blur behind them.",
+          "voiceDir": {
+            "emotion": "resolute",
+            "delivery": "Low, steady and certain, each word placed; the promise is quiet, not grand.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/1173e91cff65.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 3109
+        },
+        {
+          "key": "a7bec75adcb3",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "Rosa, you cannot promise him that.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_promise_02",
+          "art": "art/sam_teo.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Low angle on Sam at frame right stepping forward, frowning, round glasses pulled off and held in one hand, the other palm open in protest. The bright sky and a towering white cloud fill the space behind his grey head.",
+          "voiceDir": {
+            "emotion": "disapproving",
+            "delivery": "Firm, not loud, disappointment more than anger; a weight on the word for what she cannot do.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/a7bec75adcb3.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 2247
+        },
+        {
+          "key": "20ec352ab5e4",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "I just did.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_promise_03",
+          "art": "art/sam_teo.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still"
+          },
+          "frame": "Close on Rosa at frame left turning her head to meet the doctor's look, cool and level, chin lifted, the thin scar through her eyebrow sharp in the sunlight. Loose strands of braid lift on a breeze. The background is warm, soft green.",
+          "voiceDir": {
+            "emotion": "cold",
+            "delivery": "Flat and quiet, a short beat before it; stubbornness said as fact, no heat.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/20ec352ab5e4.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 1306
+        },
+        {
+          "key": "c25c490c7f35",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "Thank you. Thank you, Rosa.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_promise_04",
+          "art": "art/sam_teo.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull"
+          },
+          "frame": "Teo throws his arms round Rosa in a quick hard hug, face pressed to her shoulder; Rosa at frame left stiffens, then pats his back awkwardly. At frame right in soft focus, Sam puts his glasses back on and shakes his head slowly. The Gull and the bright airstrip spread behind them.",
+          "voiceDir": {
+            "emotion": "grateful",
+            "delivery": "Tumbling out muffled and wet, the second thanks smaller and shakier than the first.",
+            "pace": "fast",
+            "volume": "soft"
+          },
+          "audio": "voice/c25c490c7f35.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 1567
+        }
+      ]
+    },
+    {
+      "id": "c1_children",
+      "set": "airstrip",
+      "light": "Full morning: sun higher from frame left, warm bright light, steam rising off the puddles.",
+      "mood": "hard fairness, quiet grief, comfort",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "fa0b0e5cbd49",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Sam is right, Teo. The children first. Your mother would say the same.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_children_01",
+          "art": "art/sam_teo.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Rosa at frame left rests a steady hand on Teo's shoulder and looks him in the eye, her face sorry but sure. Teo at frame right stares at the red dirt, jaw tight, fringe falling forward. Warm morning light; the Gull's open door and the glowing white cooler are soft behind them.",
+          "voiceDir": {
+            "emotion": "gentle",
+            "delivery": "Quiet and fair, no softness in the decision but plenty in the voice; a small smile on the mother part.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/fa0b0e5cbd49.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 5538
+        },
+        {
+          "key": "c615fb964893",
+          "who": "TEO",
+          "whoName": "Teo",
+          "portrait": "refs/TEO_face.webp",
+          "text": "She would. That is the worst part.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_children_02",
+          "art": "art/sam_teo.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "CU",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "still"
+          },
+          "frame": "Slightly high close-up on Teo, a wet half-laugh on his lips as he looks up through his fringe, eyes glistening. The jaguar tooth cord at his throat. The background is a warm, soft blur of red and gold.",
+          "voiceDir": {
+            "emotion": "rueful",
+            "delivery": "A small broken laugh at the start, then very quiet and young on the last phrase.",
+            "pace": "slow",
+            "volume": "soft"
+          },
+          "audio": "voice/c615fb964893.mp3",
+          "voiceEngine": "edge:en-US-AndrewMultilingualNeural",
+          "durationMs": 1829
+        },
+        {
+          "key": "40c7f99553b0",
+          "who": "SAM",
+          "whoName": "Dr. Samuel Okoro",
+          "portrait": "refs/SAM_face.webp",
+          "text": "She will be second, Teo. I will give it to her myself. And we will prove her right about the cold.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_children_03",
+          "art": "art/sam_teo.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "rise"
+          },
+          "frame": "Sam pulls Teo into a warm side hug from frame right, his big smile returning under his grey beard, glasses bright in the sun. Teo leans into him, wiping his nose with a wrist. Rosa watches from frame left with arms folded and a softened face. The Gull and the high morning sky open up behind them.",
+          "voiceDir": {
+            "emotion": "warm",
+            "delivery": "Fatherly and sure, a smile growing through it, ending in a soft chuckle at the joke about the cold.",
+            "pace": "slow",
+            "volume": "normal"
+          },
+          "audio": "voice/40c7f99553b0.mp3",
+          "voiceEngine": "edge:en-NG-AbeoNeural",
+          "durationMs": 7811
+        }
+      ]
+    },
+    {
+      "id": "c1_luz",
+      "set": "airstrip",
+      "light": "Mid-morning: bright sun from frame left on the parked Gull, a dark band of cloud on the western hills at frame right; in the tower, a warm desk lamp against blue-gold window light.",
+      "mood": "routine radio warmth with a first chill",
+      "ask": "",
+      "choices": [],
+      "lines": [
+        {
+          "key": "c4a2c026207d",
+          "who": "LUZ",
+          "whoName": "Luz Marina Ortega",
+          "portrait": "refs/LUZ_face.webp",
+          "text": "Gull, Gull, this is Lume tower. Rosa, you awake out there?",
+          "radio": true,
+          "thought": false,
+          "shot": "c1_luz_01",
+          "art": "art/cockpit_radio.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push"
+          },
+          "frame": "Luz at her old radio desk in the cramped tower room, leaning into the boom mic of her headset, reading glasses on a beaded chain, curly grey hair pinned up, a flowered blouse. A steaming coffee cup in one hand, a warm smile. Behind her the window shows the airstrip far below with the tiny red-and-cream Gull in morning sun. Glowing dials, a desk fan, a saint's picture.",
+          "voiceDir": {
+            "emotion": "warm",
+            "delivery": "Crisp call-sign procedure for the first half, then motherly teasing leaks in; a smile on the question.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/c4a2c026207d.mp3",
+          "voiceEngine": "edge:en-US-EmmaMultilingualNeural",
+          "durationMs": 3631
+        },
+        {
+          "key": "a227e1f1b210",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Go ahead, Luz.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_luz_02",
+          "art": "art/cockpit_radio.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still"
+          },
+          "frame": "Rosa in the pilot seat of the parked Gull, cabin door open, the chunky yellow handheld radio raised to her mouth, thumb on the key. Sunglasses pushed up in her braid, a relaxed half-smile. Through the windshield beyond the dented cowling, sunlit red dirt and the jungle wall. A hula-girl figure sits on the dash.",
+          "voiceDir": {
+            "emotion": "relaxed",
+            "delivery": "Easy radio voice, low and lazy, the familiarity of years in it.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/a227e1f1b210.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 1567
+        },
+        {
+          "key": "38a7b4382f9c",
+          "who": "LUZ",
+          "whoName": "Luz Marina Ortega",
+          "portrait": "refs/LUZ_face.webp",
+          "text": "Weather is turning. Big front coming in off the western hills. You have an hour. Maybe less.",
+          "radio": true,
+          "thought": false,
+          "shot": "c1_luz_03",
+          "art": "art/cockpit_radio.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "POV",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push"
+          },
+          "frame": "Through the Gull's patched windshield from the pilot seat: the yellow handheld radio lies on the dash in the foreground beside the hula-girl figure. Beyond the dented cowling and the sunlit airstrip, a wall of black storm cloud piles up over the green western hills at frame right, a flicker of lightning inside it, the windsock beginning to stiffen.",
+          "voiceDir": {
+            "emotion": "concerned",
+            "delivery": "Procedure tightening, faster and more businesslike; a small worried drop on the last two words.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/38a7b4382f9c.mp3",
+          "voiceEngine": "edge:en-US-EmmaMultilingualNeural",
+          "durationMs": 6322
+        },
+        {
+          "key": "f95265ed9126",
+          "who": "ROSA",
+          "whoName": "Rosa Vega",
+          "portrait": "refs/ROSA_face.webp",
+          "text": "Copy that. We'll beat it.",
+          "radio": false,
+          "thought": false,
+          "shot": "c1_luz_04",
+          "art": "art/cockpit_radio.webp",
+          "artQuality": "missing",
+          "camera": {
+            "size": "CU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "push"
+          },
+          "frame": "Low close-up on Rosa in the pilot seat lowering the yellow radio from her lips, eyes fixed on the dark hills to frame right, jaw set. The bright morning sun from the left lights half her face; the other half is cooled by the grey reflected off the storm. A strand of hair stirs in the first gust through the open door.",
+          "voiceDir": {
+            "emotion": "confident",
+            "delivery": "Brisk and dry, a little too quick to be completely sure; a hint of a smile on the boast.",
+            "pace": "normal",
+            "volume": "normal"
+          },
+          "audio": "voice/f95265ed9126.mp3",
+          "voiceEngine": "edge:en-US-AvaMultilingualNeural",
+          "durationMs": 1933
+        }
+      ]
+    }
+  ]
+}

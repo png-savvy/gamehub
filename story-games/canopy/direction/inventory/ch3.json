@@ -1,0 +1,886 @@
+{
+ "ch": 2,
+ "title": "The Green",
+ "where": "The Serpa forest",
+ "when": "Day 2 · 6:00 AM",
+ "nodes": [
+  {
+   "id": "c3_open",
+   "amb": "jungle_morning",
+   "place": "forest",
+   "choice": "Which way to the river?",
+   "lines": [
+    {
+     "key": "b0dad5710418",
+     "who": "SAM",
+     "text": "Go! And Teo, tell your mother I am still coming for that soup.",
+     "now": "sam_waves: Sam alone at the wreck, waving them off bravely",
+     "only": "plays in 44% of visits"
+    },
+    {
+     "key": "301e23b8669f",
+     "who": "TEO",
+     "text": "Grant. Before you step anywhere, look down. That line on the ground? Ants. Bullet ants.",
+     "now": "bullet_ants: close-up of a line of huge black bullet ants on the forest floor, a shoe about to step"
+    },
+    {
+     "key": "a38279ab5d02",
+     "who": "TEO",
+     "text": "...I'll tell her.",
+     "now": "teo_looks_back: Teo looking back over his shoulder at the wreck",
+     "only": "plays in 44% of visits"
+    },
+    {
+     "key": "c78fd1864b24",
+     "who": "GRANT",
+     "text": "Why are they called bullet ants?",
+     "now": "grant_ants: Grant freezing mid-step, staring down in horror"
+    },
+    {
+     "key": "a92fdf19ce88",
+     "who": "TEO",
+     "text": "You will find out exactly once.",
+     "now": "teo_grin_morning: Teo grinning mischievously"
+    },
+    {
+     "key": "8162de9abdb5",
+     "who": "ROSA",
+     "text": "Teo. The map. Please.",
+     "now": "rosa_crouch: Rosa crouched, listening, focused"
+    },
+    {
+     "key": "a36873110ed6",
+     "who": "TEO",
+     "text": "Okay. We're here. The Serpa is east of us. It runs south, all the way to Itai.",
+     "now": "teo_dirt_map: Teo drawing a map in the dirt with a stick, the others crouched around"
+    },
+    {
+     "key": "89957e77bf95",
+     "who": "TEO",
+     "text": "There are three ways to the river.",
+     "now": "teo_dirt_map: Teo drawing a map in the dirt with a stick, the others crouched around"
+    },
+    {
+     "key": "6ce51d00fb6a",
+     "who": "TEO",
+     "text": "We follow this creek down. Fast. But there are caimans. Big ones.",
+     "now": "route_creek: a dark creek winding under vines, two caiman eyes on the surface"
+    },
+    {
+     "key": "19a58b5be58b",
+     "who": "TEO",
+     "text": "Or we climb the ridge. Slow, but safe. And you can see everything from the top.",
+     "now": "route_ridge: a steep forested ridge rising into mist"
+    },
+    {
+     "key": "7deba52623dc",
+     "who": "GRANT",
+     "text": "Or the old logging road. It runs straight to the river.",
+     "now": "route_road: an overgrown red-dirt logging road disappearing into the jungle"
+    },
+    {
+     "key": "7bda61957ca8",
+     "who": "TEO",
+     "text": "It also runs straight past Vargas's mine.",
+     "now": "teo_dirt_map: Teo drawing a map in the dirt with a stick, the others crouched around"
+    },
+    {
+     "key": "dce46fa7a8ce",
+     "who": "ROSA",
+     "text": "Who is Vargas?",
+     "now": "rosa_crouch: Rosa crouched, listening, focused"
+    },
+    {
+     "key": "2b16306555cd",
+     "who": "TEO",
+     "text": "The man who owns everything up here that isn't nailed down. And most things that are.",
+     "now": "teo_dirt_map: Teo drawing a map in the dirt with a stick, the others crouched around"
+    },
+    {
+     "key": "5cabca0ab5cb",
+     "who": "GRANT",
+     "text": "...Never heard of him.",
+     "now": "grant_looks_away: Grant looking away, guilty, wiping sweat"
+    },
+    {
+     "key": "b4fc2b592189",
+     "who": "ROSA",
+     "thought": true,
+     "text": "He is lying. He says it the way people say they are fine.",
+     "now": "rosa_watches_grant: Rosa narrowing her eyes at Grant, suspicious"
+    }
+   ]
+  },
+  {
+   "id": "c3_creek",
+   "amb": "creek",
+   "place": "creek",
+   "action": "mash: PULL HIM OUT",
+   "lines": [
+    {
+     "key": "8490fe862130",
+     "who": "TEO",
+     "text": "Stay in the middle. Don't splash. Caimans like splashing.",
+     "sfx": "wade",
+     "now": "creek_wade: the survivors wading waist-deep along the creek, carrying the cooler above their heads"
+    },
+    {
+     "key": "4658d7bebdb9",
+     "who": "GRANT",
+     "text": "What else do caimans like?",
+     "now": "grant_wade: Grant wading, suit soaked, nervously watching the water"
+    },
+    {
+     "key": "eef353d07404",
+     "who": "TEO",
+     "text": "Americans.",
+     "now": "teo_wade: Teo wading ahead, deadpan smirk"
+    },
+    {
+     "key": "cf4d0adef1ec",
+     "who": "ROSA",
+     "text": "Teo. Don't move.",
+     "sfx": "water_swirl",
+     "now": "caiman_eyes: two reptile eyes surfacing in the brown water right behind Teo"
+    }
+   ]
+  },
+  {
+   "id": "c3_creek_ok",
+   "amb": "creek",
+   "place": "creek",
+   "lines": [
+    {
+     "key": "dfcb9bfd880c",
+     "who": "TEO",
+     "text": "Okay. Okay. Americans and boys. I forgot about boys.",
+     "sfx": "splash",
+     "now": "rosa_hauls_teo: Rosa hauling Teo up a muddy bank by his collar, a caiman snapping behind"
+    },
+    {
+     "key": "a39bcdd43814",
+     "who": "ROSA",
+     "text": "Breathe. You are fine. You are fine.",
+     "now": "rosa_hauls_teo: Rosa hauling Teo up a muddy bank by his collar, a caiman snapping behind"
+    }
+   ]
+  },
+  {
+   "id": "c3_creek_fail",
+   "amb": "creek",
+   "place": "creek",
+   "lines": [
+    {
+     "key": "902a385214d0",
+     "who": "TEO",
+     "text": "It got my leg! It got my leg!",
+     "sfx": "splash",
+     "now": "teo_bitten: Teo on the bank clutching his bleeding leg, in shock"
+    },
+    {
+     "key": "e924ffcc5f2a",
+     "who": "ROSA",
+     "text": "Pressure. Hold it tight. Somebody give me something to tie this!",
+     "now": "rosa_tourniquet: Rosa pressing hard on Teo's leg wound"
+    },
+    {
+     "key": "17ae4914808f",
+     "who": "GRANT",
+     "text": "Here. My tie. It was a terrible tie anyway.",
+     "now": "grant_tie: Grant pulling off his silk tie to use as a tourniquet"
+    }
+   ]
+  },
+  {
+   "id": "c3_camp",
+   "amb": "creek",
+   "place": "creek",
+   "choice": "Take the canoe?",
+   "lines": [
+    {
+     "key": "cd3f1ebfcdcf",
+     "who": "TEO",
+     "text": "A fishing camp. Somebody left in a hurry.",
+     "now": "fishing_camp: an empty riverside fishing camp, nets drying, a cold fire, footprints"
+    },
+    {
+     "key": "1bf6f9a829a5",
+     "who": "GRANT",
+     "text": "And they left us a boat. Lucky us.",
+     "now": "canoe: a hand-carved dugout canoe pulled up on the sand"
+    },
+    {
+     "key": "9b1f7f9bc28e",
+     "who": "TEO",
+     "text": "That canoe is somebody's whole life, Grant.",
+     "now": "teo_canoe: Teo with his hand on the canoe, conflicted"
+    }
+   ]
+  },
+  {
+   "id": "c3_take",
+   "amb": "creek",
+   "place": "creek",
+   "lines": [
+    {
+     "key": "acf58bdddce6",
+     "who": "ROSA",
+     "text": "We'll bring it back. Somehow.",
+     "sfx": "scrape_wood",
+     "now": "push_canoe: Rosa and Grant pushing the canoe into the water"
+    },
+    {
+     "key": "844a7413284f",
+     "who": "TEO",
+     "text": "People always say that.",
+     "now": "teo_canoe: Teo with his hand on the canoe, conflicted"
+    }
+   ]
+  },
+  {
+   "id": "c3_pay",
+   "amb": "creek",
+   "place": "creek",
+   "lines": [
+    {
+     "key": "dce403678ae2",
+     "who": "ROSA",
+     "text": "Grant. Your money. A thousand for the boat. Put it under the stone where they'll find it.",
+     "now": "cash_canoe: Grant tucking a bundle of dollars under a stone beside the fire pit"
+    },
+    {
+     "key": "85ffbbc5407a",
+     "who": "GRANT",
+     "text": "That's a very expensive canoe.",
+     "now": "grant_wade: Grant wading, suit soaked, nervously watching the water"
+    },
+    {
+     "key": "e79a07116c07",
+     "who": "TEO",
+     "text": "It's a fair price. For a whole life.",
+     "now": "teo_canoe: Teo with his hand on the canoe, conflicted"
+    }
+   ]
+  },
+  {
+   "id": "c3_leave",
+   "amb": "creek",
+   "place": "creek",
+   "lines": [
+    {
+     "key": "f98653855c09",
+     "who": "ROSA",
+     "text": "Leave it. We walk.",
+     "now": "rosa_crouch: Rosa crouched, listening, focused"
+    },
+    {
+     "key": "7787360974a6",
+     "who": "TEO",
+     "text": "Thank you, Rosa.",
+     "now": "teo_canoe: Teo with his hand on the canoe, conflicted"
+    }
+   ]
+  },
+  {
+   "id": "c3_ridge",
+   "amb": "jungle_high",
+   "place": "ridge",
+   "choice": "A jaguar is blocking the trail.",
+   "lines": [
+    {
+     "key": "3d4f66a8e12e",
+     "who": "GRANT",
+     "text": "Safe. You said safe. You never said easy.",
+     "sfx": "panting",
+     "now": "ridge_climb: the survivors climbing the steep muddy ridge, Grant panting"
+    },
+    {
+     "key": "34d73c1eddf5",
+     "who": "TEO",
+     "text": "Safe things are never easy.",
+     "now": "teo_climb: Teo climbing easily, looking back"
+    },
+    {
+     "key": "e19061744386",
+     "who": "TEO",
+     "text": "Stop. Everybody stop. Don't run. Whatever you do, don't run.",
+     "sfx": "growl",
+     "now": "jaguar: a jaguar on a fallen log across the trail, staring straight at the viewer"
+    }
+   ]
+  },
+  {
+   "id": "c3_jag_flare",
+   "amb": "jungle_high",
+   "place": "ridge",
+   "lines": [
+    {
+     "key": "5c785ecfa24f",
+     "who": "ROSA",
+     "text": "Cover your eyes!",
+     "sfx": "flare",
+     "now": "flare_jaguar: Rosa firing the flare gun, a blazing red streak, the jaguar leaping away"
+    },
+    {
+     "key": "dd9a4b705f9e",
+     "who": "TEO",
+     "text": "It's gone. And everybody for ten kilometers just saw that.",
+     "now": "flare_sky: a red flare trail hanging in the sky over the jungle"
+    }
+   ]
+  },
+  {
+   "id": "c3_jag_stand",
+   "amb": "jungle_high",
+   "place": "ridge",
+   "lines": [
+    {
+     "key": "0d5970e05b82",
+     "who": "ROSA",
+     "text": "Hey! HEY! Go on! This is our trail today!",
+     "sfx": "shout",
+     "now": "rosa_jaguar: Rosa standing tall, arms raised, shouting at the jaguar"
+    },
+    {
+     "key": "419f738d7972",
+     "who": "TEO",
+     "text": "Bigger. Make yourself bigger. Grant, wave your jacket!",
+     "now": "grant_jacket: Grant waving his cream suit jacket over his head"
+    },
+    {
+     "key": "fe157bfc4408",
+     "who": "GRANT",
+     "text": "This jacket was very expensive!",
+     "now": "grant_jacket: Grant waving his cream suit jacket over his head"
+    },
+    {
+     "key": "a060533b9812",
+     "who": "TEO",
+     "text": "...It's leaving. It's leaving. Rosa, you're crazy.",
+     "now": "jaguar_leaves: the jaguar turning and slipping into the ferns"
+    }
+   ]
+  },
+  {
+   "id": "c3_jag_back",
+   "amb": "jungle_high",
+   "place": "ridge",
+   "lines": [
+    {
+     "key": "0fb22d5d3d3a",
+     "who": "ROSA",
+     "text": "Slowly. One step at a time. Nobody look it in the eye.",
+     "now": "back_away: Rosa and Grant backing away slowly, eyes down"
+    },
+    {
+     "key": "2b0b47cb59dc",
+     "who": "GRANT",
+     "text": "I was not planning to.",
+     "now": "back_away: Rosa and Grant backing away slowly, eyes down"
+    }
+   ]
+  },
+  {
+   "id": "c3_view",
+   "amb": "wind_high",
+   "place": "ridge",
+   "lines": [
+    {
+     "key": "aa3ba7c654c8",
+     "who": "ROSA",
+     "text": "There. Smoke. That is our plane.",
+     "now": "ridge_view: from the ridge top: endless jungle, a brown mine scar in the valley, a column of smoke from the crash site"
+    },
+    {
+     "key": "a6f49eb9e563",
+     "who": "TEO",
+     "text": "And that brown scar in the valley... that's the mine.",
+     "now": "ridge_view: from the ridge top: endless jungle, a brown mine scar in the valley, a column of smoke from the crash site"
+    },
+    {
+     "key": "f383c35968fd",
+     "who": "ROSA",
+     "text": "Trucks. Heading for the wreck.",
+     "sfx": "engines_far",
+     "now": "trucks_far: tiny trucks crawling along a dirt road toward the smoke"
+    },
+    {
+     "key": "65090d037b82",
+     "who": "ROSA",
+     "text": "Sam's down there. Alone.",
+     "now": "rosa_ridge: Rosa at the ridge edge, staring toward the smoke, torn",
+     "only": "plays in 45% of visits"
+    },
+    {
+     "key": "5f5ecdc703e2",
+     "who": "TEO",
+     "text": "We have to go back for him. Rosa, please.",
+     "now": "teo_pleads: Teo pleading, grabbing Rosa's sleeve",
+     "only": "plays in 45% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c3_sam_back",
+   "amb": "wind_high",
+   "place": "ridge",
+   "choice": "Go back for Sam before the trucks get there?",
+   "lines": []
+  },
+  {
+   "id": "c3_sam_saved",
+   "amb": "jungle_day",
+   "place": "forest",
+   "lines": [
+    {
+     "key": "a738f1760f21",
+     "who": "SAM",
+     "text": "You came back. You stupid, wonderful people.",
+     "now": "sam_rescue: Teo and Rosa bursting out of the ferns to Sam at the wreck, Sam laughing"
+    },
+    {
+     "key": "a7efce1c7a78",
+     "who": "ROSA",
+     "text": "Thank Teo. I'd have kept walking.",
+     "now": "sam_rescue: Teo and Rosa bursting out of the ferns to Sam at the wreck, Sam laughing"
+    },
+    {
+     "key": "c289c50c9b1a",
+     "who": "TEO",
+     "text": "No, you wouldn't.",
+     "now": "teo_smile: Teo smiling"
+    }
+   ]
+  },
+  {
+   "id": "c3_sam_lost",
+   "amb": "wind_high",
+   "place": "ridge",
+   "lines": [
+    {
+     "key": "9b229d55e290",
+     "who": "TEO",
+     "text": "...I'll never forgive this. You know that.",
+     "now": "teo_turns_away: Teo turning his back on Rosa, shoulders shaking"
+    },
+    {
+     "key": "b16762e49459",
+     "who": "ROSA",
+     "text": "I know.",
+     "now": "rosa_ridge: Rosa at the ridge edge, staring toward the smoke, torn"
+    }
+   ]
+  },
+  {
+   "id": "c3_road",
+   "amb": "jungle_day",
+   "place": "road",
+   "action": "still: DON'T MOVE",
+   "lines": [
+    {
+     "key": "ab5bbefb889f",
+     "who": "GRANT",
+     "text": "See? Straight to the river. Two hours, tops.",
+     "now": "logging_road: the survivors walking the logging road, Grant pointing ahead"
+    },
+    {
+     "key": "c249e69a94fd",
+     "who": "TEO",
+     "text": "That's Paulo's truck. From Itai. He went to the mine to complain about the river.",
+     "now": "burned_truck: a burned-out pickup on the roadside riddled with bullet holes, Teo staring at it"
+    },
+    {
+     "key": "9f8c13d583bb",
+     "who": "TEO",
+     "text": "...Paulo never came home.",
+     "now": "burned_truck: a burned-out pickup on the roadside riddled with bullet holes, Teo staring at it"
+    },
+    {
+     "key": "58b34e929b26",
+     "who": "ROSA",
+     "text": "Engine. Get off the road. Now!",
+     "sfx": "truck_near",
+     "now": "rosa_listen: Rosa spinning toward a sound, hand up"
+    }
+   ]
+  },
+  {
+   "id": "c3_road_ok",
+   "amb": "jungle_day",
+   "place": "road",
+   "lines": [
+    {
+     "key": "8fc1daf74c9b",
+     "who": "ROSA",
+     "text": "...They are gone. Nobody breathe yet.",
+     "sfx": "truck_away",
+     "now": "hide_ferns: the survivors flat in tall ferns beside the road, holding their breath"
+    },
+    {
+     "key": "8dc87b7da297",
+     "who": "GRANT",
+     "text": "That was Brito. Vargas only sends Brito when he wants someone dead.",
+     "now": "grant_ferns: Grant in the ferns, pale and whispering"
+    }
+   ]
+  },
+  {
+   "id": "c3_road_fail",
+   "amb": "jungle_day",
+   "place": "road",
+   "lines": [
+    {
+     "key": "e044786d4259",
+     "who": "BRITO",
+     "text": "There! In the ferns!",
+     "sfx": "shots",
+     "now": "brito_points: Brito pointing at the ferns, shouting"
+    },
+    {
+     "key": "d3f72c04fc68",
+     "who": "GRANT",
+     "text": "Agh! I'm hit. I'm hit!",
+     "now": "grant_hit: Grant clutching his bleeding arm, falling"
+    },
+    {
+     "key": "6badfe2b730a",
+     "who": "ROSA",
+     "text": "Run! Into the trees! Go, go!",
+     "now": "run_trees: the survivors running into the trees, Rosa dragging Grant"
+    }
+   ]
+  },
+  {
+   "id": "c3_water",
+   "amb": "jungle_day",
+   "place": "stream",
+   "choice": "Who gets the last of the clean water?",
+   "lines": [
+    {
+     "key": "228ade72520e",
+     "who": "TEO",
+     "text": "Stop. Nobody drink this. Look at the color.",
+     "sfx": "stream",
+     "now": "orange_stream: Teo holding Rosa back from an orange-tinted stream"
+    },
+    {
+     "key": "365d8e17302d",
+     "who": "ROSA",
+     "text": "It is orange. Like the river from the air.",
+     "now": "orange_stream: Teo holding Rosa back from an orange-tinted stream"
+    },
+    {
+     "key": "69e8fba0200b",
+     "who": "SAM",
+     "text": "Mercury. A little will not kill you today. A little every day is what is killing Itai.",
+     "now": "sam_stream: Sam examining the orange water, grim",
+     "only": "plays in 63% of visits"
+    },
+    {
+     "key": "528339e5fb1f",
+     "who": "TEO",
+     "text": "This is what Itai drinks. Every day. This is the fever.",
+     "now": "teo_stream: Teo kneeling by the orange water, angry",
+     "only": "plays in 37% of visits"
+    },
+    {
+     "key": "b917914ed761",
+     "who": "ROSA",
+     "text": "How much clean water do we have left?",
+     "now": "rosa_bottle: Rosa holding up a plastic water bottle, almost empty"
+    },
+    {
+     "key": "3f3d9b24e619",
+     "who": "TEO",
+     "text": "One bottle. Half a bottle.",
+     "now": "half_bottle: close-up of a half-empty water bottle in a dirty hand"
+    },
+    {
+     "key": "884e33fbfe53",
+     "who": "GRANT",
+     "text": "I have not had water since the plane. Please.",
+     "now": "grant_thirsty: Grant with cracked lips, desperate, hand out",
+     "only": "plays in 70% of visits"
+    },
+    {
+     "key": "c3edf782aff7",
+     "who": "TEO",
+     "text": "I am fine. Really. I am not thirsty.",
+     "now": "teo_pale: Teo pale and sweating, pretending to be fine",
+     "only": "plays in 30% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c3_water_sam",
+   "amb": "jungle_day",
+   "place": "stream",
+   "lines": [
+    {
+     "key": "aa3793d92df2",
+     "who": "SAM",
+     "text": "You are a terrible pilot and a very good person, Rosa.",
+     "now": "water_sam: Rosa handing the bottle to Sam"
+    },
+    {
+     "key": "c6d204aa1d8c",
+     "who": "ROSA",
+     "text": "Drink it before I change my mind.",
+     "now": "water_sam: Rosa handing the bottle to Sam"
+    }
+   ]
+  },
+  {
+   "id": "c3_water_teo",
+   "amb": "jungle_day",
+   "place": "stream",
+   "lines": [
+    {
+     "key": "78c49c2854d1",
+     "who": "TEO",
+     "text": "I said I was not thirsty.",
+     "now": "water_teo: Rosa pressing the bottle into Teo's hands"
+    },
+    {
+     "key": "a9dec928d6b6",
+     "who": "ROSA",
+     "text": "And I said drink it. I am the captain.",
+     "now": "water_teo: Rosa pressing the bottle into Teo's hands"
+    },
+    {
+     "key": "4dd568e52b9e",
+     "who": "TEO",
+     "text": "Of a plane in a tree.",
+     "now": "water_teo: Rosa pressing the bottle into Teo's hands"
+    }
+   ]
+  },
+  {
+   "id": "c3_water_grant",
+   "amb": "jungle_day",
+   "place": "stream",
+   "lines": [
+    {
+     "key": "fdf3e027c5f5",
+     "who": "GRANT",
+     "text": "Thank you. Nobody has given me anything for free in a very long time.",
+     "now": "water_grant: Rosa handing the bottle to Grant, who is moved"
+    },
+    {
+     "key": "5c26e6f4cddd",
+     "who": "TEO",
+     "text": "Nobody has given me anything either.",
+     "now": "teo_scowl: Teo scowling"
+    }
+   ]
+  },
+  {
+   "id": "c3_water_keep",
+   "amb": "jungle_day",
+   "place": "stream",
+   "lines": [
+    {
+     "key": "e0b45c715dd7",
+     "who": "ROSA",
+     "text": "Nobody drinks until tonight. That is an order.",
+     "now": "rosa_bottle: Rosa holding up a plastic water bottle, almost empty"
+    },
+    {
+     "key": "5f85a7648302",
+     "who": "GRANT",
+     "text": "Of course. The captain keeps the water. And the book. And everything else.",
+     "now": "grant_thirsty: Grant with cracked lips, desperate, hand out"
+    }
+   ]
+  },
+  {
+   "id": "c3_confess",
+   "amb": "stream",
+   "place": "stream",
+   "choice": "What do you do about Grant?",
+   "lines": [
+    {
+     "key": "c1db7f8cc9a7",
+     "who": "ROSA",
+     "text": "That book in your case, Grant. Names. Numbers. Start talking.",
+     "now": "rosa_confront: Rosa standing over Grant, demanding answers",
+     "only": "plays in 69% of visits"
+    },
+    {
+     "key": "6d03c0ca2c61",
+     "who": "ROSA",
+     "text": "The men on the road. The truck at the airstrip. They are looking for you, Grant. Start talking.",
+     "now": "rosa_confront: Rosa standing over Grant, demanding answers",
+     "only": "plays in 31% of visits"
+    },
+    {
+     "key": "ed3dbb5c2b78",
+     "who": "GRANT",
+     "text": "I keep the books for Vargas. Kept. For six years.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    },
+    {
+     "key": "93a2166bbb9a",
+     "who": "GRANT",
+     "text": "Every bribe. Every judge. Every police captain on his payroll. All of it, in that ledger.",
+     "now": "ledger_closeup: close-up of a black leather ledger open on the roots: columns of names, dates, numbers"
+    },
+    {
+     "key": "4419a45e1eab",
+     "who": "GRANT",
+     "text": "And his camps. He buys people, Rosa. Promises them work, then they can't leave.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    },
+    {
+     "key": "8ed0d658e9a3",
+     "who": "ROSA",
+     "text": "And the money?",
+     "now": "rosa_confront: Rosa standing over Grant, demanding answers"
+    },
+    {
+     "key": "7c1ca10da233",
+     "who": "GRANT",
+     "text": "...Is his. I took it. I'm not a saint. I just wanted out.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    },
+    {
+     "key": "64704923ff41",
+     "who": "TEO",
+     "text": "The orange river. The fever. Is that him too?",
+     "now": "teo_stands: Teo getting to his feet, a terrible realization"
+    },
+    {
+     "key": "a1f8872af6c8",
+     "who": "GRANT",
+     "text": "The mercury. Yes. Your village drinks it every day.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    },
+    {
+     "key": "ee5b86722129",
+     "who": "TEO",
+     "text": "My mother is sick because of him. And you counted his money.",
+     "now": "teo_fists: Teo with fists clenched, shaking with rage"
+    },
+    {
+     "key": "669d18fc13d5",
+     "who": "GRANT",
+     "text": "I know. I know what I am.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    },
+    {
+     "key": "bc2cb82e3501",
+     "who": "ROSA",
+     "text": "Why now? Six years, and today you run?",
+     "now": "rosa_confront: Rosa standing over Grant, demanding answers"
+    },
+    {
+     "key": "b2b6c9b4e926",
+     "who": "GRANT",
+     "text": "Last week he made me watch. A man asked for his wages. Brito took him down to the river.",
+     "now": "grant_haunted: Grant staring into the water, remembering something terrible"
+    },
+    {
+     "key": "c0276fb0e33d",
+     "who": "GRANT",
+     "text": "He came back without him. Vargas finished his coffee and asked me for the week's numbers.",
+     "now": "grant_haunted: Grant staring into the water, remembering something terrible"
+    },
+    {
+     "key": "bc755b65600c",
+     "who": "GRANT",
+     "text": "I gave him the numbers. That night I packed the case.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    },
+    {
+     "key": "6a4f1f4e9ee1",
+     "who": "GRANT",
+     "text": "If that ledger reaches the right people, Vargas goes to prison. If it reaches him, we're all dead.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    }
+   ]
+  },
+  {
+   "id": "c3_protect",
+   "amb": "stream",
+   "place": "stream",
+   "lines": [
+    {
+     "key": "f961f184e7a1",
+     "who": "ROSA",
+     "text": "You stay with us. You carry your own book. And you never lie to me again.",
+     "now": "rosa_grant_hand: Rosa offering Grant her hand to pull him up"
+    },
+    {
+     "key": "fbc06f02001b",
+     "who": "GRANT",
+     "text": "Never. I swear it. Thank you, Rosa.",
+     "now": "grant_relief_forest: Grant grateful, close to tears"
+    },
+    {
+     "key": "ce74f36ba4d4",
+     "who": "TEO",
+     "text": "You're going to get us killed for him.",
+     "now": "teo_fists: Teo with fists clenched, shaking with rage"
+    }
+   ]
+  },
+  {
+   "id": "c3_hold",
+   "amb": "stream",
+   "place": "stream",
+   "lines": [
+    {
+     "key": "f791f205930c",
+     "who": "ROSA",
+     "text": "Give me the book.",
+     "now": "rosa_takes_ledger: Rosa taking the black ledger out of Grant's hands"
+    },
+    {
+     "key": "f329452d1c61",
+     "who": "GRANT",
+     "text": "That book is the only thing keeping me alive.",
+     "now": "grant_confess: Grant confessing, close-up, haunted eyes"
+    },
+    {
+     "key": "44b28d72bb7a",
+     "who": "ROSA",
+     "text": "Then you had better stay close to me.",
+     "now": "rosa_takes_ledger: Rosa taking the black ledger out of Grant's hands"
+    }
+   ]
+  },
+  {
+   "id": "c3_bind",
+   "amb": "stream",
+   "place": "stream",
+   "lines": [
+    {
+     "key": "da8eaca1262c",
+     "who": "ROSA",
+     "text": "Hands. Now.",
+     "sfx": "rope",
+     "now": "grant_bound: Rosa tying Grant's wrists with seat strap rope"
+    },
+    {
+     "key": "32a0652694b8",
+     "who": "GRANT",
+     "text": "Rosa, please. You don't know what he does to people.",
+     "now": "grant_bound: Rosa tying Grant's wrists with seat strap rope"
+    },
+    {
+     "key": "fc1fb6fab5bf",
+     "who": "ROSA",
+     "text": "Then you should have thought of that before you got on my plane.",
+     "now": "rosa_confront: Rosa standing over Grant, demanding answers"
+    },
+    {
+     "key": "96116c7ec345",
+     "who": "SAM",
+     "text": "This is not who you are, Rosa.",
+     "now": "sam_disapproves: Sam shaking his head, disappointed",
+     "only": "plays in 63% of visits"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,791 @@
+[
+ {
+  "id": "last_delivery",
+  "title": "The Last Delivery",
+  "outcome": "fallen",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "095d5b3d93a0",
+    "who": "LUZ",
+    "radio": true,
+    "text": "Lume tower, closing the file on the Gull. Pilot, Rosa Vega. She did not come home.",
+    "now": "end_last_delivery: children in Itai with plasters on their arms, a flight jacket hung on a post in memory"
+   },
+   {
+    "key": "42cc51dde9d7",
+    "who": "LUZ",
+    "radio": true,
+    "text": "But the box did. Every child in Itai got their shot, and the fever stopped at the riverbank.",
+    "now": "end_last_delivery: children in Itai with plasters on their arms, a flight jacket hung on a post in memory"
+   },
+   {
+    "key": "9abc542a794e",
+    "who": "LUZ",
+    "radio": true,
+    "text": "Thirty years I talked her down onto that strip. Rest now, Rosa. You made your delivery.",
+    "now": "end_last_delivery: children in Itai with plasters on their arms, a flight jacket hung on a post in memory"
+   }
+  ]
+ },
+ {
+  "id": "too_late_goodbye",
+  "title": "Too Late to Say Goodbye",
+  "outcome": "fallen",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "4e3298575323",
+    "who": "LUZ",
+    "radio": true,
+    "text": "Lume tower. They tell me the vaccine reached Itai warm. Some doses worked. Not enough of them.",
+    "now": "end_too_late_goodbye: Luz alone in the radio hut at dusk, headset on, an empty airstrip outside"
+   },
+   {
+    "key": "767809b61c27",
+    "who": "LUZ",
+    "radio": true,
+    "text": "And Rosa never came home to hear about it.",
+    "now": "end_too_late_goodbye: Luz alone in the radio hut at dusk, headset on, an empty airstrip outside"
+   },
+   {
+    "key": "036e4c0e62c8",
+    "who": "LUZ",
+    "radio": true,
+    "text": "I keep her frequency open. Silly, I know. Old women are allowed to be silly.",
+    "now": "end_too_late_goodbye: Luz alone in the radio hut at dusk, headset on, an empty airstrip outside"
+   }
+  ]
+ },
+ {
+  "id": "gull_come_in",
+  "title": "Gull, Come In",
+  "outcome": "fallen",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "2969475be39c",
+    "who": "LUZ",
+    "radio": true,
+    "text": "Gull, this is Lume. Gull, come in.",
+    "now": "end_gull_come_in: an empty cooler caught in river reeds at dawn, a flight jacket floating"
+   },
+   {
+    "key": "dafa4f96ccee",
+    "who": "LUZ",
+    "radio": true,
+    "text": "The search boats found a cooler in the reeds, empty, and a flight jacket with her name stitched inside.",
+    "now": "end_gull_come_in: an empty cooler caught in river reeds at dawn, a flight jacket floating"
+   },
+   {
+    "key": "4a27cd0caf00",
+    "who": "LUZ",
+    "radio": true,
+    "text": "Gull, this is Lume. Rosa. Please come in.",
+    "now": "end_gull_come_in: an empty cooler caught in river reeds at dawn, a flight jacket floating"
+   }
+  ]
+ },
+ {
+  "id": "boy_who_flew",
+  "title": "The Boy Who Flew",
+  "outcome": "teo",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "a1c7f899e316",
+    "who": "ROSA",
+    "text": "Itai is alive. The children are running in the water again. Teo did that.",
+    "now": "end_boy_who_flew: Rosa flying alone, a jaguar tooth swinging from the mirror, the right seat empty"
+   },
+   {
+    "key": "72106dbeef26",
+    "who": "ROSA",
+    "text": "His mother gave me his jaguar tooth. I hang it from the Gull's mirror now.",
+    "now": "end_boy_who_flew: Rosa flying alone, a jaguar tooth swinging from the mirror, the right seat empty"
+   },
+   {
+    "key": "662d8ff05d49",
+    "who": "ROSA",
+    "text": "Every time I take off, I leave the right seat empty. It is his.",
+    "now": "end_boy_who_flew: Rosa flying alone, a jaguar tooth swinging from the mirror, the right seat empty"
+   }
+  ]
+ },
+ {
+  "id": "right_seat_empty",
+  "title": "The Right Seat",
+  "outcome": "teo",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "37c0825f25e6",
+    "who": "ROSA",
+    "text": "The vaccine saved most of Itai. Most. I count the others at night, and Teo is always the first name.",
+    "now": "end_right_seat_empty: the empty right seat of the plane in golden light"
+   },
+   {
+    "key": "7c3172b8652b",
+    "who": "ROSA",
+    "text": "He gave everything for a box that came half a day too late.",
+    "now": "end_right_seat_empty: the empty right seat of the plane in golden light"
+   },
+   {
+    "key": "67c79d86092b",
+    "who": "ROSA",
+    "text": "I still talk to the plane. Now I talk to him too.",
+    "now": "end_right_seat_empty: the empty right seat of the plane in golden light"
+   }
+  ]
+ },
+ {
+  "id": "nothing_home",
+  "title": "Nothing to Bring Home",
+  "outcome": "teo",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "a6084fb5dd2f",
+    "who": "ROSA",
+    "text": "We lost the box. Then we lost Teo.",
+    "now": "end_nothing_home: Rosa and Ana sitting together on a dock at sunrise, holding hands"
+   },
+   {
+    "key": "c57b83f182d7",
+    "who": "ROSA",
+    "text": "I walked into Itai with empty hands and told his mother both things, one after the other.",
+    "now": "end_nothing_home: Rosa and Ana sitting together on a dock at sunrise, holding hands"
+   },
+   {
+    "key": "dd0be3791ef0",
+    "who": "ROSA",
+    "text": "She did not scream. She just took my hand and held it until the sun came up.",
+    "now": "end_nothing_home: Rosa and Ana sitting together on a dock at sunrise, holding hands"
+   }
+  ]
+ },
+ {
+  "id": "now_the_truck",
+  "title": "So Now I Am the Truck",
+  "outcome": "sam",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "8c4c0f4a7e8a",
+    "who": "ROSA",
+    "text": "Sam once told me he became the truck because nobody brought one for his daughter.",
+    "now": "end_now_the_truck: a small clinic with a new hand-painted sign: a house with a red cross"
+   },
+   {
+    "key": "b31d9a24fe3e",
+    "who": "ROSA",
+    "text": "This time, the truck arrived. Every dose, every name, every child in Itai. Just not the driver.",
+    "now": "end_now_the_truck: a small clinic with a new hand-painted sign: a house with a red cross"
+   },
+   {
+    "key": "f157ad8f0123",
+    "who": "ROSA",
+    "text": "His clinic in Lume has a new sign now. It says Adaeze House.",
+    "now": "end_now_the_truck: a small clinic with a new hand-painted sign: a house with a red cross"
+   }
+  ]
+ },
+ {
+  "id": "doctors_notebook",
+  "title": "The Doctor's Notebook",
+  "outcome": "sam",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "4e24d5270caa",
+    "who": "ROSA",
+    "text": "We got to Itai too late for some of them, and without the one man who knew what to do.",
+    "now": "end_doctors_notebook: Rosa writing in Sam's notebook by lamplight"
+   },
+   {
+    "key": "a503fe396ef4",
+    "who": "ROSA",
+    "text": "I did my best with what Sam left behind. My best saved forty-one people. Not forty-nine.",
+    "now": "end_doctors_notebook: Rosa writing in Sam's notebook by lamplight"
+   },
+   {
+    "key": "8d3239576581",
+    "who": "ROSA",
+    "text": "I keep doing the math. He would tell me to stop doing the math.",
+    "now": "end_doctors_notebook: Rosa writing in Sam's notebook by lamplight"
+   }
+  ]
+ },
+ {
+  "id": "expensive_water",
+  "title": "Expensive Water",
+  "outcome": "sam",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "73c2f15ac803",
+    "who": "ROSA",
+    "text": "Seventy-two hours, he said. After that, it is just expensive water.",
+    "now": "end_expensive_water: the Gull flying low over a long river at sunset, alone"
+   },
+   {
+    "key": "764aa0290932",
+    "who": "ROSA",
+    "text": "We lost the vaccine, and we lost Sam. The fever went down the river like he said it would.",
+    "now": "end_expensive_water: the Gull flying low over a long river at sunset, alone"
+   },
+   {
+    "key": "381cad931d86",
+    "who": "ROSA",
+    "text": "I fly medicine up the Serpa every week now. For free. It does not bring anyone back. I fly anyway.",
+    "now": "end_expensive_water: the Gull flying low over a long river at sunset, alone"
+   }
+  ]
+ },
+ {
+  "id": "gone_by_morning",
+  "title": "Gone by Morning",
+  "outcome": "thief",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "82048e0a467c",
+    "who": "ROSA",
+    "text": "Itai was saved. That part, at least, we did right.",
+    "now": "end_gone_by_morning: a canoe far away on the river in morning mist, a man in a cream suit"
+   },
+   {
+    "key": "c167689aabcf",
+    "who": "ROSA",
+    "text": "Grant was gone by morning, with the ledger and every dollar. No goodbye.",
+    "now": "end_gone_by_morning: a canoe far away on the river in morning mist, a man in a cream suit"
+   },
+   {
+    "key": "edddfc7cf98d",
+    "who": "ROSA",
+    "text": "Somewhere in Ohio, a girl named Emily has a very rich father who builds bridges. Good luck to her.",
+    "now": "end_gone_by_morning: a canoe far away on the river in morning mist, a man in a cream suit"
+   }
+  ]
+ },
+ {
+  "id": "man_in_cream",
+  "title": "The Man in the Cream Suit",
+  "outcome": "thief",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "e39d0f966d6c",
+    "who": "ROSA",
+    "text": "The vaccine came late. People in Itai still say we were slow because we carried a liar.",
+    "now": "end_man_in_cream: a crowded airport gate, a blurred man in a cream suit walking away"
+   },
+   {
+    "key": "a1f75afdc558",
+    "who": "ROSA",
+    "text": "Grant vanished downriver with the ledger the night we arrived.",
+    "now": "end_man_in_cream: a crowded airport gate, a blurred man in a cream suit walking away"
+   },
+   {
+    "key": "6b6fb852c3c9",
+    "who": "ROSA",
+    "text": "Sometimes I see a man in a cream suit in an airport and my heart stops. It is never him.",
+    "now": "end_man_in_cream: a crowded airport gate, a blurred man in a cream suit walking away"
+   }
+  ]
+ },
+ {
+  "id": "every_man",
+  "title": "Every Man for Himself",
+  "outcome": "thief",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "2fd6f1efa56b",
+    "who": "ROSA",
+    "text": "The vaccine is at the bottom of the Serpa. Grant is somewhere with all the money and the only proof.",
+    "now": "end_every_man: the mine still working under grey skies, the river orange"
+   },
+   {
+    "key": "e860396c0f42",
+    "who": "ROSA",
+    "text": "And Vargas is still digging, still poisoning the river.",
+    "now": "end_every_man: the mine still working under grey skies, the river orange"
+   },
+   {
+    "key": "6f6b6bb171c5",
+    "who": "ROSA",
+    "text": "We all walked out of that jungle. I am not sure any of us won.",
+    "now": "end_every_man: the mine still working under grey skies, the river orange"
+   }
+  ]
+ },
+ {
+  "id": "a_good_bridge",
+  "title": "A Good Bridge",
+  "outcome": "sacrifice",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "9440251f9f83",
+    "who": "ROSA",
+    "text": "Itai is safe. The box held, all the way down the river.",
+    "now": "end_a_good_bridge: a cream jacket snagged on a branch above the river, gentle light"
+   },
+   {
+    "key": "33d3eda756dc",
+    "who": "ROSA",
+    "text": "Grant Holloway is the reason we made it. A thief, a liar, and the bravest man I ever flew.",
+    "now": "end_a_good_bridge: a cream jacket snagged on a branch above the river, gentle light"
+   },
+   {
+    "key": "ef54aea71b45",
+    "who": "ROSA",
+    "text": "I wrote to his daughter. I told her he built bridges. I told her the last one held.",
+    "now": "end_a_good_bridge: a cream jacket snagged on a branch above the river, gentle light"
+   }
+  ]
+ },
+ {
+  "id": "what_grant_built",
+  "title": "What Grant Built",
+  "outcome": "sacrifice",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "41501e6891cf",
+    "who": "ROSA",
+    "text": "We were late. Some of the children in Itai did not wake up from the fever.",
+    "now": "end_what_grant_built: Rosa writing a letter at a table in the village"
+   },
+   {
+    "key": "ddfdd8f3cc8e",
+    "who": "ROSA",
+    "text": "But we would not have arrived at all without Grant. He bought us that river with his life.",
+    "now": "end_what_grant_built: Rosa writing a letter at a table in the village"
+   },
+   {
+    "key": "50b01b6a01e1",
+    "who": "ROSA",
+    "text": "Funny. The man who counted money for six years died without asking for a cent.",
+    "now": "end_what_grant_built: Rosa writing a letter at a table in the village"
+   }
+  ]
+ },
+ {
+  "id": "last_honest_thing",
+  "title": "The Last Honest Thing",
+  "outcome": "sacrifice",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "310d919ab88a",
+    "who": "ROSA",
+    "text": "We lost the vaccine anyway. Grant died for a box that ended up in the river.",
+    "now": "end_last_honest_thing: the empty river after the storm, a cream jacket drifting"
+   },
+   {
+    "key": "289bdc0b64d1",
+    "who": "ROSA",
+    "text": "He did it without hesitating. I think it was the first honest thing he had done in years.",
+    "now": "end_last_honest_thing: the empty river after the storm, a cream jacket drifting"
+   },
+   {
+    "key": "26adeb7d581c",
+    "who": "ROSA",
+    "text": "It should have been enough. In stories it is always enough.",
+    "now": "end_last_honest_thing: the empty river after the storm, a cream jacket drifting"
+   }
+  ]
+ },
+ {
+  "id": "thirty_pieces",
+  "title": "Thirty Pieces",
+  "outcome": "judas",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "4f8301e3f4a7",
+    "who": "ROSA",
+    "text": "Itai was saved. Vargas kept his word. Men like him always keep the deals that cost them nothing.",
+    "now": "end_thirty_pieces: villagers cheering Rosa while Teo stands apart, not looking at her"
+   },
+   {
+    "key": "294e3248c557",
+    "who": "ROSA",
+    "text": "Grant was found in the river a week later. Nobody claimed him.",
+    "now": "end_thirty_pieces: villagers cheering Rosa while Teo stands apart, not looking at her"
+   },
+   {
+    "key": "40fcd918ccea",
+    "who": "ROSA",
+    "text": "Everyone in Itai calls me a hero. Teo is the only one who will not look at me.",
+    "now": "end_thirty_pieces: villagers cheering Rosa while Teo stands apart, not looking at her"
+   }
+  ]
+ },
+ {
+  "id": "face_in_water",
+  "title": "His Face in the Water",
+  "outcome": "judas",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "cd8d5ef12f58",
+    "who": "ROSA",
+    "text": "I traded a man for a safe walk, and we still arrived too late for some.",
+    "now": "end_face_in_water: Rosa looking at her reflection in still river water"
+   },
+   {
+    "key": "e19912823e8b",
+    "who": "ROSA",
+    "text": "I see his face sometimes, in the river, when the water is still.",
+    "now": "end_face_in_water: Rosa looking at her reflection in still river water"
+   },
+   {
+    "key": "1ba5214a54aa",
+    "who": "ROSA",
+    "text": "I told myself I chose the village. I am not sure the village would have chosen it.",
+    "now": "end_face_in_water: Rosa looking at her reflection in still river water"
+   }
+  ]
+ },
+ {
+  "id": "nobody_wins",
+  "title": "Nobody Wins",
+  "outcome": "judas",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "dfaba1a635a3",
+    "who": "ROSA",
+    "text": "I gave Vargas the man he wanted. I lost the vaccine anyway.",
+    "now": "end_nobody_wins: Rosa pouring a bottle of wine into the river at night"
+   },
+   {
+    "key": "9197f9dd8325",
+    "who": "ROSA",
+    "text": "So that is the whole story. A dead accountant, a dying village, and a pilot who made a bad trade.",
+    "now": "end_nobody_wins: Rosa pouring a bottle of wine into the river at night"
+   },
+   {
+    "key": "4385fc6de434",
+    "who": "ROSA",
+    "text": "Vargas sends me a bottle of wine every Christmas. I pour it in the river.",
+    "now": "end_nobody_wins: Rosa pouring a bottle of wine into the river at night"
+   }
+  ]
+ },
+ {
+  "id": "jungle_kept_him",
+  "title": "The Jungle Kept Him",
+  "outcome": "fire",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "9d633de0e3da",
+    "who": "ROSA",
+    "text": "Itai was saved. And Aurelio Vargas is somewhere at the bottom of the Serpa.",
+    "now": "end_jungle_kept_him: the abandoned mine overgrown by jungle, the river running brown and clean"
+   },
+   {
+    "key": "be355dec9baf",
+    "who": "ROSA",
+    "text": "Without him, the mine fell apart in a month. The river is running brown again. Not orange. Brown.",
+    "now": "end_jungle_kept_him: the abandoned mine overgrown by jungle, the river running brown and clean"
+   },
+   {
+    "key": "dc519dc679d8",
+    "who": "ROSA",
+    "text": "I should feel something about it. Mostly I feel like a pilot who finally slept.",
+    "now": "end_jungle_kept_him: the abandoned mine overgrown by jungle, the river running brown and clean"
+   }
+  ]
+ },
+ {
+  "id": "smoke_serpa",
+  "title": "Smoke on the Serpa",
+  "outcome": "fire",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "ab365d716d2f",
+    "who": "ROSA",
+    "text": "Vargas is dead. His mine burned to the ground the week after. The workers walked home.",
+    "now": "end_smoke_serpa: the mine burning, freed workers walking away along the river"
+   },
+   {
+    "key": "5b14edc9a976",
+    "who": "ROSA",
+    "text": "But we were late to Itai. The fever took some of them before we arrived.",
+    "now": "end_smoke_serpa: the mine burning, freed workers walking away along the river"
+   },
+   {
+    "key": "25275b60a901",
+    "who": "ROSA",
+    "text": "You can win a war and still lose the people you fought it for.",
+    "now": "end_smoke_serpa: the mine burning, freed workers walking away along the river"
+   }
+  ]
+ },
+ {
+  "id": "ashes_water",
+  "title": "Ashes and Water",
+  "outcome": "fire",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "b132423a1fae",
+    "who": "ROSA",
+    "text": "Vargas is gone. The vaccine is gone. The river took them both.",
+    "now": "end_ashes_water: villagers and Rosa carrying fuel cans toward the mine"
+   },
+   {
+    "key": "2c0ced9e1ae2",
+    "who": "ROSA",
+    "text": "The village buried its dead, then burned the mine to the ground with their own hands.",
+    "now": "end_ashes_water: villagers and Rosa carrying fuel cans toward the mine"
+   },
+   {
+    "key": "1c7c8d7ea21c",
+    "who": "ROSA",
+    "text": "I helped them carry the fuel. It was the only thing left I could carry.",
+    "now": "end_ashes_water: villagers and Rosa carrying fuel cans toward the mine"
+   }
+  ]
+ },
+ {
+  "id": "forty_witnesses",
+  "title": "Forty Witnesses",
+  "outcome": "uprising",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "c4e99acb8378",
+    "who": "ROSA",
+    "text": "Itai was saved. And forty people walked out of that mine alive, and every one of them talked.",
+    "now": "end_forty_witnesses: a new wooden school in Itai with children in front"
+   },
+   {
+    "key": "957ce8573fc5",
+    "who": "ROSA",
+    "text": "Vargas could buy a judge. He could not buy forty witnesses. He went to prison in the spring.",
+    "now": "end_forty_witnesses: a new wooden school in Itai with children in front"
+   },
+   {
+    "key": "2302c902e59c",
+    "who": "ROSA",
+    "text": "They named the new school in Itai after the workers. Not after me. That is the right name.",
+    "now": "end_forty_witnesses: a new wooden school in Itai with children in front"
+   }
+  ]
+ },
+ {
+  "id": "broken_chains",
+  "title": "Broken Chains",
+  "outcome": "uprising",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "95ac1293fb98",
+    "who": "ROSA",
+    "text": "The vaccine came late, and Itai lost some of its children.",
+    "now": "end_broken_chains: broken chains lying in the mud of the closed mine"
+   },
+   {
+    "key": "a9014e0891b7",
+    "who": "ROSA",
+    "text": "But the workers we freed told the world what Vargas was. The mine is closed. He is in a cell.",
+    "now": "end_broken_chains: broken chains lying in the mud of the closed mine"
+   },
+   {
+    "key": "5ed8906f9723",
+    "who": "ROSA",
+    "text": "Some days that feels like enough. Some days it does not.",
+    "now": "end_broken_chains: broken chains lying in the mud of the closed mine"
+   }
+  ]
+ },
+ {
+  "id": "river_remembers",
+  "title": "The River Remembers",
+  "outcome": "uprising",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "8bc9a6c80c28",
+    "who": "ROSA",
+    "text": "We lost the vaccine. Itai lost too many people.",
+    "now": "end_river_remembers: freed workers standing at the village funeral, heads bowed"
+   },
+   {
+    "key": "337b278a8ed6",
+    "who": "ROSA",
+    "text": "But the workers from the landing came to the funerals. All forty of them. Then they went to the capital and testified.",
+    "now": "end_river_remembers: freed workers standing at the village funeral, heads bowed"
+   },
+   {
+    "key": "0e131b0a1100",
+    "who": "ROSA",
+    "text": "Vargas is in prison. The river remembers the rest.",
+    "now": "end_river_remembers: freed workers standing at the village funeral, heads bowed"
+   }
+  ]
+ },
+ {
+  "id": "clear_water",
+  "title": "Clear Water",
+  "outcome": "justice",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "40557cf76764",
+    "who": "ROSA",
+    "text": "Itai was saved. And Marisol Pena printed every page of that ledger. Judges, captains, a governor.",
+    "now": "end_clear_water: Teo photographing clear water running past the village"
+   },
+   {
+    "key": "1aafcbaa14ee",
+    "who": "ROSA",
+    "text": "Vargas was arrested on his own landing, in his own poncho, in front of his own workers.",
+    "now": "end_clear_water: Teo photographing clear water running past the village"
+   },
+   {
+    "key": "e5fc17d3c502",
+    "who": "ROSA",
+    "text": "The Serpa is running clear again near Itai. Teo sends me pictures of it every week.",
+    "now": "end_clear_water: Teo photographing clear water running past the village"
+   }
+  ]
+ },
+ {
+  "id": "front_page",
+  "title": "Front Page",
+  "outcome": "justice",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "42a77785dcad",
+    "who": "ROSA",
+    "text": "The ledger made the front page. Vargas and half the police in the province went to prison.",
+    "now": "end_front_page: a newspaper front page with the ledger and Vargas in handcuffs, lying on a dock"
+   },
+   {
+    "key": "d108287b7acf",
+    "who": "ROSA",
+    "text": "But the vaccine reached Itai late, and the papers did not print the names of those children.",
+    "now": "end_front_page: a newspaper front page with the ledger and Vargas in handcuffs, lying on a dock"
+   },
+   {
+    "key": "da3d651edb33",
+    "who": "ROSA",
+    "text": "I do. I say them out loud every year, on the day we landed.",
+    "now": "end_front_page: a newspaper front page with the ledger and Vargas in handcuffs, lying on a dock"
+   }
+  ]
+ },
+ {
+  "id": "paper_victory",
+  "title": "Paper Victory",
+  "outcome": "justice",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "f3577ee2e749",
+    "who": "ROSA",
+    "text": "We lost the vaccine. The fever spread down the river, just like Sam said it would.",
+    "now": "end_paper_victory: Rosa shaking hands with officials, hollow expression"
+   },
+   {
+    "key": "e447514732a7",
+    "who": "ROSA",
+    "text": "And the ledger brought down Vargas, and twenty men like him.",
+    "now": "end_paper_victory: Rosa shaking hands with officials, hollow expression"
+   },
+   {
+    "key": "998daaaaa4a3",
+    "who": "ROSA",
+    "text": "A paper victory. People keep shaking my hand. I keep wondering if it was worth it.",
+    "now": "end_paper_victory: Rosa shaking hands with officials, hollow expression"
+   }
+  ]
+ },
+ {
+  "id": "price_of_quiet",
+  "title": "The Price of Quiet",
+  "outcome": "silence",
+  "tier": "saved",
+  "lines": [
+   {
+    "key": "8b1f98d4db2c",
+    "who": "ROSA",
+    "text": "Itai was saved. Every child got their shot. That is the part I tell people.",
+    "now": "end_price_of_quiet: healthy children playing in the orange river"
+   },
+   {
+    "key": "336f6a464c4a",
+    "who": "ROSA",
+    "text": "The part I do not tell them is that Vargas is still out there, and the river is still orange.",
+    "now": "end_price_of_quiet: healthy children playing in the orange river"
+   },
+   {
+    "key": "224438beb779",
+    "who": "ROSA",
+    "text": "We saved a village from one poison and left it drinking another.",
+    "now": "end_price_of_quiet: healthy children playing in the orange river"
+   }
+  ]
+ },
+ {
+  "id": "business_as_usual",
+  "title": "Business as Usual",
+  "outcome": "silence",
+  "tier": "late",
+  "lines": [
+   {
+    "key": "9835d9df7747",
+    "who": "ROSA",
+    "text": "We got to Itai late. Some of the children did not make it.",
+    "now": "end_business_as_usual: Vargas on the mine landing waving up at the Gull flying over"
+   },
+   {
+    "key": "38b525a9d940",
+    "who": "ROSA",
+    "text": "Vargas still runs the mine. He waves at my plane when I fly over. I wave back. That is how it works up here.",
+    "now": "end_business_as_usual: Vargas on the mine landing waving up at the Gull flying over"
+   },
+   {
+    "key": "755ebcfaea91",
+    "who": "ROSA",
+    "text": "Business as usual on the Serpa.",
+    "now": "end_business_as_usual: Vargas on the mine landing waving up at the Gull flying over"
+   }
+  ]
+ },
+ {
+  "id": "orange_river",
+  "title": "Orange River",
+  "outcome": "silence",
+  "tier": "lost",
+  "lines": [
+   {
+    "key": "75873709a54c",
+    "who": "ROSA",
+    "text": "We lost the vaccine. We lost the ledger. We lost everything except our lives.",
+    "now": "end_orange_river: the orange river seen from far above, the mine still digging"
+   },
+   {
+    "key": "ed1675a5d25b",
+    "who": "ROSA",
+    "text": "Vargas is still digging. The river is still orange. The fever comes back every rainy season.",
+    "now": "end_orange_river: the orange river seen from far above, the mine still digging"
+   },
+   {
+    "key": "ff325b4ffe0d",
+    "who": "ROSA",
+    "text": "I do not fly the Serpa anymore. I tell people it is the weather.",
+    "now": "end_orange_river: the orange river seen from far above, the mine still digging"
+   }
+  ]
+ }
+]

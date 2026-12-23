@@ -1,0 +1,286 @@
+'use strict';
+// Chapter 2: The Crash. Canopy's story, with its own lines. The preview stops where it does.
+
+module.exports = {
+  c2_wake: {
+    ch: 1,
+    amb: 'canopy',
+    shot: 'wake_blur',
+    lines: [
+      ['TEO', "Rosa, wake up. | Don't move your feet.", 'teo_shakes', 'creak', 'afraid'],
+      ['ROSA', "I'm here. Are you hurt?", 'wake_blur', '', 'tired'],
+      ['TEO', 'I hit my head. Listen to me about your feet.', 'teo_shakes', '', 'worry'],
+      ['ROSA', "There's no ground.", 'wreck_tree', '', 'shock'],
+      ['TEO', "There is. It's just very far away.", 'wreck_tree', '', 'worry'],
+      (s) => s.f.hardCrash && ['SAM', 'My leg is broken. The bone is... | no. Nobody look at it, please.', 'sam_leg', '', 'afraid'],
+      (s) => !s.f.hardCrash && ['SAM', "My leg is broken. It's a clean break. I tell my patients that's the good kind.", 'sam_leg', '', 'tired'],
+      (s) => s.f.doubleStrap && ['TEO', "One strap's still holding. The box is sliding, Rosa. It's going out the door!", 'cooler_slide', 'scrape', 'afraid'],
+      (s) => !s.f.doubleStrap && ['TEO', 'The straps are gone. The box is sliding out the door!', 'cooler_slide', 'scrape', 'afraid'],
+      ['ROSA', "Grant's stuck under the seat. He's not moving.", 'grant_pinned', '', 'worry'],
+      ['SAM', 'The whole plane is moving, Rosa. You can reach one of them. Not both.', 'wreck_tree', 'creak_big', 'stern'],
+    ],
+    choice: {
+      ask: 'The plane is slipping. Who do you save first?',
+      options: [
+        {
+          t: 'Grab the vaccine.',
+          fx: (s) => ((s.f.caseFell = true), (s.bond.grant -= 1), (s.bond.teo += 1)),
+          note: 'The box is safe. Grant lost his case.',
+          after: 'You saved the vaccine first, and Grant watched his case fall.',
+          to: 'c2_cooler',
+        },
+        {
+          t: 'Free Grant.',
+          fx: (s) => ((s.f.coolerCracked = true), (s.hours -= 8), (s.bond.grant += 2), (s.bond.teo -= 1)),
+          note: 'Grant owes you his life. The box cracked: eight hours gone.',
+          after: 'You saved Grant before the vaccine, and the box cracked open on the ground.',
+          to: 'c2_grant',
+        },
+        {
+          t: 'Send Teo for the box. Free Grant yourself.',
+          note: 'He is seventeen. He is already moving.',
+          to: 'c2_both',
+          after: (s) => (s.f.teoArm ? 'You sent Teo for the box, and he broke his arm saving it.' : 'You sent Teo for the box, and he caught it in time.'),
+        },
+      ],
+    },
+  },
+  c2_cooler: {
+    amb: 'canopy',
+    shot: 'rosa_catches_cooler',
+    lines: [
+      ['ROSA', 'I have it. I have it!', 'rosa_catches_cooler', 'grab', 'afraid'],
+      ['GRANT', 'The case. No, get the case. Get the...', 'case_falls', 'fall_crash', 'afraid'],
+      ['ROSA', "It's gone. Give me your hand.", 'rosa_frees_grant', '', 'stern'],
+    ],
+    next: 'c2_down',
+  },
+  c2_grant: {
+    amb: 'canopy',
+    shot: 'rosa_frees_grant',
+    lines: [
+      ['ROSA', 'Grant. Look at me. When I pull, you push.', 'rosa_frees_grant', 'metal', 'afraid'],
+      ['GRANT', 'Is this... are we still in the plane?', 'grant_wakes', '', 'tired'],
+      ['TEO', "The box went! I couldn't reach it. It just went!", 'cooler_falls', 'fall_crash', 'afraid'],
+      ['SAM', "Then climb down and look at it. Don't guess. Look.", 'sam_leg', '', 'stern'],
+    ],
+    next: 'c2_down',
+  },
+  c2_both: {
+    amb: 'canopy',
+    shot: 'teo_lunges',
+    lines: [
+      ['ROSA', "Teo, get the box! I've got Grant!", 'teo_lunges', 'scrape', 'stern'],
+    ],
+    action: {
+      kind: 'pull',
+      label: 'Catch him!',
+      ms: 5500,
+      need: 0.6,
+      ok: 'c2_both_ok',
+      okFx: (s) => (s.bond.teo += 2),
+      fail: 'c2_both_fail',
+      failFx: (s) => ((s.f.teoArm = true), (s.injury.teo += 1), (s.bond.teo += 1)),
+      okNote: 'Everyone made it. Teo trusts you completely.',
+      failNote: 'Teo saved the box but broke his arm.',
+      after: (s) => (s.f.teoArm ? 'You lost your grip on Teo.' : 'You held on to Teo.'),
+    },
+  },
+  c2_both_ok: {
+    amb: 'canopy',
+    shot: 'teo_hanging',
+    lines: [
+      ['ROSA', 'I have your wrist. I have you. | Look at me. Not down.', 'teo_hanging', '', 'afraid'],
+      ['TEO', "You're hurting my arm. | Don't stop.", 'teo_hanging', '', 'afraid'],
+      ['GRANT', "What's happening? Why is he outside?", 'grant_wakes', '', 'shock'],
+    ],
+    next: 'c2_down',
+  },
+  c2_both_fail: {
+    amb: 'canopy',
+    shot: 'teo_falls',
+    lines: [
+      ['TEO', 'My arm. My arm! The box is okay. I landed on my arm, not on the box.', 'teo_falls', 'fall_crash', 'afraid'],
+      ['ROSA', "Stay there. Don't move. I'm coming down.", 'rosa_looks_down', '', 'worry'],
+    ],
+    next: 'c2_down',
+  },
+  c2_down: {
+    amb: 'jungle_day',
+    shot: 'climb_down',
+    lines: [
+      ['ROSA', 'Slowly. Your good foot first, Sam.', 'climb_down', '', 'calm'],
+      ['SAM', 'I have told four hundred mothers this would only hurt for a minute. I would like to apologize to them.', 'sam_lowered', '', 'sly'],
+      (s) => s.f.coolerCracked && ['SAM', "The lid is cracked. This tape will hold it, but the cold got out. We've lost eight hours.", 'cooler_cracked', 'tape', 'sad'],
+      (s) => !s.f.coolerCracked && ['SAM', "Four degrees. | It fell out of the sky, and it's still four degrees.", 'cooler_display_forest', '', 'shock'],
+      (s) => s.f.caseFell && ['TEO', 'Rosa, come and see this. His case broke open.', 'case_burst', '', 'shock'],
+      (s) => s.f.caseFell && ['ROSA', "I don't see any rocks.", 'case_burst', '', 'stern'],
+      (s) => s.f.caseFell && ['TEO', "It's money. And a book. It's all names, and every name has a number next to it.", 'ledger_closeup', '', 'worry'],
+    ],
+    fx: (s) => s.f.caseFell && (s.f.sawLedger = true),
+    next: 'c2_guilt',
+  },
+  c2_guilt: {
+    amb: 'jungle_day',
+    shot: 'rosa_sits_roots',
+    lines: [
+      (s) => s.f.rushed && ['ROSA', 'I could have waited. | It was one hour.', 'rosa_sits_roots', '', 'sad'],
+      (s) => !s.f.rushed && ['ROSA', 'I skipped the engine check. Twice. | It costs two hundred dollars.', 'rosa_sits_roots', '', 'sad'],
+      ['TEO', "Everybody's alive. You put a plane in a tree, and everybody's alive.", 'teo_sits_rosa', '', 'warm'],
+      ['ROSA', 'I put a plane in a tree, Teo.', 'teo_sits_rosa', '', 'sad'],
+      ['TEO', 'My uncle would tell people he did it on purpose.', 'teo_sits_rosa', '', 'sly'],
+      ['SAM', "You can be sorry later, Rosa. Right now I need a straight stick, and somebody who doesn't mind screaming.", 'sam_leg_ground', '', 'stern'],
+    ],
+    next: 'c2_search',
+  },
+  c2_search: {
+    amb: 'jungle_day',
+    shot: 'wreck_ground',
+    lines: [
+      ['ROSA', "That tree won't hold her long. I can climb up once. Two things, and then we run.", 'wreck_ground', 'creak', 'stern'],
+    ],
+    search: {
+      ask: 'Grab two things from the wreck.',
+      picks: 2,
+      leave: "That's enough. Get clear.",
+      spots: [
+        {
+          id: 'radio',
+          t: 'The handheld radio',
+          fx: (s) => (s.items.radio = true),
+          lines: [
+            ['ROSA', "The radio. The screen's cracked, but there's a light.", 'item_radio', 'radio_on', 'calm'],
+            ['ROSA', "Lume, this is Gull. We're down. Four alive. | Luz, can you hear me?", 'rosa_radio_forest', 'static', 'worry'],
+            ['ROSA', 'Too many trees. It might work higher up. But then anybody can hear us, not only Luz.', 'item_radio', '', 'worry'],
+          ],
+        },
+        {
+          id: 'flare',
+          t: 'The flare gun',
+          fx: (s) => (s.items.flare = true),
+          lines: [['ROSA', "The flare gun. There's one shell, so we get one try.", 'item_flare', 'click', 'calm']],
+        },
+        {
+          id: 'machete',
+          t: 'The machete',
+          fx: (s) => (s.items.machete = true),
+          lines: [['TEO', 'My machete! You said it was junk.', 'item_machete', 'blade', 'warm']],
+        },
+        {
+          id: 'medkit',
+          t: 'The first aid kit',
+          fx: (s) => (s.items.medkit = true),
+          lines: [['SAM', 'Bandages. Antibiotics. | And somebody has eaten the chocolate.', 'item_medkit', 'zip', 'sly']],
+        },
+        {
+          id: 'case',
+          t: "Grant's silver case",
+          if: (s) => !s.f.caseFell && !s.f.sawLedger,
+          fx: (s) => (s.f.sawLedger = true),
+          lines: [
+            ['ROSA', "It's locked. Give me the wrench.", 'case_pry', 'latch', 'stern'],
+            ['ROSA', "It's cash. And a black book. Names, and a number next to every one.", 'ledger_closeup', '', 'shock'],
+          ],
+        },
+      ],
+      then: 'c2_fall',
+    },
+  },
+  c2_fall: {
+    amb: 'jungle_day',
+    shot: 'plane_falls',
+    lines: [
+      ['TEO', "She's coming down! Run!", 'plane_falls', 'plane_crash', 'afraid'],
+      ['GRANT', 'How far are we from... anything?', 'grant_shaken', '', 'afraid'],
+      ['ROSA', "Itai is sixty kilometers. There's no road. There's the river.", 'rosa_compass', '', 'stern'],
+      (s) => s.f.sawLedger && ['ROSA', 'Tell me about the book, Grant.', 'rosa_compass', '', 'stern'],
+      (s) => s.f.sawLedger && ['GRANT', "I will. But not here. They'll have seen us come down.", 'grant_shaken', '', 'worry'],
+      (s) => s.f.sawLedger && ['TEO', 'Who will? The rescue?', 'teo_arm', '', 'worry'],
+      (s) => s.f.sawLedger && ['GRANT', 'No. | Not the rescue.', 'grant_shaken', '', 'sad'],
+      (s) => !s.f.sawLedger && ['GRANT', "We shouldn't stay here. Somebody will come to look. I don't think it'll be a rescue.", 'grant_shaken', '', 'afraid'],
+      ['SAM', "I can't walk sixty kilometers. I can't walk to that tree.", 'sam_splint', '', 'tired'],
+      ['SAM', "Leave me some water. Take the box, and send somebody back. It's the right answer, and you know it.", 'sam_splint', '', 'stern'],
+      ['TEO', 'Stop talking, Doctor.', 'teo_arm', '', 'angry'],
+    ],
+    choice: {
+      ask: "Sam can't walk. What do you do?",
+      options: [
+        {
+          t: 'We carry him. All of us.',
+          fx: (s) => ((s.f.samWith = true), (s.hours -= 6), (s.bond.sam += 1), (s.bond.teo += 1)),
+          note: 'Six hours slower. Nobody gets left behind.',
+          after: 'You carried Sam through the jungle, and it cost you six hours.',
+          to: 'c2_carry',
+        },
+        {
+          t: 'Cut poles. Build a stretcher.',
+          no: (s) => (s.items.machete ? '' : 'You left the machete in the plane.'),
+          fx: (s) => ((s.f.samWith = true), (s.f.stretcher = true), (s.hours -= 3), (s.bond.sam += 2)),
+          note: 'Three hours slower. Sam is grateful.',
+          after: 'You built Sam a stretcher with the machete.',
+          to: 'c2_stretcher',
+        },
+        {
+          t: 'Leave him with supplies. Send help.',
+          fx: (s) => ((s.f.samLeft = true), (s.bond.teo -= 2), (s.bond.sam += 1)),
+          note: "Faster. Teo can't believe you did it.",
+          after: 'You left Sam alone at the wreck.',
+          to: 'c2_leave',
+        },
+      ],
+    },
+  },
+  c2_carry: {
+    amb: 'jungle_day',
+    shot: 'carry_sam',
+    lines: [
+      ['ROSA', 'Teo, take his left side. Grant, the right.', 'carry_sam', '', 'stern'],
+      ['GRANT', 'I actually have a bad back.', 'grant_complain', '', 'worry'],
+      ['ROSA', 'Not today.', 'carry_sam', '', 'stern'],
+      ['SAM', 'This is terrible medicine. | Thank you.', 'sam_smile', '', 'warm'],
+    ],
+    next: 'c2_night',
+  },
+  c2_stretcher: {
+    amb: 'jungle_day',
+    shot: 'build_stretcher',
+    lines: [
+      ['TEO', 'Two poles, and the seat covers in the middle. My grandfather and I carried a pig like this.', 'build_stretcher', 'chop', 'warm'],
+      ['SAM', 'And how did that go for the pig?', 'sam_stretcher', '', 'sly'],
+      ['TEO', 'He was very comfortable. | Until we got there.', 'build_stretcher', '', 'sly'],
+    ],
+    next: 'c2_night',
+  },
+  c2_leave: {
+    amb: 'jungle_day',
+    shot: 'sam_alone',
+    lines: [
+      ['ROSA', 'Water. Crackers. My jacket. Two days, Sam, and somebody comes back for you.', 'sam_alone', '', 'sad'],
+      (s) => s.f.samKit && ['ROSA', "Keep the first aid kit. You'd only tell us we were using it wrong.", 'sam_alone', '', 'warm'],
+      (s) => s.f.samRadio && ['ROSA', 'And the radio. Try Luz every hour.', 'sam_alone', '', 'calm'],
+      ['TEO', "You don't leave a person in the forest. My mother is going to ask me where he is.", 'teo_angry', '', 'angry'],
+      ['SAM', 'Then tell her the doctor made you go. Take her the box, Teo.', 'sam_alone', '', 'warm'],
+    ],
+    fx: (s) => {
+      if (s.items.medkit) (s.items.medkit = false), (s.f.samKit = true);
+      if (s.items.radio) (s.items.radio = false), (s.f.samRadio = true);
+    },
+    next: 'c2_night',
+  },
+  c2_night: {
+    amb: 'night_jungle',
+    shot: 'roots_night',
+    lines: [
+      ['GRANT', 'What is that? Is somebody screaming?', 'roots_night', 'howlers', 'afraid'],
+      ['TEO', "Monkeys. They shout so they don't have to fight.", 'teo_night_roots', '', 'calm'],
+      ['GRANT', 'Does it work?', 'grant_night_roots', '', 'worry'],
+      ['TEO', 'My grandmother says a woman lives in the river. She counts what you take out of the forest.', 'teo_night_roots', '', 'calm'],
+      ['TEO', "If it's too much, she takes something back. | She never tells you what.", 'teo_legend', '', 'worry'],
+      (s) => s.f.samWith && ['SAM', 'That is the best description of malaria I have ever heard.', 'sam_night_roots', '', 'sly'],
+      (s) => !s.f.samWith && ['ROSA', "Sam's alone back there. | I hope she isn't counting tonight.", 'rosa_night_roots', '', 'sad'],
+      ['ROSA', "Go to sleep. We walk when there's light.", 'rosa_night_roots', '', 'tired'],
+      ['ROSA~', "I told Sam he'd be there for lunch.", 'cooler_night', '', 'sad'],
+    ],
+    next: 'c3_open',
+  },
+};

@@ -22,5 +22,54 @@
     "players": "3-12 players",
     "needs": "A big screen + phones",
     "upstream": "http://zackbox-games:4700"
+  },
+  {
+    "id": "story-games",
+    "name": "Bad Decisions",
+    "blurb": "Stories where you make the call. Argue it out, vote, and live with what happens next.",
+    "players": "1-12 players",
+    "needs": "Solo or big screen + phones",
+    "games": [
+      {
+        "id": "late-checkout",
+        "name": "Late Checkout",
+        "blurb": "A flooded hotel, two hundred infected guests, and a bellhop who still wants to carry your bags. Stop-motion horror, 14 endings.",
+        "players": "1 player",
+        "needs": "Any screen, sound on",
+        "upstream": "http://late-checkout:4880"
+      },
+      {
+        "id": "canopy",
+        "name": "Canopy",
+        "blurb": "Crash-landed in the jungle with 72 hours of vaccine and a ledger someone will kill for. Every choice counts: 30 endings.",
+        "players": "1-12 players",
+        "needs": "Solo or big screen + phones",
+        "upstream": "http://canopy:4900"
+      },
+      {
+        "id": "vesper",
+        "name": "The Vesper",
+        "blurb": "The last night train out of the country, a hidden child, and the man who says he is her father. 36 endings.",
+        "players": "1-12 players",
+        "needs": "Solo or big screen + phones",
+        "upstream": "http://vesper:4800"
+      },
+      {
+        "id": "the-cold-keeps",
+        "name": "The Cold Keeps",
+        "blurb": "Survival horror. Eleven men are dead on a frozen whaling station. Look closely, think, and work out what it wants. 27 endings, and most of them are bad.",
+        "players": "1-12 players",
+        "needs": "Solo or big screen + phones",
+        "upstream": "http://the-cold-keeps:4950"
+      },
+      {
+        "id": "72-hours",
+        "name": "72 Hours",
+        "blurb": "Canopy's story in its own words, as a living woodcut: a wreck in the trees, a flooded river, and a box that has to stay cold. 30 endings.",
+        "players": "1-12 players",
+        "needs": "Solo or big screen + phones",
+        "upstream": "http://72-hours:4850"
+      }
+    ]
   }
 ]

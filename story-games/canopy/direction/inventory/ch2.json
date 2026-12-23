@@ -1,0 +1,627 @@
+{
+ "ch": 1,
+ "title": "The Crash",
+ "where": "Somewhere above the Serpa",
+ "when": "Day 1 · 11:20 AM",
+ "nodes": [
+  {
+   "id": "c2_wake",
+   "amb": "canopy",
+   "place": "canopy",
+   "choice": "The plane is slipping. Who do you save first?",
+   "lines": [
+    {
+     "key": "265f3cc9f487",
+     "who": "TEO",
+     "text": "Rosa. Rosa! Wake up!",
+     "sfx": "creak",
+     "now": "teo_shakes: Teo with a bleeding cut on his forehead, shaking Rosa awake inside the tilted cabin"
+    },
+    {
+     "key": "20f70573597d",
+     "who": "ROSA",
+     "text": "I'm up. I'm... Teo. Are you hurt?",
+     "now": "wake_blur: blurry upside-down view through a cracked windshield into green leaves, first-person waking"
+    },
+    {
+     "key": "23db47d90e93",
+     "who": "TEO",
+     "text": "Just my head. It's fine. It's a hard head.",
+     "now": "teo_shakes: Teo with a bleeding cut on his forehead, shaking Rosa awake inside the tilted cabin"
+    },
+    {
+     "key": "9512c0c7aab6",
+     "who": "ROSA",
+     "text": "We're in a tree.",
+     "now": "wreck_tree: exterior wide: an old red-and-white single-engine bush plane with GULL painted on the tail hanging nose-down in a giant kapok tree, far above the forest floor"
+    },
+    {
+     "key": "63d7ed74e924",
+     "who": "TEO",
+     "text": "We're in a very tall tree.",
+     "now": "wreck_tree: exterior wide: an old red-and-white single-engine bush plane with GULL painted on the tail hanging nose-down in a giant kapok tree, far above the forest floor"
+    },
+    {
+     "key": "0cee943855af",
+     "who": "SAM",
+     "text": "Everyone... talk to me. My leg is broken. Very badly, I think.",
+     "now": "sam_leg: Sam pinned in his seat, grimacing in pain, his leg twisted",
+     "only": "plays in 68% of visits"
+    },
+    {
+     "key": "fa4b44cd1b39",
+     "who": "SAM",
+     "text": "Is everybody talking? Good. My leg is broken, I think. Only a little.",
+     "now": "sam_leg: Sam pinned in his seat, grimacing in pain, his leg twisted",
+     "only": "plays in 32% of visits"
+    },
+    {
+     "key": "fae5dede6cc6",
+     "who": "TEO",
+     "text": "The vaccine! The straps snapped!",
+     "sfx": "scrape",
+     "now": "cooler_slide: a white medical cooler box with a small blue temperature display sliding toward the torn-open cabin door, snapped straps, a long drop below",
+     "only": "plays in 50% of visits"
+    },
+    {
+     "key": "4fb3ce7a3e23",
+     "who": "TEO",
+     "text": "The vaccine! One strap is still holding, but the box is sliding!",
+     "sfx": "scrape",
+     "now": "cooler_slide: a white medical cooler box with a small blue temperature display sliding toward the torn-open cabin door, snapped straps, a long drop below",
+     "only": "plays in 50% of visits"
+    },
+    {
+     "key": "2262346879f3",
+     "who": "ROSA",
+     "text": "And Grant's pinned under the seat. He isn't moving.",
+     "now": "grant_pinned: Grant unconscious in the back, legs pinned under a twisted seat frame, the silver briefcase beside him"
+    },
+    {
+     "key": "67037216607b",
+     "who": "SAM",
+     "text": "Rosa, the plane is slipping. You have time for one.",
+     "sfx": "creak_big",
+     "now": "wreck_tree: exterior wide: an old red-and-white single-engine bush plane with GULL painted on the tail hanging nose-down in a giant kapok tree, far above the forest floor"
+    }
+   ]
+  },
+  {
+   "id": "c2_cooler",
+   "amb": "canopy",
+   "place": "canopy",
+   "lines": [
+    {
+     "key": "f679ff481872",
+     "who": "ROSA",
+     "text": "Got it! I've got it!",
+     "sfx": "grab",
+     "now": "rosa_catches_cooler: Rosa lunging and catching the cooler handle at the edge of the open door"
+    },
+    {
+     "key": "eaf3383406ad",
+     "who": "GRANT",
+     "text": "No... no, no. The case!",
+     "sfx": "fall_crash",
+     "now": "case_falls: the silver briefcase tumbling down through the leaves toward the forest floor"
+    },
+    {
+     "key": "dee45ed3ef53",
+     "who": "ROSA",
+     "text": "Forget your case, Grant. You're alive.",
+     "now": "rosa_frees_grant: Rosa wrenching the bent seat frame off Grant's legs"
+    }
+   ]
+  },
+  {
+   "id": "c2_grant",
+   "amb": "canopy",
+   "place": "canopy",
+   "lines": [
+    {
+     "key": "c03bcd273e03",
+     "who": "ROSA",
+     "text": "Come on. Come on. Grant, wake up!",
+     "sfx": "metal",
+     "now": "rosa_frees_grant: Rosa wrenching the bent seat frame off Grant's legs"
+    },
+    {
+     "key": "5411adbc101d",
+     "who": "GRANT",
+     "text": "What... where am I?",
+     "now": "grant_wakes: Grant blinking awake, dazed, blood on his temple"
+    },
+    {
+     "key": "bfbd8b49d072",
+     "who": "TEO",
+     "text": "The vaccine! It fell!",
+     "sfx": "fall_crash",
+     "now": "cooler_falls: the white cooler falling out of the plane door, smashing through branches"
+    },
+    {
+     "key": "f7ec7a6e5f7e",
+     "who": "SAM",
+     "text": "Go. Go and see if the box held.",
+     "now": "sam_leg: Sam pinned in his seat, grimacing in pain, his leg twisted"
+    }
+   ]
+  },
+  {
+   "id": "c2_both",
+   "amb": "canopy",
+   "place": "canopy",
+   "action": "tap: CATCH HIM",
+   "lines": [
+    {
+     "key": "7ed0e0205bca",
+     "who": "ROSA",
+     "text": "Teo, the box! I have Grant!",
+     "sfx": "scrape",
+     "now": "teo_lunges: Teo diving across the tilted cabin toward the sliding cooler"
+    }
+   ]
+  },
+  {
+   "id": "c2_both_ok",
+   "amb": "canopy",
+   "place": "canopy",
+   "lines": [
+    {
+     "key": "903fb22a0324",
+     "who": "ROSA",
+     "text": "I've got you. I've got you. Don't let go.",
+     "now": "teo_hanging: Teo hanging out of the plane door holding the cooler, Rosa gripping his wrist"
+    },
+    {
+     "key": "1c9876bd8ca8",
+     "who": "TEO",
+     "text": "I'm not letting go of anything!",
+     "now": "teo_hanging: Teo hanging out of the plane door holding the cooler, Rosa gripping his wrist"
+    },
+    {
+     "key": "d643a30383a6",
+     "who": "GRANT",
+     "text": "What... is happening...",
+     "now": "grant_wakes: Grant blinking awake, dazed, blood on his temple"
+    }
+   ]
+  },
+  {
+   "id": "c2_both_fail",
+   "amb": "canopy",
+   "place": "canopy",
+   "lines": [
+    {
+     "key": "f7b820f907a5",
+     "who": "TEO",
+     "text": "Aah! My arm! I'm okay. The box is okay!",
+     "sfx": "fall_crash",
+     "now": "teo_falls: Teo falling with the cooler, landing hard on a broad branch below"
+    },
+    {
+     "key": "0e7755cd88d7",
+     "who": "ROSA",
+     "text": "Don't move. I'm coming down to you.",
+     "now": "rosa_looks_down: Rosa leaning out of the plane door looking down, terrified"
+    }
+   ]
+  },
+  {
+   "id": "c2_down",
+   "amb": "jungle_day",
+   "place": "forest",
+   "lines": [
+    {
+     "key": "01a59202bd7a",
+     "who": "ROSA",
+     "text": "Easy. Easy. Sam, you are almost down.",
+     "now": "climb_down: Rosa and Teo climbing down the giant buttress roots of the kapok"
+    },
+    {
+     "key": "15c5884cd3bf",
+     "who": "SAM",
+     "text": "I have delivered four hundred babies. Not one of them complained as much as I am about to.",
+     "now": "sam_lowered: Sam being lowered on seat straps, grumbling, Rosa guiding him"
+    },
+    {
+     "key": "faf85eab66aa",
+     "who": "SAM",
+     "text": "Four degrees. The box is fine. God bless cheap plastic.",
+     "now": "cooler_display_forest: Sam reading the cooler display on the forest floor, relieved",
+     "only": "plays in 66% of visits"
+    },
+    {
+     "key": "f6116d504eb4",
+     "who": "SAM",
+     "text": "The lid cracked. I can tape it, but we've lost cold. Maybe eight hours.",
+     "sfx": "tape",
+     "now": "cooler_cracked: Sam on the forest floor wrapping silver tape around the cracked lid of the cooler",
+     "only": "plays in 34% of visits"
+    },
+    {
+     "key": "1b5eb159e6a1",
+     "who": "TEO",
+     "text": "Rosa. Grant's case. It burst open.",
+     "now": "case_burst: the silver briefcase burst open on the roots, cash scattered, Teo staring",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "4ad3db0251ad",
+     "who": "ROSA",
+     "text": "Those aren't rocks.",
+     "now": "case_burst: the silver briefcase burst open on the roots, cash scattered, Teo staring",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "27d10db0b13d",
+     "who": "TEO",
+     "text": "Money. And a book full of names.",
+     "now": "ledger_closeup: close-up of a black leather ledger open on the roots: columns of names, dates, numbers",
+     "only": "plays in 33% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c2_guilt",
+   "amb": "jungle_day",
+   "place": "forest",
+   "lines": [
+    {
+     "key": "f38b104a120b",
+     "who": "ROSA",
+     "text": "Luz told me to wait. I flew us straight into it. This is on me.",
+     "now": "rosa_sits_roots: Rosa sitting against a root, head in her hands, guilt",
+     "only": "plays in 50% of visits"
+    },
+    {
+     "key": "3bcc9ad58937",
+     "who": "ROSA",
+     "text": "I skipped the engine check. Twice this month. To save money. This is on me.",
+     "now": "rosa_sits_roots: Rosa sitting against a root, head in her hands, guilt",
+     "only": "plays in 50% of visits"
+    },
+    {
+     "key": "73252efe2b12",
+     "who": "TEO",
+     "text": "You landed a plane in a tree, Rosa. Nobody died. My uncle would call that a good day.",
+     "now": "teo_sits_rosa: Teo sitting down beside Rosa, nudging her shoulder"
+    },
+    {
+     "key": "9dbc1b1b153a",
+     "who": "ROSA",
+     "text": "Your uncle was eaten by a catfish.",
+     "now": "teo_sits_rosa: Teo sitting down beside Rosa, nudging her shoulder"
+    },
+    {
+     "key": "94c3a4a9cb0b",
+     "who": "TEO",
+     "text": "And he still had good days.",
+     "now": "teo_sits_rosa: Teo sitting down beside Rosa, nudging her shoulder"
+    },
+    {
+     "key": "97437c4e324e",
+     "who": "SAM",
+     "text": "Enough. Guilt is heavy, and we have a long way to carry everything else.",
+     "now": "sam_leg_ground: Sam propped against a tree, leg stretched out, stern and kind"
+    }
+   ]
+  },
+  {
+   "id": "c2_search",
+   "amb": "jungle_day",
+   "place": "forest",
+   "lines": [
+    {
+     "key": "63b2c56cddb5",
+     "who": "ROSA",
+     "text": "That plane is coming down any minute. We can grab two things before it does.",
+     "sfx": "creak",
+     "now": "wreck_ground: looking up from the forest floor at the plane wreck creaking in the tree above"
+    },
+    {
+     "key": "8ab1bc99a39a",
+     "who": "ROSA",
+     "text": "The handheld radio. Cracked, but it powers on.",
+     "sfx": "radio_on",
+     "now": "item_radio: Rosa holding a cracked handheld radio, its screen glowing",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "332765c5eb70",
+     "who": "ROSA",
+     "text": "Locked. Not anymore.",
+     "sfx": "latch",
+     "now": "case_pry: Rosa prying open the silver briefcase with a knife",
+     "only": "plays in 13% of visits"
+    },
+    {
+     "key": "45cfc079d6e6",
+     "who": "TEO",
+     "text": "A machete! Now we can actually walk through this place.",
+     "sfx": "blade",
+     "now": "item_machete: Teo lifting a machete, grinning",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "570170dfb6e5",
+     "who": "ROSA",
+     "text": "Flare gun. One shell. Better make it count.",
+     "sfx": "click",
+     "now": "item_flare: Rosa holding an orange flare gun",
+     "only": "plays in 32% of visits"
+    },
+    {
+     "key": "2cd0338374c3",
+     "who": "SAM",
+     "text": "Bandages. Antibiotics. Oh, you beautiful box.",
+     "sfx": "zip",
+     "now": "item_medkit: Sam hugging a red first aid kit like a long-lost friend",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "cf86de450498",
+     "who": "ROSA",
+     "text": "Lume, this is Gull. We are down, four alive. Luz, if you can hear me...",
+     "sfx": "static",
+     "now": "rosa_radio_forest: Rosa holding the radio up to the canopy, calling, hopeful",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "4a0c4b3717d0",
+     "who": "ROSA",
+     "text": "Cash. Bundles of it. And a black book full of names and numbers.",
+     "now": "ledger_closeup: close-up of a black leather ledger open on the roots: columns of names, dates, numbers",
+     "only": "plays in 13% of visits"
+    },
+    {
+     "key": "d508bf4a4cef",
+     "who": "ROSA",
+     "text": "Nothing. Too far, or too many trees. Luz might hear us later. So might anybody else.",
+     "now": "item_radio: Rosa holding a cracked handheld radio, its screen glowing",
+     "only": "plays in 33% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c2_fall",
+   "amb": "jungle_day",
+   "place": "forest",
+   "choice": "Sam can't walk. What do you do?",
+   "lines": [
+    {
+     "key": "0d6c43db9a63",
+     "who": "TEO",
+     "text": "Move! Move!",
+     "sfx": "plane_crash",
+     "now": "plane_falls: the plane tearing loose from the tree and crashing to the forest floor in an explosion of leaves"
+    },
+    {
+     "key": "278acde3fa9c",
+     "who": "GRANT",
+     "text": "Where... where are we?",
+     "now": "grant_shaken: Grant sitting on a root, holding his head, shaken"
+    },
+    {
+     "key": "15568071b840",
+     "who": "ROSA",
+     "text": "Sixty kilometers from Itai. No roads. One river.",
+     "now": "rosa_compass: Rosa checking a compass, all business"
+    },
+    {
+     "key": "1db73c02c3b7",
+     "who": "ROSA",
+     "text": "And you have some explaining to do.",
+     "now": "rosa_compass: Rosa checking a compass, all business",
+     "only": "plays in 69% of visits"
+    },
+    {
+     "key": "e74328c219c7",
+     "who": "GRANT",
+     "text": "We have to move. People will come to look at a crash. Not the friendly kind.",
+     "now": "grant_shaken: Grant sitting on a root, holding his head, shaken",
+     "only": "plays in 31% of visits"
+    },
+    {
+     "key": "229f6852197f",
+     "who": "GRANT",
+     "text": "Later. I promise. Right now we have to move. People will come to look at a crash.",
+     "now": "grant_shaken: Grant sitting on a root, holding his head, shaken",
+     "only": "plays in 69% of visits"
+    },
+    {
+     "key": "3c815a51298a",
+     "who": "TEO",
+     "text": "Rescue people?",
+     "now": "teo_arm: Teo standing defiant, arms crossed",
+     "only": "plays in 69% of visits"
+    },
+    {
+     "key": "1d02ce837de2",
+     "who": "GRANT",
+     "text": "No. Not rescue people.",
+     "now": "grant_shaken: Grant sitting on a root, holding his head, shaken",
+     "only": "plays in 69% of visits"
+    },
+    {
+     "key": "3c3b2944f350",
+     "who": "SAM",
+     "text": "Rosa. I can't walk sixty kilometers on this leg.",
+     "now": "sam_splint: Sam with his leg splinted with branches, speaking gently but firmly"
+    },
+    {
+     "key": "a6c6b6aa8b80",
+     "who": "SAM",
+     "text": "Leave me here with water. Take the box to Itai. Send somebody back for me.",
+     "now": "sam_splint: Sam with his leg splinted with branches, speaking gently but firmly"
+    },
+    {
+     "key": "4e0633384aab",
+     "who": "TEO",
+     "text": "No. Absolutely not.",
+     "now": "teo_arm: Teo standing defiant, arms crossed"
+    }
+   ]
+  },
+  {
+   "id": "c2_carry",
+   "amb": "jungle_day",
+   "place": "forest",
+   "lines": [
+    {
+     "key": "024bee494b51",
+     "who": "ROSA",
+     "text": "Nobody's getting left behind. Teo, take his left arm. Grant, his right.",
+     "now": "carry_sam: Teo and Grant carrying Sam between them, Rosa leading with the cooler"
+    },
+    {
+     "key": "fc9571fa49d5",
+     "who": "GRANT",
+     "text": "I have a bad back.",
+     "now": "grant_complain: Grant complaining, hand on his lower back"
+    },
+    {
+     "key": "bb06beba0b7f",
+     "who": "ROSA",
+     "text": "And I have a crashed plane. Lift.",
+     "now": "carry_sam: Teo and Grant carrying Sam between them, Rosa leading with the cooler"
+    },
+    {
+     "key": "5d4b55b1a4c1",
+     "who": "SAM",
+     "text": "You are all fools. Thank you.",
+     "now": "sam_smile: Sam smiling with tears in his eyes"
+    }
+   ]
+  },
+  {
+   "id": "c2_stretcher",
+   "amb": "jungle_day",
+   "place": "forest",
+   "lines": [
+    {
+     "key": "2dabe47c5869",
+     "who": "TEO",
+     "text": "Two poles, and the seat covers between them. My grandfather carried a pig like this once.",
+     "sfx": "chop",
+     "now": "build_stretcher: Teo lashing two cut poles together with seat covers into a stretcher"
+    },
+    {
+     "key": "a7271a8a1611",
+     "who": "SAM",
+     "text": "And did the pig enjoy it?",
+     "now": "sam_stretcher: Sam lying on the makeshift stretcher, amused"
+    },
+    {
+     "key": "2a2dd43edcad",
+     "who": "TEO",
+     "text": "We ate the pig, Doctor Sam. It didn't get a vote.",
+     "now": "build_stretcher: Teo lashing two cut poles together with seat covers into a stretcher"
+    }
+   ]
+  },
+  {
+   "id": "c2_leave",
+   "amb": "jungle_day",
+   "place": "forest",
+   "lines": [
+    {
+     "key": "273c72e21221",
+     "who": "ROSA",
+     "text": "Water, food, my jacket. We'll send someone back. I swear it.",
+     "now": "sam_alone: Rosa kneeling beside Sam at the wreck, leaving him water and her jacket"
+    },
+    {
+     "key": "8c743d78b9ef",
+     "who": "ROSA",
+     "text": "Keep the first aid kit. You know how to use it better than I do.",
+     "now": "sam_alone: Rosa kneeling beside Sam at the wreck, leaving him water and her jacket",
+     "only": "plays in 33% of visits"
+    },
+    {
+     "key": "5af911bc5991",
+     "who": "ROSA",
+     "text": "And the radio stays with you. If you hear Luz, you shout.",
+     "now": "sam_alone: Rosa kneeling beside Sam at the wreck, leaving him water and her jacket",
+     "only": "plays in 34% of visits"
+    },
+    {
+     "key": "4cf4fbee4251",
+     "who": "TEO",
+     "text": "We don't leave people in the forest, Rosa. We don't do that.",
+     "now": "teo_angry: Teo furious, tears of anger"
+    },
+    {
+     "key": "09d5fed2e306",
+     "who": "SAM",
+     "text": "Teo. Listen to me. Your mother needs that box more than she needs me.",
+     "now": "sam_alone: Rosa kneeling beside Sam at the wreck, leaving him water and her jacket"
+    }
+   ]
+  },
+  {
+   "id": "c2_night",
+   "amb": "night_jungle",
+   "place": "forest_night",
+   "lines": [
+    {
+     "key": "4f9be24b96b1",
+     "who": "GRANT",
+     "text": "What is that noise? That screaming?",
+     "sfx": "howlers",
+     "now": "roots_night: the survivors huddled among giant roots at night, howler monkeys in silhouette above"
+    },
+    {
+     "key": "03dbf5c81474",
+     "who": "TEO",
+     "text": "Howler monkeys. They are saying this is their tree.",
+     "now": "teo_night_roots: Teo lying on his back, telling a story, eyes on the canopy"
+    },
+    {
+     "key": "04246a2f13ef",
+     "who": "GRANT",
+     "text": "Tell them they can have it.",
+     "now": "grant_night_roots: Grant sitting up, wide awake and scared, staring into the dark"
+    },
+    {
+     "key": "407a1effa2d5",
+     "who": "TEO",
+     "text": "My grandmother says the forest has a mother. The Mother of the River. She watches everyone who walks here.",
+     "now": "teo_night_roots: Teo lying on his back, telling a story, eyes on the canopy"
+    },
+    {
+     "key": "a6a6f7d44a58",
+     "who": "TEO",
+     "text": "If you take more than you need, she takes something back.",
+     "now": "teo_legend: a ghostly vision in the mist above the river: the Mother of the River, a woman made of water and leaves"
+    },
+    {
+     "key": "74a2cfc86dfc",
+     "who": "SAM",
+     "text": "Your grandmother would have made an excellent doctor.",
+     "now": "sam_night_roots: Sam lying with his leg up, smiling at Teo's story",
+     "only": "plays in 56% of visits"
+    },
+    {
+     "key": "3f8206eca4ce",
+     "who": "ROSA",
+     "text": "Sam is sleeping alone back there tonight. Your mother of the river had better watch him.",
+     "now": "rosa_night_roots: Rosa sitting watch, arms around her knees",
+     "only": "plays in 44% of visits"
+    },
+    {
+     "key": "187d4fdea9c0",
+     "who": "ROSA",
+     "text": "Sleep. All of you. We walk at first light.",
+     "now": "rosa_night_roots: Rosa sitting watch, arms around her knees"
+    },
+    {
+     "key": "653eb0183e7a",
+     "who": "ROSA",
+     "thought": true,
+     "text": "Seventy-two hours. Less now. Much less.",
+     "now": "cooler_night: the white cooler glowing faintly in the dark, its display lit"
+    }
+   ]
+  }
+ ]
+}

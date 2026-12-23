@@ -1,10 +1,10 @@
-// The whole site without Docker: hub in front, all three games behind it. Run: node test/hub.js
+// The whole site without Docker: hub in front, all eight games behind it. Run: node test/hub.js
 const { spawn } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.join(__dirname, '..'), MODS = path.join(ROOT, 'rival-park', 'node_modules');
 const WebSocket = require(path.join(MODS, 'ws'));
 function assert(c, msg) { if (!c) throw new Error('ASSERT: ' + msg); console.log('  ok  ' + msg); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const HUB = 4690, RP = 4691, LE = 4692, ZB = 4693, kids = [];
+const HUB = 4690, RP = 4691, LE = 4692, ZB = 4693, CN = 4694, STORY = { canopy: CN, vesper: 4695, 'the-cold-keeps': 4696, '72-hours': 4697, 'late-checkout': 4698 }, kids = [];
 const run = (dir, file, env) => { const k = spawn(process.execPath, [file], { cwd: path.join(ROOT, dir), stdio: 'ignore', env: Object.assign({}, process.env, { NODE_PATH: MODS, PUBLIC_URL: '', CREATE_KEY: '' }, env) }); kids.push(k); };
 const req = (port, p, o) => new Promise((res) => {
   o = o || {};
@@ -17,20 +17,64 @@ const req = (port, p, o) => new Promise((res) => {
   run('rival-park', 'gateway.js', { PORT: String(RP), BASE_PATH: '/rival-park', TRUST_PROXY: '1' });
   run('last-ember', 'gateway.js', { PORT: String(LE), BASE_PATH: '/last-ember', TRUST_PROXY: '1', DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'hub-le-')) });
   run('zackbox-games', 'server.js', { PORT: String(ZB), BASE_PATH: '/zackbox-games' });
-  run('hub', 'server.js', { UPSTREAM_ZACKBOX_GAMES: 'http://127.0.0.1:' + ZB, PORT: String(HUB), UPSTREAM_RIVAL_PARK: 'http://127.0.0.1:' + RP, UPSTREAM_LAST_EMBER: 'http://127.0.0.1:' + LE });
+  for (const g in STORY) run('story-games/' + g, 'server.js', { PORT: String(STORY[g]), BASE_PATH: '/' + g, DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'hub-st-')) });
+  run('hub', 'server.js', { ...Object.fromEntries(Object.entries(STORY).map(([g, port]) => ['UPSTREAM_' + g.toUpperCase().replace(/-/g, '_'), 'http://127.0.0.1:' + port])), UPSTREAM_ZACKBOX_GAMES: 'http://127.0.0.1:' + ZB, PORT: String(HUB), UPSTREAM_RIVAL_PARK: 'http://127.0.0.1:' + RP, UPSTREAM_LAST_EMBER: 'http://127.0.0.1:' + LE });
   try {
-    for (let i = 0; i < 80; i++) { if ((await req(HUB, '/healthz')).s === 200 && (await req(RP, '/healthz')).s === 200 && (await req(LE, '/healthz')).s === 200 && (await req(ZB, '/healthz')).s === 200) break; await sleep(100); }
+    for (let i = 0; i < 80; i++) { if ((await req(HUB, '/healthz')).s === 200 && (await req(RP, '/healthz')).s === 200 && (await req(LE, '/healthz')).s === 200 && (await req(ZB, '/healthz')).s === 200 && (await Promise.all(Object.values(STORY).map((port) => req(port, '/healthz')))).every((r) => r.s === 200)) break; await sleep(100); }
     await sleep(300);
     const home = await req(HUB, '/');
     assert(home.b.includes('href="/zackbox-games/"') && (await req(HUB, '/zackbox-games.jpg')).s === 200, 'Zackbox Games card is live');
     assert((await req(HUB, '/zackbox-games/')).b.includes('Zackbox Games') && (await req(HUB, '/zackbox-games/app.js')).s === 200, 'Zackbox Games runs in its folder');
-    assert(home.s === 200 && /href="\/rival-park\/"/.test(home.b) && /href="\/last-ember\/"/.test(home.b) && />GameHub</.test(home.b), 'the hub page lists all three games');
+    assert(home.s === 200 && /href="\/rival-park\/"/.test(home.b) && /href="\/last-ember\/"/.test(home.b) && />GameHub</.test(home.b), 'the hub page lists the games');
     assert((await req(HUB, '/rival-park.jpg')).s === 200 && (await req(HUB, '/last-ember.jpg')).s === 200, 'card pictures are served');
-    assert(['/rival-park.jpg', '/last-ember.webp', '/zackbox-games.jpg'].every(src => home.b.includes('src="' + src + '"')), 'the homepage uses the selected game artwork');
+    assert(['/rival-park.jpg', '/last-ember.webp', '/zackbox-games.jpg', '/story-games.jpg'].every(src => home.b.includes('src="' + src + '"')), 'the homepage uses the selected game artwork');
     for (const asset of ['last-ember.webp', 'twilight.webp', 'controller.svg', 'hub.css', 'hub.js', 'jersey.woff2', 'nunito.woff2']) {
       assert((await req(HUB, '/' + asset)).s === 200, 'homepage asset loads: ' + asset);
     }
     assert((await req(HUB, '/nothing')).s === 404 && (await req(HUB, '/../server.js')).s === 404 && (await req(HUB, '/games.json')).s === 404, 'nothing else is served by the hub');
+    const shelf = await req(HUB, '/story-games/');
+    assert(home.b.includes('href="/story-games/"') && home.b.includes('Bad Decisions') && !home.b.includes('href="/canopy/"') && (await req(HUB, '/story-games')).loc === '/story-games/', 'the story games share one card on the hub');
+    assert(shelf.s === 200 && shelf.b.includes('class="back" href="/"') && !shelf.b.includes('href="/rival-park/"'), 'the card opens their own page, with a way back');
+    for (const g in STORY) {
+      const page = await req(HUB, '/' + g + '/');
+      assert(shelf.b.includes(`href="/${g}/"`) && (await req(HUB, `/${g}.jpg`)).s === 200 && page.s === 200 && (await req(HUB, `/${g}/app.js`)).s === 200, g + ' is on the story page, and runs in its folder');
+    }
+    const ut = await req(HUB, '/canopy/');
+    assert(ut.s === 200 && ut.b.includes('<title>Canopy</title>') && (await req(HUB, '/canopy/app.js')).s === 200 && (await req(HUB, '/canopy/art.json')).s === 200, 'Canopy runs in its folder');
+    const cnSock = (action, data = {}) => new Promise((resolve, reject) => {
+      const socket = new WebSocket('ws://127.0.0.1:' + HUB + '/canopy/ws', { origin: 'http://games.test', headers: { host: 'games.test' } });
+      const timer = setTimeout(() => reject(new Error('Canopy connection timed out')), 3000);
+      socket.on('error', reject);
+      socket.on('message', (raw) => {
+        const m = JSON.parse(raw);
+        if (m.hello) socket.send(JSON.stringify({ action, ...data }));
+        if (m.token) socket.seat = { token: m.token, code: m.code };
+        if (m.error) socket.failure = m.error;
+        if (m.state) socket.state = m.state;
+        if (m.state || m.error) { clearTimeout(timer); resolve(socket); }
+      });
+    });
+    const cnHost = await cnSock('create');
+    const cnPhone = await cnSock('join', { code: cnHost.seat.code, name: 'Nora' });
+    assert(cnPhone.state.me === 0 && cnPhone.state.stage === 'lobby', 'a phone joins a Canopy story through the hub');
+    cnPhone.close();
+    const cnBack = await cnSock('resume', cnPhone.seat);
+    assert(cnBack.state.me === 0 && cnBack.state.people[0].online, 'a Canopy phone reconnects to its seat');
+    const phones = [cnBack];
+    try {
+      for (let n = 1; n < 12; n++) phones.push(await cnSock('join', { code: cnHost.seat.code, name: 'Player' + n }));
+      assert(phones[11].state.me === 11 && phones[11].state.cap === 12, 'all twelve Canopy seats can join');
+      const extra = await cnSock('join', { code: cnHost.seat.code, name: 'Extra' });
+      extra.close();
+      assert(extra.failure?.includes('full'), 'a thirteenth phone cannot join');
+      assert((await req(HUB, '/canopy/art/' + JSON.parse((await req(HUB, '/canopy/art.json')).b).have[0] + '.webp')).s === 200, 'the pictures load through the hub');
+      const manifest = JSON.parse((await req(HUB, '/canopy/voice/timing.json')).b);
+      const take = Object.keys(manifest)[0];
+      assert((await req(HUB, '/canopy/voice/' + take + '.mp3', {headers: {range: 'bytes=0-99'}})).s === 206, 'voice audio supports range requests through the hub');
+    } finally {
+      for (const phone of phones) phone.close();
+      cnHost.close();
+    }
     const zb = async (action, data={}) => {
       const socket = new WebSocket('ws://127.0.0.1:' + HUB + '/zackbox-games/ws', { origin: 'http://games.test', headers: { host: 'games.test' } });
       return new Promise((resolve, reject) => {

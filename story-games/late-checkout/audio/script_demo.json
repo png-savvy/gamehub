@@ -1,0 +1,76 @@
+{
+ "voices": {
+  "dee": "A woman in her mid thirties, American, low warm alto voice with a slight rasp, dry and grounded, a tired night-shift worker. Natural film acting, not an announcer.",
+  "marcus": "A big man in his forties, American, a chesty husky tenor, a wedding DJ from New Jersey, expressive and theatrical. Natural film acting, not an announcer.",
+  "dennis": "A very thin elderly English hotel bellhop, male, soft wheezy tenor voice, immaculate old-fashioned manners, breath rattling a little. Natural film acting, not an announcer.",
+  "halloran": "A man in his sixties, American, gravelly baritone. Natural film acting, not an announcer."
+ },
+ "lines": [
+  {
+   "id": "s1",
+   "who": "dennis",
+   "text": "For me? Oh. Oh, thank you, sir. Thank you.",
+   "note": "Overwhelmed with gratitude, his voice breaking, nearly weeping with happiness, breathless.",
+   "want": [
+    0.55,
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "id": "s2",
+   "who": "marcus",
+   "text": "Did I just... tip a dead guy?",
+   "note": "Hushed disbelief to a friend, breathy, bewildered, still shaking, half a laugh.",
+   "want": [
+    0.5,
+    0.35,
+    0.4
+   ]
+  },
+  {
+   "id": "r1",
+   "who": "marcus",
+   "text": "Go, go, go! Why is he so fast?!",
+   "note": "Yelling in sheer panic while sprinting, gasping for air, voice cracking.",
+   "want": [
+    0.95,
+    0.65,
+    0.2
+   ]
+  },
+  {
+   "id": "r2",
+   "who": "dennis",
+   "text": "Sir! Sir! You forgot your arm!",
+   "note": "Calling cheerfully and helpfully down a long hallway while running, out of breath, eager to please.",
+   "want": [
+    0.75,
+    0.55,
+    0.7
+   ]
+  },
+  {
+   "id": "j1",
+   "who": "dee",
+   "text": "Okay, Dennis. You're hired. Again.",
+   "note": "Exhausted and deadpan, a small sigh first, then unexpectedly kind.",
+   "want": [
+    0.35,
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "id": "j2",
+   "who": "dennis",
+   "text": "Oh, miss. I promise I won't bite anyone important.",
+   "note": "Deeply touched and sincere, proud, a happy tremble in his voice, then very earnest on the last word.",
+   "want": [
+    0.45,
+    0.4,
+    0.75
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2622 @@
+{
+  "chapter": "ch1",
+  "scenes": {
+    "c1_open": {
+      "set": "airstrip",
+      "light": "Dawn: low golden sun from frame left, mist lifting off the Serpa, long shadows, last night's puddles shining on the red dirt.",
+      "mood": "easy, teasing, unhurried warmth",
+      "summary": "First light on the Puerto Lume airstrip. Rosa works on the Gull's engine at frame left; Teo wheels the vaccine cooler in from frame right on a hand cart and they bicker about straps. The cooler goes into the cabin behind Rosa's seat. Rosa stays left, Teo right, throughout.",
+      "establish": {
+        "id": "c1_open_est",
+        "size": "MWS",
+        "angle": "eye",
+        "lens": "35mm",
+        "move": "still",
+        "cast": [
+          "ROSA",
+          "TEO"
+        ],
+        "frame": "Rosa stands at frame left in the open cabin door of the Gull, a rag in her hand, sunglasses pushed up in her braid, peering in. Teo leans on the red-striped fuselage at frame right, arms folded, grinning a challenge. Between them, through the door, the white cooler sits strapped behind the pilot seat under two orange ratchet straps, its blue display glowing. Golden dawn light rakes across the cream paint."
+      },
+      "lines": {
+        "8454fa0aa3bf": {
+          "shot": {
+            "id": "c1_open_01",
+            "size": "EWS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "The red-dirt airstrip at dawn beside the wide brown Serpa, mist curling off the water, tin roofs of the town below. The Gull, faded red and cream with GULL on its tail and fat balloon tyres, sits in a puddle shining gold. Rosa, tiny, stands on an oil drum at its nose with the cowling open, wrench raised, a windsock lazy behind her and the jungle wall dark beyond."
+          },
+          "voice": {
+            "emotion": "affectionate",
+            "delivery": "Coaxing and low, like bargaining with an old horse; a half-smile on the promise, and she clearly does not believe herself.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "d0a4b824dc45": {
+          "shot": {
+            "id": "c1_open_02",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "left",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo enters from frame right pushing a squeaky hand cart over the wet red dirt, the white cooler with its red cross and blue display riding on top. His red number 9 jersey glows in the low sun, red flip-flops flicking mud, grease smudge on his cheek, a wide grin aimed at someone off left. The Gull's tail is soft in the background."
+          },
+          "voice": {
+            "emotion": "teasing",
+            "delivery": "Bright and singsong-free, a grin you can hear, leaning on the last word as if catching her at something embarrassing.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "c84c7aa9b7be": {
+          "shot": {
+            "id": "c1_open_03",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Low angle from beside the Gull's balloon tyre: Rosa half inside the open engine cowling, glancing back over her shoulder with a deadpan look, a wrench in one oily hand, loose strands of her braid catching gold backlight. Her olive flight jacket shows the worn rescue patch. Pipes and the dented cowling frame her face in the upper third."
+          },
+          "voice": {
+            "emotion": "dry",
+            "delivery": "Deadpan, not turning round much, the joke delivered flat with a tiny lift at the end that admits she means it.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "2b37e9333022": {
+          "shot": {
+            "id": "c1_open_04",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Two-shot beside the Gull's nose: Rosa at frame left wiping her hands on a rag, Teo at frame right parking the hand cart and patting the white cooler on top, its blue display glowing. Teo grins sideways at her, eyebrows up; she fights a smile. Long dawn shadows stretch across the puddles toward the jungle wall."
+          },
+          "voice": {
+            "emotion": "cheeky",
+            "delivery": "The insult tossed off quick with a laugh under it, then a straight, practical turn on the question as he pats the box.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "33fa82f7dec2": {
+          "shot": {
+            "id": "c1_open_05",
+            "size": "INSERT",
+            "angle": "high",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [],
+            "frame": "Inside the Gull's cramped cabin: the white medical cooler, red cross sticker on the lid, set on the floor behind the worn leather pilot seat. Two orange ratchet straps hang loose across it, buckles swinging. Its small blue temperature display glows, the cleanest bright white thing in the frame, dawn light slanting through the scratched side window."
+          },
+          "voice": {
+            "emotion": "firm",
+            "delivery": "Ritual instructions she has given a hundred times, clipped and calm, a little extra weight on the number at the end.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "ce5cc525dcf5": {
+          "shot": {
+            "id": "c1_open_06",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo kneels in the open cabin door, ratcheting an orange strap tight over the white cooler with both hands, rolling his eyes theatrically toward frame left. His long black fringe falls into his eyes, the jaguar tooth on its cord swings forward from his red jersey. Warm sun on his cheek, soft cabin shadow behind."
+          },
+          "voice": {
+            "emotion": "exasperated",
+            "delivery": "Mock-weary, repeating the word for comic effect; the first word is a sigh and the rest tumbles out quick.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "3217a9471289": {
+          "shot": {
+            "id": "c1_open_07",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Over Teo's shoulder and red jersey in soft foreground right, onto Rosa at frame left leaning on the door frame of the Gull, arms folded, sunglasses up in her hair, a wry half-smile tugging at the scar through her left eyebrow. Mist and the gold river glitter behind her."
+          },
+          "voice": {
+            "emotion": "wry",
+            "delivery": "A dry little jab, quick and affectionate, with the smile showing only on the last word.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "d54e7b003872": {
+          "shot": {
+            "id": "c1_open_08",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo, chin up, slapping the cooler lid with his palm at the bottom edge of frame, grin wide and daring, eyes bright under his fringe. The grease smudge on his cheek catches the golden light; the Gull's red stripe blurs behind him. A challenge and a little hope in his face."
+          },
+          "voice": {
+            "emotion": "daring",
+            "delivery": "Proud and quick, voice cracking up slightly on the question, half dare and half wanting her to say no.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_strap_check": {
+      "set": "airstrip",
+      "light": "Dawn: low golden sun from frame left, mist lifting off the Serpa, long shadows, last night's puddles shining on the red dirt.",
+      "mood": "brisk, a small sting of hurt pride",
+      "summary": "Rosa checks Teo's work herself. She ducks into the Gull's cabin door at frame left while Teo, edged aside to frame right, stands outside with his arms crossed. She adds a third strap. The box is safer; Teo is a little hurt.",
+      "lines": {
+        "ced3daa13bc0": {
+          "shot": {
+            "id": "c1_strap_check_01",
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "At the Gull's open cabin door, Rosa shoulders past Teo from frame left, already reaching inside toward the white cooler with one hand, wrench in the other. Teo steps back to frame right, flip-flops sliding on wet red dirt, hands half raised in protest. Dawn light floods the cream fuselage; the cooler's blue display glows inside."
+          },
+          "voice": {
+            "emotion": "brusque",
+            "delivery": "Two clipped orders with no malice, already moving; she is not asking.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "6526b3a666fd": {
+          "shot": {
+            "id": "c1_strap_check_02",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo outside the plane, arms crossed tight over his red number 9 jersey, chin tucked, eyes sliding away to frame right. His fringe hides one eye; his jaw works. The grin is gone. Behind him the airstrip mist glows gold and soft."
+          },
+          "voice": {
+            "emotion": "hurt",
+            "delivery": "Defensive and a bit sulky, quieter than usual, the joke gone out of him; a little pride on the last phrase.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "be9ae5510ffb": {
+          "shot": {
+            "id": "c1_strap_check_03",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Top-down inside the Gull's cabin: Rosa's strong oily hands yank a third orange ratchet strap tight across the white cooler, crossing the other two, the buckle clicking. The red cross on the lid and the glowing blue display sit sharp in the centre of frame; worn leather and floor rivets surround it."
+          },
+          "voice": {
+            "emotion": "satisfied",
+            "delivery": "Flat and pleased with herself, the second sentence a dry little peace offering with a smile at the end.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_strap_trust": {
+      "set": "airstrip",
+      "light": "Dawn: low golden sun from frame left, mist lifting off the Serpa, long shadows, last night's puddles shining on the red dirt.",
+      "mood": "warm, proud, a small gift",
+      "summary": "Rosa decides not to check. She steps back from the cabin door at frame left and lets Teo's word stand. Teo, at frame right, swells with pride. Sun climbs behind them.",
+      "lines": {
+        "c6a2c84159a3": {
+          "shot": {
+            "id": "c1_strap_trust_01",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Rosa at frame left steps back from the Gull's open cabin door, wiping her hands on a rag, and gives Teo a short nod. Teo at frame right, mid-turn, stops with a strap buckle in his hand, surprised. The white cooler glows inside the door between them. Dawn sun rims both their faces with gold."
+          },
+          "voice": {
+            "emotion": "trusting",
+            "delivery": "Plain and steady, said lightly so it does not become a big moment, but she means every word.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "4826d1294f8a": {
+          "shot": {
+            "id": "c1_strap_trust_02",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "rise",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Low angle on Teo puffing out his chest, both thumbs jabbing at the white number 9 on his red jersey, jaguar tooth swinging, an enormous grin. The rising sun flares behind his head and the Gull's red-and-cream wing cuts across the sky above him."
+          },
+          "voice": {
+            "emotion": "triumphant",
+            "delivery": "Delighted, like a commentator announcing a goal, voice jumping up on her full name.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+    "c1_letter": {
+      "set": "airstrip",
+      "light": "Early morning: golden sun from frame left, mist thinning off the river, the red dirt starting to steam.",
+      "mood": "the joke stops; a secret comes out",
+      "summary": "Teo finds the bank's final notice on Rosa's seat and reads it. He leans out of the Gull's pilot door at frame right holding the letter; Rosa stands frozen at frame left by the wing strut.",
+      "establish": {
+        "id": "c1_letter_est",
+        "size": "MWS",
+        "angle": "eye",
+        "lens": "35mm",
+        "move": "still",
+        "cast": [
+          "ROSA",
+          "TEO"
+        ],
+        "frame": "Rosa stands at frame left beside the Gull's wing strut, a wrench hanging forgotten in her hand. Teo at frame right leans out of the open pilot door holding out a crumpled cream bank letter with a red stamp, his face asking. The Gull fills the middle ground between them, dented cowling and red stripe in warm morning light, the jungle wall soft behind."
+      },
+      "lines": {
+        "c565dc4d8e5d": {
+          "shot": {
+            "id": "c1_letter_01",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo leans out of the Gull's pilot door at frame right, holding up a crumpled cream bank letter with a red stamp across it, unfolding it with a flick of the wrist. His eyebrows lift, half grin still on his face, the jaguar tooth hanging forward. Morning sun on the patched windshield behind him."
+          },
+          "voice": {
+            "emotion": "curious",
+            "delivery": "Starts nosy and playful, then slows and drops as he reads the last words aloud and realises what they are.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "50cfc234cf3c": {
+          "shot": {
+            "id": "c1_letter_02",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa at frame left, frozen mid-step by the wing strut, sunglasses pushed up in her braid. Her jaw tightens and her eyes drop for a second; the scar through her eyebrow catches the low sun. A loose strand of hair lifts in the breeze. The Gull's faded red stripe blurs behind her."
+          },
+          "voice": {
+            "emotion": "worried",
+            "delivery": "Quiet, almost reading to himself, the brightness drained out; a small catch before the date.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c1_letter_truth": {
+      "set": "airstrip",
+      "light": "Early morning: golden sun from frame left, mist thinning off the river, the red dirt starting to steam.",
+      "mood": "honest, rueful, then loyal",
+      "summary": "Rosa tells Teo the truth: twenty-six days and the bank takes the Gull. Teo answers with loyalty and a joke. Rosa stays at frame left, Teo at frame right, by the Gull's wing.",
+      "lines": {
+        "22511686eb7a": {
+          "shot": {
+            "id": "c1_letter_truth_01",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa at frame left folds the cream bank letter in half and slides it into her olive jacket pocket, her eyes lifting past camera to the Gull's tail and the hand-painted GULL. A rueful, tired set to her mouth. Morning light warms one side of her face; the dented cowling is soft behind."
+          },
+          "voice": {
+            "emotion": "rueful",
+            "delivery": "Low and honest, a short pause after the number; a dry, bitter edge on the man in the suit.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "0856aa5e913c": {
+          "shot": {
+            "id": "c1_letter_truth_02",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "right",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo at frame right snatches up a wrench from the oil drum and spins it in his hand, grinning, already heading for the plane. Red jersey, grease smudge, flip-flops kicking up a little red mud. Behind him the hangar's rusting corrugated door and the jungle wall catch gold light."
+          },
+          "voice": {
+            "emotion": "determined",
+            "delivery": "Instantly upbeat, runs the words together, the offer thrown out like it costs nothing.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "7eab60b90a6c": {
+          "shot": {
+            "id": "c1_letter_truth_03",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Rosa at frame left and Teo at frame right lean side by side against the Gull's wing strut. Rosa gives him a sidelong smirk, arms folded; Teo grins back with his chin up. The white cooler glows through the open door behind them, the river misty and gold beyond."
+          },
+          "voice": {
+            "emotion": "wry",
+            "delivery": "Deadpan, a beat of silence before it, the warmth hidden right under the dryness.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "2097ef3fc394": {
+          "shot": {
+            "id": "c1_letter_truth_04",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Wide on the airstrip: Teo jogs away toward frame right along the Gull's fuselage, pointing back at Rosa with a grin, flip-flops flicking red mud. Rosa stays at frame left by the wing, shaking her head with a laugh she is trying to hide. The windsock, the hangar and the misty river spread out around them in morning gold."
+          },
+          "voice": {
+            "emotion": "playful",
+            "delivery": "Tossed over his shoulder on the move, a laugh in it, the last bit a mock-weary impression of her.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_letter_hide": {
+      "set": "airstrip",
+      "light": "Early morning: golden sun from frame left, mist thinning off the river, the red dirt starting to steam.",
+      "mood": "brittle, deflecting, a crack between them",
+      "summary": "Rosa snatches the letter and brushes it off. Teo, at frame right, is not fooled. Rosa at frame left turns back to the engine and sends him for coffee.",
+      "lines": {
+        "7158c0c84ccf": {
+          "shot": {
+            "id": "c1_letter_hide_01",
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Mid-motion: Rosa at frame left snatches the cream bank letter out of Teo's hand, the paper crumpling in her fist as she shoves it into her olive jacket pocket. Teo at frame right is left with his hand still raised, mouth open. The Gull's open pilot door frames them; dawn light flares off the patched windshield."
+          },
+          "voice": {
+            "emotion": "dismissive",
+            "delivery": "Too quick and too light, a forced breezy laugh on the last phrase that does not quite land.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "d65230b57f11": {
+          "shot": {
+            "id": "c1_letter_hide_02",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo at frame right, his grin fading, eyes dropping to the pocket where the letter went, then lifting again to look at someone off left. His long fringe moves in the breeze. The light is soft gold, the background a blur of red dirt and green."
+          },
+          "voice": {
+            "emotion": "doubtful",
+            "delivery": "Quiet and level, not arguing, just letting her know he is not fooled; a small hurt underneath.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "335a37efc0d0": {
+          "shot": {
+            "id": "c1_letter_hide_03",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "pull",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa at frame left turns back to the Gull's open engine cowling, waving the wrench over her shoulder as if to shoo someone away, a forced easy smile on her face that does not reach her eyes. The jacket pocket bulges with crumpled paper. Gold light, mist rising off the river behind."
+          },
+          "voice": {
+            "emotion": "deflecting",
+            "delivery": "Breezy on the surface and a little too loud, changing the subject fast; the order for coffee is a door closing.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_sam": {
+      "set": "airstrip",
+      "light": "Full morning: sun higher from frame left, mist gone from the river, warm bright light, steam rising off the puddles.",
+      "mood": "cheerful banter that drops into grave stakes",
+      "summary": "Dr. Sam Okoro arrives up the track from town on the right, full of jokes about Rosa's coffee. He checks the cooler: four degrees, seventy-two hours. The talk turns to the fever in Itai, and Teo asks for his mother to get the first dose. Rosa holds frame left, Sam frame right, with Teo between or beside them.",
+      "establish": {
+        "id": "c1_sam_est",
+        "size": "MWS",
+        "angle": "eye",
+        "lens": "35mm",
+        "move": "still",
+        "cast": [
+          "ROSA",
+          "TEO",
+          "SAM"
+        ],
+        "frame": "Beside the Gull: Rosa at frame left, arms folded and torn; Teo in the centre looking up at her, pleading, his fist closed round the jaguar tooth; Sam at frame right in his pale blue shirt, one hand gently raised, grave behind his round glasses. Through the open cabin door between them the white cooler glows. Bright morning light, the river shining behind."
+      },
+      "lines": {
+        "8191272bc27d": {
+          "shot": {
+            "id": "c1_sam_01",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "left",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam strides up the red-dirt track from the town at frame right toward the Gull, battered leather satchel swinging, one arm raised in greeting, a huge warm smile under his neat grey beard. Pale blue linen shirt with rolled sleeves, stethoscope in his breast pocket. Tin roofs and the shining Serpa spread out below him in the morning light."
+          },
+          "voice": {
+            "emotion": "jovial",
+            "delivery": "Big and warm, calling out across the strip with a laugh in it; the second sentence a teasing doctor's order.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "7291d6f1909a": {
+          "shot": {
+            "id": "c1_sam_02",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "SAM"
+            ],
+            "frame": "By the Gull's nose: Rosa at frame left jerks her thumb back toward the rusting hangar with a wry face, sunglasses up in her braid. Sam at frame right is already laughing, satchel on his shoulder, glasses glinting. The open cowling and a fuel bowser sit in the warm, bright middle ground."
+          },
+          "voice": {
+            "emotion": "dry",
+            "delivery": "Friendly and deadpan, the warning about the coffee given like a weather report.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "7c2c5137837c": {
+          "shot": {
+            "id": "c1_sam_03",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam at frame right holds a dented tin coffee cup under his nose and pulls a theatrical grimace, eyes twinkling behind round wire-rimmed glasses, steam curling up past his grey beard. A wooden rosary bracelet on his wrist. The Gull's cream fuselage is soft and bright behind him."
+          },
+          "voice": {
+            "emotion": "amused",
+            "delivery": "Mock outrage in formal diction, a rolling chuckle before the punchline about having more.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "c25651964ff9": {
+          "shot": {
+            "id": "c1_sam_04",
+            "size": "INSERT",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on the side of the white cooler strapped in the Gull's cabin: Teo's grease-marked finger taps its small glowing blue display. The red cross on the lid, orange straps across it, the cleanest white in frame. Warm cabin shadow and worn leather fall away soft behind."
+          },
+          "voice": {
+            "emotion": "proud",
+            "delivery": "Reporting like a good assistant, crisp and pleased with himself, a little bow in the title he gives the doctor.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "de7e229c40aa": {
+          "shot": {
+            "id": "c1_sam_05",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM",
+              "TEO"
+            ],
+            "frame": "Over Teo's shoulder and red jersey in soft foreground left, onto Sam leaning into the Gull's open cabin door at frame right, one broad hand resting on the white cooler's lid, a doctor's finger raised. His smile is still there but his eyes behind the glasses have turned careful."
+          },
+          "voice": {
+            "emotion": "measured",
+            "delivery": "Approving first, then each number placed carefully; the joke at the end is gentle but it carries a warning.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "2418a92b1bd6": {
+          "shot": {
+            "id": "c1_sam_06",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "right",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Low angle: Rosa at frame left leans on the Gull's wing strut and points away upriver toward frame right with easy confidence, sunglasses up in her braid, a cocky half-smile. Bright morning sky and a few towering white clouds behind her, the red-striped wing slicing across the top of frame."
+          },
+          "voice": {
+            "emotion": "confident",
+            "delivery": "Easy and cocky, a little scoff at the long number, promising lunch like it is already done.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "6d9aaf3610d6": {
+          "shot": {
+            "id": "c1_sam_07",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "SAM",
+              "TEO"
+            ],
+            "frame": "Sam claps a big fatherly hand on Teo's shoulder, both of them laughing, Teo staggering a half-step under it. Sam's glasses catch the sun; Teo's fringe flops into his eyes over a wide grin. Behind them the Gull's open door shows the glowing white cooler."
+          },
+          "voice": {
+            "emotion": "delighted",
+            "delivery": "Bursting with good news, first word nearly a shout of joy, then warm and teasing toward the boy.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "01a085b04e14": {
+          "shot": {
+            "id": "c1_sam_08",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo wags a warning finger with a lopsided grin, eyebrows raised, the jaguar tooth on its cord at his collar. Grease smudge on his cheek, sunlight on his face, the cream fuselage and red stripe soft behind him."
+          },
+          "voice": {
+            "emotion": "teasing",
+            "delivery": "Mischievous, a grin you can hear, a fond threat about his mother's cooking.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "1ccfcccf80c1": {
+          "shot": {
+            "id": "c1_sam_09",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "SAM",
+              "TEO"
+            ],
+            "frame": "Sam pats his stomach and throws his head back in a big laugh, the tin cup tilting in his other hand. Teo in the soft background at frame left grins at him. Bright morning light, the hangar and oil drums blurred behind."
+          },
+          "voice": {
+            "emotion": "hearty",
+            "delivery": "Rich and conspiratorial, a deep chuckle running under the whole line.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "2f38e2f122da": {
+          "shot": {
+            "id": "c1_sam_10",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa at frame left, the smile fading as she turns toward the doctor, eyes narrowing slightly against the sun. The thin scar through her left eyebrow, loose strands of braid, sunglasses in her hair. Behind her the jungle wall is a soft green blur."
+          },
+          "voice": {
+            "emotion": "serious",
+            "delivery": "The joking stops; a quiet direct question, slower, asking for the truth.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "154271b51abc": {
+          "shot": {
+            "id": "c1_sam_11",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Close on Sam at frame right, his smile gone, round wire-rimmed glasses catching a hard white glint of sun that hides his eyes for a moment. Lines deepen in his kind face; his grey beard is neat. The bright airstrip blurs into a pale haze behind him."
+          },
+          "voice": {
+            "emotion": "grave",
+            "delivery": "Very slow and heavy, each number weighed; a small breath before the old men.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b18e3239b9dd": {
+          "shot": {
+            "id": "c1_sam_12",
+            "size": "EWS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "High and wide from above the airstrip edge: Sam stands small at the lip of the red dirt looking out over the enormous brown Serpa as it winds away into green distance, tiny stilt villages on its banks. His pale blue shirt is the only bright note. The world is huge and he is one man."
+          },
+          "voice": {
+            "emotion": "grave",
+            "delivery": "Measured and quiet, the warning growing as the list of the river widens; a doctor stating a fact, not a fear.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "9fcf0021a115": {
+          "shot": {
+            "id": "c1_sam_13",
+            "size": "MCU",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Slightly high on Teo, head bowed, his fringe hiding his eyes, one fist closed tight round the jaguar tooth on its cord. His shoulders curl forward inside the red jersey. The bright red dirt behind him is out of focus and the light feels suddenly flat."
+          },
+          "voice": {
+            "emotion": "small",
+            "delivery": "Small and young, almost talking to himself, a crack of a laugh on the repeat that is really fear.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "44274351ca97": {
+          "shot": {
+            "id": "c1_sam_14",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Over Rosa's shoulder and olive jacket in soft foreground left, onto Teo looking up at her from frame right, eyes wet and wide, hands open. His usual grin is gone; he looks seventeen. Bright sky and the Gull's wing are soft behind him."
+          },
+          "voice": {
+            "emotion": "pleading",
+            "delivery": "A hesitant pause after her name, then rushed; the last word goes high and cracks.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "1a59f4a269df": {
+          "shot": {
+            "id": "c1_sam_15",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "SAM",
+              "TEO"
+            ],
+            "frame": "Sam at frame right lays a gentle hand on Teo's shoulder; Teo at frame left half turns away from it, jaw tight. Sam's face is kind but immovable behind his round glasses, stethoscope in his pocket. The open cabin door with the glowing cooler sits between and behind them."
+          },
+          "voice": {
+            "emotion": "gentle",
+            "delivery": "Kind but final; a pause after the boy's name, then every word placed like a rule he has kept for twenty years.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c1_promise": {
+      "set": "airstrip",
+      "light": "Full morning: sun higher from frame left, warm bright light, steam rising off the puddles.",
+      "mood": "defiant, loyal, a line crossed",
+      "summary": "Rosa promises Teo his mother goes first, over Sam's objection. Rosa at frame left crouches to Teo; Sam at frame right steps in. Teo hugs her; Sam shakes his head.",
+      "lines": {
+        "1173e91cff65": {
+          "shot": {
+            "id": "c1_promise_01",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Rosa at frame left crouches to Teo's eye level, one hand gripping his forearm, her face steady and certain under the sunglasses pushed up in her braid. Teo at frame right stares at her, hope breaking through. Warm morning light, the Gull's red stripe a blur behind them."
+          },
+          "voice": {
+            "emotion": "resolute",
+            "delivery": "Low, steady and certain, each word placed; the promise is quiet, not grand.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a7bec75adcb3": {
+          "shot": {
+            "id": "c1_promise_02",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Low angle on Sam at frame right stepping forward, frowning, round glasses pulled off and held in one hand, the other palm open in protest. The bright sky and a towering white cloud fill the space behind his grey head."
+          },
+          "voice": {
+            "emotion": "disapproving",
+            "delivery": "Firm, not loud, disappointment more than anger; a weight on the word for what she cannot do.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "20ec352ab5e4": {
+          "shot": {
+            "id": "c1_promise_03",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa at frame left turning her head to meet the doctor's look, cool and level, chin lifted, the thin scar through her eyebrow sharp in the sunlight. Loose strands of braid lift on a breeze. The background is warm, soft green."
+          },
+          "voice": {
+            "emotion": "cold",
+            "delivery": "Flat and quiet, a short beat before it; stubbornness said as fact, no heat.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c25c490c7f35": {
+          "shot": {
+            "id": "c1_promise_04",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "ROSA",
+              "TEO",
+              "SAM"
+            ],
+            "frame": "Teo throws his arms round Rosa in a quick hard hug, face pressed to her shoulder; Rosa at frame left stiffens, then pats his back awkwardly. At frame right in soft focus, Sam puts his glasses back on and shakes his head slowly. The Gull and the bright airstrip spread behind them."
+          },
+          "voice": {
+            "emotion": "grateful",
+            "delivery": "Tumbling out muffled and wet, the second thanks smaller and shakier than the first.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c1_children": {
+      "set": "airstrip",
+      "light": "Full morning: sun higher from frame left, warm bright light, steam rising off the puddles.",
+      "mood": "hard fairness, quiet grief, comfort",
+      "summary": "Rosa backs Sam: children first. Teo takes it hard but agrees. Sam promises to dose Teo's mother himself, second. Rosa at frame left, Teo centre, Sam frame right.",
+      "lines": {
+        "fa0b0e5cbd49": {
+          "shot": {
+            "id": "c1_children_01",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Rosa at frame left rests a steady hand on Teo's shoulder and looks him in the eye, her face sorry but sure. Teo at frame right stares at the red dirt, jaw tight, fringe falling forward. Warm morning light; the Gull's open door and the glowing white cooler are soft behind them."
+          },
+          "voice": {
+            "emotion": "gentle",
+            "delivery": "Quiet and fair, no softness in the decision but plenty in the voice; a small smile on the mother part.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c615fb964893": {
+          "shot": {
+            "id": "c1_children_02",
+            "size": "CU",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Slightly high close-up on Teo, a wet half-laugh on his lips as he looks up through his fringe, eyes glistening. The jaguar tooth cord at his throat. The background is a warm, soft blur of red and gold."
+          },
+          "voice": {
+            "emotion": "rueful",
+            "delivery": "A small broken laugh at the start, then very quiet and young on the last phrase.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "40c7f99553b0": {
+          "shot": {
+            "id": "c1_children_03",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "rise",
+            "cast": [
+              "ROSA",
+              "TEO",
+              "SAM"
+            ],
+            "frame": "Sam pulls Teo into a warm side hug from frame right, his big smile returning under his grey beard, glasses bright in the sun. Teo leans into him, wiping his nose with a wrist. Rosa watches from frame left with arms folded and a softened face. The Gull and the high morning sky open up behind them."
+          },
+          "voice": {
+            "emotion": "warm",
+            "delivery": "Fatherly and sure, a smile growing through it, ending in a soft chuckle at the joke about the cold.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_luz": {
+      "set": "airstrip",
+      "light": "Mid-morning: bright sun from frame left on the parked Gull, a dark band of cloud on the western hills at frame right; in the tower, a warm desk lamp against blue-gold window light.",
+      "mood": "routine radio warmth with a first chill",
+      "summary": "Rosa sits in the pilot seat of the parked Gull, door open, the yellow handheld radio in her hand. Luz calls from her tower room: a big front is coming off the western hills. Rosa says they will beat it. Cuts alternate between Luz at her desk and Rosa with the radio.",
+      "lines": {
+        "c4a2c026207d": {
+          "shot": {
+            "id": "c1_luz_01",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "LUZ"
+            ],
+            "set": "tower",
+            "frame": "Luz at her old radio desk in the cramped tower room, leaning into the boom mic of her headset, reading glasses on a beaded chain, curly grey hair pinned up, a flowered blouse. A steaming coffee cup in one hand, a warm smile. Behind her the window shows the airstrip far below with the tiny red-and-cream Gull in morning sun. Glowing dials, a desk fan, a saint's picture."
+          },
+          "voice": {
+            "emotion": "warm",
+            "delivery": "Crisp call-sign procedure for the first half, then motherly teasing leaks in; a smile on the question.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "a227e1f1b210": {
+          "shot": {
+            "id": "c1_luz_02",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa in the pilot seat of the parked Gull, cabin door open, the chunky yellow handheld radio raised to her mouth, thumb on the key. Sunglasses pushed up in her braid, a relaxed half-smile. Through the windshield beyond the dented cowling, sunlit red dirt and the jungle wall. A hula-girl figure sits on the dash."
+          },
+          "voice": {
+            "emotion": "relaxed",
+            "delivery": "Easy radio voice, low and lazy, the familiarity of years in it.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "38a7b4382f9c": {
+          "shot": {
+            "id": "c1_luz_03",
+            "size": "POV",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "push",
+            "cast": [],
+            "frame": "Through the Gull's patched windshield from the pilot seat: the yellow handheld radio lies on the dash in the foreground beside the hula-girl figure. Beyond the dented cowling and the sunlit airstrip, a wall of black storm cloud piles up over the green western hills at frame right, a flicker of lightning inside it, the windsock beginning to stiffen."
+          },
+          "voice": {
+            "emotion": "concerned",
+            "delivery": "Procedure tightening, faster and more businesslike; a small worried drop on the last two words.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "f95265ed9126": {
+          "shot": {
+            "id": "c1_luz_04",
+            "size": "CU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Low close-up on Rosa in the pilot seat lowering the yellow radio from her lips, eyes fixed on the dark hills to frame right, jaw set. The bright morning sun from the left lights half her face; the other half is cooled by the grey reflected off the storm. A strand of hair stirs in the first gust through the open door."
+          },
+          "voice": {
+            "emotion": "confident",
+            "delivery": "Brisk and dry, a little too quick to be completely sure; a hint of a smile on the boast.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_grant": {
+      "set": "airstrip",
+      "light": "Mid-morning: bright sun from frame left, but the western sky at frame right is bruising dark over the hills; warm light on faces, a first restless wind.",
+      "mood": "sudden intrusion, nervous money, temptation",
+      "summary": "Grant Holloway hurries across the strip from a car at frame right, sweating in a cream suit, clutching a silver case, and offers five thousand dollars for a seat. Rosa holds frame left by the Gull, Teo and Sam behind her shoulder. The cash tempts her; Sam notices Grant's shaking hands.",
+      "establish": {
+        "id": "c1_grant_est",
+        "size": "MWS",
+        "angle": "eye",
+        "lens": "35mm",
+        "move": "still",
+        "cast": [
+          "ROSA",
+          "TEO",
+          "SAM",
+          "GRANT"
+        ],
+        "frame": "Rosa stands at frame left by the Gull's balloon tyre, arms folded, weighing it. Grant at frame right in his sweat-stained cream linen suit holds out a fanned stack of dollars in one hand and clutches the silver aluminium briefcase to his ribs with the other. Teo and Sam stand behind Rosa's shoulder, watching. The storm darkens the hills behind Grant."
+      },
+      "lines": {
+        "1ac7dfb91a81": {
+          "shot": {
+            "id": "c1_grant_01",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "left",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant hurries across the red airstrip from a dusty car at frame right, its door still swinging open, polished loafers splashing through orange puddles. Cream linen suit dark with sweat, burgundy tie loosened, one arm waving, the silver aluminium briefcase clutched to his chest. Behind him the town road and a dark storm band over the western hills."
+          },
+          "voice": {
+            "emotion": "flustered",
+            "delivery": "Breathless and too loud, calling out while still moving; polite words tripping over each other.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "e0522526f7c2": {
+          "shot": {
+            "id": "c1_grant_02",
+            "size": "MS",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Low angle: Rosa at frame left leans back against the Gull's balloon tyre, arms folded, sunglasses up in her braid, sizing up someone off right with an unimpressed tilt of the head. Teo peers out from behind the wing strut over her shoulder, curious. Bright sky and the red-striped wing above them."
+          },
+          "voice": {
+            "emotion": "guarded",
+            "delivery": "Cool and dry, not moving an inch; a lazy deadpan that gives him nothing.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "a4b9a28607f4": {
+          "shot": {
+            "id": "c1_grant_03",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant at frame right thrusts out a damp hand for a shake, a forced salesman smile under nervous pale blue eyes and two days of stubble. Sweat beads on his thinning sandy hair; the silver case is jammed under his other arm, a heavy gold watch on his wrist. The storm-dark hills blur behind him."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Slick self-introduction delivered too fast, the charm fraying; the last two phrases come out clipped and desperate.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "2792e23a9e07": {
+          "shot": {
+            "id": "c1_grant_04",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO",
+              "GRANT"
+            ],
+            "frame": "Over Grant's sweaty cream-suited shoulder in soft foreground right, onto Rosa at frame left, arms still folded, one eyebrow raised over the scar, utterly unimpressed. Behind her the Gull's red cross sticker shows through the cabin door on the glowing white cooler, and Teo hovers at the wing."
+          },
+          "voice": {
+            "emotion": "firm",
+            "delivery": "Polite and flat, the title said with faint irony; a full stop on the last word.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "a23c9121248e": {
+          "shot": {
+            "id": "c1_grant_05",
+            "size": "INSERT",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant's pale hand fans out a thick stack of green US hundred-dollar bills like a hand of cards, a heavy gold watch on his wrist, the silver briefcase corner behind. Sun from the left makes the money glow. The blurred figure of the Gull waits in the background."
+          },
+          "voice": {
+            "emotion": "smooth",
+            "delivery": "Suddenly slick, a salesman back on familiar ground, a little smug pause before the punch of the last word.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "81079c13a5cc": {
+          "shot": {
+            "id": "c1_grant_06",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo, eyes huge, mouth fallen open, a wrench sagging in his hand at the bottom of frame. His fringe flops over one eyebrow; the grease smudge on his cheek. The bright blur of the Gull's cream fuselage behind him."
+          },
+          "voice": {
+            "emotion": "awed",
+            "delivery": "An awed breath trailing off, the number almost silent, unable to finish.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "accdf37ebc13": {
+          "shot": {
+            "id": "c1_grant_07",
+            "size": "ECU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Soft, dreamy extreme close-up: Rosa's fingers press flat against her olive jacket pocket, where the corner of the folded cream bank letter with its red stamp pokes out. Above, out of focus, the edge of her jaw and a strand of braid. Warm gold light and shallow focus, as if the world has gone quiet."
+          },
+          "voice": {
+            "emotion": "tempted",
+            "delivery": "An inner murmur close to the mic, doing the sums; a tiny, tempted pause before the last two words.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "a4d77c381d0c": {
+          "shot": {
+            "id": "c1_grant_08",
+            "size": "ECU",
+            "angle": "eye",
+            "lens": "135mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Extreme close-up on Grant's hands gripping the handle of the scuffed silver aluminium briefcase, knuckles white, fingers trembling, sweat shining on the gold watch band and the combination locks. The cream linen sleeve shakes. The background is a soft wash of red dirt and grey storm light."
+          },
+          "voice": {
+            "emotion": "quiet",
+            "delivery": "Low and confidential, for her only; a doctor's observation, a pause before the last phrase.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c1_cash": {
+      "set": "airstrip",
+      "light": "Mid-morning: bright sun from frame left, but the western sky at frame right is bruising dark over the hills; warm light on faces, a first restless wind.",
+      "mood": "a deal done, a judgement unspoken",
+      "summary": "Rosa takes the cash and points Grant to the plane. Grant sags with relief. Teo, at her shoulder, whispers that she never asked why. Rosa frame left, Grant frame right.",
+      "lines": {
+        "4498019e4723": {
+          "shot": {
+            "id": "c1_cash_01",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "GRANT"
+            ],
+            "frame": "Rosa at frame left plucks the thick stack of dollars out of Grant's hand with two fingers and points him toward the Gull's cabin door with the other hand. Grant at frame right nods eagerly, the silver briefcase hugged to his chest. The Gull's red stripe runs between them; the storm hills darken behind."
+          },
+          "voice": {
+            "emotion": "businesslike",
+            "delivery": "Flat terms of a deal, each phrase a full stop; the last part an order, not a request.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "ebe4ab841526": {
+          "shot": {
+            "id": "c1_cash_02",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant exhales with his eyes closed, shoulders dropping inside the sweaty cream suit, chin tipped up, the silver case pressed to his chest like a pillow. A bead of sweat runs down his temple. Dark storm sky softly behind his thinning sandy hair."
+          },
+          "voice": {
+            "emotion": "relieved",
+            "delivery": "A gush of relief and an eager nervous laugh, the offer about the wing a babbled joke.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "68016bb20b8a": {
+          "shot": {
+            "id": "c1_cash_03",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO",
+              "GRANT"
+            ],
+            "frame": "Teo leans in close to Rosa's ear from behind her shoulder, eyes sliding sideways toward Grant, who stands out of focus in the background at frame right fussing with his briefcase. Rosa at frame left keeps counting the bills, not looking at Teo. Bright sun, grey storm band behind."
+          },
+          "voice": {
+            "emotion": "disappointed",
+            "delivery": "A low mutter meant for her alone, more let down than accusing, a sour weight on the last word.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "3b64c1924b50": {
+          "shot": {
+            "id": "c1_cash_04",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa at frame left tucking the stack of dollars into her jacket pocket beside the folded bank letter, eyes lowered, not meeting anyone's look. A hard little smile that is half shame. The scar through her eyebrow, warm sun on her cheek, grey storm light behind."
+          },
+          "voice": {
+            "emotion": "defensive",
+            "delivery": "Dry and clipped, a shrug in the voice, said a bit too fast to be truly careless.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_ask": {
+      "set": "airstrip",
+      "light": "Mid-morning: bright sun from frame left, but the western sky at frame right is bruising dark over the hills; warm light on faces, a first restless wind.",
+      "mood": "suspicious, needling, a clink of trouble",
+      "summary": "Rosa asks what is in the case. Grant claims rock samples; the case clinks; Teo calls it. Rosa takes the money anyway but keeps the case where she can see it. Rosa frame left, Grant frame right, Teo between at her shoulder.",
+      "lines": {
+        "3f52308feeb6": {
+          "shot": {
+            "id": "c1_ask_01",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Low angle on Rosa at frame left stepping in close, chin tilted toward something off right, eyes narrowed, arms loose and ready. Sunglasses up in her braid; the wing strut of the Gull cuts behind her against a sky turning grey at one edge."
+          },
+          "voice": {
+            "emotion": "probing",
+            "delivery": "Polite and very level, the title placed with deliberate weight; she already suspects the answer.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "3a716669809c": {
+          "shot": {
+            "id": "c1_ask_02",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant at frame right hugs the scuffed silver briefcase to his chest as it jolts and clinks, a nervous laugh frozen on his face, eyes darting. His cream linen suit is creased and sweat-stained, the burgundy tie askew. Storm clouds bank behind him over the hills."
+          },
+          "voice": {
+            "emotion": "evasive",
+            "delivery": "Quick nervous laugh and an over-casual brush-off, the last phrase trying hard to sound bored.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "d77d3c09befe": {
+          "shot": {
+            "id": "c1_ask_03",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo, one eyebrow arched high, eyes narrowed on the briefcase off frame right, the corner of his mouth tucked in a knowing smirk. The jaguar tooth at his throat, his fringe in one eye. A soft blur of the Gull behind."
+          },
+          "voice": {
+            "emotion": "sly",
+            "delivery": "Deadpan and pleased with himself, the observation landing like a goal.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "21def250b976": {
+          "shot": {
+            "id": "c1_ask_04",
+            "size": "CU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Low close-up on Grant flashing a too-wide, too-smooth salesman smile, teeth bright, eyes not joining in, a bead of sweat at his hairline. The grey bruise of the storm sky fills the space behind his head."
+          },
+          "voice": {
+            "emotion": "slick",
+            "delivery": "A wink in the voice, a showman's recovery, smooth for exactly two words.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "927c23d6bcd4": {
+          "shot": {
+            "id": "c1_ask_05",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "GRANT"
+            ],
+            "frame": "Rosa at frame left takes the stack of dollars from Grant with one hand and points two fingers at the silver briefcase, then at her own eyes. Grant at frame right nods quickly, clutching the case tighter. The Gull's cabin door hangs open between them, the white cooler glowing inside."
+          },
+          "voice": {
+            "emotion": "wary",
+            "delivery": "A grudging deal, the first word flat; the condition said slow and hard, a promise she will keep watching.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_open_case": {
+      "set": "airstrip",
+      "light": "Mid-morning: bright sun from frame left, but the western sky at frame right is bruising dark over the hills; warm light on faces, a first restless wind.",
+      "mood": "confrontation, a secret half-revealed",
+      "summary": "Rosa makes Grant open the case on the Gull's wing. Inside: bundles of cash and a black ledger. Sam remarks on it; Grant claims savings and notes. Rosa refuses the money and lets Sam decide; Sam says yes. Rosa frame left, Grant frame right, Sam behind Rosa.",
+      "lines": {
+        "b9bc424b7ea6": {
+          "shot": {
+            "id": "c1_open_case_01",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa at frame left, face completely still, eyes cold and level on someone off right. The scar through her left eyebrow, loose strands of braid stirring in a gust. Behind her the Gull's red stripe and a sky starting to grey."
+          },
+          "voice": {
+            "emotion": "cold",
+            "delivery": "Two quiet words, no heat at all; the quiet is the threat.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a2224674528e": {
+          "shot": {
+            "id": "c1_open_case_02",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant at frame right blinks, startled, clutching the silver briefcase higher against his chest, mouth half open in a disbelieving smile. Sweat beads on his upper lip; his pale blue eyes flick to the others. Storm clouds behind his thinning sandy hair."
+          },
+          "voice": {
+            "emotion": "incredulous",
+            "delivery": "A thin, startled laugh, pitch rising on the question, buying time.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "57eca250422e": {
+          "shot": {
+            "id": "c1_open_case_03",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "GRANT"
+            ],
+            "frame": "Over Grant's cream linen shoulder in soft foreground right, onto Rosa at frame left pointing hard down the red dirt road toward the town, her other hand on her hip. Behind her the Gull's open cabin door shows the white cooler glowing. Wind tugs at her braid."
+          },
+          "voice": {
+            "emotion": "hard",
+            "delivery": "Even and slow, the house rule stated like regulation; the two options at the end given equal, chilling weight.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "707966b64112": {
+          "shot": {
+            "id": "c1_open_case_04",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Top-down on the Gull's cream wing: Grant's trembling thumbs flick the combination latches of the scuffed silver briefcase, and the lid lifts a crack. Inside, banded bundles of US dollars and a fat black leather notebook held shut by a red elastic band. His gold watch glints at the edge."
+          },
+          "voice": {
+            "emotion": "defeated",
+            "delivery": "A long reluctant beat before it, then a small sulky surrender.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "29b52b8777d0": {
+          "shot": {
+            "id": "c1_open_case_05",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "SAM",
+              "GRANT"
+            ],
+            "frame": "High angle: Sam leans over the open silver case on the Gull's wing, round glasses slid down his nose, eyebrows lifted at the bundles of cash and the black ledger with its red band. Grant at frame right hovers, hands half reaching to close it. Hard sun and a grey sky."
+          },
+          "voice": {
+            "emotion": "wry",
+            "delivery": "Courteous and very dry, an understated observation with a raised eyebrow you can hear.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "8d6c4aa70908": {
+          "shot": {
+            "id": "c1_open_case_06",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant at frame right snaps the briefcase lid half shut, one splayed hand pressed flat over the black ledger inside, talking fast, eyes darting from face to face. Sweat darkens the collar of his pale pink shirt. The storm sky is close behind."
+          },
+          "voice": {
+            "emotion": "babbling",
+            "delivery": "Over-explaining in a rush, sentences restarting, a nervous laugh before the last flat claim.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "44b6c40a5212": {
+          "shot": {
+            "id": "c1_open_case_07",
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "GRANT",
+              "SAM"
+            ],
+            "frame": "Rosa at frame left shoves the closed silver briefcase back against Grant's chest and turns away from him toward Sam, who stands behind her in his pale blue shirt with his satchel. Grant at frame right staggers a half-step, clutching the case. The Gull and darkening hills behind them."
+          },
+          "voice": {
+            "emotion": "contemptuous",
+            "delivery": "Cool and precise, the refusal of the money said with quiet pride; the last sentence lands like a door shutting.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "517d91270fb3": {
+          "shot": {
+            "id": "c1_open_case_08",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "rise",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Low angle on Sam with a small wry smile and a slow nod, round wire-rimmed glasses catching the light, satchel strap across his pale blue shirt. Behind him the Gull's red-and-cream wing and a sky half sun, half storm."
+          },
+          "voice": {
+            "emotion": "dry",
+            "delivery": "Gently amused and grave at once, a formal little verdict, a smile at the corner.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_storm": {
+      "set": "airstrip",
+      "light": "Late morning gone dark: the sun at frame left is swallowed by moving cloud, a black storm wall over the western hills at frame right, lightning inside it, wind whipping the windsock straight out, dust and leaves flying.",
+      "mood": "pressure, wind, a clock ticking",
+      "summary": "The front jumps. Luz radios from the tower about lightning over the Serpa. On the strip by the Gull, Rosa holds the yellow radio with Sam, Teo and Grant around her. Sam warns about the cooler's clock; Grant wants to go now. The storm builds at frame right.",
+      "establish": {
+        "id": "c1_storm_est",
+        "size": "WS",
+        "angle": "eye",
+        "lens": "24mm",
+        "move": "still",
+        "cast": [
+          "ROSA",
+          "TEO",
+          "SAM",
+          "GRANT"
+        ],
+        "frame": "Wide on the airstrip as the wind rises: the Gull in the middle ground, its windsock straight out. Rosa stands centre-left with the yellow radio, braid whipping, staring right at a black storm wall over the western hills split by lightning. Sam at the cabin door rests a hand on the glowing white cooler, Teo clutches the wing strut, and Grant at frame right looks back down the town road, silver briefcase to his chest."
+      },
+      "lines": {
+        "a9d25c4c0618": {
+          "shot": {
+            "id": "c1_storm_01",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "LUZ"
+            ],
+            "set": "tower",
+            "frame": "Luz at her radio desk leans hard into the boom mic of her headset, reading glasses pushed up into her pinned curly grey hair, coffee cup forgotten at her elbow. Behind her the tower window has gone dark grey, a fork of lightning splitting the sky over the river. Her desk lamp and glowing dials light her worried face."
+          },
+          "voice": {
+            "emotion": "alarmed",
+            "delivery": "Procedure dropped; quick and worried, first name first, the lightning said with a catch.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "905e1d5aee45": {
+          "shot": {
+            "id": "c1_storm_02",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Low angle on Rosa on the airstrip, the yellow handheld radio pressed to her mouth, braid whipping in the wind, a loose strand across her face. She stares off right toward the storm, eyes narrowed. Dark clouds race across the sky behind her; dust streams past."
+          },
+          "voice": {
+            "emotion": "focused",
+            "delivery": "Calm and clipped like radio procedure, slower than before; the calm is deliberate.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "092f31e8e86c": {
+          "shot": {
+            "id": "c1_storm_03",
+            "size": "INSERT",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on the chunky yellow handheld radio gripped in Rosa's hand, its stubby black aerial trembling in the wind, her cheap digital watch on the wrist. Beyond it, out of focus, a black storm wall over the hills and a white crack of lightning above the brown river."
+          },
+          "voice": {
+            "emotion": "torn",
+            "delivery": "Measured, giving both options fairly; a reluctant drop on the last two words that admits she does not know.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "b242f1927a00": {
+          "shot": {
+            "id": "c1_storm_04",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam stands in the Gull's open cabin door with one broad hand flat on the lid of the white cooler, its blue display glowing. His round glasses reflect the dark sky; the wind flaps his pale blue shirt. His face is calm and very serious."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "Unhurried but heavy, a doctor stating a cost; leaning on the box at the end.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "69d42fed36cb": {
+          "shot": {
+            "id": "c1_storm_05",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "135mm",
+            "move": "still",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Telephoto, compressed: Grant at frame right glances back over his shoulder down the red dirt road into town, silver briefcase to his chest, tie flapping in the wind. Far behind him, foreshortened, a plume of dust rises from the road. His face is pale and pinched."
+          },
+          "voice": {
+            "emotion": "anxious",
+            "delivery": "Halting start with a nervous hitch, then the rest rushed out; trying to sound reasonable, failing.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c1_wait": {
+      "set": "hangar",
+      "light": "Grey storm light: rain sheeting across the hangar mouth, the airstrip turning to red mud, a warm bare bulb swinging inside.",
+      "mood": "tense waiting, a predator at the door",
+      "summary": "Rosa decides to wait out the storm in the hangar mouth. A black pickup cruises past again and stops; Grant hides behind the Gull's tyre in the dark. Brito leans out of the truck window in the rain and asks about an American; Rosa lies. When the truck leaves, she orders everyone aboard. Rosa holds the hangar mouth at frame left; the truck sits outside at frame right.",
+      "lines": {
+        "f552d619bfc2": {
+          "shot": {
+            "id": "c1_wait_01",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "TEO",
+              "SAM",
+              "GRANT"
+            ],
+            "frame": "From deep inside the hangar looking out: Rosa, Teo, Sam and Grant shelter in the open mouth as rain begins to sheet down, silhouetted against grey storm light. Rosa stands at frame left, hands on hips, watching the sky. The Gull's dented nose pokes in from frame left under a swinging bare bulb; tools and a calendar on the bench. The red strip outside turns to mud."
+          },
+          "voice": {
+            "emotion": "decisive",
+            "delivery": "Quiet and final, a little grim; the reason said low and steady, ending the argument.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "c2d37e589765": {
+          "shot": {
+            "id": "c1_wait_02",
+            "size": "POV",
+            "angle": "eye",
+            "lens": "135mm",
+            "move": "push",
+            "cast": [],
+            "frame": "From the hangar mouth through sheets of rain: a black mud-splattered pickup with a roll bar and unlit floodlights crawls along the far edge of the airstrip from frame right toward the left, wipers beating, armed shapes hunched in the back. Orange puddles ripple; the jungle wall is grey behind."
+          },
+          "voice": {
+            "emotion": "uneasy",
+            "delivery": "Low and quick, the joke gone out of him, the count at the end said like a warning.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        },
+        "629712b09344": {
+          "shot": {
+            "id": "c1_wait_03",
+            "size": "MS",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "fall",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "High angle into the shadow under the Gull's wing inside the hangar: Grant crouches behind a balloon tyre, hugging the silver briefcase, cream suit smeared with grease, eyes huge and wet. The bare bulb throws hard light across his face; rain roars beyond the hangar mouth."
+          },
+          "voice": {
+            "emotion": "terrified",
+            "delivery": "A begging whisper, breath shaking, the repeated word nearly a whimper.",
+            "pace": "fast",
+            "volume": "whisper"
+          }
+        },
+        "158ec29e5281": {
+          "shot": {
+            "id": "c1_wait_04",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "BRITO"
+            ],
+            "set": "airstrip",
+            "frame": "Low angle on Brito leaning out of the black pickup's driver window in pouring rain, mirrored aviator sunglasses streaming water, shaved head shining, a long scar across his left cheek, a gold chain at his black t-shirt collar. A rifle muzzle shows over the door. A lazy, menacing smile."
+          },
+          "voice": {
+            "emotion": "menacing",
+            "delivery": "Bored and flat, a heavy accent, listing the details like a shopping list.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "5b60bd901ad4": {
+          "shot": {
+            "id": "c1_wait_05",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "BRITO"
+            ],
+            "set": "airstrip",
+            "frame": "Over Brito's shaved head and wet shoulder in the pickup window, soft in the right foreground, onto Rosa standing in the rain at the hangar mouth at frame left, arms loose, face a perfect blank. Rain plasters her braid and darkens her olive jacket. Behind her the hangar's warm bulb glows."
+          },
+          "voice": {
+            "emotion": "flat",
+            "delivery": "Even and bored, a perfect poker face; no hurry, no tell.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "5b1561551d16": {
+          "shot": {
+            "id": "c1_wait_06",
+            "size": "CU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "BRITO"
+            ],
+            "set": "airstrip",
+            "frame": "Close on Brito's face, rain dripping off his scarred cheek, a slow knowing smile. In his mirrored sunglasses a tiny reflection of a woman standing in the hangar mouth, and the red-and-cream plane behind her. Grey rain streaks the frame."
+          },
+          "voice": {
+            "emotion": "insinuating",
+            "delivery": "Slow and quiet, the offer of reward as a threat; a pause before the generous part.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "9aaac7cc31de": {
+          "shot": {
+            "id": "c1_wait_07",
+            "size": "WS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "pull",
+            "cast": [
+              "ROSA"
+            ],
+            "set": "airstrip",
+            "frame": "Rosa stands small at frame left in the hangar mouth with her back to camera, watching the black pickup pull away across the flooded airstrip, its red tail lights smeared in the rain, mud spraying from its tyres. Sheets of grey rain fill the frame; the jungle wall fades into mist."
+          },
+          "voice": {
+            "emotion": "mocking",
+            "delivery": "A long pause before it, then flat and amused, the goodwill an obvious lie.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "89ca0cbbf563": {
+          "shot": {
+            "id": "c1_wait_08",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO",
+              "SAM",
+              "GRANT"
+            ],
+            "frame": "Rosa turns back into the hangar, rain streaming off her face and braid, one arm sweeping everyone toward the Gull. Teo already runs for the cabin door; Sam lifts his satchel; Grant scrambles up from behind the tyre with the silver briefcase. The bare bulb swings and the rain roars behind them."
+          },
+          "voice": {
+            "emotion": "commanding",
+            "delivery": "Clipped, low and urgent, each order a single beat; not shouted, but there is no arguing with it.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    },
+    "c1_now": {
+      "set": "airstrip",
+      "light": "Late morning, wind rising hard: the storm wall black over the western hills at frame right, sun breaking through from frame left in hard shafts, dust and leaves flying.",
+      "mood": "decision made, adrenaline, go",
+      "summary": "Rosa chooses to fly now. She climbs into the pilot seat and runs her checks; Teo clears the propeller and gives the thumbs-up before he climbs in.",
+      "lines": {
+        "8583eef91186": {
+          "shot": {
+            "id": "c1_now_01",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa in the Gull's pilot seat flicks switches on the analogue panel with quick practised fingers, a headset over her braid, sunglasses up, eyes on the gauges. Wind gusts through the open side window; outside the patched windshield, the storm wall darkens the hills at frame right."
+          },
+          "voice": {
+            "emotion": "crisp",
+            "delivery": "Brisk pre-flight voice, all business, a hard edge on the question.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "101c1ceb3f58": {
+          "shot": {
+            "id": "c1_now_02",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "rise",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Low angle from the red dirt: Teo jogs back from the Gull's propeller, flinging up a big thumbs-up, red jersey whipping in the wind, flip-flops slapping. Behind him the faded red-and-cream nose and the black storm wall over the hills at frame right, a shaft of sun on his face."
+          },
+          "voice": {
+            "emotion": "excited",
+            "delivery": "A bright yell over the wind, voice cracking upward with excitement.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        }
+      }
+    },
+    "c1_takeoff": {
+      "set": "cabin",
+      "light": "Late morning in the air: patchy sun through broken cloud from the left, warm reflected light on faces, a dark storm front growing ahead on the right.",
+      "mood": "lift-off, stories, a wound opened, then a temptation",
+      "summary": "The Gull takes off and heads upriver, left to right. In the cabin Rosa flies on the left, Sam sits in the right front seat, Teo is behind Rosa and Grant behind Sam, with the cooler strapped on the floor behind Rosa's seat. Teo jokes, Sam draws out Rosa's past, and then Grant pushes for a shortcut north over the gold country.",
+      "establish": {
+        "id": "c1_takeoff_est",
+        "size": "OTS",
+        "angle": "eye",
+        "lens": "35mm",
+        "move": "still",
+        "cast": [
+          "ROSA",
+          "SAM",
+          "GRANT"
+        ],
+        "frame": "From behind Rosa's left shoulder in the pilot seat: through the patched windshield the brown Serpa curves away to the right, while a dark side valley opens to the left under storm cloud. Grant leans forward between the front seats holding out a folded map, a finger stabbing north. Sam at frame right looks from the map to Rosa. The hula girl on the dash sways."
+      },
+      "lines": {
+        "8dc5bb48264b": {
+          "shot": {
+            "id": "c1_takeoff_01",
+            "size": "WS",
+            "angle": "low",
+            "lens": "24mm",
+            "move": "rise",
+            "cast": [],
+            "set": "airstrip",
+            "frame": "Low from the end of the red airstrip: the Gull, faded red and cream with GULL on its tail, lifts off moving left to right, balloon tyres throwing spray from the puddles, the propeller a blur. Below and beyond, tin roofs and the wide brown Serpa; ahead at frame right a towering storm front glowers over the hills. Wet palm trees thrash in the prop-wash."
+          },
+          "voice": {
+            "emotion": "affectionate",
+            "delivery": "Murmured to the plane under the engine roar, low and fond, a dry smile on the last request.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "0d1f80e67e0f": {
+          "shot": {
+            "id": "c1_takeoff_02",
+            "size": "AERIAL",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "right",
+            "cast": [],
+            "set": "sky",
+            "frame": "Looking down past the Gull's red-striped wing strut at the top of frame: the brown Serpa swings in a huge lazy bend through the endless emerald canopy, a pale sandbank on the inside of the curve, mist in the low valleys. Patchy sun lights the water; cloud shadows slide across the trees."
+          },
+          "voice": {
+            "emotion": "storytelling",
+            "delivery": "Eager and pointing, running the words together, building the tall tale with a grin toward the punchline about the catfish.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "b8056a5d0cb8": {
+          "shot": {
+            "id": "c1_takeoff_03",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "SAM",
+              "TEO"
+            ],
+            "frame": "Sam twists round in the right front seat to look back, eyebrows lifted over his round glasses, a half-smile under his grey beard, one arm hooked over the worn leather seat back. Behind him at frame left, Teo leans against his window, soft in focus. Sun strobes through the cabin windows."
+          },
+          "voice": {
+            "emotion": "curious",
+            "delivery": "Earnest and polite, playing along perfectly, a twinkle under the straight face.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "abcc16d3611e": {
+          "shot": {
+            "id": "c1_takeoff_04",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Close on Teo against the cabin window, deadpan for one beat, then a grin breaking at the corner of his mouth. His fringe falls across his eyes; bright jungle green blurs past the window behind him. The jaguar tooth cord at his neck."
+          },
+          "voice": {
+            "emotion": "deadpan",
+            "delivery": "Bone dry, a comedian's timing, a tiny pause before the twist and a grin you can hear at the end.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "921deb44b2d5": {
+          "shot": {
+            "id": "c1_takeoff_05",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "SAM"
+            ],
+            "frame": "Front seats of the Gull: Rosa at frame left at the yoke, eyes ahead, sunglasses up in her braid; Sam at frame right turned toward her, a gentle questioning look behind his glasses, a hand on his satchel. The windshield beyond is full of green canopy and broken cloud, the hula girl swaying on the dash."
+          },
+          "voice": {
+            "emotion": "gentle",
+            "delivery": "Warm and careful, opening a door softly; a little pause before the Air Force.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "8c2b9abbcd1c": {
+          "shot": {
+            "id": "c1_takeoff_06",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa at frame left with both hands on the yoke, eyes fixed on the horizon, a wry half-smile tugging at one side of her mouth. Warm light reflects off the gauges onto her face; the thin scar through her eyebrow; jungle blurs past the side window."
+          },
+          "voice": {
+            "emotion": "dry",
+            "delivery": "A quick deflecting deadpan, light on the surface, a door closing.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "7852d5b92380": {
+          "shot": {
+            "id": "c1_takeoff_07",
+            "size": "OTS",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "SAM"
+            ],
+            "frame": "Over Rosa's shoulder and olive jacket in soft foreground left, onto Sam at frame right in the co-pilot seat, his kind lined face turned to her, round glasses catching window light, patient. The bright green canopy streams past the window behind him."
+          },
+          "voice": {
+            "emotion": "tender",
+            "delivery": "Very quiet and simple, no push in it; he will wait for the answer.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "10475b76a2a4": {
+          "shot": {
+            "id": "c1_takeoff_08",
+            "size": "CU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "push",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Close on Rosa at frame left, the smile gone, staring straight ahead through the windshield, jaw tight, eyes unfocused on something far away. Cloud shadow slides across half her face. The yoke and her knuckles are a blur at the bottom of frame."
+          },
+          "voice": {
+            "emotion": "haunted",
+            "delivery": "Flat and precise like a report, short phrases with pauses between; the last detail almost swallowed.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "088da8ae1c46": {
+          "shot": {
+            "id": "c1_takeoff_09",
+            "size": "ECU",
+            "angle": "high",
+            "lens": "85mm",
+            "move": "fall",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "A memory, soft-edged and grey: a gloved rescue pilot's hand locked around a small girl's wrist, rain lashing, a jammed winch cable taut above. Far below, brown floodwater swirls around a tin roof. The child's fingers are slipping. Muted colours, blurred edges, like something remembered too many times."
+          },
+          "voice": {
+            "emotion": "grief",
+            "delivery": "Barely above a murmur, very controlled, a breath before the second sentence; it cracks only on the last word.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "90b66fd160f8": {
+          "shot": {
+            "id": "c1_takeoff_10",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam at frame right in the co-pilot seat, quiet, his fingers resting on the wooden rosary bracelet at his wrist, eyes on the pilot beside him with deep sympathy behind his round glasses. Soft window light on the grey of his beard; the green canopy blurs behind."
+          },
+          "voice": {
+            "emotion": "compassionate",
+            "delivery": "Low and simple, said once and meant fully; no pity, just respect.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "029292705f99": {
+          "shot": {
+            "id": "c1_takeoff_11",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "pull",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Rosa at frame left glances back over her shoulder from the pilot seat at the white cooler strapped on the floor behind her, its red cross and blue display bright under the orange straps. A wry, tired half-smile returns. Sunlight flickers through the cabin."
+          },
+          "voice": {
+            "emotion": "wry",
+            "delivery": "Back to dry, a tired half-laugh before it; the joke is armour and she knows it.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "8d469d5a79e6": {
+          "shot": {
+            "id": "c1_takeoff_12",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "TEO",
+              "GRANT"
+            ],
+            "frame": "Grant in the rear right seat grips the armrest with white fingers, the silver briefcase in his lap, eyes darting up at a rattling rivet in the cabin ceiling. Sweat darkens his cream suit; his tie is loose. Teo is a red blur at the edge of frame left."
+          },
+          "voice": {
+            "emotion": "nervous",
+            "delivery": "Chatty to fill the silence, a forced casual tone with a nervous laugh hiding under the last word.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "dda1150501ae": {
+          "shot": {
+            "id": "c1_takeoff_13",
+            "size": "CU",
+            "angle": "low",
+            "lens": "85mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Low close-up on Rosa at frame left, eyes flicking up to the rear-view mirror, a deadpan sidelong glance and the ghost of a smirk. Warm light off the panel on her face; the sunglasses in her braid catch a glint of sky."
+          },
+          "voice": {
+            "emotion": "deadpan",
+            "delivery": "Bone dry, a small beat before the second sentence, which lands with a hidden smile.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "3cb276069644": {
+          "shot": {
+            "id": "c1_takeoff_14",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "SAM",
+              "GRANT"
+            ],
+            "frame": "Grant leans forward between the two front seats, unfolding a creased paper map across the gap, one finger tracing north. Rosa at frame left keeps her eyes on the sky; Sam at frame right leans in to look. Grant's face hovers between them, sweaty and eager."
+          },
+          "voice": {
+            "emotion": "persuasive",
+            "delivery": "Slick and eager, the salesman rising; the number pressed hard, the closing question a push.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "b77e3a243607": {
+          "shot": {
+            "id": "c1_takeoff_15",
+            "size": "POV",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "left",
+            "cast": [],
+            "frame": "Through the Gull's patched windshield: the brown Serpa curves away safely to the right, while to the left a narrow valley runs north under a lid of dark cloud, the canopy there broken by faint orange smudges of smoke. The hula girl on the dash and the dented cowling frame the bottom of the view."
+          },
+          "voice": {
+            "emotion": "warning",
+            "delivery": "Even and dry, a calm fact with a cold edge on the last phrase.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "253e87d376bd": {
+          "shot": {
+            "id": "c1_takeoff_16",
+            "size": "INSERT",
+            "angle": "top",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Top-down on the creased map in Grant's sweaty hands: hand-drawn blue river lines and green contours, no lettering, his finger dragging a damp track north up a valley. The heavy gold watch on his wrist and the corner of the silver briefcase show at the edge."
+          },
+          "voice": {
+            "emotion": "wheedling",
+            "delivery": "Repeating himself to sound logical, then tacking on the vaccine as a too-convenient afterthought.",
+            "pace": "fast",
+            "volume": "normal"
+          }
+        },
+        "388905da93fb": {
+          "shot": {
+            "id": "c1_takeoff_17",
+            "size": "MWS",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "SAM",
+              "TEO",
+              "GRANT"
+            ],
+            "frame": "From the back of the cabin: Rosa at the yoke on the left and Sam on the right in the front seats, Teo behind Rosa and Grant behind Sam. The white cooler glows on the floor between the rear seats under its orange straps. Beyond the windshield the river divides and storm cloud gathers."
+          },
+          "voice": {
+            "emotion": "fair",
+            "delivery": "Reluctant, a doctor admitting the arithmetic; even and thoughtful.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "16bb73690a2a": {
+          "shot": {
+            "id": "c1_takeoff_18",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO",
+              "GRANT"
+            ],
+            "frame": "Teo leans forward from the rear left seat toward the front, eyes sliding sideways at Grant, who is soft in the right background clutching his silver briefcase. Teo's grin is gone; his jaw is tight under the fringe. The green window light is on his face."
+          },
+          "voice": {
+            "emotion": "wary",
+            "delivery": "Low and pointed, a mutter meant for Rosa, with real fear under the mimicry.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "c1_mine": {
+      "set": "cabin",
+      "light": "Late morning under thickening cloud: flat grey-gold light, the orange of the mine glowing up from below onto faces at the windows.",
+      "mood": "horror, exposure, being seen",
+      "summary": "Rosa takes the shortcut and the Gull passes over Vargas's gold mine: orange mud pits and a river turned orange. Sam and Teo press to the windows, Rosa explains the mercury, Grant panics when men below point up, and Sam takes photographs.",
+      "lines": {
+        "89a999109f2c": {
+          "shot": {
+            "id": "c1_mine_01",
+            "size": "AERIAL",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "right",
+            "cast": [],
+            "set": "sky",
+            "frame": "Looking down past the Gull's wing strut: a raw orange scar torn out of the emerald jungle, terraced mud pits, sluice pipes, tin shacks, and a stream bleeding bright orange into the brown Serpa. Smoke drifts from the shacks. Thick grey cloud presses down from the top of the frame."
+          },
+          "voice": {
+            "emotion": "shocked",
+            "delivery": "A hushed oath, then slow and appalled, describing what he cannot quite believe.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "3d2e4d4688e7": {
+          "shot": {
+            "id": "c1_mine_02",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "TEO"
+            ],
+            "frame": "Teo presses his face to the cabin window, a hand flat on the glass, orange light from below on his cheek, eyes wide with horror. His other fist is closed round the jaguar tooth on its cord. The red jersey glows; the grey cloud slides past outside."
+          },
+          "voice": {
+            "emotion": "stricken",
+            "delivery": "Quick and choked, voice going higher on his home; the realisation lands mid-sentence.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        },
+        "948278062d70": {
+          "shot": {
+            "id": "c1_mine_03",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "still",
+            "cast": [
+              "ROSA",
+              "SAM"
+            ],
+            "frame": "Rosa at frame left glances down out of her side window, jaw clenched, hands steady on the yoke, cold anger in her eyes. Sam at frame right leans toward his own window, horrified. Orange light glows up from below onto both their faces; grey cloud beyond the windshield."
+          },
+          "voice": {
+            "emotion": "cold",
+            "delivery": "Quiet and precise, contempt kept tight; one hard word first, then the explanation dry as a textbook.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a9184340835d": {
+          "shot": {
+            "id": "c1_mine_04",
+            "size": "AERIAL",
+            "angle": "high",
+            "lens": "135mm",
+            "move": "still",
+            "cast": [],
+            "set": "sky",
+            "frame": "Telephoto, straight down onto the mine terraces: tiny men in the orange mud stop and point up at the plane, faces upturned; one guard lifts a rifle to his shoulder; a black pickup with a roll bar pulls up beside a shack. Rain-dark mud, puddles and sluice pipes fill the frame."
+          },
+          "voice": {
+            "emotion": "panicked",
+            "delivery": "Thin and rushing, begging, the repeated plea climbing in pitch.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "05673ca6663b": {
+          "shot": {
+            "id": "c1_mine_05",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "SAM"
+            ],
+            "frame": "Sam presses a small camera to the cabin window, glasses pushed up on his forehead, one eye to the viewfinder, his mouth set hard under the grey beard. The orange light from below flares on the glass. His jaw is set with grim purpose."
+          },
+          "voice": {
+            "emotion": "resolute",
+            "delivery": "Steady and grave, a quiet moral decision; the second sentence weighed and calm.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        }
+      }
+    },
+    "c1_river": {
+      "set": "cabin",
+      "light": "Late morning under thickening cloud: flat grey light through the windows, the brown river below, the storm front growing ahead at frame right.",
+      "mood": "quiet unease, someone is following",
+      "summary": "Rosa keeps to the river route. Grant sweats in the rear right seat and keeps looking out the back. Teo, behind Rosa, leans forward to tell her.",
+      "lines": {
+        "b4d5761cf16f": {
+          "shot": {
+            "id": "c1_river_01",
+            "size": "MCU",
+            "angle": "low",
+            "lens": "50mm",
+            "move": "still",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Low angle on Rosa at frame left at the yoke, banking gently along the river, her face set and unbothered, eyes ahead. Through her side window the brown Serpa unrolls below. Grey light flattens the cabin; the storm front darkens the windshield ahead."
+          },
+          "voice": {
+            "emotion": "firm",
+            "delivery": "Calm and final, a captain closing the subject; possessive weight on the plane and the route.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "7295d0866f7a": {
+          "shot": {
+            "id": "c1_river_02",
+            "size": "MS",
+            "angle": "eye",
+            "lens": "35mm",
+            "move": "push",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "Grant in the rear right seat twists round to peer out of the small rear window, the silver briefcase clutched to his chest, sweat running down his temple, tie askew. His pale blue eyes are wide. Grey cloud and a strip of brown river show through the glass."
+          },
+          "voice": {
+            "emotion": "placating",
+            "delivery": "Too quick, too agreeable, a nervous swallow between the repeats.",
+            "pace": "fast",
+            "volume": "soft"
+          }
+        },
+        "fd910affa2fa": {
+          "shot": {
+            "id": "c1_river_03",
+            "size": "TWO",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "ROSA",
+              "TEO"
+            ],
+            "frame": "Teo leans forward from the rear left seat until his face is beside Rosa's ear, eyes sliding back toward the rear right seat. Rosa at frame left keeps her eyes ahead but her glance flicks to the mirror. Grey light, the storm darkening the windshield beyond them."
+          },
+          "voice": {
+            "emotion": "worried",
+            "delivery": "A quick, urgent whisper, words running together, the last phrase dropping lower.",
+            "pace": "fast",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+    "c1_crash": {
+      "set": "storm",
+      "light": "The storm: dark green-grey gloom, rain sheeting across the windshield, white lightning flashes and red warning lights; in the tower, a lamp against a black lashing window.",
+      "mood": "chaos, fear, fighting for control",
+      "summary": "The Gull flies into the storm. Luz's warning breaks up over the radio, the engine coughs smoke, and Rosa calls a mayday while Grant prays and Teo and Sam hold the cooler. Giant trees rush up at the windshield as Rosa hauls on the yoke. Rosa on the left, Sam right, Teo and Grant behind.",
+      "establish": {
+        "id": "c1_crash_est",
+        "size": "OTS",
+        "angle": "dutch",
+        "lens": "16mm",
+        "move": "shake",
+        "cast": [
+          "ROSA"
+        ],
+        "frame": "Over Rosa's shoulder, tilted and juddering: both her hands haul the yoke back to her chest, arms rigid, as giant rainforest crowns and one enormous kapok rear up through the rain-streaked windshield. Smoke streams off the cowling. Red warning lights pulse on the panel; lightning turns the cabin white for an instant."
+      },
+      "lines": {
+        "75ef1dfb90e5": {
+          "shot": {
+            "id": "c1_crash_01",
+            "size": "MCU",
+            "angle": "eye",
+            "lens": "50mm",
+            "move": "push",
+            "cast": [
+              "LUZ"
+            ],
+            "set": "tower",
+            "frame": "Luz half rises from her chair at the radio desk, both hands pressed to her headset, mouth open mid-call, reading glasses swinging on their beaded chain. Her coffee has spilled across the maps. Rain lashes the black tower window behind her; the desk lamp and the glowing dials light her frightened face."
+          },
+          "voice": {
+            "emotion": "frightened",
+            "delivery": "Procedure breaking apart, urgent and broken-off, pushing each fragment out before the signal dies.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "029b7747c288": {
+          "shot": {
+            "id": "c1_crash_02",
+            "size": "MS",
+            "angle": "dutch",
+            "lens": "16mm",
+            "move": "shake",
+            "cast": [
+              "ROSA",
+              "SAM"
+            ],
+            "frame": "Tilted, juddering cockpit: Rosa at frame left fights the yoke with both arms as rain hammers the windshield and lightning bleaches the cabin white. Sam at frame right braces one hand on the dash, glasses askew. The hula girl whips side to side; red warning lights flash on the panel."
+          },
+          "voice": {
+            "emotion": "urgent",
+            "delivery": "A sharp command over the noise, low and hard rather than shrill, the only time she raises her voice.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "fefce92c202e": {
+          "shot": {
+            "id": "c1_crash_03",
+            "size": "POV",
+            "angle": "eye",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": [],
+            "frame": "Through the rain-streaked windshield: the Gull's dented cowling coughs thick black smoke that tears away in the wind, the propeller stuttering, catching, stuttering. Grey-green storm cloud swallows everything beyond; a red warning light reflects in the wet glass."
+          },
+          "voice": {
+            "emotion": "panicked",
+            "delivery": "A high cracking yell, voice breaking upward on the second phrase.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "f7f1c6684364": {
+          "shot": {
+            "id": "c1_crash_04",
+            "size": "ECU",
+            "angle": "eye",
+            "lens": "85mm",
+            "move": "shake",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Extreme close-up on Rosa's hands white-knuckled on the worn yoke, tendons standing out, her cheap digital watch flashing red with the reflected warning lights. Rain-light ripples across her skin; the gauge needles behind are a blur."
+          },
+          "voice": {
+            "emotion": "strained",
+            "delivery": "Clipped through her teeth, the first burst hard, the repeat lower and steadier as she takes control of herself.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "a05ad7859312": {
+          "shot": {
+            "id": "c1_crash_05",
+            "size": "CU",
+            "angle": "dutch",
+            "lens": "50mm",
+            "move": "shake",
+            "cast": [
+              "ROSA"
+            ],
+            "frame": "Tilted close-up on Rosa's face lit blood-red by a warning light, headset mic at her lips, eyes locked forward, calm in the chaos. A strand of braid stuck to her cheek with sweat; lightning flashes white across the rain on the side window behind her."
+          },
+          "voice": {
+            "emotion": "controlled",
+            "delivery": "Textbook radio procedure, measured and precise despite everything, each phrase separated; terrifying because it is so calm.",
+            "pace": "normal",
+            "volume": "raised"
+          }
+        },
+        "2c14f9054bcc": {
+          "shot": {
+            "id": "c1_crash_06",
+            "size": "MCU",
+            "angle": "high",
+            "lens": "35mm",
+            "move": "shake",
+            "cast": [
+              "GRANT"
+            ],
+            "frame": "High angle on Grant in the rear right seat, eyes squeezed shut, lips moving in prayer, the silver briefcase crushed to his chest, his burgundy tie flying sideways. Sweat and rain-light shine on his face; the cabin shakes around him."
+          },
+          "voice": {
+            "emotion": "hysterical",
+            "delivery": "Breathless and thin, the repeated words tumbling into each other, nearly a sob.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        },
+        "a1f758996cf4": {
+          "shot": {
+            "id": "c1_crash_07",
+            "size": "MS",
+            "angle": "high",
+            "lens": "24mm",
+            "move": "shake",
+            "cast": [
+              "TEO",
+              "SAM"
+            ],
+            "frame": "Teo, thrown against his seat belt in the rear seat, wraps both arms around the white cooler on the floor as its orange straps strain; Sam twists round from the front seat with both hands clamped on its lid. The cooler is the brightest thing in the dark shaking cabin, its blue display glowing."
+          },
+          "voice": {
+            "emotion": "desperate",
+            "delivery": "A frantic, high shout, voice cracking, the repeated order more urgent the second time.",
+            "pace": "fast",
+            "volume": "shout"
+          }
+        },
+        "b3d0b67f98e4": {
+          "shot": {
+            "id": "c1_crash_08",
+            "size": "POV",
+            "angle": "eye",
+            "lens": "16mm",
+            "move": "push",
+            "cast": [],
+            "frame": "Through the streaming windshield: the crowns of giant rainforest trees rush up out of the rain, a colossal kapok spreading its branches straight ahead, leaves and vines filling the glass. A lightning flash freezes every wet leaf in white. The hula girl on the dash leans toward them."
+          },
+          "voice": {
+            "emotion": "alarmed",
+            "delivery": "His calm finally cracks: her name sharp and loud, then the warning blurted as he sees it.",
+            "pace": "fast",
+            "volume": "raised"
+          }
+        }
+      }
+    }
+  }
+}

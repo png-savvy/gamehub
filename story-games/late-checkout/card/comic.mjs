@@ -1,0 +1,3 @@
+import { createRequire } from 'module'; const { chromium } = createRequire('/home/savvy/claude/embroidery/')('playwright');
+const b = await chromium.launch({ executablePath: '/home/savvy/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell' }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto('file://' + process.cwd() + '/comic.html');
+for (const [k, n] of [['a', 'page'], ['b', 'question'], ['c', 'lift']]) { await p.evaluate(k => document.body.className = k, k); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500); await p.screenshot({ path: `../prototype/ink-${n}.png` }); } await b.close();

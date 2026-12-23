@@ -1,0 +1,1188 @@
+{
+ "ch": 5,
+ "title": "Itai",
+ "where": "Itai village",
+ "when": "Day 3 · 5:40 PM",
+ "nodes": [
+  {
+   "id": "c6_open",
+   "amb": "village_evening",
+   "place": "village",
+   "lines": [
+    {
+     "key": "ea9cd777ec71",
+     "who": "TEO",
+     "text": "Itai. That is Itai. Those are my houses. My people.",
+     "sfx": "village_voices",
+     "now": "itai_arrival: the stilt village at sunset as the boat arrives, villagers running to the water",
+     "only": "plays in 100% of visits"
+    },
+    {
+     "key": "81640e8e22aa",
+     "who": "LUZ",
+     "radio": true,
+     "text": "Gull, this is Lume. Rosa, come in. Anybody. Please come in.",
+     "sfx": "static",
+     "now": "empty_canoe: an empty boat drifting into the village landing at dusk",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "d56414105c22",
+     "who": "ROSA",
+     "text": "Itai. Teo's village. He should be the one seeing this.",
+     "now": "itai_arrival: the stilt village at sunset as the boat arrives, villagers running to the water",
+     "only": "plays in 1% of visits"
+    },
+    {
+     "key": "71aef794f814",
+     "who": "SAM",
+     "text": "Itai. Teo's village. He should be the one seeing this.",
+     "now": "itai_arrival: the stilt village at sunset as the boat arrives, villagers running to the water",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "87ea6cac404e",
+     "who": "GRANT",
+     "text": "Itai. Teo's village. He should be the one seeing this.",
+     "now": "itai_arrival: the stilt village at sunset as the boat arrives, villagers running to the water",
+     "only": "plays in 0% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_teo_dies",
+   "amb": "village_evening",
+   "place": "village",
+   "lines": [
+    {
+     "key": "7d95f9038e1d",
+     "who": "TEO",
+     "text": "Rosa... I can see my house. Tell Mama... I brought it.",
+     "now": "teo_dying: Teo in Rosa's arms in the boat, fading, the village behind"
+    },
+    {
+     "key": "732fb4348b28",
+     "who": "TEO",
+     "text": "You still owe me... a flying lesson.",
+     "now": "teo_dying: Teo in Rosa's arms in the boat, fading, the village behind",
+     "only": "plays in 50% of visits"
+    },
+    {
+     "key": "2d2e50480678",
+     "who": "SAM",
+     "text": "Teo? Teo. Stay with me. Teo!",
+     "now": "teo_still: Teo lying still, the jaguar tooth on his chest",
+     "only": "plays in 4% of visits"
+    },
+    {
+     "key": "13ddfac81a71",
+     "who": "ROSA",
+     "text": "Teo? Teo. Stay with me. Teo!",
+     "now": "teo_still: Teo lying still, the jaguar tooth on his chest",
+     "only": "plays in 87% of visits"
+    },
+    {
+     "key": "b782f85330f7",
+     "who": "GRANT",
+     "text": "Teo? Teo. Stay with me. Teo!",
+     "now": "teo_still: Teo lying still, the jaguar tooth on his chest",
+     "only": "plays in 9% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_sam_dies",
+   "amb": "village_evening",
+   "place": "village",
+   "lines": [
+    {
+     "key": "d94b428b389b",
+     "who": "SAM",
+     "text": "Ah. There it is. The village. You see? I told you we would make it.",
+     "now": "sam_dying: Sam in the bottom of the boat, smiling up at the village, fading"
+    },
+    {
+     "key": "d023a7914528",
+     "who": "SAM",
+     "text": "You have my notebook. You know what to do.",
+     "now": "sam_notebook_hand: Sam's hand resting on his notebook",
+     "only": "plays in 34% of visits"
+    },
+    {
+     "key": "4ca2548b38d5",
+     "who": "SAM",
+     "text": "Adaeze... I was the truck...",
+     "now": "sam_still: Sam's glasses resting on his still chest"
+    }
+   ]
+  },
+  {
+   "id": "c6_grant_dies",
+   "amb": "village_evening",
+   "place": "village",
+   "lines": [
+    {
+     "key": "0b885b3dfe3b",
+     "who": "GRANT",
+     "text": "Funny. I always thought I'd die somewhere with air conditioning.",
+     "now": "grant_dying: Grant pale, lying in the boat, joking weakly"
+    },
+    {
+     "key": "8ad978c8904b",
+     "who": "GRANT",
+     "text": "The ledger. Make it count. Make me... worth something.",
+     "now": "grant_dying: Grant pale, lying in the boat, joking weakly"
+    }
+   ]
+  },
+  {
+   "id": "c6_box",
+   "amb": "village_evening",
+   "place": "varies",
+   "lines": [
+    {
+     "key": "c9fcd0548f07",
+     "who": "ROSA",
+     "text": "We have nothing. We came all this way, and we have nothing to give them.",
+     "now": "empty_hands: Rosa standing on the landing with empty hands, villagers staring",
+     "only": "plays in 28% of visits"
+    },
+    {
+     "key": "dc6621cec500",
+     "who": "SAM",
+     "text": "Four degrees. Still four degrees. It held. It held!",
+     "now": "cooler_village: the cooler opened on a walkway, display reading 4 C, vials gleaming",
+     "only": "plays in 29% of visits"
+    },
+    {
+     "key": "3ec783558524",
+     "who": "ROSA",
+     "text": "Nine degrees. Too warm for too long. Some of these doses are spoiled.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 5% of visits"
+    },
+    {
+     "key": "77b45d3b95e5",
+     "who": "SAM",
+     "text": "Nine degrees. Too warm for too long. Some of these doses are spoiled.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 20% of visits"
+    },
+    {
+     "key": "b453c901ffb5",
+     "who": "ROSA",
+     "text": "Four degrees. Still four degrees. It held. It held!",
+     "now": "cooler_village: the cooler opened on a walkway, display reading 4 C, vials gleaming",
+     "only": "plays in 12% of visits"
+    },
+    {
+     "key": "0b561855643f",
+     "who": "TEO",
+     "text": "Four degrees. Still four degrees. It held. It held!",
+     "now": "cooler_village: the cooler opened on a walkway, display reading 4 C, vials gleaming",
+     "only": "plays in 1% of visits"
+    },
+    {
+     "key": "d7d5c4625252",
+     "who": "TEO",
+     "text": "We have nothing. We came all this way, and we have nothing to give them.",
+     "now": "empty_hands: Rosa standing on the landing with empty hands, villagers staring",
+     "only": "plays in 4% of visits"
+    },
+    {
+     "key": "30721326d9d0",
+     "who": "TEO",
+     "text": "Nine degrees. Too warm for too long. Some of these doses are spoiled.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "eb67ce1c8c6a",
+     "who": "SAM",
+     "text": "We have nothing. We came all this way, and we have nothing to give them.",
+     "now": "empty_hands: Rosa standing on the landing with empty hands, villagers staring",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "4adfbeb759ca",
+     "who": "GRANT",
+     "text": "Four degrees. Still four degrees. It held. It held!",
+     "now": "cooler_village: the cooler opened on a walkway, display reading 4 C, vials gleaming",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "5c9de9659781",
+     "who": "GRANT",
+     "text": "We have nothing. We came all this way, and we have nothing to give them.",
+     "now": "empty_hands: Rosa standing on the landing with empty hands, villagers staring",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "cfa846e76d8a",
+     "who": "GRANT",
+     "text": "Nine degrees. Too warm for too long. Some of these doses are spoiled.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "c55a63a490ef",
+     "who": "ROSA",
+     "text": "There won't be enough for everyone.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 5% of visits"
+    },
+    {
+     "key": "42fa9c984824",
+     "who": "SAM",
+     "text": "There won't be enough for everyone.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 20% of visits"
+    },
+    {
+     "key": "075b98edc8b2",
+     "who": "TEO",
+     "text": "There won't be enough for everyone.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "785a34f44fdc",
+     "who": "GRANT",
+     "text": "There won't be enough for everyone.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "6d014290afbc",
+     "who": "GRANT",
+     "text": "Sam's notebook. Every dose, every name. Alright, Sam. Let's do this your way.",
+     "now": "notebook_vaccines: Rosa reading Sam's notebook, vials laid out",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "4d189436c1b2",
+     "who": "SAM",
+     "text": "Teo's mother is waiting at the water. She already knows. Look at her face.",
+     "now": "mother_waits: Ana standing alone at the water's edge, knowing",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "ed2ffebd2f57",
+     "who": "GRANT",
+     "text": "Sam always made it look easy. I don't even know where to start.",
+     "now": "vaccines_struggle: Rosa fumbling with vials, overwhelmed",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "2e782d07c1fa",
+     "who": "TEO",
+     "text": "Sam always made it look easy. I don't even know where to start.",
+     "now": "vaccines_struggle: Rosa fumbling with vials, overwhelmed",
+     "only": "plays in 2% of visits"
+    },
+    {
+     "key": "d723c5b6d932",
+     "who": "ROSA",
+     "text": "Sam always made it look easy. I don't even know where to start.",
+     "now": "vaccines_struggle: Rosa fumbling with vials, overwhelmed",
+     "only": "plays in 14% of visits"
+    },
+    {
+     "key": "54b119419085",
+     "who": "TEO",
+     "text": "Sam's notebook. Every dose, every name. Alright, Sam. Let's do this your way.",
+     "now": "notebook_vaccines: Rosa reading Sam's notebook, vials laid out",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "a959717bfe57",
+     "who": "TEO",
+     "text": "Mama! Mama, I am here. We brought it. We brought it!",
+     "now": "teo_mother: Teo running up the walkway into his mother's arms",
+     "only": "plays in 48% of visits"
+    },
+    {
+     "key": "403942069dd9",
+     "who": "TEO",
+     "text": "Mama. Mama, I am here. I am sorry. I am so sorry.",
+     "now": "teo_mother_sad: Teo kneeling at his mother's hammock, holding her hand",
+     "only": "plays in 51% of visits"
+    },
+    {
+     "key": "b158b9c18cdb",
+     "who": "ROSA",
+     "text": "Sam's notebook. Every dose, every name. Alright, Sam. Let's do this your way.",
+     "now": "notebook_vaccines: Rosa reading Sam's notebook, vials laid out",
+     "only": "plays in 2% of visits"
+    },
+    {
+     "key": "7fdf583b5d56",
+     "who": "GRANT",
+     "text": "Teo's mother is waiting at the water. She already knows. Look at her face.",
+     "now": "mother_waits: Ana standing alone at the water's edge, knowing",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "9725c657ed4f",
+     "who": "ROSA",
+     "text": "Teo's mother is waiting at the water. She already knows. Look at her face.",
+     "now": "mother_waits: Ana standing alone at the water's edge, knowing",
+     "only": "plays in 1% of visits"
+    },
+    {
+     "key": "6a6063dfcf59",
+     "who": "ROSA",
+     "text": "Children first, like we said. There is enough for her after.",
+     "now": "teo_mother: Teo running up the walkway into his mother's arms",
+     "only": "plays in 19% of visits"
+    },
+    {
+     "key": "6aea19926354",
+     "who": "ROSA",
+     "text": "First dose. I promised him on the airstrip.",
+     "now": "teo_mother: Teo running up the walkway into his mother's arms",
+     "only": "plays in 20% of visits"
+    },
+    {
+     "key": "58748c79d9f9",
+     "who": "ROSA",
+     "text": "I promised Teo his mother goes first. I am keeping that promise.",
+     "now": "teo_mother_sad: Teo kneeling at his mother's hammock, holding her hand",
+     "only": "plays in 12% of visits"
+    },
+    {
+     "key": "2e0411a4bafd",
+     "who": "ROSA",
+     "text": "Children first. Like we agreed.",
+     "now": "teo_mother_sad: Teo kneeling at his mother's hammock, holding her hand",
+     "only": "plays in 11% of visits"
+    },
+    {
+     "key": "30ef2e4d7894",
+     "who": "TEO",
+     "text": "You kept it. Rosa, you kept it.",
+     "now": "teo_mother: Teo running up the walkway into his mother's arms",
+     "only": "plays in 20% of visits"
+    },
+    {
+     "key": "c5201463e1f0",
+     "who": "SAM",
+     "text": "Then a child goes without, Rosa. You know that.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 10% of visits"
+    },
+    {
+     "key": "758d9ff057ff",
+     "who": "TEO",
+     "text": "I know. I know. I just wanted her to be one of them.",
+     "now": "teo_mother_sad: Teo kneeling at his mother's hammock, holding her hand",
+     "only": "plays in 11% of visits"
+    },
+    {
+     "key": "a2cdbacd8703",
+     "who": "ROSA",
+     "thought": true,
+     "text": "Somewhere in this village a child goes without. Because of me.",
+     "now": "cooler_warm: the cooler display reading 9 C, some vials clouded",
+     "only": "plays in 2% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_clinic",
+   "amb": "village_evening",
+   "place": "village",
+   "lines": [
+    {
+     "key": "d162968619e2",
+     "who": "ANA",
+     "text": "My son. My crazy son. You came down the river in a flood?",
+     "now": "ana_teo: Ana holding Teo's face in both hands, laughing and crying",
+     "only": "plays in 98% of visits"
+    },
+    {
+     "key": "a1695b89f0f9",
+     "who": "ANA",
+     "text": "Where is my son? Where is Teo?",
+     "now": "ana_alone: Ana looking past the boat for her son",
+     "only": "plays in 2% of visits"
+    },
+    {
+     "key": "46733541265c",
+     "who": "TEO",
+     "text": "Rosa brought us. Well. Rosa crashed us. Then she brought us.",
+     "now": "ana_teo: Ana holding Teo's face in both hands, laughing and crying",
+     "only": "plays in 98% of visits"
+    },
+    {
+     "key": "9f93517ac9f3",
+     "who": "ROSA",
+     "text": "Ana. I am so sorry. He carried this box the whole way. For you.",
+     "now": "ana_alone: Ana looking past the boat for her son",
+     "only": "plays in 2% of visits"
+    },
+    {
+     "key": "0fa2013a277d",
+     "who": "GRANT",
+     "text": "Ana. I am so sorry. He carried this box the whole way. For you.",
+     "now": "ana_alone: Ana looking past the boat for her son",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "e45e9b6f0dec",
+     "who": "SAM",
+     "text": "Ana. I am so sorry. He carried this box the whole way. For you.",
+     "now": "ana_alone: Ana looking past the boat for her son",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "acbb9f38dc10",
+     "who": "SAM",
+     "text": "Children first. Then the old ones. Then everybody else. One line, please!",
+     "now": "clinic_line: a line of villagers and children under a stilt house, vaccinations beginning",
+     "only": "plays in 73% of visits"
+    },
+    {
+     "key": "80cdb9d511b8",
+     "who": "ROSA",
+     "text": "Children first. Then the old ones. Then everybody else. One line, please!",
+     "now": "clinic_line: a line of villagers and children under a stilt house, vaccinations beginning",
+     "only": "plays in 25% of visits"
+    },
+    {
+     "key": "265711ada887",
+     "who": "TEO",
+     "text": "Children first. Then the old ones. Then everybody else. One line, please!",
+     "now": "clinic_line: a line of villagers and children under a stilt house, vaccinations beginning",
+     "only": "plays in 2% of visits"
+    },
+    {
+     "key": "7bd051cf5532",
+     "who": "GRANT",
+     "text": "Children first. Then the old ones. Then everybody else. One line, please!",
+     "now": "clinic_line: a line of villagers and children under a stilt house, vaccinations beginning",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "2cfcf99b6a7e",
+     "who": "ANA",
+     "text": "Line up! You heard the doctor. Little Davi, stop crying, it is only a pinch.",
+     "now": "clinic_kids: Ana herding children into line, one boy crying"
+    },
+    {
+     "key": "fb69d3ebfac1",
+     "who": "SAM",
+     "text": "Enough for everyone. Enough for everyone, and some for the next village.",
+     "now": "clinic_full: rows of vials and smiling children with plasters on their arms",
+     "only": "plays in 51% of visits"
+    },
+    {
+     "key": "f4001a7052f8",
+     "who": "ROSA",
+     "text": "Forty doses good. Forty. For sixty people. God forgive me for choosing.",
+     "now": "clinic_short: too few good vials laid out, a long line of people",
+     "only": "plays in 6% of visits"
+    },
+    {
+     "key": "9340244284cf",
+     "who": "ROSA",
+     "text": "Enough for everyone. Enough for everyone, and some for the next village.",
+     "now": "clinic_full: rows of vials and smiling children with plasters on their arms",
+     "only": "plays in 19% of visits"
+    },
+    {
+     "key": "26738cfbf825",
+     "who": "SAM",
+     "text": "Forty doses good. Forty. For sixty people. God forgive me for choosing.",
+     "now": "clinic_short: too few good vials laid out, a long line of people",
+     "only": "plays in 22% of visits"
+    },
+    {
+     "key": "bc2487d435c3",
+     "who": "TEO",
+     "text": "Enough for everyone. Enough for everyone, and some for the next village.",
+     "now": "clinic_full: rows of vials and smiling children with plasters on their arms",
+     "only": "plays in 2% of visits"
+    },
+    {
+     "key": "625822c83bf3",
+     "who": "TEO",
+     "text": "Forty doses good. Forty. For sixty people. God forgive me for choosing.",
+     "now": "clinic_short: too few good vials laid out, a long line of people",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "b61b61c7fb52",
+     "who": "GRANT",
+     "text": "Enough for everyone. Enough for everyone, and some for the next village.",
+     "now": "clinic_full: rows of vials and smiling children with plasters on their arms",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "3c9b37986d46",
+     "who": "GRANT",
+     "text": "Forty doses good. Forty. For sixty people. God forgive me for choosing.",
+     "now": "clinic_short: too few good vials laid out, a long line of people",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "4b87d3f29341",
+     "who": "TEO",
+     "text": "Mama. Your turn. No, no excuses. Arm.",
+     "now": "teo_mother_shot: Teo holding his mother's arm out for her vaccination",
+     "only": "plays in 98% of visits"
+    },
+    {
+     "key": "4b6f7659d42e",
+     "who": "ANA",
+     "text": "Only a cold, I said. And look. My son brought half the world to fix a cold.",
+     "now": "teo_mother_shot: Teo holding his mother's arm out for her vaccination",
+     "only": "plays in 98% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_mourn",
+   "amb": "village_evening",
+   "place": "village",
+   "lines": [
+    {
+     "key": "f7d22e43cb2c",
+     "who": "ANA",
+     "text": "There is no box? Nothing? Then what did you come for?",
+     "now": "ana_angry: Ana confronting them, furious and heartbroken"
+    },
+    {
+     "key": "784c063f6edb",
+     "who": "TEO",
+     "text": "For you, Mama. We came for you. And we lost it in the river.",
+     "now": "ana_teo_sad: Ana and Teo holding each other in grief",
+     "only": "plays in 98% of visits"
+    },
+    {
+     "key": "6947c0ccaba8",
+     "who": "ROSA",
+     "text": "We came for you. For Teo. And the river took it.",
+     "now": "ana_alone: Ana looking past the boat for her son",
+     "only": "plays in 1% of visits"
+    },
+    {
+     "key": "97a86f11228d",
+     "who": "SAM",
+     "text": "We came for you. For Teo. And the river took it.",
+     "now": "ana_alone: Ana looking past the boat for her son",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "ddff7510b86b",
+     "who": "GRANT",
+     "text": "We came for you. For Teo. And the river took it.",
+     "now": "ana_alone: Ana looking past the boat for her son",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "3e84b8fa8533",
+     "who": "ANA",
+     "text": "The river takes everything here. It took the fish. Now it takes the children.",
+     "now": "village_sick: sick villagers in hammocks, Ana among them, grief"
+    },
+    {
+     "key": "a808fbfd639a",
+     "who": "ROSA",
+     "text": "Then we stay. We do what we can with what we have.",
+     "now": "village_sick: sick villagers in hammocks, Ana among them, grief",
+     "only": "plays in 87% of visits"
+    },
+    {
+     "key": "8b3332d9598e",
+     "who": "TEO",
+     "text": "Then we stay. We do what we can with what we have.",
+     "now": "village_sick: sick villagers in hammocks, Ana among them, grief",
+     "only": "plays in 12% of visits"
+    },
+    {
+     "key": "98861f2e0c61",
+     "who": "SAM",
+     "text": "Then we stay. We do what we can with what we have.",
+     "now": "village_sick: sick villagers in hammocks, Ana among them, grief",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "57cc5ae6f0b0",
+     "who": "GRANT",
+     "text": "Then we stay. We do what we can with what we have.",
+     "now": "village_sick: sick villagers in hammocks, Ana among them, grief",
+     "only": "plays in 0% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_evening",
+   "amb": "village_night",
+   "place": "village_night",
+   "lines": [
+    {
+     "key": "788c051bfe00",
+     "who": "ROSA",
+     "text": "Three days ago my biggest problem was a letter from the bank.",
+     "sfx": "fire_crackle",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 90% of visits"
+    },
+    {
+     "key": "66be4dfdc022",
+     "who": "TEO",
+     "text": "Rosa should be here. She would know what to say. She always had something to say.",
+     "sfx": "fire_crackle",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 9% of visits"
+    },
+    {
+     "key": "240a5554974f",
+     "who": "SAM",
+     "text": "Rosa should be here. She would know what to say. She always had something to say.",
+     "sfx": "fire_crackle",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "9ce0692fc6d9",
+     "who": "GRANT",
+     "text": "Rosa should be here. She would know what to say. She always had something to say.",
+     "sfx": "fire_crackle",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "566458803d48",
+     "who": "TEO",
+     "text": "And now?",
+     "now": "teo_fire_night: Teo by the fire",
+     "only": "plays in 89% of visits"
+    },
+    {
+     "key": "a95adaed1557",
+     "who": "ROSA",
+     "text": "Now I have about nine problems. The bank is number ten.",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 89% of visits"
+    },
+    {
+     "key": "27f6d0fd5155",
+     "who": "SAM",
+     "text": "You know what my mother used to say? The river does not care who is right. Only who is still swimming.",
+     "now": "sam_fire_night: Sam by the fire, leg up, wise smile",
+     "only": "plays in 72% of visits"
+    },
+    {
+     "key": "cfae078f7e08",
+     "who": "GRANT",
+     "text": "I do not know what happens to me now. For the first time in six years, I do not know.",
+     "now": "grant_fire_night: Grant by the fire, lost",
+     "only": "plays in 60% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_flee",
+   "amb": "village_night",
+   "place": "village_night",
+   "lines": [
+    {
+     "key": "258d5ca34f3d",
+     "who": "ROSA",
+     "text": "Where's Grant? His hammock is empty.",
+     "now": "empty_hammock: an empty hammock swinging in the dark",
+     "only": "plays in 89% of visits"
+    },
+    {
+     "key": "716e92557edd",
+     "who": "TEO",
+     "text": "Where's Grant? His hammock is empty.",
+     "now": "empty_hammock: an empty hammock swinging in the dark",
+     "only": "plays in 11% of visits"
+    },
+    {
+     "key": "64a0a4cfb375",
+     "who": "TEO",
+     "text": "A canoe is gone from the landing. And so is the ledger.",
+     "now": "canoe_gone: an empty spot at the landing where a canoe was tied",
+     "only": "plays in 99% of visits"
+    },
+    {
+     "key": "ad9c5f00aa57",
+     "who": "ROSA",
+     "text": "A canoe is gone from the landing. And so is the ledger.",
+     "now": "canoe_gone: an empty spot at the landing where a canoe was tied",
+     "only": "plays in 1% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_choice",
+   "amb": "village_night",
+   "place": "varies",
+   "choice": "final choice",
+   "lines": [
+    {
+     "key": "aafc41f6b2ae",
+     "who": "ROSA",
+     "text": "Vargas is still out there. And the river is still orange.",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 56% of visits"
+    },
+    {
+     "key": "3b408f5aa731",
+     "who": "ROSA",
+     "text": "So. The ledger. Every name. Every bribe.",
+     "now": "ledger_firelight: the black ledger lying open by the firelight",
+     "only": "plays in 34% of visits"
+    },
+    {
+     "key": "c698ca82dac4",
+     "who": "TEO",
+     "text": "Vargas is still out there. And the river is still orange.",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 4% of visits"
+    },
+    {
+     "key": "7d41baacc6f3",
+     "who": "TEO",
+     "text": "So. The ledger. Every name. Every bribe.",
+     "now": "ledger_firelight: the black ledger lying open by the firelight",
+     "only": "plays in 5% of visits"
+    },
+    {
+     "key": "68941509f695",
+     "who": "SAM",
+     "text": "Vargas is still out there. And the river is still orange.",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "914a40960285",
+     "who": "GRANT",
+     "text": "So. The ledger. Every name. Every bribe.",
+     "now": "ledger_firelight: the black ledger lying open by the firelight",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "297bd858b6f6",
+     "who": "SAM",
+     "text": "So. The ledger. Every name. Every bribe.",
+     "now": "ledger_firelight: the black ledger lying open by the firelight",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "b820df38f0a6",
+     "who": "GRANT",
+     "text": "Vargas is still out there. And the river is still orange.",
+     "now": "village_fire: the survivors around a fire in the village at night",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "6150b8f2d3b7",
+     "who": "TEO",
+     "text": "There is a police captain here tonight. He came up the river this afternoon.",
+     "now": "police_captain: a police captain in a pressed uniform arriving by boat, flanked by officers",
+     "only": "plays in 40% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_police",
+   "amb": "village_night",
+   "place": "village_night",
+   "lines": [
+    {
+     "key": "44d5792993f6",
+     "who": "ROSA",
+     "text": "Captain. This is everything Vargas has done. It is all in here.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 87% of visits"
+    },
+    {
+     "key": "19990abd7c20",
+     "who": "TEO",
+     "text": "Captain. This is everything Vargas has done. It is all in here.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 12% of visits"
+    },
+    {
+     "key": "10f303ba15f6",
+     "who": "GRANT",
+     "text": "Captain. This is everything Vargas has done. It is all in here.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "dc986ccf0ee6",
+     "who": "SAM",
+     "text": "Captain. This is everything Vargas has done. It is all in here.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "c9404e9cbd5f",
+     "who": "ROSA",
+     "text": "Grant said never the police. I hope he was wrong.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 37% of visits"
+    },
+    {
+     "key": "39128b9760cf",
+     "who": "TEO",
+     "text": "Grant said never the police. I hope he was wrong.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 5% of visits"
+    },
+    {
+     "key": "d06681793d67",
+     "who": "GRANT",
+     "text": "Grant said never the police. I hope he was wrong.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "c549b5b258fa",
+     "who": "SAM",
+     "text": "Grant said never the police. I hope he was wrong.",
+     "now": "captain_ledger: Rosa handing the ledger to the police captain",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "57890750dd69",
+     "who": "TEO",
+     "text": "He is smiling. Why is he smiling?",
+     "now": "captain_smiles: the police captain smiling thinly, tucking the ledger under his arm"
+    }
+   ]
+  },
+  {
+   "id": "c6_journalist",
+   "amb": "village_night",
+   "place": "varies",
+   "lines": [
+    {
+     "key": "f6b06a9c9528",
+     "who": "ROSA",
+     "text": "First boat out tomorrow. I carry this to the capital myself, and I find a newspaper that is not afraid.",
+     "now": "ledger_pack: Rosa wrapping the ledger in plastic, packing it",
+     "only": "plays in 40% of visits"
+    },
+    {
+     "key": "1db90fa7d2e4",
+     "who": "ROSA",
+     "text": "First boat out tomorrow. I carry this to the capital myself. To Marisol Pena.",
+     "now": "ledger_pack: Rosa wrapping the ledger in plastic, packing it",
+     "only": "plays in 31% of visits"
+    },
+    {
+     "key": "fb65bc7bdd1f",
+     "who": "ROSA",
+     "text": "Luz. It is me. I need a journalist. An honest one. Tonight.",
+     "sfx": "radio",
+     "now": "radio_luz: Rosa on the handheld radio by the fire",
+     "only": "plays in 10% of visits"
+    },
+    {
+     "key": "fc600bf35096",
+     "who": "TEO",
+     "text": "First boat out tomorrow. I carry this to the capital myself. To Marisol Pena.",
+     "now": "ledger_pack: Rosa wrapping the ledger in plastic, packing it",
+     "only": "plays in 6% of visits"
+    },
+    {
+     "key": "2a3e7410d2cb",
+     "who": "TEO",
+     "text": "First boat out tomorrow. I carry this to the capital myself, and I find a newspaper that is not afraid.",
+     "now": "ledger_pack: Rosa wrapping the ledger in plastic, packing it",
+     "only": "plays in 6% of visits"
+    },
+    {
+     "key": "d88c4f30163c",
+     "who": "TEO",
+     "text": "Luz. It is me. I need a journalist. An honest one. Tonight.",
+     "sfx": "radio",
+     "now": "radio_luz: Rosa on the handheld radio by the fire",
+     "only": "plays in 1% of visits"
+    },
+    {
+     "key": "4ce86c12d88e",
+     "who": "ROSA",
+     "text": "Luz. It is me. I need you to find a journalist called Marisol Pena. Tonight.",
+     "sfx": "radio",
+     "now": "radio_luz: Rosa on the handheld radio by the fire",
+     "only": "plays in 6% of visits"
+    },
+    {
+     "key": "5af5b61462a2",
+     "who": "GRANT",
+     "text": "First boat out tomorrow. I carry this to the capital myself. To Marisol Pena.",
+     "now": "ledger_pack: Rosa wrapping the ledger in plastic, packing it",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "b53ba50cfb12",
+     "who": "TEO",
+     "text": "Luz. It is me. I need you to find a journalist called Marisol Pena. Tonight.",
+     "sfx": "radio",
+     "now": "radio_luz: Rosa on the handheld radio by the fire",
+     "only": "plays in 1% of visits"
+    },
+    {
+     "key": "01ab8086148a",
+     "who": "SAM",
+     "text": "Luz. It is me. I need you to find a journalist called Marisol Pena. Tonight.",
+     "sfx": "radio",
+     "now": "radio_luz: Rosa on the handheld radio by the fire",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "63b9f79a8b51",
+     "who": "SAM",
+     "text": "First boat out tomorrow. I carry this to the capital myself. To Marisol Pena.",
+     "now": "ledger_pack: Rosa wrapping the ledger in plastic, packing it",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "a9da815b34ad",
+     "who": "GRANT",
+     "text": "First boat out tomorrow. I carry this to the capital myself, and I find a newspaper that is not afraid.",
+     "now": "ledger_pack: Rosa wrapping the ledger in plastic, packing it",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "fb4898ddcad1",
+     "who": "SAM",
+     "text": "Luz. It is me. I need a journalist. An honest one. Tonight.",
+     "sfx": "radio",
+     "now": "radio_luz: Rosa on the handheld radio by the fire",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "236ac382e851",
+     "who": "LUZ",
+     "radio": true,
+     "text": "Rosa? Oh, thank God. You find me a reason, I will find you anybody.",
+     "now": "radio_luz: Rosa on the handheld radio by the fire",
+     "only": "plays in 17% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_burn",
+   "amb": "village_night",
+   "place": "village_night",
+   "lines": [
+    {
+     "key": "127ca3abf8e5",
+     "who": "ROSA",
+     "text": "Enough people have died for this book.",
+     "sfx": "fire_crackle",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 88% of visits"
+    },
+    {
+     "key": "46343196d8ca",
+     "who": "TEO",
+     "text": "Enough people have died for this book.",
+     "sfx": "fire_crackle",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 12% of visits"
+    },
+    {
+     "key": "ec8452177f5d",
+     "who": "GRANT",
+     "text": "Enough people have died for this book.",
+     "sfx": "fire_crackle",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "7c447706ea38",
+     "who": "SAM",
+     "text": "Enough people have died for this book.",
+     "sfx": "fire_crackle",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "ec4f40dbc4a2",
+     "who": "TEO",
+     "text": "And Vargas?",
+     "now": "teo_fire_night: Teo by the fire"
+    },
+    {
+     "key": "1f4e74ba45ff",
+     "who": "ROSA",
+     "text": "Vargas gets to wake up tomorrow and not know where it went. Let him sweat.",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 88% of visits"
+    },
+    {
+     "key": "0d990a6cc420",
+     "who": "TEO",
+     "text": "Vargas gets to wake up tomorrow and not know where it went. Let him sweat.",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 12% of visits"
+    },
+    {
+     "key": "da21e4af77de",
+     "who": "GRANT",
+     "text": "Vargas gets to wake up tomorrow and not know where it went. Let him sweat.",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "388d64775b28",
+     "who": "SAM",
+     "text": "Vargas gets to wake up tomorrow and not know where it went. Let him sweat.",
+     "now": "ledger_burns: the ledger burning in the fire, pages curling",
+     "only": "plays in 0% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_sell",
+   "amb": "village_night",
+   "place": "village_night",
+   "lines": [
+    {
+     "key": "252d7ee663bb",
+     "who": "ROSA",
+     "text": "Vargas. You want your book back? It is going to cost you.",
+     "sfx": "radio",
+     "now": "radio_vargas: Rosa on the radio, alone, cold expression",
+     "only": "plays in 81% of visits"
+    },
+    {
+     "key": "0a85ad7d692c",
+     "who": "TEO",
+     "text": "Vargas. You want your book back? It is going to cost you.",
+     "sfx": "radio",
+     "now": "radio_vargas: Rosa on the radio, alone, cold expression",
+     "only": "plays in 18% of visits"
+    },
+    {
+     "key": "407796afef80",
+     "who": "SAM",
+     "text": "Vargas. You want your book back? It is going to cost you.",
+     "sfx": "radio",
+     "now": "radio_vargas: Rosa on the radio, alone, cold expression",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "9e7dd0be6abf",
+     "who": "GRANT",
+     "text": "Vargas. You want your book back? It is going to cost you.",
+     "sfx": "radio",
+     "now": "radio_vargas: Rosa on the radio, alone, cold expression",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "565e9255481b",
+     "who": "VARGAS",
+     "text": "Now you are speaking my language, pilot. Name a number.",
+     "now": "vargas_radio_smile: Vargas smiling into a radio handset"
+    },
+    {
+     "key": "35d2641e6341",
+     "who": "TEO",
+     "text": "You are selling him my river.",
+     "now": "teo_disgust: Teo staring at Rosa in disgust",
+     "only": "plays in 97% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_truth",
+   "amb": "village_night",
+   "place": "village_night",
+   "lines": [
+    {
+     "key": "3517ba96f008",
+     "who": "ROSA",
+     "text": "Your river is orange because of a man called Vargas. His mine is poisoning you.",
+     "now": "village_meeting: Rosa addressing the gathered villagers by the fire",
+     "only": "plays in 93% of visits"
+    },
+    {
+     "key": "4f2e1f8ee9a6",
+     "who": "TEO",
+     "text": "Your river is orange because of a man called Vargas. His mine is poisoning you.",
+     "now": "village_meeting: Rosa addressing the gathered villagers by the fire",
+     "only": "plays in 7% of visits"
+    },
+    {
+     "key": "5083cf801867",
+     "who": "SAM",
+     "text": "Your river is orange because of a man called Vargas. His mine is poisoning you.",
+     "now": "village_meeting: Rosa addressing the gathered villagers by the fire",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "6904bc8d9407",
+     "who": "GRANT",
+     "text": "Your river is orange because of a man called Vargas. His mine is poisoning you.",
+     "now": "village_meeting: Rosa addressing the gathered villagers by the fire",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "dc55db2ad9e1",
+     "who": "TEO",
+     "text": "They are angry. Good. They should be angry.",
+     "now": "village_angry: villagers shouting, fists raised, torches"
+    }
+   ]
+  },
+  {
+   "id": "c6_quiet",
+   "amb": "village_night",
+   "place": "village_night",
+   "lines": [
+    {
+     "key": "6d6d81c46ab8",
+     "who": "ROSA",
+     "text": "They have enough to carry tonight. The truth can wait.",
+     "now": "village_quiet: the village quiet, people tending the sick",
+     "only": "plays in 93% of visits"
+    },
+    {
+     "key": "da512b422bb8",
+     "who": "TEO",
+     "text": "They have enough to carry tonight. The truth can wait.",
+     "now": "village_quiet: the village quiet, people tending the sick",
+     "only": "plays in 7% of visits"
+    },
+    {
+     "key": "63da9b8c7e2f",
+     "who": "SAM",
+     "text": "They have enough to carry tonight. The truth can wait.",
+     "now": "village_quiet: the village quiet, people tending the sick",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "e67cddbaf650",
+     "who": "GRANT",
+     "text": "They have enough to carry tonight. The truth can wait.",
+     "now": "village_quiet: the village quiet, people tending the sick",
+     "only": "plays in 0% of visits"
+    },
+    {
+     "key": "84de91398075",
+     "who": "TEO",
+     "text": "It can. But it won't.",
+     "now": "teo_fire_night: Teo by the fire",
+     "only": "plays in 99% of visits"
+    }
+   ]
+  },
+  {
+   "id": "c6_end",
+   "amb": "village_dawn",
+   "place": "dawn",
+   "lines": []
+  }
+ ]
+}

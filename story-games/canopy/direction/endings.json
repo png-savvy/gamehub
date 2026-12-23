@@ -1,0 +1,1546 @@
+{
+  "chapter": "endings",
+  "scenes": {
+    "last_delivery": {
+      "set": "itai",
+      "light": "Weeks later, golden late afternoon after rain, turquoise sky, long warm light",
+      "mood": "grief held inside gold light",
+      "summary": "Rosa died, but the vaccine reached Itai, and Luz closes the file. We move from Luz signing off alone in her tower, to the children of Itai running healthy, to Rosa's jacket hung in memory on the village dock. Warm, golden and turquoise: a saved village honouring the pilot who did not come home.",
+      "lines": {
+        "095d5b3d93a0": {
+          "shot": {
+            "id": "end_last_delivery_1",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["LUZ"],
+            "set": "tower",
+            "frame": "Weeks later, Luz sits at her glowing radio desk at the top of the Puerto Lume tower, reading glasses low on their beaded chain, headset boom at her lips, a pen paused over an open logbook. Her face fills the upper third, eyes wet but steady. Behind her the window shows the empty red-dirt airstrip in golden late sun, the windsock lifting. A faded photo of Rosa is tucked into the frame of the saint's picture."
+          },
+          "voice": {
+            "emotion": "formal grief",
+            "delivery": "Strict radio procedure held like a railing; she steadies her breath before the pilot's name and lets the final short sentence fall flat and quiet, the professional voice just holding.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "42cc51dde9d7": {
+          "shot": {
+            "id": "end_last_delivery_2",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "right",
+            "cast": [],
+            "frame": "Children of Itai race along the plank walkways between the stilt houses, white plasters on their upper arms, a dog bounding after them and spray flying as two leap into the shallows. On the clinic steps the white cooler sits open and empty, its red cross bright in the sun. Turquoise sky after rain, amber light on palm-thatch roofs, cooking smoke drifting over the wide brown river."
+          },
+          "voice": {
+            "emotion": "proud relief",
+            "delivery": "Warmth breaks through the procedure on the first words, a lift of real pride as she lists what was saved, then a small easing breath at the end as if a weight has been set down.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "9abc542a794e": {
+          "shot": {
+            "id": "end_last_delivery_3",
+            "size": "MWS", "angle": "low", "lens": "35mm", "move": "rise",
+            "cast": [],
+            "frame": "At the end of Itai's wooden dock, an olive-green canvas flight jacket hangs in memory of Rosa on a carved post, its worn Air Force rescue patch catching the last gold sun, a ring of orange marigolds at its foot. A small girl with a plaster on her arm reaches up to touch the empty sleeve. Beyond, a canoe glides across the shimmering gold-and-turquoise river and the camera rises into an open sky."
+          },
+          "voice": {
+            "emotion": "tender farewell",
+            "delivery": "No longer the tower voice at all: a mother talking to a daughter, slow and close, a catch on the name, a long pause before the last sentence, which she says almost smiling through tears.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "too_late_goodbye": {
+      "set": "tower",
+      "light": "Dusk, amber sky bruised violet with rain clouds, the desk lamp warm inside",
+      "mood": "lonely, wry, bittersweet",
+      "summary": "The vaccine arrived too warm and Rosa never came home. Luz keeps vigil. We see the radio tower from outside at dusk with one lit window, then a close detail of the photo on her desk, then Luz smiling sadly with Rosa's frequency still open. Beauty with a shadow.",
+      "lines": {
+        "4e3298575323": {
+          "shot": {
+            "id": "end_too_late_goodbye_1",
+            "size": "EWS", "angle": "low", "lens": "24mm", "move": "still",
+            "cast": ["LUZ"],
+            "set": "airstrip",
+            "frame": "The Puerto Lume radio tower rises against an amber dusk sky streaked with violet rain clouds, one warm window lit high up with the small silhouette of Luz in her headset inside. Below, the red-dirt airstrip lies empty, puddles holding the last colour of the sky, the windsock hanging slack beside the rusting hangar. Tin roofs of the town and the wide brown Serpa fade into blue haze."
+          },
+          "voice": {
+            "emotion": "weary duty",
+            "delivery": "She starts in the tower voice out of habit, then the report slows and darkens; a small pause before the last short sentence, which she says plainly, without drama.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "767809b61c27": {
+          "shot": {
+            "id": "end_too_late_goodbye_2",
+            "size": "INSERT", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": [],
+            "set": "tower",
+            "frame": "Close on Luz's radio desk at dusk: a creased photo of Rosa grinning beside the red-and-cream Gull is tucked into the frame of a small saint's picture, lit gold by the desk lamp. In front of it, a thermos cup of coffee gone cold and a pair of reading glasses on a beaded chain. The rain-streaked window behind glows violet, softly out of focus."
+          },
+          "voice": {
+            "emotion": "quiet ache",
+            "delivery": "Very simple and very quiet, as if said to herself; the voice dips on the name and she does not finish with any weight, just lets it stop.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "036e4c0e62c8": {
+          "shot": {
+            "id": "end_too_late_goodbye_3",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["LUZ"],
+            "frame": "Luz sits back in her chair in the cramped radio room, headset on, one hand resting on the frequency knob, a small wry smile with wet eyes. The old radio's dials glow green and amber in the lamplight. Through the window behind her, the empty airstrip fades into deep violet dusk and the first star appears over the jungle as the camera slowly pulls away."
+          },
+          "voice": {
+            "emotion": "self-mocking tenderness",
+            "delivery": "A little laugh at herself leaks in, warm and teasing, but the last sentence wavers, the joke holding up a grief she will not name.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "gull_come_in": {
+      "set": "river",
+      "light": "Cold blue-grey dawn, heavy mist on the water, no sun",
+      "mood": "hollow, unanswered, vast",
+      "summary": "Rosa is lost and so is the vaccine. Luz calls into silence. We see Luz exhausted at dawn calling, then the search boat finding the empty cooler and Rosa's jacket in the reeds, then the empty airstrip waiting for a plane that will not land. Cold blue-grey, lots of empty space.",
+      "lines": {
+        "2969475be39c": {
+          "shot": {
+            "id": "end_gull_come_in_1",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["LUZ"],
+            "set": "tower",
+            "frame": "Close on Luz at dawn after a night of calling, curly grey hair escaping its pins, headset boom pressed to her lips, eyes closed in concentration. Cold blue-grey light from the rain-streaked window lies across one side of her face; the desk lamp, still burning from the night, warms the other. Her face fills the upper frame."
+          },
+          "voice": {
+            "emotion": "stubborn hope",
+            "delivery": "Clean, practiced radio procedure, each call sign placed carefully, with a tiny exhausted hope rising on the last two words; she has said this many times tonight.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "dafa4f96ccee": {
+          "shot": {
+            "id": "end_gull_come_in_2",
+            "size": "WS", "angle": "high", "lens": "35mm", "move": "left",
+            "cast": [],
+            "frame": "In cold dawn mist, a small aluminium search boat with two men in orange life vests drifts toward a bank of grey reeds. Caught in the reeds, the white medical cooler lies on its side with its lid open and empty, its display dark. Beside it floats Rosa's olive-green flight jacket, spread wide on the brown water. Everything else is grey river and mist."
+          },
+          "voice": {
+            "emotion": "numb report",
+            "delivery": "She reads it as a report because that is the only way she can get through it; flat and careful, until the last detail, where her breath catches and the voice thins.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4a27cd0caf00": {
+          "shot": {
+            "id": "end_gull_come_in_3",
+            "size": "EWS", "angle": "eye", "lens": "24mm", "move": "still",
+            "cast": [],
+            "set": "airstrip",
+            "frame": "The Puerto Lume airstrip at cold blue-grey dawn, completely empty: the red-dirt runway shining with puddles, the rusting hangar doors open on an empty bay, oil drums and a fuel bowser standing idle, the windsock limp. Mist lies over the river and the jungle wall. High in the radio tower at the left, a single small window is still lit. A huge, silent sky."
+          },
+          "voice": {
+            "emotion": "breaking plea",
+            "delivery": "The procedure starts steady and then breaks on the name; the final words are not radio at all but a quiet private plea, followed by silence she does not fill.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+    "boy_who_flew": {
+      "set": "itai",
+      "light": "Months later, golden afternoon, turquoise sky, bright clean sun in the cabin",
+      "mood": "joyful, aching, grateful",
+      "summary": "Teo died, but Itai lives because of him. We see the children of Itai splashing in the water, then his jaguar tooth swinging from the Gull's mirror, then Rosa climbing out over the jungle with the right seat left empty for him. Warm and golden, a tribute that rises.",
+      "lines": {
+        "a1c7f899e316": {
+          "shot": {
+            "id": "end_boy_who_flew_1",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "right",
+            "cast": [],
+            "frame": "Months later, children of Itai run laughing into the shallows of the brown river under a turquoise sky, spray flashing gold, a football bouncing off the water, canoes pulled up on the bank. Stilt houses with palm-thatch roofs glow amber behind them. On a line between two posts, a red football jersey with a white number 9 hangs drying in memory, lifting in the breeze."
+          },
+          "voice": {
+            "emotion": "proud wonder",
+            "delivery": "A rare open warmth from Rosa, a smile you can hear on the first sentence, then she slows and lowers her voice for the last few words, giving them all the credit.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "72106dbeef26": {
+          "shot": {
+            "id": "end_boy_who_flew_2",
+            "size": "ECU", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": [],
+            "set": "cabin",
+            "frame": "Inside the Gull's cockpit, a jaguar tooth on a worn cord necklace swings from the rear-view mirror, catching bright sunlight as the plane banks. Behind it, soft and out of focus, the patched windshield is full of turquoise sky and endless green canopy, the hula-girl figure on the dash nodding. Warm gold light glints on the tooth's curve."
+          },
+          "voice": {
+            "emotion": "gentle reverence",
+            "delivery": "Quiet and plain, almost confiding; she lingers on the gift and says the second sentence like a small ritual she has repeated to herself many times.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "662d8ff05d49": {
+          "shot": {
+            "id": "end_boy_who_flew_3",
+            "size": "MWS", "angle": "eye", "lens": "24mm", "move": "rise",
+            "cast": ["ROSA"],
+            "set": "cabin",
+            "frame": "From behind the rear seats, the Gull's cabin climbs into a golden sky: months later, Rosa sits clean and rested at the yoke on the left, her olive jacket mended, glancing with a small smile at the empty right seat beside her, bathed in sunlight. The jaguar tooth sways from the mirror between them. Below the windshield the green canopy and silver river tilt away as the plane rises."
+          },
+          "voice": {
+            "emotion": "loving resolve",
+            "delivery": "Steady and dry, with the gruff big-sister affection she always had for him; a short pause before the last three words, delivered simply, as fact.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "right_seat_empty": {
+      "set": "airstrip",
+      "light": "Dusk at Puerto Lume, amber sky going violet, long shadows",
+      "mood": "bittersweet, haunted, tender",
+      "summary": "Teo died and the vaccine came half a day too late for some. We see Rosa awake at night counting names, then Rosa small beside the Gull on the darkening strip, then Rosa in the cockpit talking to the empty right seat. Beauty with a shadow.",
+      "lines": {
+        "37c0825f25e6": {
+          "shot": {
+            "id": "end_right_seat_empty_1",
+            "size": "MCU", "angle": "high", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "set": "hangar",
+            "frame": "Weeks later, Rosa lies awake in a hammock strung across the open hangar mouth at dusk, her braid loose, one arm behind her head, the fingers of her other hand moving slightly as if counting. Violet dusk light falls on her face from the airstrip outside; a warm bare bulb glows behind. Her eyes are open, fixed on the corrugated roof."
+          },
+          "voice": {
+            "emotion": "guilt-heavy",
+            "delivery": "Dry and controlled, she repeats the one word with a hard stop as if correcting herself, then goes quieter, and the name at the end comes out barely above a breath.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "7c3172b8652b": {
+          "shot": {
+            "id": "end_right_seat_empty_2",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "left",
+            "cast": ["ROSA"],
+            "frame": "The red-and-cream Gull stands alone on the red-dirt airstrip at dusk, its long shadow stretching across the puddles, the amber sky over the river fading to violet. Rosa leans against the wing strut, small in the frame, looking down at a jaguar tooth necklace in her open palm. The windsock stirs; the jungle wall behind is going blue."
+          },
+          "voice": {
+            "emotion": "bitter sorrow",
+            "delivery": "Low and slow, with cold anger under the grief aimed at the clock, not at him; slight weight on the measure of lateness, then she lets the sentence die away.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "67c79d86092b": {
+          "shot": {
+            "id": "end_right_seat_empty_3",
+            "size": "MS", "angle": "eye", "lens": "35mm", "move": "pull",
+            "cast": ["ROSA"],
+            "set": "cabin",
+            "frame": "Through the Gull's open right-hand door at dusk: in the foreground, the empty right seat, a folded red number-9 football jersey resting on its worn leather and the seatbelt buckled across it. Beyond, Rosa sits at the yoke in profile, turned toward the empty seat, lips parted mid-word, a gentle half-smile. A sunset sky of amber and violet fills the windshield behind her."
+          },
+          "voice": {
+            "emotion": "wry tenderness",
+            "delivery": "A hint of her old deadpan humour on the first sentence, then softer and more private on the second, like confessing a habit she is not embarrassed by.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "nothing_home": {
+      "set": "itai_dawn",
+      "light": "Cold blue-grey before dawn turning to a pale sunrise, heavy mist",
+      "mood": "emptied, silent, shared grief",
+      "summary": "The box and Teo are both lost. Rosa arrives empty-handed and tells his mother. We see Rosa drifting alone in an empty boat, then Rosa and Ana face to face in lantern light, then the two women sitting hand in hand on the dock as a pale sun rises. Cold and spacious, with one human warmth.",
+      "lines": {
+        "a6084fb5dd2f": {
+          "shot": {
+            "id": "end_nothing_home_1",
+            "size": "WS", "angle": "high", "lens": "24mm", "move": "right",
+            "cast": ["ROSA"],
+            "set": "river",
+            "frame": "A battered small boat drifts on the grey flood river in cold blue mist, carrying nothing but a paddle and a coil of rope. Rosa stands alone in it, filthy jacket on, bruised, arms hanging at her sides. The faint shapes of Itai's stilt houses are just emerging from the mist ahead. Huge grey water and sky surround her."
+          },
+          "voice": {
+            "emotion": "numb",
+            "delivery": "Two flat, short statements with a full stop between them and nothing added; the second comes after a long breath and is quieter than the first.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c57b83f182d7": {
+          "shot": {
+            "id": "end_nothing_home_2",
+            "size": "TWO", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA", "ANA"],
+            "set": "itai_night",
+            "frame": "On a plank walkway in Itai before dawn, Rosa and Ana stand face to face under a single swinging lantern. Rosa, bruised and mud-caked, holds her empty hands open at chest height. Ana, feverish in her yellow dress and shawl, grey-streaked hair loose, has one hand rising to her mouth. Deep blue night behind them, the black river below."
+          },
+          "voice": {
+            "emotion": "hollow honesty",
+            "delivery": "Precise and quiet, like radio procedure under stress; she does not soften it, and a small pause before the final phrase shows what it cost her.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "dd0be3791ef0": {
+          "shot": {
+            "id": "end_nothing_home_3",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "pull",
+            "cast": ["ROSA", "ANA"],
+            "frame": "From behind and slightly to the side, Rosa and Ana sit together at the end of Itai's wooden dock, legs over the edge, their hands clasped between them. A pale sun rises through cold mist over the wide grey river, one empty canoe tied to a post. The two women sit in the upper middle of the frame, small against a vast pearl-grey sky."
+          },
+          "voice": {
+            "emotion": "awed grief",
+            "delivery": "Almost a murmur, with wonder at the woman's strength; slow, with a breath before the last clause, the voice cracking slightly and then steadying.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+    "now_the_truck": {
+      "set": "town",
+      "light": "Golden light: amber evening in the clinic, then a bright gold morning in Puerto Lume months later",
+      "mood": "loving, proud, a quiet ache",
+      "summary": "Sam died, but his vaccine reached every child. We see Sam's satchel and glasses with the photo of his daughter, then the Itai clinic line full of healed children with his crutch empty by the door, then Rosa hanging the new sign on his clinic in Lume. Warm gold all the way through.",
+      "lines": {
+        "8c4c0f4a7e8a": {
+          "shot": {
+            "id": "end_now_the_truck_1",
+            "size": "INSERT", "angle": "top", "lens": "50mm", "move": "push",
+            "cast": [],
+            "set": "clinic",
+            "frame": "On a worn wooden table in warm amber lamplight lie Sam's things, left behind now he is gone: his battered leather doctor's satchel, a stethoscope coiled on top, round wire-rimmed glasses with one cracked lens, and a wooden rosary bracelet. Tucked under the satchel strap is a small creased photo of a smiling young girl in a school dress."
+          },
+          "voice": {
+            "emotion": "fond remembering",
+            "delivery": "Warm and slow, like retelling a friend's story she has heard many times; a quiet weight on his daughter, never sentimental.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "b31d9a24fe3e": {
+          "shot": {
+            "id": "end_now_the_truck_2",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "right",
+            "cast": ["ROSA", "ANA"],
+            "set": "clinic",
+            "frame": "The Itai clinic glows at golden hour: a long line of mothers and children curls out the door, white plasters on small arms, a toddler laughing on a hip. Ana in her yellow dress and shawl waves the line forward. Rosa sits at the table beside the open white cooler, ticking names in a notebook. A branch crutch leans empty against the doorframe in the gold light."
+          },
+          "voice": {
+            "emotion": "proud, then aching",
+            "delivery": "The list builds with quiet pride, each item a beat stronger, then a pause and the last short phrase drops low and plain.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "f157ad8f0123": {
+          "shot": {
+            "id": "end_now_the_truck_3",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "rise",
+            "cast": ["ROSA"],
+            "frame": "Months later on Puerto Lume's muddy main street in bright golden morning, Rosa, clean, braid neat, jacket mended, steps down a wooden ladder from a small whitewashed clinic. Above its door hangs a fresh hand-painted sign with no lettering: a simple house with a red cross and a little girl's silhouette. A paint can on the step, motorbikes passing, a child pointing up at the sign."
+          },
+          "voice": {
+            "emotion": "quiet pride",
+            "delivery": "A small smile in the voice, plain and dry, with gentle weight on the name as if she is giving it back to him.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "doctors_notebook": {
+      "set": "clinic",
+      "light": "Blue dusk through the door, a warm hurricane lamp inside",
+      "mood": "weary, guilt-tinged, tender",
+      "summary": "Sam died and the vaccine came late; Rosa did the doctor's work with his notebook. We see the clinic at dusk with some hammocks now empty, then Rosa's hand on Sam's notebook under the lamp, then Rosa in the doorway at nightfall, holding the notebook to her chest. Bittersweet lamplight against blue.",
+      "lines": {
+        "4e24d5270caa": {
+          "shot": {
+            "id": "end_doctors_notebook_1",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "left",
+            "cast": ["ROSA"],
+            "frame": "Inside the one-room Itai clinic at dusk, hammocks of the sick sway along the wooden wall; two at the end hang empty, a folded blanket left in each. A mother sits on the floor beside one. The white cooler stands open on the table under a hurricane lamp. In the doorway, Rosa is a tired silhouette against the blue dusk river."
+          },
+          "voice": {
+            "emotion": "heavy regret",
+            "delivery": "Slow and low, with the dry precision she uses when things are bad; the second half of the sentence comes softer, an admission rather than an excuse.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a503fe396ef4": {
+          "shot": {
+            "id": "end_doctors_notebook_2",
+            "size": "INSERT", "angle": "top", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "Top-down on a wooden table under a warm hurricane lamp: Sam's notebook lies open, its neat columns of his handwriting running beside Rosa's rough pencil tally marks, every mark unreadable at this distance. Sam is gone; his cracked round glasses lie folded at the page's edge. Rosa's mud-smudged hand presses the page flat, a pencil stub between her fingers."
+          },
+          "voice": {
+            "emotion": "proud and hurt",
+            "delivery": "She states the larger figure with a flicker of pride, then a pause, and the smaller correction lands cold and quiet, a wound she keeps pressing.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "8d3239576581": {
+          "shot": {
+            "id": "end_doctors_notebook_3",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "Rosa leans against the clinic doorframe at nightfall, Sam's notebook held closed against her chest in memory of him, her bruised face half lit by the warm lamp behind her and half by blue dusk. She looks out at the darkening river with the beginning of a crooked smile. Fireflies drift over the walkway as the camera eases back."
+          },
+          "voice": {
+            "emotion": "rueful affection",
+            "delivery": "The first sentence tired and stuck; the second lifts with a half-smile as she hears his gentle scolding in her head, almost a laugh on the last words.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "expensive_water": {
+      "set": "sky",
+      "light": "Cold blue-grey dawn, a thin line of pale gold on the horizon at the very end",
+      "mood": "bleak, stubborn, penitent",
+      "summary": "The vaccine and Sam are both lost, and the fever spreads downriver. We see the cooler's display dead with Sam's glasses on the lid, then an aerial of funeral smoke along the river, then the Gull flying medicine up the grey Serpa alone, weeks later. Cold and spacious, with defiance at the end.",
+      "lines": {
+        "73c2f15ac803": {
+          "shot": {
+            "id": "end_expensive_water_1",
+            "size": "ECU", "angle": "high", "lens": "85mm", "move": "push",
+            "cast": [],
+            "set": "river",
+            "frame": "Close on the side of the white medical cooler on a grey shingle bank in cold dawn: its small digital display has gone dark, beaded with condensation, one orange cargo strap hanging loose. Sam is gone; his round wire-rimmed glasses, one lens cracked, lie folded on the lid. Behind, soft and blurred, the grey flood river slides past in mist."
+          },
+          "voice": {
+            "emotion": "bitter echo",
+            "delivery": "She quotes him the way you repeat something that turned out true: flat, measured, the last phrase dry as dust with no irony left in it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "764aa0290932": {
+          "shot": {
+            "id": "end_expensive_water_2",
+            "size": "AERIAL", "angle": "top", "lens": "24mm", "move": "right",
+            "cast": [],
+            "frame": "From high above at a cold grey dawn, the brown Serpa winds through dark jungle under low cloud. Along its banks, one after another, small stilt villages send up thin grey columns of funeral smoke, a chain of them running downriver into mist. No boats on the water. The river fills the upper two-thirds of the frame."
+          },
+          "voice": {
+            "emotion": "hollow",
+            "delivery": "Low and even, every clause a little heavier; she does not let her voice break, which makes it worse.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "381cad931d86": {
+          "shot": {
+            "id": "end_expensive_water_3",
+            "size": "WS", "angle": "eye", "lens": "135mm", "move": "right",
+            "cast": ["ROSA"],
+            "frame": "Weeks later, the red-and-cream Gull flies low and alone up the long grey river at dawn, propeller a blur, balloon tyres skimming above its own reflection. Through the cockpit window Rosa is a small figure at the yoke, red canvas medkit bags piled in the seats behind her. Mist on the water, a thin line of pale gold on the horizon ahead."
+          },
+          "voice": {
+            "emotion": "stubborn penance",
+            "delivery": "Matter-of-fact and slow, with a cold flatness on the admission, then the last short sentence quietly set like a jaw, stubborn rather than hopeful.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "gone_by_morning": {
+      "set": "itai_dawn",
+      "light": "Warm golden sunrise, pink-gold mist on the river, turquoise sky clearing",
+      "mood": "relieved, wry, a shrug",
+      "summary": "Itai was saved, and Grant slipped away with the ledger and the money. We see Itai waking healthy in a golden sunrise, then a far canoe with a man in a cream suit vanishing into the mist, then Rosa with her coffee, raising a wry toast to him. Warm and golden, with a dry laugh.",
+      "lines": {
+        "82048e0a467c": {
+          "shot": {
+            "id": "end_gone_by_morning_1",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "rise",
+            "cast": [],
+            "frame": "Itai wakes in a golden sunrise: pink-gold mist lifting off the wide river, stilt houses and palm-thatch roofs glowing, cooking smoke rising straight up. Children with white plasters on their arms already run along the plank walkways, a dog at their heels, a woman stretching on a porch. The sky above clears to turquoise as the camera rises."
+          },
+          "voice": {
+            "emotion": "quiet satisfaction",
+            "delivery": "Relaxed and warm on the first sentence, then a dry downturn on the second that hints at the part they did not do right.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "c167689aabcf": {
+          "shot": {
+            "id": "end_gone_by_morning_2",
+            "size": "WS", "angle": "eye", "lens": "135mm", "move": "right",
+            "cast": ["GRANT"],
+            "frame": "Framed between two dugout canoes pulled up on the muddy landing, a single canoe glides far downriver into the golden morning mist. In it, a soft-bodied man in a ragged cream linen suit paddles awkwardly, a scuffed silver aluminium briefcase at his feet, a fat black ledger tucked under one arm. The mist is already swallowing him."
+          },
+          "voice": {
+            "emotion": "dry resignation",
+            "delivery": "Deadpan, each fact listed like an itemised bill, with a small sardonic beat before the last two words.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "edddfc7cf98d": {
+          "shot": {
+            "id": "end_gone_by_morning_3",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "Rosa stands on the Itai landing in the golden morning, bruised and mud-dried, a dented tin cup of coffee in her hand. She watches the empty mist downriver where the canoe has gone, shakes her head with a crooked half-smile and lifts the cup in a small ironic toast. Warm sun on her face, turquoise sky behind."
+          },
+          "voice": {
+            "emotion": "wry amusement",
+            "delivery": "Her half-smile is audible, the irony light and dry; a little pause before the final wish, which she half means.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "man_in_cream": {
+      "set": "itai",
+      "light": "Dusk, amber light with long violet shadows; moonlit blue at the landing",
+      "mood": "resentful, haunted, unfinished",
+      "summary": "The vaccine came late and Grant fled with the ledger. We see Itai at dusk with villagers glancing at Rosa, then the empty canoe slot with a loafer print in the mud by night, then months later a stranger in a cream suit at the Lume airstrip stopping Rosa's heart. Bittersweet, haunted.",
+      "lines": {
+        "e39d0f966d6c": {
+          "shot": {
+            "id": "end_man_in_cream_1",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "left",
+            "cast": ["ROSA"],
+            "frame": "Itai at dusk, weeks later: two women washing clothes at the river's edge pause and glance sidelong as Rosa walks past on the plank walkway above them, eyes down, jacket over her shoulder. Amber light falls through the stilts in long bars with violet shadows between. A mourning garland of white flowers hangs on one doorway."
+          },
+          "voice": {
+            "emotion": "stung",
+            "delivery": "Plain and quiet, with the sting kept under the surface; she says the accusation as if repeating it fairly, not defending herself.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a1f75afdc558": {
+          "shot": {
+            "id": "end_man_in_cream_2",
+            "size": "INSERT", "angle": "ground", "lens": "35mm", "move": "push",
+            "cast": [],
+            "frame": "Low on the muddy landing at night: a long drag mark runs from an empty gap between pulled-up canoes down into the moonlit black river. Beside it, pressed into the mud, a single print of a smooth-soled loafer. Lantern light from the stilt houses glows warm behind, the river blue-teal under the moon."
+          },
+          "voice": {
+            "emotion": "cold",
+            "delivery": "Cool and clipped, almost procedural, with real anger kept low and controlled.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "6b6fb852c3c9": {
+          "shot": {
+            "id": "end_man_in_cream_3",
+            "size": "OTS", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["ROSA"],
+            "set": "airstrip",
+            "frame": "Months later at the Puerto Lume airstrip at dusk, over Rosa's shoulder as she freezes beside the Gull with a fuel hose in her hand: across the red dirt, passengers walk away from a small twin-prop mail plane, and among them, soft-focus, a stranger in a cream linen suit and panama hat, his back turned. Amber sky, violet shadows on the puddles."
+          },
+          "voice": {
+            "emotion": "haunted",
+            "delivery": "Quiet and confessional; the middle rises a little with remembered panic, then the last short sentence drops flat, half relief, half disappointment.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "every_man": {
+      "set": "landing",
+      "light": "Cold blue-grey morning, low overcast, flat light",
+      "mood": "bleak, scattered, morally tired",
+      "summary": "The vaccine sank, Grant ran with the proof, and Vargas digs on. We see a lone strap trailing over the grey water where the cooler went down, then the mine still pumping orange into the river with Vargas watching, then the survivors standing apart on the logging road. Cold, empty and unresolved.",
+      "lines": {
+        "2fd6f1efa56b": {
+          "shot": {
+            "id": "end_every_man_1",
+            "size": "AERIAL", "angle": "top", "lens": "24mm", "move": "still",
+            "cast": [],
+            "set": "river",
+            "frame": "Straight down on the flooded Serpa at a cold grey dawn: an expanse of churning grey-brown water with mist drifting across it. Near the centre, a single orange ratchet cargo strap trails from a drowned branch, the only mark of where the white cooler went under. No boat, no person, nothing else in the vast grey frame."
+          },
+          "voice": {
+            "emotion": "flat bitterness",
+            "delivery": "Low and level, two hard facts set side by side; a slight cold edge on the money and the proof.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "e860396c0f42": {
+          "shot": {
+            "id": "end_every_man_2",
+            "size": "WS", "angle": "eye", "lens": "135mm", "move": "left",
+            "cast": ["VARGAS"],
+            "frame": "Telephoto across the river to the mine landing under a flat grey sky: orange mud pits climb the hill, sluice pipes gush orange water into the brown river, chained workers carry sacks up the slope. On the rickety dock stands Vargas, upright and still in his dark green poncho, an unlit cigar in his fingers, watching the water like a ledger."
+          },
+          "voice": {
+            "emotion": "cold contempt",
+            "delivery": "Quiet and cold, the anger kept flat; she repeats the verb without emphasis, as if it never stops.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "6f6b6bb171c5": {
+          "shot": {
+            "id": "end_every_man_3",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "pull",
+            "cast": ["ROSA", "TEO", "SAM"],
+            "set": "road",
+            "frame": "On the edge of the red-dirt logging road at cold dawn, Rosa, Teo and Sam stand far apart, each looking a different way: Rosa bruised with her filthy jacket on, Teo in his torn red jersey gripping his jaguar tooth, Sam leaning on a branch crutch. Orange water fills the ruts between them. A huge empty grey sky hangs over the jungle wall."
+          },
+          "voice": {
+            "emotion": "doubtful",
+            "delivery": "A tired, honest murmur; the first sentence almost a relief, then a pause and the doubt spoken slowly and without self-pity.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "a_good_bridge": {
+      "set": "calm",
+      "light": "Golden sunset at Itai, then soft pearl-gold morning on the calm stretch",
+      "mood": "grateful, admiring, gently amused",
+      "summary": "Grant gave his life and the box held all the way to Itai. We see the battered boat gliding into a golden Itai with the bright cooler in the bow, then Grant's empty cream jacket caught on a branch above the calm, dolphins surfacing, then Rosa writing to his daughter at the foot of a new footbridge. Warm, golden, honouring.",
+      "lines": {
+        "9440251f9f83": {
+          "shot": {
+            "id": "end_a_good_bridge_1",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "right",
+            "cast": ["ROSA", "TEO"],
+            "set": "itai",
+            "frame": "The battered small boat glides into Itai's landing at golden sunset, moving left to right, the white cooler gleaming brightest of all in the bow. Teo stands in the bow waving both arms, jaguar tooth swinging; Rosa steers at the stern, exhausted and grinning. Villagers run down the bank toward them, children splashing in, the stilt houses glowing amber."
+          },
+          "voice": {
+            "emotion": "deep relief",
+            "delivery": "Warm and settled, the first short sentence like letting out a long-held breath, the second with quiet wonder at how far it came.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "33d3eda756dc": {
+          "shot": {
+            "id": "end_a_good_bridge_2",
+            "size": "INSERT", "angle": "low", "lens": "85mm", "move": "still",
+            "cast": [],
+            "frame": "On the calm, glassy stretch of river in pearl-gold morning light, the empty cream linen suit jacket that was Grant's hangs snagged on a drowned branch above the water, sleeves drifting, glowing softly against the mist. Below it a pink river dolphin breaks the mirror surface in a gentle arc of ripples, an egret lifting off beyond."
+          },
+          "voice": {
+            "emotion": "admiring",
+            "delivery": "She lists his faults with a fond dry half-smile, then slows and the voice deepens with real respect on the final judgement.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ef54aea71b45": {
+          "shot": {
+            "id": "end_a_good_bridge_3",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "rise",
+            "cast": ["ROSA"],
+            "set": "itai",
+            "frame": "Weeks later at golden sunset, Rosa sits on a post at the foot of a new rope-and-plank footbridge across Itai's creek, writing a letter on her knee, an envelope beside her. Above and behind her, children run laughing across the swaying bridge, their silhouettes against a turquoise sky. The camera rises along the bridge's span into gold light."
+          },
+          "voice": {
+            "emotion": "tender pride",
+            "delivery": "Gentle and simple, like reading the letter aloud; a pause before the last clause, which she gives a small, warm finality.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "what_grant_built": {
+      "set": "itai",
+      "light": "Dusk over the river, amber light fading to violet",
+      "mood": "mournful, ironic, grateful",
+      "summary": "Grant died buying them the river, but they still came late for some children. We see flower garlands drifting away on the amber river, then Rosa laying his torn jacket on a riverbank marker, then the empty silver case beside the marker in the last light. Bittersweet dusk, an ironic tribute.",
+      "lines": {
+        "41501e6891cf": {
+          "shot": {
+            "id": "end_what_grant_built_1",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "pull",
+            "cast": [],
+            "frame": "At dusk, small garlands of white and orange flowers drift away from Itai on the wide amber river, each one carrying a tiny candle. Families stand in silence along the plank walkways and the muddy bank, lanterns beginning to glow. The sky over the far jungle fades from gold to violet, the stilt houses dark silhouettes."
+          },
+          "voice": {
+            "emotion": "sorrow",
+            "delivery": "Plain and slow, the first two words almost a sigh, the rest said gently, as if not to wake anyone.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ddfdd8f3cc8e": {
+          "shot": {
+            "id": "end_what_grant_built_2",
+            "size": "MWS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "On the riverbank at Itai at dusk, Rosa kneels beside a simple carved wooden marker and lays a torn, folded cream linen jacket across it, Grant's body gone with the river. Her face, bruised and tired, is bowed in the upper frame, lit amber on one side. The river behind glows gold and violet, a heron standing in the shallows."
+          },
+          "voice": {
+            "emotion": "grateful",
+            "delivery": "The voice firms with conviction on the first half, then softens on the price he paid, simple and unadorned.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "50b01b6a01e1": {
+          "shot": {
+            "id": "end_what_grant_built_3",
+            "size": "INSERT", "angle": "low", "lens": "85mm", "move": "rise",
+            "cast": [],
+            "frame": "At the foot of the wooden marker on the riverbank, a scuffed silver aluminium briefcase lies open and empty, its combination locks sprung, a heavy gold watch resting inside with its hands stopped. The last amber light glints off the metal. As the camera rises, the violet river and the first star appear beyond."
+          },
+          "voice": {
+            "emotion": "ironic affection",
+            "delivery": "A dry small huff on the first word, then a wry, wondering tone that turns quietly sad by the end.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "last_honest_thing": {
+      "set": "river",
+      "light": "Cold blue-grey morning after the storm, mist, no colour",
+      "mood": "bereft, disillusioned",
+      "summary": "Grant died for a box that was lost anyway. We see his jacket drifting alone on the vast grey river, then a memory of his calm face in the moment he chose, then Rosa small on an empty shingle bank. Cold, spacious and unconsoled.",
+      "lines": {
+        "310d919ab88a": {
+          "shot": {
+            "id": "end_last_honest_thing_1",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "still",
+            "cast": [],
+            "frame": "The flood river after the storm, a kilometre of grey-brown water under low cold cloud, drowned trees standing in mist. Far out in the middle, a small pale shape drifts alone: an empty cream suit jacket, arms spread on the current. No boat, no cooler, nothing else. The dark jungle walls on each bank fade into grey."
+          },
+          "voice": {
+            "emotion": "bitter grief",
+            "delivery": "Low and flat, the first word heavy with futility; the second sentence slower, with a cold edge on the final phrase.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "289bdc0b64d1": {
+          "shot": {
+            "id": "end_last_honest_thing_2",
+            "size": "CU", "angle": "eye", "lens": "85mm", "move": "push",
+            "cast": ["GRANT"],
+            "set": "chase",
+            "frame": "A memory, softer and cooler: Grant soaked and hollow-eyed in the spray of the flood river, thinning sandy hair plastered down, turning back over his shoulder with a strange, calm, almost peaceful look in his pale blue eyes. Drowned trees blur past behind him in grey light. His face fills the upper two-thirds of the frame."
+          },
+          "voice": {
+            "emotion": "wondering respect",
+            "delivery": "Quiet, almost surprised at herself; a small pause in the middle, and the last phrase spoken gently, without irony.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "26adeb7d581c": {
+          "shot": {
+            "id": "end_last_honest_thing_3",
+            "size": "WS", "angle": "high", "lens": "35mm", "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "Rosa sits alone on a grey shingle bank, knees drawn up, filthy jacket around her shoulders, staring at the empty river. She is placed in the upper third, small, a broken paddle beside her. Mist drifts across endless grey water and sky; as the camera pulls back she grows smaller in the cold blue-grey emptiness."
+          },
+          "voice": {
+            "emotion": "disillusioned",
+            "delivery": "Very quiet and slow, the first sentence a plain verdict; the second carries a faint, tired bitterness, almost a whisper at the end.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        }
+      }
+    },
+    "thirty_pieces": {
+      "set": "itai",
+      "light": "Golden sunset in Itai; hot flat daylight in the Lume cemetery",
+      "mood": "hollow triumph, guilt",
+      "summary": "Rosa traded Grant to Vargas, and Itai was saved. We see the village cheering Rosa on the football pitch at sunset while she does not smile, then a bare unclaimed grave in Puerto Lume, then over her shoulder Teo standing apart, refusing to look at her. Gold with a hollow heart.",
+      "lines": {
+        "4f8301e3f4a7": {
+          "shot": {
+            "id": "end_thirty_pieces_1",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "On Itai's mud football pitch at golden sunset, villagers crowd around Rosa, cheering, lifting cups and flower garlands, children with plasters on their arms jumping between the bamboo goals. Rosa stands in the middle, a garland around her neck, not smiling, her eyes elsewhere. Warm amber light, smoke from cooking fires, a turquoise sky above."
+          },
+          "voice": {
+            "emotion": "cold irony",
+            "delivery": "The good news said almost flat; the observation about men like Vargas comes slow and cold, with contempt she turns partly on herself.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "294e3248c557": {
+          "shot": {
+            "id": "end_thirty_pieces_2",
+            "size": "WS", "angle": "eye", "lens": "50mm", "move": "still",
+            "cast": [],
+            "set": "town",
+            "frame": "At the edge of a small Puerto Lume cemetery in hot flat daylight, a bare unpainted wooden cross stands over a fresh mound of red earth, no flowers, no name. A gravedigger's shovel is stuck upright in the dirt beside it. Behind, tin roofs of the town shimmer and a stray dog walks past without stopping."
+          },
+          "voice": {
+            "emotion": "numb guilt",
+            "delivery": "Very plain, two facts with nothing added; the pause between them is where the guilt sits.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "40fcd918ccea": {
+          "shot": {
+            "id": "end_thirty_pieces_3",
+            "size": "OTS", "angle": "eye", "lens": "85mm", "move": "still",
+            "cast": ["ROSA", "TEO"],
+            "frame": "Over Rosa's shoulder at sunset, past the edge of her garland, Teo stands apart at the end of a plank walkway, turned away from her, gazing at the river. His filthy red jersey glows in the low golden light, his jaw tight, the jaguar tooth clenched in his fist. Behind him the river shines amber and empty."
+          },
+          "voice": {
+            "emotion": "ashamed",
+            "delivery": "The first part with a dry, mirthless edge; then she slows and her voice drops, and his refusal is the one thing that really hurts.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "face_in_water": {
+      "set": "calm",
+      "light": "Dusk on still water, amber fading to violet",
+      "mood": "haunted, doubting",
+      "summary": "Rosa traded Grant for safe passage and still came too late for some. We see Rosa walking alone to the river at dusk past a mourning doorway, then her reflection in the still water with Grant's face glimmering in it as a memory, then the ripples spreading as the camera rises from her, small on the bank. Bittersweet and haunted.",
+      "lines": {
+        "cd8d5ef12f58": {
+          "shot": {
+            "id": "end_face_in_water_1",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "right",
+            "cast": ["ROSA"],
+            "set": "itai",
+            "frame": "Itai at dusk: Rosa walks alone down the muddy bank toward the still river, past canoes pulled up on the shore and a stilt house whose doorway hangs with a garland of white mourning flowers. Lanterns begin to glow behind her. The amber sky over the river is fading into violet, and her long shadow reaches toward the water."
+          },
+          "voice": {
+            "emotion": "self-accusing",
+            "delivery": "A flat, honest confession, the bargain named without excuse; she slows on the last phrase and her voice thins.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "e19912823e8b": {
+          "shot": {
+            "id": "end_face_in_water_2",
+            "size": "POV", "angle": "top", "lens": "50mm", "move": "still",
+            "cast": ["ROSA"],
+            "frame": "Looking down into perfectly still river water at dusk: Rosa's own reflection, kneeling, bruised, braid hanging forward, framed by an amber and violet sky. Blending into the reflection like a memory, painted faint and ghostly, is a man's face with thinning sandy hair and pale blue eyes, Grant's face, looking back up at her."
+          },
+          "voice": {
+            "emotion": "haunted",
+            "delivery": "Almost a murmur, close to the mic, slow, with a long hesitation before the final words as if she is seeing it now.",
+            "pace": "slow",
+            "volume": "whisper"
+          }
+        },
+        "1ba5214a54aa": {
+          "shot": {
+            "id": "end_face_in_water_3",
+            "size": "WS", "angle": "high", "lens": "35mm", "move": "rise",
+            "cast": ["ROSA"],
+            "frame": "Rosa kneels at the edge of the still river at dusk, one hand just lifted from the water, rings of ripples spreading wide across the glassy surface and breaking the reflections of the violet sky. As the camera rises she becomes small and alone on the bank, Itai's lantern-lit stilt houses glowing amber behind her."
+          },
+          "voice": {
+            "emotion": "doubt",
+            "delivery": "Measured and quiet, the first sentence a defence she has rehearsed; the second comes slower, honest, and trails off unresolved.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "nobody_wins": {
+      "set": "landing",
+      "light": "Cold grey dawn at the landing; deep blue-teal night at Christmas",
+      "mood": "bleak, defiant, ashamed",
+      "summary": "Rosa gave Grant to Vargas and lost the vaccine anyway. We see the handover on the grey landing, then a silent dying Itai at dawn, then months later Rosa pouring Vargas's Christmas wine into the black river. Cold, with one small act of defiance.",
+      "lines": {
+        "dfaba1a635a3": {
+          "shot": {
+            "id": "end_nobody_wins_1",
+            "size": "WS", "angle": "eye", "lens": "135mm", "move": "left",
+            "cast": ["ROSA", "GRANT", "VARGAS", "BRITO"],
+            "frame": "On the mine landing at a cold grey dawn, Brito marches Grant down the rickety dock, Grant's wrists bound with an orange cargo strap, his ragged cream suit stark against the grey. Vargas waits at the end beside his white speedboat, upright in his dark green poncho. In the soft foreground, Rosa stands with her back half turned, not watching."
+          },
+          "voice": {
+            "emotion": "self-disgust",
+            "delivery": "Cold, flat confession; the second sentence drops even lower, the last word bitter and short.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "9197f9dd8325": {
+          "shot": {
+            "id": "end_nobody_wins_2",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "still",
+            "cast": [],
+            "set": "itai_dawn",
+            "frame": "Itai at cold blue-grey dawn, silent: empty plank walkways, hammocks hanging still under the eaves, a single thin column of smoke from one fire, a lone dog sitting on the landing. No children anywhere. Mist lies thick on the wide grey river, and the jungle wall behind fades into fog. A great empty pale sky."
+          },
+          "voice": {
+            "emotion": "hollow sarcasm",
+            "delivery": "A bleak, deadpan summing-up, each item set down like a card on a table, with a tired self-mocking edge on the last.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "4385fc6de434": {
+          "shot": {
+            "id": "end_nobody_wins_3",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["ROSA"],
+            "set": "town",
+            "frame": "Months later on Christmas night, Rosa stands at the end of the Puerto Lume dock pouring a bottle of dark red wine into the black river, a long ribbon of red catching the moonlight. At her feet sits an open wooden gift box tied with a gold ribbon. Behind her, the town's strings of coloured Christmas lights blur softly; deep blue-teal night."
+          },
+          "voice": {
+            "emotion": "cold defiance",
+            "delivery": "Dry and steady with the faintest bitter smile; the last sentence is quiet, deliberate and final, like pouring it out.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "jungle_kept_him": {
+      "set": "landing",
+      "light": "Golden light: sunbeams through brown water, then a golden afternoon with turquoise sky",
+      "mood": "release, peace, quiet exhaustion",
+      "summary": "Vargas drowned, Itai was saved, and the mine fell apart. We see his green poncho sinking through gold-lit brown water, then the abandoned mine swallowed by jungle with the river running brown, then Rosa finally asleep in a hammock under the Gull's wing. Warm and golden, a long exhale.",
+      "lines": {
+        "9d633de0e3da": {
+          "shot": {
+            "id": "end_jungle_kept_him_1",
+            "size": "INSERT", "angle": "low", "lens": "35mm", "move": "fall",
+            "cast": [],
+            "set": "river",
+            "frame": "Underwater in the Serpa, looking up toward the bright surface: shafts of golden sunlight slant down through the brown water as a dark green waxed poncho sinks slowly, its folds spreading like wings. A heavy gold signet ring glints as it drifts down beside it. Silt and tiny bubbles float in the warm light."
+          },
+          "voice": {
+            "emotion": "calm finality",
+            "delivery": "Steady and calm, the good news simple; the second sentence said with a cool, almost peaceful detachment, the full name placed carefully.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "be355dec9baf": {
+          "shot": {
+            "id": "end_jungle_kept_him_2",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "right",
+            "cast": [],
+            "frame": "Months later, the abandoned mine in golden afternoon light: vines and young trees climbing over the rusted tin shacks, the orange pits softening green with ferns, a toppled sluice pipe with a bird's nest in its mouth, macaws flying across. Below, the river runs wide and earth-brown, no orange in it. Turquoise sky after rain."
+          },
+          "voice": {
+            "emotion": "quiet satisfaction",
+            "delivery": "Relaxed and wry; she repeats the colour with growing pleasure, the last single word said like savouring it.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "dc519dc679d8": {
+          "shot": {
+            "id": "end_jungle_kept_him_3",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["ROSA"],
+            "set": "airstrip",
+            "frame": "On the Puerto Lume airstrip in a golden afternoon, Rosa sleeps in a hammock strung beneath the Gull's high wing, boots off, one arm trailing, her face peaceful, lit warm in the wing's shade. The red-and-cream plane gleams, the windsock lifts lazily, and palms sway against a turquoise sky as the camera eases back."
+          },
+          "voice": {
+            "emotion": "tired peace",
+            "delivery": "Honest and dry, the first sentence a shrug; the second softens into an audible half-smile and a slow, contented exhale.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "smoke_serpa": {
+      "set": "landing",
+      "light": "Dusk, amber sky stained grey by smoke",
+      "mood": "pyrrhic, sorrowful",
+      "summary": "Vargas is dead and his mine burned, but the vaccine came late. We see the mine burning at dusk as freed workers walk home along the river, then Rosa and Teo beside a mourning hammock in Itai, then Rosa from behind watching the distant smoke on the horizon. Beauty with a shadow.",
+      "lines": {
+        "ab365d716d2f": {
+          "shot": {
+            "id": "end_smoke_serpa_1",
+            "size": "EWS", "angle": "eye", "lens": "135mm", "move": "right",
+            "cast": [],
+            "frame": "At dusk, the mine burns on its hill: flames run along the tin shacks and a huge column of black and orange smoke rises into an amber sky. In the foreground, along the riverbank, a long line of freed workers walks away, bundles on their shoulders, raw marks on their wrists, silhouetted against the firelight on the water."
+          },
+          "voice": {
+            "emotion": "grim satisfaction",
+            "delivery": "Level and measured, three short facts; the last one gets a touch of warmth, the only good thing in the list.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "5b14edc9a976": {
+          "shot": {
+            "id": "end_smoke_serpa_2",
+            "size": "MWS", "angle": "eye", "lens": "35mm", "move": "push",
+            "cast": ["ROSA", "TEO"],
+            "set": "itai",
+            "frame": "On a plank walkway in Itai at dusk, Rosa and Teo stand beside a small hammock draped with a white cloth and a garland of orange flowers. Teo, in his filthy red jersey, presses his fist with the jaguar tooth to his mouth; Rosa's hand rests on his shoulder. Amber light slants between the stilts, violet shadows deepening."
+          },
+          "voice": {
+            "emotion": "sorrow",
+            "delivery": "Softer and slower, the turn on the first word heavy; she says the loss simply, without drama.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "25275b60a901": {
+          "shot": {
+            "id": "end_smoke_serpa_3",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "pull",
+            "cast": ["ROSA"],
+            "set": "itai",
+            "frame": "From behind, Rosa stands alone at the end of Itai's dock at dusk, jacket on, arms folded, looking upriver. Far away above the jungle horizon, a thin grey smear of smoke still rises into the amber and violet sky. The river between is wide and gold, a canoe gliding home. She is small in the upper middle of the frame."
+          },
+          "voice": {
+            "emotion": "weary wisdom",
+            "delivery": "Quiet and deliberate, a hard lesson stated plainly; a pause at the middle, the second half heavier and slower.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "ashes_water": {
+      "set": "landing",
+      "light": "Cold blue-grey dawn, ash and orange flame against grey",
+      "mood": "grim, cathartic, empty",
+      "summary": "Vargas and the vaccine are both gone. The village buries its dead and burns the mine. We see Vargas's overturned speedboat on a grey bank, then villagers and Rosa carrying fuel up the orange slope, then Rosa in close-up with ash rising as the mine burns. Cold dawn with harsh fire.",
+      "lines": {
+        "b132423a1fae": {
+          "shot": {
+            "id": "end_ashes_water_1",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "still",
+            "cast": [],
+            "set": "river",
+            "frame": "A cold blue-grey dawn on the flood river: Vargas's white speedboat with its dark green stripe lies overturned and beached among drowned trees, its searchlight smashed, twin outboards in the air. Nothing else moves. Mist drifts across a vast stretch of grey-brown water under a pale empty sky."
+          },
+          "voice": {
+            "emotion": "numb",
+            "delivery": "Flat and slow, three statements with equal weight, the last sentence quieter as if the river were listening.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "2c0ced9e1ae2": {
+          "shot": {
+            "id": "end_ashes_water_2",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "right",
+            "cast": ["ROSA", "ANA"],
+            "frame": "At grey dawn, a long line of Itai villagers climbs the orange mud slope of the mine, each carrying a red fuel can, Ana in her yellow dress and shawl at the front, her face set. Rosa walks among them with a can in each hand. The empty tin shacks and silent sluice pipes loom above against a cold, colourless sky."
+          },
+          "voice": {
+            "emotion": "grim respect",
+            "delivery": "Slow and steady, the first clause hushed, the second firmer with fierce respect for what the village did.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "1c7c8d7ea21c": {
+          "shot": {
+            "id": "end_ashes_water_3",
+            "size": "MCU", "angle": "low", "lens": "85mm", "move": "rise",
+            "cast": ["ROSA"],
+            "frame": "Rosa straightens after setting down an empty red fuel can, her bruised face lit orange on one side by the burning mine and cold blue-grey on the other. Grey ash drifts up around her and settles in her loose braid. Behind her, soft and huge, flames and black smoke climb from the tin shacks into the dawn sky."
+          },
+          "voice": {
+            "emotion": "hollow",
+            "delivery": "Very quiet and plain; the first sentence factual, the second slower, with the bleak irony of a pilot who used to carry everything.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "forty_witnesses": {
+      "set": "landing",
+      "light": "Golden morning at the landing, bright spring day in the capital, turquoise afternoon in Itai",
+      "mood": "triumphant, humble, warm",
+      "summary": "Itai was saved and the freed workers testified. We see forty workers walking free down the landing into golden sun, then Vargas led through a prison gate in spring, then the new school in Itai with children pouring out. Warm and golden, justice made by many.",
+      "lines": {
+        "c4e99acb8378": {
+          "shot": {
+            "id": "end_forty_witnesses_1",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "right",
+            "cast": [],
+            "frame": "In golden morning light, a long procession of freed mine workers walks down the rickety dock of the landing toward waiting boats, broken chains left in the orange mud behind them, raw marks on their wrists, some lifting their faces to the sun. A man helps an older woman down; others laugh and embrace. A turquoise sky opens above the tin shacks."
+          },
+          "voice": {
+            "emotion": "proud",
+            "delivery": "Warm and building, a lift of real pride on the number and a small grin on the last clause.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "957ce8573fc5": {
+          "shot": {
+            "id": "end_forty_witnesses_2",
+            "size": "MWS", "angle": "low", "lens": "135mm", "move": "left",
+            "cast": ["VARGAS"],
+            "set": "capital",
+            "frame": "In bright spring sunshine beside the capital's courthouse, Vargas is led by two police officers through the iron gate of the city prison, his silver hair still swept back, white shirt, wrists cuffed, the green poncho gone. His cold grey eyes stare straight ahead. Pink jacaranda blossoms drift across the stone yard; camera flashes spark from a crowd behind."
+          },
+          "voice": {
+            "emotion": "dry triumph",
+            "delivery": "Deadpan with satisfaction; a slight beat before the number, then the last sentence plain and final.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "2302c902e59c": {
+          "shot": {
+            "id": "end_forty_witnesses_3",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "rise",
+            "cast": ["ROSA"],
+            "set": "itai",
+            "frame": "A year later, a new wooden school on stilts stands in Itai with a fresh palm-thatch roof and a carved panel of forty small figures over its door. Children burst out of it, running down the steps with notebooks, laughing under a turquoise sky in golden afternoon light. Rosa leans on a walkway rail nearby, watching with a quiet smile."
+          },
+          "voice": {
+            "emotion": "humble warmth",
+            "delivery": "Warm and unhurried, a smile audible; she corrects herself firmly but gently, and the last sentence sounds content.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "broken_chains": {
+      "set": "landing",
+      "light": "Dusk, amber light with long violet shadows",
+      "mood": "ambivalent, aching",
+      "summary": "The vaccine came late, but the freed workers exposed Vargas and the mine is closed. We see Itai's football pitch at dusk with too few children, then broken chains in the mud of the closed landing, then Rosa on the empty dock turning a chain link in her fingers. Bittersweet dusk.",
+      "lines": {
+        "95ac1293fb98": {
+          "shot": {
+            "id": "end_broken_chains_1",
+            "size": "WS", "angle": "high", "lens": "24mm", "move": "pull",
+            "cast": [],
+            "set": "itai",
+            "frame": "Itai's mud football pitch at dusk: only three children kick a ball between the bamboo goals, their long shadows stretching across the empty space where many more should be. Mothers watch silently from the plank walkways. Amber light slants over the river; a white mourning garland hangs from one goalpost."
+          },
+          "voice": {
+            "emotion": "sad",
+            "delivery": "Gentle and slow, the loss said simply; her voice drops on the last words.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "a9014e0891b7": {
+          "shot": {
+            "id": "end_broken_chains_2",
+            "size": "INSERT", "angle": "ground", "lens": "50mm", "move": "push",
+            "cast": [],
+            "frame": "Low in the orange mud of the closed mine landing at dusk: a length of broken chain with a split-open padlock lies in a rain puddle that mirrors the amber sky. Behind, softly out of focus, the sluice pipes stand silent and empty, the tin shacks shut, a padlocked gate across the dock."
+          },
+          "voice": {
+            "emotion": "quiet vindication",
+            "delivery": "Firmer and steadier, satisfaction rising through the list, the last two short sentences clipped and certain.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "5ed8906f9723": {
+          "shot": {
+            "id": "end_broken_chains_3",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "Rosa sits on the edge of the empty mine dock at dusk, legs hanging over the still water, turning a single broken chain link slowly in her fingers. Her face is half amber, half violet shadow, thoughtful and unsettled. The silent orange hill and dead sluice pipes fade behind her as the camera pulls back."
+          },
+          "voice": {
+            "emotion": "ambivalent",
+            "delivery": "Honest and plain; the two halves balanced, the second slightly slower and lower, left hanging.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "river_remembers": {
+      "set": "itai_dawn",
+      "light": "Cold blue-grey dawn, light drizzle and mist",
+      "mood": "solemn, mournful, enduring",
+      "summary": "The vaccine was lost and Itai lost too many people, but the freed workers stood with them and testified. We see the fresh graves above Itai in grey drizzle, then forty workers standing with Rosa and Ana at the funeral, then the long grey river from above with a single flower canoe. Cold and quiet, with dignity.",
+      "lines": {
+        "8bc9a6c80c28": {
+          "shot": {
+            "id": "end_river_remembers_1",
+            "size": "EWS", "angle": "high", "lens": "24mm", "move": "still",
+            "cast": [],
+            "frame": "On a rise above Itai at cold grey dawn, rows of fresh earth mounds with wild flowers and small carved wooden markers stretch along the riverbank in a light drizzle. Nobody stands among them. Below, the stilt village is silent in the mist and the wide grey river fades into fog. A vast pale sky."
+          },
+          "voice": {
+            "emotion": "grieving",
+            "delivery": "Slow and low, two plain statements, the second heavier, without a tremor, held by force.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "337b278a8ed6": {
+          "shot": {
+            "id": "end_river_remembers_2",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "left",
+            "cast": ["ROSA", "ANA"],
+            "frame": "At the graves above Itai in grey drizzle, a long line of freed mine workers stands with heads bowed, raw marks on their wrists, hats in their hands. In front, Rosa in her filthy jacket stands beside Ana, who wears a dark shawl over her yellow dress. Mist drifts between them; their faces are grave and still in the cold light."
+          },
+          "voice": {
+            "emotion": "moved",
+            "delivery": "Quietly, with growing respect; the number gets a reverent pause, and the final sentence lifts slightly with resolve.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "0e131b0a1100": {
+          "shot": {
+            "id": "end_river_remembers_3",
+            "size": "AERIAL", "angle": "high", "lens": "24mm", "move": "rise",
+            "cast": [],
+            "set": "river",
+            "frame": "Rising high above the Serpa at a cold grey dawn: the long river winds through dark jungle into mist. On it, a single small canoe heaped with white flowers drifts slowly downstream, a pale point in the grey-brown water. Low clouds and drizzle soften the horizon."
+          },
+          "voice": {
+            "emotion": "solemn",
+            "delivery": "The first sentence firm and plain; then a long pause, and the last sentence quiet and slow, like a prayer.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "clear_water": {
+      "set": "itai",
+      "light": "Warm gold lamps in the newsroom at night, bright golden day at the landing, turquoise noon at Itai",
+      "mood": "triumphant, joyful, clean",
+      "summary": "Itai was saved and the ledger was published. We see the presses rolling with the ledger open beside them, then Vargas arrested on his own landing in front of his workers, then Teo photographing clear water at Itai. Warm and golden, ending in turquoise.",
+      "lines": {
+        "40557cf76764": {
+          "shot": {
+            "id": "end_clear_water_1",
+            "size": "WS", "angle": "low", "lens": "24mm", "move": "right",
+            "cast": [],
+            "set": "capital",
+            "frame": "In a city newsroom at night, a printing press roars, newspapers sliding off the rollers in a fast blur. On a desk in the foreground, the fat black ledger lies open beside a journalist's marked-up proofs, its red elastic band loose. A journalist with ink on her sleeves lifts a fresh front page toward warm gold desk lamps."
+          },
+          "voice": {
+            "emotion": "elated",
+            "delivery": "Warm and quick with satisfaction, the list of names coming faster and lighter, a grin on the last one.",
+            "pace": "normal",
+            "volume": "normal"
+          }
+        },
+        "1aafcbaa14ee": {
+          "shot": {
+            "id": "end_clear_water_2",
+            "size": "MWS", "angle": "eye", "lens": "135mm", "move": "push",
+            "cast": ["VARGAS"],
+            "set": "landing",
+            "frame": "On his own rickety dock in bright golden daylight, Vargas stands in his dark green poncho as a police officer snaps handcuffs onto his wrists, his silver hair perfect, his face rigid. Behind him, his workers stand in the orange mud with their chains open, watching him. Sunlight glints off his gold signet ring."
+          },
+          "voice": {
+            "emotion": "relish",
+            "delivery": "Slow and savoured, building weight on each repeated possessive like stacking stones, a dry smile on the last.",
+            "pace": "slow",
+            "volume": "normal"
+          }
+        },
+        "e5fc17d3c502": {
+          "shot": {
+            "id": "end_clear_water_3",
+            "size": "MS", "angle": "low", "lens": "35mm", "move": "rise",
+            "cast": ["TEO"],
+            "frame": "Months later, Teo stands knee-deep in the river at Itai, clean red jersey, fringe in his eyes, grinning as he holds up a phone to photograph the water. The water around his legs is clear enough to see pebbles and tiny fish, sun dancing on it. Children splash behind him; a turquoise sky and amber roofs glow above."
+          },
+          "voice": {
+            "emotion": "joyful",
+            "delivery": "Warm and light, the first sentence with quiet wonder, the second with a big-sister fondness and a smile.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "front_page": {
+      "set": "itai",
+      "light": "Dusk at Itai, amber to violet, candles and lanterns",
+      "mood": "vindicated but mourning",
+      "summary": "The ledger made the front page, but the vaccine came late and the children were never named. We see a newspaper landing on the Itai dock at dusk, then a ledge of candles for the children, then a year later Rosa speaking their names to the river. Bittersweet dusk, memory kept alive.",
+      "lines": {
+        "42a77785dcad": {
+          "shot": {
+            "id": "end_front_page_1",
+            "size": "INSERT", "angle": "top", "lens": "50mm", "move": "fall",
+            "cast": [],
+            "frame": "Top-down on the wooden planks of the Itai dock at dusk, a folded newspaper has just landed, thrown from a passing mail boat whose wake still ripples the water. Its front page shows a large photo of Vargas in handcuffs beside a photo of a black ledger, the headline only abstract illegible strokes. Amber light, long shadows of the planks."
+          },
+          "voice": {
+            "emotion": "satisfied",
+            "delivery": "Measured with quiet satisfaction, a slight weight on the size of it, not gloating.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "d108287b7acf": {
+          "shot": {
+            "id": "end_front_page_2",
+            "size": "MS", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": [],
+            "frame": "On a wooden ledge along an Itai walkway at dusk, a row of small candles burns beside little carved wooden animals and flower garlands, one for each lost child. A mother's hand sets down one more candle. Violet dusk sky and the amber river glow softly out of focus behind the flames."
+          },
+          "voice": {
+            "emotion": "sorrowful",
+            "delivery": "Softer and slower, the turn quiet; a cold edge on what the papers left out.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "da3d651edb33": {
+          "shot": {
+            "id": "end_front_page_3",
+            "size": "MWS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["ROSA", "TEO"],
+            "frame": "A year later at dusk, Rosa stands at the end of Itai's dock facing the river, speaking, clean and rested, her mended olive jacket on. Teo stands beside her holding a lantern. Behind them villagers line the walkway with candles. The amber river reflects a violet sky as the camera pulls back."
+          },
+          "voice": {
+            "emotion": "resolute tenderness",
+            "delivery": "The first two words firm and quiet, a promise; the rest slow and steady, devoted rather than sad.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "paper_victory": {
+      "set": "capital",
+      "light": "Cold grey dawn in the clinic; flat grey overcast day at the courthouse",
+      "mood": "hollow, empty triumph",
+      "summary": "The vaccine was lost, but the ledger brought down Vargas and his network. We see the Itai clinic empty and cold, then Vargas and twenty men led down the courthouse steps with papers blowing past, then Rosa shaking an official's hand under flashbulbs, her eyes hollow. Cold, grey and spacious.",
+      "lines": {
+        "f3577ee2e749": {
+          "shot": {
+            "id": "end_paper_victory_1",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "still",
+            "cast": [],
+            "set": "clinic",
+            "frame": "The one-room Itai clinic at cold grey dawn, empty: hammocks hang still along the wall, the wooden table bare, the hurricane lamp out. No cooler anywhere. Pale blue-grey light falls through the open door onto the planks, and outside the mist hides the river. Dust floats in the cold light."
+          },
+          "voice": {
+            "emotion": "bleak",
+            "delivery": "Flat and slow, the second sentence quieter, the reference to Sam weighted with dull pain.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "e447514732a7": {
+          "shot": {
+            "id": "end_paper_victory_2",
+            "size": "WS", "angle": "high", "lens": "35mm", "move": "left",
+            "cast": ["VARGAS"],
+            "frame": "On the wide stone steps of the capital's courthouse under flat grey overcast, police lead a long line of men in suits down toward waiting vans, wrists cuffed, Vargas first in a white shirt, upright and expressionless. Loose newspaper pages blow across the steps in the cold wind. Cameras crowd the bottom; huge empty grey stone above."
+          },
+          "voice": {
+            "emotion": "detached",
+            "delivery": "Even and cool, a list read without pleasure, as if it happened to someone else.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "998daaaaa4a3": {
+          "shot": {
+            "id": "end_paper_victory_3",
+            "size": "MCU", "angle": "eye", "lens": "85mm", "move": "pull",
+            "cast": ["ROSA"],
+            "frame": "Rosa, in a borrowed white shirt with her olive flight jacket over it, is shaking hands with an official in a dark suit whose shoulder fills the edge of frame. Flashbulbs flare in the cold grey light. Her face is polite and empty, eyes looking past him toward nothing. Behind her, blank marble and grey sky as the camera draws back."
+          },
+          "voice": {
+            "emotion": "hollow",
+            "delivery": "Dry and tired, the first phrase with weary irony, the rest slower and quieter, the doubt left unresolved.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "price_of_quiet": {
+      "set": "itai",
+      "light": "Golden late afternoon, turquoise sky, warm light on faintly orange water",
+      "mood": "joyful surface, uneasy depth",
+      "summary": "Itai was saved, but Vargas still poisons the river. We see children leaping joyfully into the water, then an aerial reveal of the orange plume from the mine reaching Itai, then Rosa watching a little girl cup the tinted water to drink. Golden light with a stain in it.",
+      "lines": {
+        "8b1f98d4db2c": {
+          "shot": {
+            "id": "end_price_of_quiet_1",
+            "size": "MWS", "angle": "low", "lens": "24mm", "move": "rise",
+            "cast": [],
+            "frame": "Low from the water at golden hour: children of Itai leap off a dugout canoe into the river, laughing, mid-air, arms flung wide, white plasters on their upper arms, spray flashing gold against a turquoise sky. Stilt houses and palm-thatch roofs glow amber behind them, a dog barking from the bank."
+          },
+          "voice": {
+            "emotion": "proud, guarded",
+            "delivery": "Warm on the first two sentences, then a slight dry downturn on the third that tells us there is another part.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "336f6a464c4a": {
+          "shot": {
+            "id": "end_price_of_quiet_2",
+            "size": "AERIAL", "angle": "high", "lens": "24mm", "move": "rise",
+            "cast": [],
+            "set": "sky",
+            "frame": "High above in golden afternoon light, the brown Serpa winds through emerald jungle toward the small stilt village of Itai. Upstream, an orange plume from the distant mine's mud pits bleeds into the river and spreads down toward the village like a stain. A white speedboat sits at the mine's dock. Turquoise sky, white clouds."
+          },
+          "voice": {
+            "emotion": "uneasy confession",
+            "delivery": "Lower and more private, as if lowering her voice in a crowded room, the last clause flat and cold.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "224438beb779": {
+          "shot": {
+            "id": "end_price_of_quiet_3",
+            "size": "MWS", "angle": "eye", "lens": "50mm", "move": "push",
+            "cast": ["ROSA"],
+            "frame": "On the riverbank at Itai in golden light, a small girl with a plaster on her arm crouches and cups river water in her hands to drink, the water faintly orange in her palms. Just behind her, Rosa crouches too, watching, her face tight with worry in the upper frame. Warm sun, turquoise sky, the river sparkling."
+          },
+          "voice": {
+            "emotion": "troubled",
+            "delivery": "Quiet and deliberate, a bitter weighing of the two poisons, the last words left heavy.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "business_as_usual": {
+      "set": "landing",
+      "light": "Dusk, amber sky over orange water, violet shadows",
+      "mood": "resigned, cynical, complicit",
+      "summary": "The vaccine came late and nothing changed: Vargas still runs the mine. We see a mother on the clinic steps at dusk with small flip-flops in her hands, then Vargas on his dock waving up at the Gull overhead, then Rosa in the cockpit waving back with a flat face. Bittersweet dusk turning cynical.",
+      "lines": {
+        "9835d9df7747": {
+          "shot": {
+            "id": "end_business_as_usual_1",
+            "size": "WS", "angle": "eye", "lens": "35mm", "move": "still",
+            "cast": [],
+            "set": "clinic",
+            "frame": "At dusk, a mother sits alone on the steps of the Itai clinic on its stilts, holding a small pair of red flip-flops in her lap. Inside, the lamp glows warm behind her; outside, the amber sky over the river is going violet. Hammocks sway empty on a nearby porch, and the canoes lie still on the bank."
+          },
+          "voice": {
+            "emotion": "subdued",
+            "delivery": "Plain and soft, two short sentences said without emphasis, as if the grief has been worn smooth.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "38b525a9d940": {
+          "shot": {
+            "id": "end_business_as_usual_2",
+            "size": "WS", "angle": "low", "lens": "135mm", "move": "left",
+            "cast": ["VARGAS"],
+            "frame": "Low on the mine landing at dusk, Vargas stands on his dock in his dark green poncho, cigar in one hand, raising the other in a courteous wave toward the sky. Above, the red-and-cream Gull passes low across the amber sky. Behind him, chained workers still carry sacks up the orange mud hill, sluice pipes gushing."
+          },
+          "voice": {
+            "emotion": "cynical",
+            "delivery": "Dry, deadpan and matter-of-fact, almost conversational, with a small bitter twist on her own wave and a shrug in the last sentence.",
+            "pace": "normal",
+            "volume": "soft"
+          }
+        },
+        "755ebcfaea91": {
+          "shot": {
+            "id": "end_business_as_usual_3",
+            "size": "MCU", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["ROSA"],
+            "set": "cabin",
+            "frame": "In the Gull's cockpit at dusk, Rosa lifts two fingers off the yoke in a small dutiful wave out of the side window, her face flat and tired, amber light across her cheek. Through the window, far below, the orange river and the mine's mud pits slide past. The hula-girl figure on the dash nods as the camera eases back."
+          },
+          "voice": {
+            "emotion": "resigned",
+            "delivery": "Very dry and flat, a weary sign-off delivered like the end of a routine radio report.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    },
+    "orange_river": {
+      "set": "sky",
+      "light": "Cold blue-grey dawn and rainy grey morning",
+      "mood": "defeated, avoidant, empty",
+      "summary": "Everything was lost and Vargas digs on. Rosa has stopped flying the Serpa. We see her alone in the empty Lume hangar with no plane, then the orange river from far above with the mine still digging, then Rosa at a café in the rain, avoiding the sky. Cold, grey and empty.",
+      "lines": {
+        "75873709a54c": {
+          "shot": {
+            "id": "end_orange_river_1",
+            "size": "WS", "angle": "eye", "lens": "24mm", "move": "still",
+            "cast": ["ROSA"],
+            "set": "hangar",
+            "frame": "Inside the rusting Puerto Lume hangar at cold grey dawn, the bay where the Gull used to stand is empty, only oil stains and tyre marks on the concrete. Rosa sits on an oil drum in the middle, bruised, elbows on her knees, her filthy jacket on, mud-caked boots beside her. Grey rain falls beyond the open doors."
+          },
+          "voice": {
+            "emotion": "defeated",
+            "delivery": "Flat and quiet, each loss stated in the same tone, a tired pause before the last phrase.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ed1675a5d25b": {
+          "shot": {
+            "id": "end_orange_river_2",
+            "size": "AERIAL", "angle": "top", "lens": "24mm", "move": "still",
+            "cast": [],
+            "frame": "From far above at a grey dawn, the mine is an orange scar of mud pits and tin shacks on the jungle's dark green, diesel pumps still working, tiny figures still digging. A long orange plume flows from it into the brown Serpa and winds away downriver. Heavy rain clouds gather across the top of the frame."
+          },
+          "voice": {
+            "emotion": "weary",
+            "delivery": "Low, slow and even, three facts in the same flat key, like a weather report she has given too many times.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        },
+        "ff325b4ffe0d": {
+          "shot": {
+            "id": "end_orange_river_3",
+            "size": "MS", "angle": "eye", "lens": "50mm", "move": "pull",
+            "cast": ["ROSA"],
+            "set": "town",
+            "frame": "Months later, Rosa sits under a café awning on Puerto Lume's muddy main street on a rainy grey morning, a coffee cup between her hands, her olive flight jacket folded on the empty chair beside her. She glances up toward the low grey clouds, then away. Motorbikes splash past through puddles as the camera draws back."
+          },
+          "voice": {
+            "emotion": "evasive",
+            "delivery": "Quiet and dry, a small deflecting lightness on the excuse that does not hide the shame underneath.",
+            "pace": "slow",
+            "volume": "soft"
+          }
+        }
+      }
+    }
+  }
+}
