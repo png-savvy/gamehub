@@ -307,7 +307,7 @@
 
     draw(sim, shx, shy) {
       const G = this.G, R = this.R, F = this.F, t = this.t, dark = R.dark, n = clamp((dark - 0.06) / 0.7, 0, 1), fc = sim.phase === 'night' ? sim.forecast : null, blood = !!(fc && fc.blood), pitch = !!(fc && fc.dark);
-      G.size(R.canvas.width, R.canvas.height); Q.lvl = R.ar && !R.sharp ? R.ar.lvl : 0; Q.hi = Q.lvl < 2; G.soft = Q.lvl < 1; if (!this.ground) this.paintGround();
+      Q.lvl = R.ar && !R.sharp ? R.ar.lvl : 0; { const k = [1, 1, 1, 1, 0.78, 0.6][Q.lvl] || 1; G.size(Math.round(R.canvas.width * k), Math.round(R.canvas.height * k)); } Q.hi = Q.lvl < 2; G.soft = Q.lvl < 1; if (!this.ground) this.paintGround();
       const V0 = R.camX - R.ox / R.scale, V1 = R.camY - R.oy / R.scale, vw = R.canvas.width / R.scale, vh = R.canvas.height / R.scale, view = [V0 - shx / R.scale, V1 - shy / R.scale, vw, vh], see = (x, y, m) => x > view[0] - m && x < view[0] + vw + m && y > view[1] - m && y < view[1] + vh + m + 40;
       if (this.coat === undefined && (this.fade > 0 || this.fadeAcc > 7)) { if (this.fade > 0) { this.fade -= 0.14; this.coatK = 0.095; } else this.coatK = 0.02; this.fadeAcc = 0; this.coat = 0; } if (this.coat !== undefined) { G.paintGround(this.paths, [FIRE.x, FIRE.y], this.coatK, [this.coat / 8, 1 / 8]); if (++this.coat >= 8) this.coat = undefined; } this.fadeAcc += 1 / 60;      // a strip a frame: the whole map at once is a hitch
       // whoever has finished falling becomes part of the ground

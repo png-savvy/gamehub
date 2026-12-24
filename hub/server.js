@@ -3,7 +3,7 @@
 // /<game id>/ to that game's own server (web pages and WebSockets), so one address and one tunnel carry everything.
 // The games live in hub/games.json: { id, name, blurb, players, needs, upstream }. A game is served under /<id>, so it
 // must be started with BASE_PATH=/<id>. An entry with "games": [...] in place of "upstream" is a shelf: one card that
-// opens its own page of games at /<id>/. No dependencies.
+// opens its own page of games at /<id>/. "hidden": true leaves a game off the page; its address still works. No dependencies.
 //   PORT (8080)  HUB_NAME (GameHub)  TRUST_PROXY=1 (a Cloudflare Tunnel / reverse proxy is the only way in: keep its
 //   visitor-address headers; otherwise they are replaced with the address the hub itself sees)
 //   UPSTREAM_<ID> (e.g. UPSTREAM_RIVAL_PARK=http://127.0.0.1:4600) overrides a game's address, for running without Docker
@@ -47,7 +47,7 @@ const icons = {
 };
 const icon = id => `<svg aria-hidden="true" class="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
 function page(shelf) {
-  const cards = (shelf ? shelf.games : SHELF).map(g => {
+  const cards = (shelf ? shelf.games : SHELF).filter(g => !g.hidden).map(g => {
     const offline = g.games ? g.games.every(x => x.up === false) : g.up === false;
     const cover = fs.existsSync(path.join(PUB, g.id + '.webp')) ? 'webp' : 'jpg';
     return `<a class="game ${g.id}${offline ? ' off' : ''}" href="/${g.id}/" aria-label="${offline ? 'Offline' : g.games ? 'Open' : 'Play'} ${esc(g.name)}, ${esc(g.players || '')}">
@@ -98,8 +98,9 @@ const server = http.createServer((req, res) => {
   if (p === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); res.end('ok'); return; }
   const g = gameFor(p);
   if (g) {
-    const up = http.request({ host: g.host, port: g.port, method: req.method, path: req.url, headers: visitorHeaders(req) }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
-    up.on('error', () => { g.up = false; if (!res.headersSent) { res.writeHead(502, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, HEAD)); res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="background:#121316;color:#e9e6df;font-family:system-ui;text-align:center;padding:15vh 20px"><h1>' + esc(g.name) + ' is offline right now</h1><p><a style="color:#d8a94a" href="/">Back to ' + esc(NAME) + '</a></p>'); } else res.end(); });
+    const up = http.request({ host: g.host, port: g.port, method: req.method, path: req.url, headers: visitorHeaders(req) }, (r) => { r.on('error', () => res.destroy()); res.writeHead(r.statusCode, r.headers); r.pipe(res); });
+    res.on('close', () => up.destroy());                       // the visitor left: let the game know, and stop sending
+    up.on('error', () => { if (res.destroyed) return; g.up = false; if (!res.headersSent) { res.writeHead(502, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, HEAD)); res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="background:#121316;color:#e9e6df;font-family:system-ui;text-align:center;padding:15vh 20px"><h1>' + esc(g.name) + ' is offline right now</h1><p><a style="color:#d8a94a" href="/">Back to ' + esc(NAME) + '</a></p>'); } else res.end(); });
     req.pipe(up); return;
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, HEAD); res.end(); return; }

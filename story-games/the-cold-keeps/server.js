@@ -7,7 +7,7 @@ const http = require('node:http'),
 const { randomBytes, randomInt } = require('node:crypto');
 const { WebSocketServer } = require('ws');
 const qr = require('qrcode');
-const { Party, CAP, TIMERS, PACES } = require('./engine');
+const { Party, CAP, TIMERS, PACES, MOST } = require('./engine');
 
 const port = Number(process.env.PORT || 4950);
 const base = process.env.BASE_PATH || '';
@@ -183,8 +183,10 @@ wss.on('connection', (ws, req) => {
     if (room.links.get(id) !== ws) return;
     let ok = false;
     const a = m.action;
-    if (['vote', 'skip', 'act', 'progress', 'look', 'ready'].includes(a) && m.seq !== p.seq) return;
+    if (['vote', 'force', 'fine', 'skip', 'act', 'progress', 'look', 'ready'].includes(a) && m.seq !== p.seq) return;
     if (a === 'vote') ok = p.vote(seat, m.o);
+    else if (a === 'force') ok = p.force(seat, m.o);
+    else if (a === 'fine') ok = p.fine(seat);
     else if (a === 'act') ok = p.act(seat, Number(m.score));
     else if (a === 'progress') ok = p.progress(seat, Number(m.score));
     else if (a === 'look') ok = p.look(seat, m.i);
@@ -199,6 +201,7 @@ wss.on('connection', (ws, req) => {
       ok = true;
     } else if (host) {
       if (a === 'next' && m.seq === p.seq) ok = p.advance();
+      else if (a === 'turn' && m.seq === p.seq) ok = p.turn(m.d);
       else if (a === 'pause') ok = p.pause();
       else if (a === 'start' && (p.stage === 'lobby' || p.stage === 'end')) (p.start(), (ok = true));
       else if (a === 'retry' && Number.isInteger(m.ch)) ok = p.retry(m.ch);
@@ -207,6 +210,7 @@ wss.on('connection', (ws, req) => {
         const s = m.settings;
         if (Number.isInteger(s.timer) && TIMERS[s.timer] !== undefined) p.settings.timer = s.timer;
         if (Number.isInteger(s.pace) && PACES[s.pace] !== undefined) p.settings.pace = s.pace;
+        if (Number.isInteger(s.overrides) && s.overrides >= 0 && s.overrides <= MOST) p.settings.overrides = s.overrides;
         if (s.gore === 0 || s.gore === 1) p.settings.gore = s.gore;
         p.seq++;
         ok = true;

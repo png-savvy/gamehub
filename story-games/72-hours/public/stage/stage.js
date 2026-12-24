@@ -235,10 +235,12 @@ export class Stage {
     this.cam.lookAt(e.x + slide * 0.25 + hx * 0.5, e.y + hy * 0.5, 0);
     if (this.set.roll) this.cam.rotateZ(this.set.roll(this.env, this.t));
     // questions cover the lower part of the screen, so the picture moves up out of their way
-    const up = (this.raised ? 0.2 : 0) - (this.up || 0);
-    if (Math.abs(up) > 0.0005) {
+    // and somebody standing beside a page moves over (aside: how far to the right, in screen widths)
+    const up = (this.raised ? 0.2 : 0) - (this.up || 0), over = (this.aside || 0) - (this.over || 0);
+    if (Math.abs(up) > 0.0005 || Math.abs(over) > 0.0005) {
       this.up = (this.up || 0) + up * Math.min(1, dt * 4);
-      this.cam.setViewOffset(1000 * this.cam.aspect, 1000, 0, this.up * 1000, 1000 * this.cam.aspect, 1000);
+      this.over = (this.over || 0) + over * (this.fade < 0.1 ? 1 : Math.min(1, dt * 4));
+      this.cam.setViewOffset(1000 * this.cam.aspect, 1000, -this.over * 1000 * this.cam.aspect, this.up * 1000, 1000 * this.cam.aspect, 1000);
     }
     const g = this.press.uniforms;
     g.t.value = this.t % 10;

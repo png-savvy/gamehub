@@ -1,7 +1,7 @@
 # Late Checkout
 
-Stop-motion horror for one player. The Belvedere Grand is flooded, its new spa has infected two hundred guests, and the
-staff are still trying to do their jobs. Ten questions a night, 14 endings, about eight minutes.
+Stop-motion horror for one player, or for a room with up to 12 phones. The Belvedere Grand is flooded, its new spa has infected two hundred guests, and the
+staff are still trying to do their jobs. Eleven to fourteen questions a night, 34 endings, about ten minutes.
 
     node server.js        # http://localhost:4880   (no packages to install; Node 20 or later)
     npm test
@@ -28,10 +28,29 @@ Everything is sculpted, lit and filmed ahead of time, so any phone can play it. 
 4. `render/farm.sh <workers> <threads>`: films every shot that has no `render/out/shots/<beat>/order.json` yet. Remove that folder to film a shot again.
    `render/farm_gpu.sh 3` does the same on a Radeon through the portable Windows Blender, about five times faster; it expects that Blender and a
    copy of `render/`, `story/` and `audio/*.json` in `%LOCALAPPDATA%\late-checkout-render` (or `LATE_CHECKOUT_WIN`), with `render/gpu_film.py` beside them.
-5. `tools/reel.py`: puts pictures and sound together into `public/film/`.
+5. `tools/reel.py`: puts pictures and sound together into `public/film/`. It also sets the pace: panicky lines cut in on each other, dry and menacing
+   ones get a held look afterwards.
 
 In `render/`: `puppets.py` and `troupe.py` are the cast, `places.py` the sets, `perform.py` how a body moves, `direct.py` how a line is staged,
-`moments.py` every shot that is more than somebody talking. `proof.py` takes a quick still of any shot. Bodies move six times a second and
+`moments.py` every shot that is more than somebody talking. `proof.py` takes a quick still of any shot. `lineup.py` takes a cast photograph. Bodies move six times a second and
 mouths twelve, as in real stop motion. Blender 4.2 and the voice models are only needed to make the film, not to play it.
 
 The earlier ink-style demo (`demo/`) and the voice takes are kept on the machine they were made on, not in git.
+
+## With friends
+
+"Check in with friends" opens a room. Everybody scans the code (`phone.html`), every question goes to the phones, and most votes
+win. Whoever holds the master key breaks a tie, and it moves on with every question. There are 45 seconds to answer; the hotel waits
+if nobody has. If every phone leaves, the big screen can choose again.
+
+Anybody can override the vote, as often as the players agreed in the lobby (`../override/README.md`).
+The big screen still tells the story by itself (`public/party.js` puts the question out and counts the votes), so playing alone costs
+the server nothing extra. `party.js` keeps rooms in memory and passes messages: down by Server-Sent Events, up by small POSTs.
+`MAX_ROOMS` (40), `CREATE_KEY` (a password for opening a room; playing alone never asks) and `PUBLIC_URL` (the address in the QR code)
+work as in the other games. `public/qr.js` is node-qrcode, bundled; its first line says how.
+
+## The staff appraisal
+
+After an ending, "Your staff appraisal" says who the player turned out to be. It is worked out in the browser (`public/appraisal.js`)
+from the answers it already keeps, and nothing about it is sent anywhere. The words are in `story/character.js`; see
+[`../profile/README.md`](../profile/README.md).

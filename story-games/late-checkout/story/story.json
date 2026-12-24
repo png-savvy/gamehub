@@ -302,23 +302,23 @@
    "beats": [
     {
      "id": "hall1",
-     "say": "hall1",
+     "say": "hall1r",
      "who": "dee",
      "shot": "med",
      "mood": "firm",
      "gest": "point:right",
      "look": "marcus",
-     "text": "There's a van. Mr. Vane keeps the keys in his suite, fourth floor. We take the lift."
+     "text": "There's a van out front. The keys are up in Mr. Vane's suite. Fourth floor."
     },
     {
      "id": "hall2",
-     "say": "hall2",
+     "say": "hall2r",
      "who": "marcus",
      "shot": "cu",
      "mood": "scared",
      "gest": "clutch",
      "look": "dee",
-     "text": "You want to go further into the hotel? On purpose?"
+     "text": "So the plan to get out... is to go further in?"
     },
     {
      "id": "hall_squeak",
@@ -598,13 +598,13 @@
     },
     {
      "id": "lift4",
-     "say": "lift4",
+     "say": "lift4r",
      "who": "dee",
      "shot": "cu",
      "mood": "firm",
      "gest": "none",
      "look": "marcus",
-     "text": "Halloran said let them do their jobs. In a lift, that's standing still and saying nothing.",
+     "text": "Halloran said, let them do their jobs. So we're passengers. Passengers face the wall.",
      "if": "rule"
     }
    ],
@@ -1354,7 +1354,16 @@
    "fx": {
     "toby": 1
    },
-   "go": "wed"
+   "go": [
+    [
+     "arm==1",
+     "arm"
+    ],
+    [
+     "",
+     "kid"
+    ]
+   ]
   },
   "tie": {
    "set": "corridor4",
@@ -1411,7 +1420,16 @@
     "toby": 1,
     "tied": 1
    },
-   "go": "wed"
+   "go": [
+    [
+     "arm==1",
+     "arm"
+    ],
+    [
+     "",
+     "kid"
+    ]
+   ]
   },
   "leave": {
    "set": "corridor4",
@@ -1455,7 +1473,979 @@
    "fx": {
     "toby": 0
    },
-   "go": "wed"
+   "go": [
+    [
+     "arm==1",
+     "arm"
+    ],
+    [
+     "",
+     "kid"
+    ]
+   ]
+  },
+  "arm": {
+   "set": "corridor4",
+   "beats": [
+    {
+     "id": "arm_armback",
+     "act": "armback",
+     "len": 3.2
+    },
+    {
+     "id": "arm1",
+     "say": "arm1",
+     "who": "dennis",
+     "shot": "med",
+     "mood": "polite",
+     "gest": "holdarm",
+     "look": "marcus",
+     "text": "There you are, sir. You left without your arm."
+    },
+    {
+     "id": "arm2",
+     "say": "arm2",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "baffled",
+     "gest": "none",
+     "look": "dee",
+     "text": "He followed us up four floors. With the arm."
+    },
+    {
+     "id": "arm3",
+     "say": "arm3",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "dennis",
+     "text": "Dennis, honey. Whose arm is that?"
+    },
+    {
+     "id": "arm4",
+     "say": "arm4",
+     "who": "dennis",
+     "shot": "cu",
+     "mood": "polite",
+     "gest": "holdarm",
+     "look": "dee",
+     "text": "Walter's, miss. He was giving me a hand with the luggage."
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "He’s holding it out to you.",
+    "a": [
+     {
+      "t": "Take it. Say thank you.",
+      "to": "take"
+     },
+     {
+      "t": "“I think Walter wants it back.”",
+      "to": "walter"
+     }
+    ]
+   }
+  },
+  "take": {
+   "set": "corridor4",
+   "beats": [
+    {
+     "id": "take1",
+     "say": "take1",
+     "who": "marcus",
+     "shot": "med",
+     "mood": "touched",
+     "gest": "holdarm",
+     "look": "dennis",
+     "text": "Thank you, Dennis. It's... just what I wanted."
+    },
+    {
+     "id": "take2",
+     "say": "take2",
+     "who": "dennis",
+     "shot": "cu",
+     "mood": "touched",
+     "gest": "clasp",
+     "look": "marcus",
+     "text": "Oh, sir. I'd better come along. In case you drop it."
+    },
+    {
+     "id": "take3",
+     "say": "take3",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "panic",
+     "gest": "holdarm",
+     "look": "arm",
+     "text": "It's holding my hand. Dee. It's holding my hand."
+    }
+   ],
+   "fx": {
+    "dennis": 1,
+    "arm": 2
+   },
+   "go": "kid"
+  },
+  "walter": {
+   "set": "corridor4",
+   "beats": [
+    {
+     "id": "walter1",
+     "say": "walter1",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "palm",
+     "look": "dennis",
+     "text": "I think Walter might want it back."
+    },
+    {
+     "id": "walter2",
+     "say": "walter2",
+     "who": "dennis",
+     "shot": "cu",
+     "mood": "thinking",
+     "gest": "holdarm",
+     "look": "dee",
+     "text": "That's very thoughtful, miss. He's in the boiler room. Mostly."
+    },
+    {
+     "id": "walter3",
+     "say": "walter3",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "shock",
+     "gest": "none",
+     "look": "dee",
+     "text": "Mostly?"
+    },
+    {
+     "id": "walter4",
+     "say": "walter4",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "dry",
+     "gest": "none",
+     "look": "marcus",
+     "text": "Never ask a bellhop a follow-up question."
+    }
+   ],
+   "fx": {
+    "arm": 0
+   },
+   "go": "kid"
+  },
+  "kid": {
+   "set": "nursery",
+   "beats": [
+    {
+     "id": "kid_nursery",
+     "act": "nursery",
+     "len": 4.4
+    },
+    {
+     "id": "kid1",
+     "say": "kid1",
+     "who": "kid",
+     "shot": "bedside",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "dee",
+     "text": "Shh. You'll make him lose his place."
+    },
+    {
+     "id": "kid2",
+     "say": "kid2",
+     "who": "dad",
+     "shot": "cu",
+     "mood": "eerie",
+     "gest": "book",
+     "look": "page",
+     "text": "And the rabbit went home. And the rabbit went home."
+    },
+    {
+     "id": "kid3",
+     "say": "kid3",
+     "who": "kid",
+     "shot": "bedside",
+     "mood": "thinking",
+     "gest": "none",
+     "look": "dad",
+     "text": "It's been that page since Tuesday."
+    },
+    {
+     "id": "kid4",
+     "say": "kid4",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "worried",
+     "gest": "none",
+     "look": "dee",
+     "text": "Dee. They're infected. We can't leave a kid in there."
+    },
+    {
+     "id": "kid5",
+     "say": "kid5",
+     "who": "kid",
+     "shot": "bedside",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "dee",
+     "text": "They never used to read to me. They're nicer now."
+    },
+    {
+     "id": "kid6",
+     "say": "kid6",
+     "who": "mom",
+     "shot": "med",
+     "mood": "polite",
+     "gest": "clasp",
+     "look": "dee",
+     "text": "Bedtime, Birdie. Say goodnight to the staff."
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "“They’re nicer now.”",
+    "a": [
+     {
+      "t": "Take her. Run.",
+      "to": "snatch"
+     },
+     {
+      "t": "“The Kids’ Club is open!”",
+      "to": "club"
+     },
+     {
+      "t": "Leave her. She’s looked after.",
+      "to": "leavekid"
+     }
+    ]
+   }
+  },
+  "snatch": {
+   "set": "nursery",
+   "beats": [
+    {
+     "id": "snatch_grabkid",
+     "act": "grabkid",
+     "len": 2.6
+    },
+    {
+     "id": "snatch1",
+     "say": "snatch1",
+     "who": "kid",
+     "shot": "runkid",
+     "mood": "scared",
+     "gest": "none",
+     "look": "front",
+     "text": "I haven't got my shoes!"
+    },
+    {
+     "id": "snatch2",
+     "say": "snatch2",
+     "who": "mom",
+     "shot": "cu",
+     "mood": "fury",
+     "gest": "none",
+     "look": "dee",
+     "text": "That is our daughter."
+    },
+    {
+     "id": "snatch3",
+     "say": "snatch3",
+     "who": "dad",
+     "shot": "cu",
+     "mood": "menace",
+     "gest": "book",
+     "look": "front",
+     "text": "And the rabbit... ran."
+    }
+   ],
+   "fx": {
+    "kid": 2
+   },
+   "go": "down"
+  },
+  "club": {
+   "set": "nursery",
+   "beats": [
+    {
+     "id": "club1",
+     "say": "club1",
+     "who": "dee",
+     "shot": "med",
+     "mood": "polite",
+     "gest": "palm",
+     "look": "mom",
+     "text": "Good evening! The Kids' Club is open. It's drop-off only."
+    },
+    {
+     "id": "club2",
+     "say": "club2",
+     "who": "mom",
+     "shot": "cu",
+     "mood": "delighted",
+     "gest": "clasp",
+     "look": "dee",
+     "text": "Oh, how marvelous. Is there face painting?"
+    },
+    {
+     "id": "club3",
+     "say": "club3",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "polite",
+     "gest": "none",
+     "look": "mom",
+     "text": "There's everything. Pick-up is at noon."
+    },
+    {
+     "id": "club4",
+     "say": "club4",
+     "who": "dad",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "book",
+     "look": "dee",
+     "text": "Noon. We're never late."
+    },
+    {
+     "id": "club5",
+     "say": "club5",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "marcus",
+     "text": "Is there really a Kids' Club?"
+    },
+    {
+     "id": "club6",
+     "say": "club6",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "kid",
+     "text": "Kid, you're looking at it."
+    }
+   ],
+   "fx": {
+    "kid": 1
+   },
+   "go": "down"
+  },
+  "leavekid": {
+   "set": "nursery",
+   "beats": [
+    {
+     "id": "leavekid1",
+     "say": "leavekid1",
+     "who": "kid",
+     "shot": "bedside",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "dee",
+     "text": "Okay. Night night."
+    },
+    {
+     "id": "leavekid_nightlight",
+     "act": "nightlight",
+     "len": 2.8
+    },
+    {
+     "id": "leavekid2",
+     "say": "leavekid2",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "guilt",
+     "gest": "none",
+     "look": "dee",
+     "text": "That was the right thing. Right?"
+    },
+    {
+     "id": "leavekid3",
+     "say": "leavekid3",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "grim",
+     "gest": "none",
+     "look": "marcus",
+     "text": "Ask me in ten years."
+    }
+   ],
+   "fx": {
+    "kid": 0
+   },
+   "go": "down"
+  },
+  "down": {
+   "set": "corridor4",
+   "beats": [
+    {
+     "id": "down1",
+     "say": "down1",
+     "who": "marcus",
+     "shot": "med",
+     "mood": "worried",
+     "gest": "shrug",
+     "look": "dee",
+     "text": "So how do we get down? And don't say the lift."
+    },
+    {
+     "id": "down2",
+     "say": "down2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "thinking",
+     "gest": "none",
+     "look": "marcus",
+     "text": "There's music. That's the ballroom stairs. Or there's the laundry chute."
+    },
+    {
+     "id": "down3",
+     "say": "down3",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "sly",
+     "gest": "none",
+     "look": "dee",
+     "text": "I haven't been down a chute since nineteen seventy-four."
+    },
+    {
+     "id": "down4",
+     "say": "down4",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "thinking",
+     "gest": "none",
+     "look": "dee",
+     "text": "Daddy says the chute is only for towels.",
+     "if": "kid"
+    },
+    {
+     "id": "down5",
+     "say": "down5",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "keys",
+     "look": "rosalind",
+     "text": "Or we use Mrs. Pruitt's keys. They open everything. Even Vane's suite.",
+     "if": "master"
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "Which way down?",
+    "a": [
+     {
+      "t": "Follow the music.",
+      "to": "wed"
+     },
+     {
+      "t": "Take the laundry chute.",
+      "to": "laundry"
+     },
+     {
+      "t": "Try her keys on Vane’s suite.",
+      "to": "pent",
+      "if": "master"
+     }
+    ]
+   }
+  },
+  "laundry": {
+   "set": "laundry",
+   "beats": [
+    {
+     "id": "laundry_chute",
+     "act": "chute",
+     "len": 3.6
+    },
+    {
+     "id": "laundry1",
+     "say": "laundry1",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "upset",
+     "gest": "none",
+     "look": "dee",
+     "text": "I got stuck. Twice. We don't talk about it."
+    },
+    {
+     "id": "laundry2",
+     "say": "laundry2",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "delighted",
+     "gest": "none",
+     "look": "marcus",
+     "text": "Oh, we'll be talking about it for years."
+    },
+    {
+     "id": "laundry3",
+     "say": "laundry3",
+     "who": "toby",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "dee",
+     "text": "You sent the trolley down first. I was still on it.",
+     "if": "tied"
+    },
+    {
+     "id": "laundry_presser",
+     "act": "presser",
+     "len": 3.4
+    },
+    {
+     "id": "laundry4",
+     "say": "laundry4",
+     "who": "presser",
+     "shot": "med",
+     "mood": "eerie",
+     "gest": "none",
+     "look": "dee",
+     "text": "You're out of uniform."
+    },
+    {
+     "id": "laundry5",
+     "say": "laundry5",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "scared",
+     "gest": "none",
+     "look": "presser",
+     "text": "We're... new."
+    },
+    {
+     "id": "laundry6",
+     "say": "laundry6",
+     "who": "presser",
+     "shot": "cu",
+     "mood": "menace",
+     "gest": "none",
+     "look": "marcus",
+     "text": "If it isn't staff, it's laundry."
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "“If it isn’t staff, it’s laundry.”",
+    "a": [
+     {
+      "t": "Put on the spare name badges.",
+      "to": "badges"
+     },
+     {
+      "t": "Say it’s your day off.",
+      "to": "dayoff"
+     },
+     {
+      "t": "Hide in the clean towels.",
+      "to": "towels"
+     }
+    ]
+   }
+  },
+  "badges": {
+   "set": "laundry",
+   "beats": [
+    {
+     "id": "badges1",
+     "say": "badges1",
+     "who": "marcus",
+     "shot": "med",
+     "mood": "baffled",
+     "gest": "tag",
+     "look": "front",
+     "text": "Why am I Pamela?"
+    },
+    {
+     "id": "badges2",
+     "say": "badges2",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "smug",
+     "gest": "tag",
+     "look": "marcus",
+     "text": "I'm Gary. I've been married to a Gary."
+    },
+    {
+     "id": "badges3",
+     "say": "badges3",
+     "who": "presser",
+     "shot": "med",
+     "mood": "polite",
+     "gest": "none",
+     "look": "dee",
+     "text": "Welcome to the team. Shift ends when the last guest checks out."
+    },
+    {
+     "id": "badges4",
+     "say": "badges4",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "rosalind",
+     "text": "Nobody's checked out since Tuesday."
+    }
+   ],
+   "fx": {
+    "badge": 1
+   },
+   "go": "dinner"
+  },
+  "dayoff": {
+   "set": "laundry",
+   "beats": [
+    {
+     "id": "dayoff1",
+     "say": "dayoff1",
+     "who": "dee",
+     "shot": "med",
+     "mood": "polite",
+     "gest": "palm",
+     "look": "presser",
+     "text": "Actually, it's our day off."
+    },
+    {
+     "id": "dayoff2",
+     "say": "dayoff2",
+     "who": "presser",
+     "shot": "cu",
+     "mood": "baffled",
+     "gest": "none",
+     "look": "dee",
+     "text": "Day... off?"
+    },
+    {
+     "id": "dayoff3",
+     "say": "dayoff3",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "presser",
+     "text": "You get one too, you know. Every week."
+    },
+    {
+     "id": "dayoff4",
+     "say": "dayoff4",
+     "who": "presser",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "down",
+     "text": "Nineteen years. Nobody said."
+    },
+    {
+     "id": "dayoff_irondown",
+     "act": "irondown",
+     "len": 2.4
+    },
+    {
+     "id": "dayoff5",
+     "say": "dayoff5",
+     "who": "presser",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "dee",
+     "text": "I should like to see the sea."
+    },
+    {
+     "id": "dayoff6",
+     "say": "dayoff6",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "presser",
+     "text": "Buddy, you won't have to go far."
+    }
+   ],
+   "fx": {
+    "off": 1
+   },
+   "go": "dinner"
+  },
+  "towels": {
+   "set": "laundry",
+   "beats": [
+    {
+     "id": "towels1",
+     "say": "towels1",
+     "who": "presser",
+     "shot": "med",
+     "mood": "polite",
+     "gest": "none",
+     "look": "front",
+     "text": "Clean towels. For the spa."
+    },
+    {
+     "id": "towels_basket",
+     "act": "basket",
+     "len": 3.0
+    },
+    {
+     "id": "towels2",
+     "say": "towels2",
+     "who": "marcus",
+     "shot": "incart",
+     "mood": "scared",
+     "gest": "none",
+     "look": "front",
+     "text": "We're being delivered."
+    },
+    {
+     "id": "towels3",
+     "say": "towels3",
+     "who": "rosalind",
+     "shot": "incart",
+     "mood": "smug",
+     "gest": "none",
+     "look": "marcus",
+     "text": "Best service I've had all week."
+    }
+   ],
+   "fx": {
+    "basket": 1
+   },
+   "go": "spa"
+  },
+  "pent": {
+   "set": "penthouse",
+   "beats": [
+    {
+     "id": "pent_pent",
+     "act": "pent",
+     "len": 3.8
+    },
+    {
+     "id": "pent1",
+     "say": "pent1",
+     "who": "rosalind",
+     "shot": "med",
+     "mood": "grand",
+     "gest": "none",
+     "look": "front",
+     "text": "So this is where the money sleeps."
+    },
+    {
+     "id": "pent2",
+     "say": "pent2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "upset",
+     "gest": "none",
+     "look": "marcus",
+     "text": "The hook's empty. He's got the keys with him. Down at the spa."
+    },
+    {
+     "id": "pent3",
+     "say": "pent3",
+     "who": "marcus",
+     "shot": "med",
+     "mood": "joy",
+     "gest": "point:phone",
+     "look": "dee",
+     "text": "Dee! There's a phone! It's got a little light on!"
+    },
+    {
+     "id": "pent4",
+     "say": "pent4",
+     "who": "coast",
+     "shot": "phonecu",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "dee",
+     "text": "Coastguard here. We can have a boat to you by dawn. Is anybody there sick?"
+    },
+    {
+     "id": "pent5",
+     "say": "pent5",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "grim",
+     "gest": "none",
+     "look": "dee",
+     "text": "Say yes, and they'll burn it. Say no, and they'll catch it."
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "“Is anybody there sick?”",
+    "a": [
+     {
+      "t": "“Yes. Two hundred people.”",
+      "to": "truth"
+     },
+     {
+      "t": "“No. Everybody’s fine.”",
+      "to": "lie"
+     },
+     {
+      "t": "Hang up.",
+      "to": "hangup"
+     }
+    ]
+   }
+  },
+  "truth": {
+   "set": "penthouse",
+   "beats": [
+    {
+     "id": "truth1",
+     "say": "truth1",
+     "who": "dee",
+     "shot": "phonecu",
+     "mood": "firm",
+     "gest": "none",
+     "look": "front",
+     "text": "Yes. Two hundred people. Maybe more."
+    },
+    {
+     "id": "truth2",
+     "say": "truth2",
+     "who": "coast",
+     "shot": "phonecu",
+     "mood": "firm",
+     "gest": "none",
+     "look": "front",
+     "text": "Understood. Stay in the building. Nobody leaves."
+    },
+    {
+     "id": "truth3",
+     "say": "truth3",
+     "who": "dee",
+     "shot": "phonecu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "front",
+     "text": "And if somebody does?"
+    },
+    {
+     "id": "truth4",
+     "say": "truth4",
+     "who": "coast",
+     "shot": "phonecu",
+     "mood": "firm",
+     "gest": "none",
+     "look": "front",
+     "text": "Ma'am. Nobody leaves."
+    },
+    {
+     "id": "truth5",
+     "say": "truth5",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "dee",
+     "text": "That's good, right? That sounded good."
+    }
+   ],
+   "fx": {
+    "call": 1
+   },
+   "go": "spa"
+  },
+  "lie": {
+   "set": "penthouse",
+   "beats": [
+    {
+     "id": "lie1",
+     "say": "lie1",
+     "who": "dee",
+     "shot": "phonecu",
+     "mood": "polite",
+     "gest": "none",
+     "look": "front",
+     "text": "No! No, everybody's... fine."
+    },
+    {
+     "id": "lie2",
+     "say": "lie2",
+     "who": "coast",
+     "shot": "phonecu",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "front",
+     "text": "Great! My wife loves that place. How's the food?"
+    },
+    {
+     "id": "lie3",
+     "say": "lie3",
+     "who": "dee",
+     "shot": "phonecu",
+     "mood": "deadpan",
+     "gest": "none",
+     "look": "front",
+     "text": "Nobody ever leaves."
+    },
+    {
+     "id": "lie4",
+     "say": "lie4",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "grim",
+     "gest": "none",
+     "look": "dee",
+     "text": "That was a very good lie, honey. I'd know."
+    }
+   ],
+   "fx": {
+    "call": 2
+   },
+   "go": "spa"
+  },
+  "hangup": {
+   "set": "penthouse",
+   "beats": [
+    {
+     "id": "hangup_hangup",
+     "act": "hangup",
+     "len": 1.8
+    },
+    {
+     "id": "hangup1",
+     "say": "hangup1",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "shock",
+     "gest": "none",
+     "look": "dee",
+     "text": "You hung up? On the coastguard?"
+    },
+    {
+     "id": "hangup2",
+     "say": "hangup2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "guilt",
+     "gest": "none",
+     "look": "down",
+     "text": "There wasn't a right answer."
+    },
+    {
+     "id": "hangup3",
+     "say": "hangup3",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "dee",
+     "text": "There never is, dear. That's why they ask."
+    }
+   ],
+   "fx": {},
+   "go": "spa"
   },
   "wed": {
    "set": "ballroom",
@@ -1781,6 +2771,39 @@
      "gest": "none",
      "look": "marcus",
      "text": "Nobody leaves my table hungry. Nobody... leaves my table."
+    },
+    {
+     "id": "dinner_tied",
+     "say": "dinner_tied",
+     "who": "chef",
+     "shot": "cu",
+     "mood": "delighted",
+     "gest": "none",
+     "look": "dee",
+     "text": "And you brought me meat! On a trolley!",
+     "if": "tied"
+    },
+    {
+     "id": "dinner_tied2",
+     "say": "dinner_tied2",
+     "who": "toby",
+     "shot": "cu",
+     "mood": "panic",
+     "gest": "none",
+     "look": "chef",
+     "text": "Hi, Chef. It's just me.",
+     "if": "tied"
+    },
+    {
+     "id": "dinner_kid",
+     "say": "dinner_kid",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "polite",
+     "gest": "none",
+     "look": "chef",
+     "text": "No, thank you. I've brushed my teeth.",
+     "if": "kid"
     }
    ],
    "fx": {},
@@ -1798,9 +2821,142 @@
      {
       "t": "Let Marcus try it first.",
       "to": "taste"
+     },
+     {
+      "t": "Make Toby say sorry about the salt.",
+      "to": "salt",
+      "if": "toby"
+     },
+     {
+      "t": "Serve it. You work here now.",
+      "to": "serve",
+      "if": "badge"
      }
     ]
    }
+  },
+  "salt": {
+   "set": "dining",
+   "beats": [
+    {
+     "id": "salt1",
+     "say": "salt1",
+     "who": "toby",
+     "shot": "med",
+     "mood": "guilt",
+     "gest": "wring",
+     "look": "chef",
+     "text": "Chef? About Tuesday. I said it needed salt."
+    },
+    {
+     "id": "salt2",
+     "say": "salt2",
+     "who": "chef",
+     "shot": "cu",
+     "mood": "menace",
+     "gest": "none",
+     "look": "toby",
+     "text": "I remember. I bit you."
+    },
+    {
+     "id": "salt3",
+     "say": "salt3",
+     "who": "toby",
+     "shot": "cu",
+     "mood": "scared",
+     "gest": "none",
+     "look": "chef",
+     "text": "You did. Quite hard."
+    },
+    {
+     "id": "salt4",
+     "say": "salt4",
+     "who": "chef",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "soup",
+     "text": "Thirty years. Everybody says \"delicious.\" Nobody says \"salt.\""
+    },
+    {
+     "id": "salt_pinch",
+     "act": "pinch",
+     "len": 2.6
+    },
+    {
+     "id": "salt5",
+     "say": "salt5",
+     "who": "chef",
+     "shot": "med",
+     "mood": "joy",
+     "gest": "up",
+     "look": "toby",
+     "text": "SALT! The boy was right!"
+    },
+    {
+     "id": "salt6",
+     "say": "salt6",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "dry",
+     "gest": "none",
+     "look": "dee",
+     "text": "I've seen marriages end over less."
+    }
+   ],
+   "fx": {
+    "salt": 1
+   },
+   "go": "spa"
+  },
+  "serve": {
+   "set": "dining",
+   "beats": [
+    {
+     "id": "serve1",
+     "say": "serve1",
+     "who": "chef",
+     "shot": "med",
+     "mood": "menace",
+     "gest": "none",
+     "look": "marcus",
+     "text": "Pamela! Table nine!"
+    },
+    {
+     "id": "serve2",
+     "say": "serve2",
+     "who": "marcus",
+     "shot": "med",
+     "mood": "panic",
+     "gest": "tray",
+     "look": "chef",
+     "text": "Yes, Chef! Right away, Chef!"
+    },
+    {
+     "id": "serve3",
+     "say": "serve3",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "polite",
+     "gest": "none",
+     "look": "front",
+     "text": "Keep walking. Smile. Keep walking."
+    },
+    {
+     "id": "serve4",
+     "say": "serve4",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "delighted",
+     "gest": "cash",
+     "look": "dee",
+     "text": "Somebody tipped me."
+    }
+   ],
+   "fx": {
+    "served": 1
+   },
+   "go": "spa"
   },
   "eat": {
    "set": "dining",
@@ -2046,6 +3202,17 @@
      "gest": "none",
      "look": "rosalind",
      "text": "I have luggage."
+    },
+    {
+     "id": "spa_kid",
+     "say": "spa_kid",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "vane",
+     "text": "Is that the man who owns the water?",
+     "if": "kid"
     }
    ],
    "fx": {},
@@ -2382,14 +3549,43 @@
      "text": "They were waving. They thought I was going for help."
     },
     {
-     "id": "deal3",
-     "say": "deal3",
+     "id": "deal_pass",
+     "say": "deal_pass",
+     "who": "vane",
+     "shot": "van",
+     "mood": "bored",
+     "gest": "drive",
+     "look": "dee",
+     "text": "Pass me that bottle, would you? I'm parched."
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "It’s spa water. He hasn’t noticed.",
+    "a": [
+     {
+      "t": "Pass him the bottle.",
+      "to": "sip"
+     },
+     {
+      "t": "Tell him.",
+      "to": "warn"
+     }
+    ]
+   }
+  },
+  "sip": {
+   "set": "van",
+   "beats": [
+    {
+     "id": "sip1",
+     "say": "sip1",
      "who": "vane",
      "shot": "van",
      "mood": "bored",
      "gest": "drink",
      "look": "dee",
-     "text": "Damn. That was my last imported bottle. What was this one?"
+     "text": "Hm. That isn't my usual. What is it?"
     },
     {
      "id": "deal4",
@@ -2414,6 +3610,73 @@
    ],
    "fx": {},
    "end": "deal"
+  },
+  "warn": {
+   "set": "van",
+   "beats": [
+    {
+     "id": "warn1",
+     "say": "warn1",
+     "who": "dee",
+     "shot": "vancu",
+     "mood": "grim",
+     "gest": "none",
+     "look": "vane",
+     "text": "Don't. It's from the spa."
+    },
+    {
+     "id": "warn2",
+     "say": "warn2",
+     "who": "vane",
+     "shot": "van",
+     "mood": "smug",
+     "gest": "drive",
+     "look": "dee",
+     "text": "You could have let me drink it."
+    },
+    {
+     "id": "warn3",
+     "say": "warn3",
+     "who": "dee",
+     "shot": "vancu",
+     "mood": "deadpan",
+     "gest": "none",
+     "look": "road",
+     "text": "I thought about it."
+    },
+    {
+     "id": "warn4",
+     "say": "warn4",
+     "who": "vane",
+     "shot": "van",
+     "mood": "delighted",
+     "gest": "drive",
+     "look": "dee",
+     "text": "You're promoted. Miami opens in May."
+    },
+    {
+     "id": "warn5",
+     "say": "warn5",
+     "who": "dee",
+     "shot": "vancu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "vane",
+     "text": "Does it have a spa?"
+    },
+    {
+     "id": "warn6",
+     "say": "warn6",
+     "who": "vane",
+     "shot": "van",
+     "mood": "smug",
+     "gest": "drive",
+     "look": "road",
+     "text": "Not yet."
+    }
+   ],
+   "fx": {},
+   "end": "promo"
   },
   "last": {
    "set": "lobbydawn",
@@ -2486,6 +3749,127 @@
      "look": "dee",
      "text": "I got the van started! I was in a hurry!",
      "if": "groom"
+    },
+    {
+     "id": "last_cruel",
+     "say": "last_cruel",
+     "who": "halloranx",
+     "shot": "cu",
+     "mood": "eerie",
+     "gest": "none",
+     "look": "dee",
+     "text": "Morning, Dee. I've got the door.",
+     "if": "cruel"
+    },
+    {
+     "id": "last_sleeve",
+     "say": "last_sleeve",
+     "who": "halloranx",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "dee",
+     "text": "You were right to ask, sweetheart. I'd have asked.",
+     "if": "sleeve"
+    },
+    {
+     "id": "last_ride",
+     "say": "last_ride",
+     "who": "guest",
+     "shot": "cu",
+     "mood": "polite",
+     "gest": "none",
+     "look": "dee",
+     "text": "You faced the wall. So few people do.",
+     "if": "ride&&!report"
+    },
+    {
+     "id": "last_badge",
+     "say": "last_badge",
+     "who": "pruitt",
+     "shot": "cu",
+     "mood": "polite",
+     "gest": "none",
+     "look": "dee",
+     "text": "Remember, dears. Shift ends when the last guest's gone.",
+     "if": "badge"
+    },
+    {
+     "id": "last_salt",
+     "say": "last_salt",
+     "who": "chef",
+     "shot": "med",
+     "mood": "proud",
+     "gest": "welcome",
+     "look": "dee",
+     "text": "Breakfast in five minutes! With salt!",
+     "if": "salt"
+    },
+    {
+     "id": "last_off",
+     "say": "last_off",
+     "who": "presser",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "dee",
+     "text": "I told the others, miss. About the day off.",
+     "if": "off"
+    },
+    {
+     "id": "last_bride",
+     "say": "last_bride",
+     "who": "bride",
+     "shot": "cu",
+     "mood": "bridal",
+     "gest": "bouquet",
+     "look": "marcus",
+     "text": "Marcus. You owe me a groom.",
+     "if": "groom&&soup==0"
+    },
+    {
+     "id": "last_quar",
+     "say": "last_quar",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "grim",
+     "gest": "none",
+     "look": "window",
+     "text": "There are your boats. They've stopped a mile out.",
+     "if": "call==1"
+    },
+    {
+     "id": "last_wife",
+     "say": "last_wife",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "window",
+     "text": "There's your boat. He's brought his wife.",
+     "if": "call==2"
+    },
+    {
+     "id": "last_page",
+     "say": "last_page",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "realise",
+     "gest": "read",
+     "look": "rosalind",
+     "text": "There's a page two. \"Three days without the water, and it wears off.\"",
+     "if": "report"
+    },
+    {
+     "id": "last_hung",
+     "say": "last_hung",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "shock",
+     "gest": "none",
+     "look": "queue",
+     "text": "You mean they're not dead? They're hungover?",
+     "if": "report"
     }
    ],
    "fx": {},
@@ -2503,6 +3887,31 @@
      {
       "t": "Stay. Somebody has to run this place.",
       "to": "stay"
+     },
+     {
+      "t": "Nobody checks out. Turn off the water.",
+      "to": "dry",
+      "if": "report"
+     },
+     {
+      "t": "Tell Chef to call breakfast.",
+      "to": "brk",
+      "if": "salt"
+     },
+     {
+      "t": "Walk out to the boat.",
+      "to": "boat",
+      "if": "call"
+     },
+     {
+      "t": "“Marcus. Marry her.”",
+      "to": "plus",
+      "if": "groom&&soup==0"
+     },
+     {
+      "t": "Give the staff the day off.",
+      "to": "offday",
+      "if": "off"
      }
     ]
    }
@@ -2523,6 +3932,14 @@
      "e_meal"
     ],
     [
+     "cruel",
+     "e_home"
+    ],
+    [
+     "badge",
+     "e_over"
+    ],
+    [
      "!keys && !groom",
      "e_valet"
     ],
@@ -2531,8 +3948,24 @@
      "e_left"
     ],
     [
+     "full",
+     "seats"
+    ],
+    [
+     "kid==2",
+     "e_follow"
+    ],
+    [
      "soup==2",
      "e_song"
+    ],
+    [
+     "cash==2 && !paid",
+     "e_split"
+    ],
+    [
+     "!kid",
+     "e_free"
     ],
     [
      "dennis",
@@ -2568,6 +4001,10 @@
     [
      "soup==1",
      "e_month"
+    ],
+    [
+     "kid && toby && soup==0 && !report",
+     "noon"
     ],
     [
      "",
@@ -2607,12 +4044,20 @@
    "fx": {},
    "go": [
     [
+     "report",
+     "e_print"
+    ],
+    [
      "soup==2",
      "e_dance"
     ],
     [
      "!toby",
      "e_lost"
+    ],
+    [
+     "arm==2",
+     "e_arm"
     ],
     [
      "dennis",
@@ -2641,6 +4086,10 @@
    "fx": {},
    "go": [
     [
+     "kid==1",
+     "e_club"
+    ],
+    [
      "dennis",
      "e_new"
     ],
@@ -2649,6 +4098,345 @@
      "e_stars"
     ]
    ]
+  },
+  "seats": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "seats1",
+     "say": "seats1",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "thinking",
+     "gest": "none",
+     "look": "dee",
+     "text": "Six seats. I've counted us twice."
+    },
+    {
+     "id": "seats2",
+     "say": "seats2",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "guilt",
+     "gest": "none",
+     "look": "dee",
+     "text": "So who isn't coming?"
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "Six seats. You were nice to too many people.",
+    "a": [
+     {
+      "t": "Give up your own seat.",
+      "to": "captain"
+     },
+     {
+      "t": "“Dennis, how do you feel about the roof?”",
+      "to": "roof",
+      "if": "dennis"
+     },
+     {
+      "t": "Let Mr. Halloran stay.",
+      "to": "paid",
+      "if": "hal"
+     }
+    ]
+   }
+  },
+  "captain": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "captain1",
+     "say": "captain1",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "dee",
+     "text": "Get in the van, Dee."
+    },
+    {
+     "id": "captain2",
+     "say": "captain2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "keys",
+     "look": "rosalind",
+     "text": "Somebody has to check them in. Go on."
+    },
+    {
+     "id": "captain3",
+     "say": "captain3",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "touched",
+     "gest": "none",
+     "look": "dee",
+     "text": "I'll make you a playlist."
+    },
+    {
+     "id": "captain4",
+     "say": "captain4",
+     "who": "dee",
+     "shot": "desk",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "front",
+     "text": "Good morning. Welcome to the Belvedere Grand."
+    }
+   ],
+   "fx": {},
+   "end": "captain"
+  },
+  "roof": {
+   "set": "van",
+   "beats": [
+    {
+     "id": "roof_roofrack",
+     "act": "roofrack",
+     "len": 3.2
+    },
+    {
+     "id": "roof1",
+     "say": "roof1",
+     "who": "dennis",
+     "shot": "rooftop",
+     "mood": "joy",
+     "gest": "none",
+     "look": "front",
+     "text": "Lovely view, miss!"
+    },
+    {
+     "id": "roof2",
+     "say": "roof2",
+     "who": "marcus",
+     "shot": "vancu",
+     "mood": "delighted",
+     "gest": "none",
+     "look": "window",
+     "text": "He's taking people's luggage. As we pass them."
+    },
+    {
+     "id": "roof3",
+     "say": "roof3",
+     "who": "rosalind",
+     "shot": "vancu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "window",
+     "text": "Let him work, dear."
+    }
+   ],
+   "fx": {},
+   "end": "roof"
+  },
+  "paid": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "paid1",
+     "say": "paid1",
+     "who": "halloran",
+     "shot": "med",
+     "mood": "gentle",
+     "gest": "palm",
+     "look": "dee",
+     "text": "You go. I'm paid up until Sunday."
+    },
+    {
+     "id": "paid2",
+     "say": "paid2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "halloran",
+     "text": "Mr. Halloran..."
+    },
+    {
+     "id": "paid3",
+     "say": "paid3",
+     "who": "halloran",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "heart",
+     "look": "dee",
+     "text": "Twenty-two Christmases you've held that door for me. Let me get this one."
+    }
+   ],
+   "fx": {},
+   "end": "paid"
+  },
+  "noon": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "noon_parents",
+     "act": "parents",
+     "len": 3.4
+    },
+    {
+     "id": "noon1",
+     "say": "noon1",
+     "who": "mom",
+     "shot": "cu",
+     "mood": "polite",
+     "gest": "clasp",
+     "look": "dee",
+     "text": "We're here for our daughter."
+    },
+    {
+     "id": "noon2",
+     "say": "noon2",
+     "who": "dee",
+     "shot": "desk",
+     "mood": "scared",
+     "gest": "none",
+     "look": "mom",
+     "text": "Pick-up is at noon."
+    },
+    {
+     "id": "noon3",
+     "say": "noon3",
+     "who": "dad",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "book",
+     "look": "dee",
+     "text": "We didn't want to be late."
+    },
+    {
+     "id": "noon4",
+     "say": "noon4",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "mom",
+     "text": "Mommy?"
+    }
+   ],
+   "fx": {},
+   "ask": {
+    "q": "They’ve come for Birdie.",
+    "a": [
+     {
+      "t": "Let her say goodbye.",
+      "to": "bye"
+     },
+     {
+      "t": "“She’s asleep. I’ll tell her you came.”",
+      "to": "asleep"
+     }
+    ]
+   }
+  },
+  "bye": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "bye1",
+     "say": "bye1",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "mom",
+     "text": "Are you going swimming?"
+    },
+    {
+     "id": "bye2",
+     "say": "bye2",
+     "who": "mom",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "kid",
+     "text": "Just a quick dip, darling."
+    },
+    {
+     "id": "bye3",
+     "say": "bye3",
+     "who": "dad",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "book",
+     "look": "kid",
+     "text": "And the rabbit went home."
+    },
+    {
+     "id": "bye4",
+     "say": "bye4",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "dad",
+     "text": "It says \"the end,\" Daddy. You can stop now."
+    },
+    {
+     "id": "bye_handsea",
+     "act": "handsea",
+     "len": 5.0
+    }
+   ],
+   "fx": {},
+   "end": "bye"
+  },
+  "asleep": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "asleep1",
+     "say": "asleep1",
+     "who": "dee",
+     "shot": "desk",
+     "mood": "polite",
+     "gest": "none",
+     "look": "mom",
+     "text": "She's asleep. I'll tell her you came."
+    },
+    {
+     "id": "asleep2",
+     "say": "asleep2",
+     "who": "mom",
+     "shot": "cu",
+     "mood": "touched",
+     "gest": "none",
+     "look": "dee",
+     "text": "Thank you. You've been wonderful with her."
+    },
+    {
+     "id": "asleep_handsea",
+     "act": "handsea",
+     "len": 5.0
+    },
+    {
+     "id": "asleep3",
+     "say": "asleep3",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "dee",
+     "text": "Is it noon yet?"
+    },
+    {
+     "id": "asleep4",
+     "say": "asleep4",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "guilt",
+     "gest": "none",
+     "look": "down",
+     "text": "Not yet, honey."
+    }
+   ],
+   "fx": {},
+   "end": "noon"
   },
   "e_meal": {
    "set": "lobbydawn",
@@ -3115,6 +4903,803 @@
    ],
    "fx": {},
    "end": "stars"
+  },
+  "dry": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "dry1",
+     "say": "dry1",
+     "who": "dee",
+     "shot": "desk",
+     "mood": "firm",
+     "gest": "handup",
+     "look": "queue",
+     "text": "Nobody checks out today. Sit down, everybody. We're turning off the water."
+    },
+    {
+     "id": "dry2",
+     "say": "dry2",
+     "who": "guest",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "dee",
+     "text": "But I'd like a bath."
+    },
+    {
+     "id": "dry3",
+     "say": "dry3",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "guest",
+     "text": "I know. Three days. I'll stay with you."
+    },
+    {
+     "id": "dry4",
+     "say": "dry4",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "dee",
+     "text": "Mommy and Daddy too?",
+     "if": "kid"
+    },
+    {
+     "id": "dry_threedays",
+     "act": "threedays",
+     "len": 5.0
+    },
+    {
+     "id": "dry5",
+     "say": "dry5",
+     "who": "guestw",
+     "shot": "cu",
+     "mood": "baffled",
+     "gest": "none",
+     "look": "dee",
+     "text": "Excuse me. Why am I in a bathrobe?"
+    },
+    {
+     "id": "dry6",
+     "say": "dry6",
+     "who": "dennisw",
+     "shot": "med",
+     "mood": "relief",
+     "gest": "none",
+     "look": "dee",
+     "text": "Miss? I've had the strangest week.",
+     "if": "dennis"
+    },
+    {
+     "id": "dry7",
+     "say": "dry7",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "dee",
+     "text": "Did I play? Was I good?",
+     "if": "soup==2"
+    },
+    {
+     "id": "dry8",
+     "say": "dry8",
+     "who": "momw",
+     "shot": "cu",
+     "mood": "relief",
+     "gest": "none",
+     "look": "kid",
+     "text": "Birdie? Baby, have you eaten?",
+     "if": "kid"
+    },
+    {
+     "id": "dry9",
+     "say": "dry9",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "dee",
+     "text": "Go to bed, Dee."
+    },
+    {
+     "id": "dry10",
+     "say": "dry10",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "tired",
+     "gest": "none",
+     "look": "front",
+     "text": "Checkout's at eleven."
+    }
+   ],
+   "fx": {},
+   "end": "dry"
+  },
+  "e_print": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "e_print1",
+     "say": "e_print1",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "grim",
+     "gest": "none",
+     "look": "dee",
+     "text": "What did it say, on page two?"
+    },
+    {
+     "id": "e_print2",
+     "say": "e_print2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "guilt",
+     "gest": "read",
+     "look": "page",
+     "text": "\"Three days without the water. And it wears off.\""
+    },
+    {
+     "id": "e_print3",
+     "say": "e_print3",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "window",
+     "text": "Marcus was third in the queue.",
+     "if": "soup==2"
+    },
+    {
+     "id": "e_print4",
+     "say": "e_print4",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "grim",
+     "gest": "none",
+     "look": "dee",
+     "text": "You'd read that when you rang the bell."
+    },
+    {
+     "id": "e_print5",
+     "say": "e_print5",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "guilt",
+     "gest": "none",
+     "look": "down",
+     "text": "I know when I read it."
+    }
+   ],
+   "fx": {},
+   "end": "print"
+  },
+  "brk": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "brk1",
+     "say": "brk1",
+     "who": "chef",
+     "shot": "med",
+     "mood": "joy",
+     "gest": "up",
+     "look": "queue",
+     "text": "BREAKFAST!"
+    },
+    {
+     "id": "brk_allturn",
+     "act": "allturn",
+     "len": 3.2
+    },
+    {
+     "id": "brk2",
+     "say": "brk2",
+     "who": "guest",
+     "shot": "cu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "chef",
+     "text": "Is it... included?"
+    },
+    {
+     "id": "brk3",
+     "say": "brk3",
+     "who": "chef",
+     "shot": "cu",
+     "mood": "proud",
+     "gest": "none",
+     "look": "guest",
+     "text": "Everything is included!"
+    },
+    {
+     "id": "brk4",
+     "say": "brk4",
+     "who": "toby",
+     "shot": "cu",
+     "mood": "touched",
+     "gest": "none",
+     "look": "chef",
+     "text": "He's using salt."
+    },
+    {
+     "id": "brk5",
+     "say": "brk5",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "dry",
+     "gest": "none",
+     "look": "toby",
+     "text": "Don't look back, dear. He'll want feedback."
+    }
+   ],
+   "fx": {},
+   "end": "brk"
+  },
+  "boat": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "boat1",
+     "say": "boat1",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "firm",
+     "gest": "none",
+     "look": "rosalind",
+     "text": "Slowly. Hands where they can see them.",
+     "if": "call==1"
+    },
+    {
+     "id": "boat2",
+     "say": "boat2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "rosalind",
+     "text": "Come on. Before anybody asks for a towel.",
+     "if": "call==2"
+    }
+   ],
+   "fx": {},
+   "go": [
+    [
+     "call==1",
+     "e_quar"
+    ],
+    [
+     "",
+     "e_chain"
+    ]
+   ]
+  },
+  "e_quar": {
+   "set": "shore",
+   "beats": [
+    {
+     "id": "e_quar1",
+     "say": "e_quar1",
+     "who": "coast",
+     "shot": "hail",
+     "mood": "firm",
+     "gest": "none",
+     "look": "front",
+     "text": "Go back inside and close the door. This is your only warning."
+    },
+    {
+     "id": "e_quar2",
+     "say": "e_quar2",
+     "who": "dee",
+     "shot": "shorecu",
+     "mood": "terror",
+     "gest": "up",
+     "look": "front",
+     "text": "We're not sick!"
+    },
+    {
+     "id": "e_quar3",
+     "say": "e_quar3",
+     "who": "coast",
+     "shot": "hail",
+     "mood": "firm",
+     "gest": "none",
+     "look": "front",
+     "text": "That's what everybody says, ma'am."
+    },
+    {
+     "id": "e_quar4",
+     "say": "e_quar4",
+     "who": "rosalind",
+     "shot": "shorecu",
+     "mood": "tired",
+     "gest": "none",
+     "look": "dee",
+     "text": "Well. I'll deal."
+    }
+   ],
+   "fx": {},
+   "end": "quar"
+  },
+  "e_chain": {
+   "set": "shore",
+   "beats": [
+    {
+     "id": "e_chain1",
+     "say": "e_chain1",
+     "who": "coast",
+     "shot": "hail",
+     "mood": "joy",
+     "gest": "none",
+     "look": "front",
+     "text": "Good morning! Plenty of room! Bring everybody!"
+    },
+    {
+     "id": "e_chain2",
+     "say": "e_chain2",
+     "who": "dee",
+     "shot": "shorecu",
+     "mood": "scared",
+     "gest": "none",
+     "look": "front",
+     "text": "Everybody?"
+    },
+    {
+     "id": "e_chain3",
+     "say": "e_chain3",
+     "who": "guest",
+     "shot": "shorecu",
+     "mood": "polite",
+     "gest": "none",
+     "look": "front",
+     "text": "Is there a buffet?"
+    },
+    {
+     "id": "e_chain4",
+     "say": "e_chain4",
+     "who": "guest",
+     "shot": "desk",
+     "mood": "eerie",
+     "gest": "none",
+     "look": "front",
+     "text": "Welcome to the Belvedere Grand... Chicago."
+    }
+   ],
+   "fx": {},
+   "end": "chain"
+  },
+  "plus": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "plus1",
+     "say": "plus1",
+     "who": "rosalind",
+     "shot": "cu",
+     "mood": "sly",
+     "gest": "none",
+     "look": "marcus",
+     "text": "You did promise, dear."
+    },
+    {
+     "id": "plus2",
+     "say": "plus2",
+     "who": "marcus",
+     "shot": "med",
+     "mood": "showman",
+     "gest": "mic",
+     "look": "bride",
+     "text": "Fine! I do! Give it up... for me!"
+    },
+    {
+     "id": "plus3",
+     "say": "plus3",
+     "who": "bride",
+     "shot": "cu",
+     "mood": "delighted",
+     "gest": "bouquet",
+     "look": "marcus",
+     "text": "He does his own music!"
+    },
+    {
+     "id": "plus4",
+     "say": "plus4",
+     "who": "groom",
+     "shot": "cu",
+     "mood": "joy",
+     "gest": "point:door",
+     "look": "dee",
+     "text": "Go! Go, go, go! Thank you! Go!"
+    },
+    {
+     "id": "plus5",
+     "say": "plus5",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "thinking",
+     "gest": "none",
+     "look": "dee",
+     "text": "She's actually kind of nice."
+    }
+   ],
+   "fx": {},
+   "end": "plus"
+  },
+  "offday": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "offday1",
+     "say": "offday1",
+     "who": "dee",
+     "shot": "med",
+     "mood": "joy",
+     "gest": "handup",
+     "look": "front",
+     "text": "Attention, all staff! Everybody has the day off!"
+    },
+    {
+     "id": "offday2",
+     "say": "offday2",
+     "who": "chef",
+     "shot": "cu",
+     "mood": "baffled",
+     "gest": "none",
+     "look": "dee",
+     "text": "Off... what?"
+    },
+    {
+     "id": "offday3",
+     "say": "offday3",
+     "who": "pruitt",
+     "shot": "cu",
+     "mood": "touched",
+     "gest": "clasp",
+     "look": "dee",
+     "text": "Oh, my poor feet."
+    },
+    {
+     "id": "offday_deckchairs",
+     "act": "deckchairs",
+     "len": 5.0
+    },
+    {
+     "id": "offday4",
+     "say": "offday4",
+     "who": "presser",
+     "shot": "chaircu",
+     "mood": "touched",
+     "gest": "none",
+     "look": "front",
+     "text": "So that's what it looks like."
+    }
+   ],
+   "fx": {},
+   "end": "offday"
+  },
+  "e_home": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "e_home1",
+     "say": "e_home1",
+     "who": "halloranx",
+     "shot": "med",
+     "mood": "eerie",
+     "gest": "none",
+     "look": "dee",
+     "text": "Evening, Dee. Where's everybody going?"
+    },
+    {
+     "id": "e_home2",
+     "say": "e_home2",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "scared",
+     "gest": "none",
+     "look": "halloranx",
+     "text": "Mr. Halloran. Please. Open the door."
+    },
+    {
+     "id": "e_home3",
+     "say": "e_home3",
+     "who": "halloranx",
+     "shot": "cu",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "dee",
+     "text": "Sorry, sweetheart. The lights were off."
+    },
+    {
+     "id": "e_home4",
+     "say": "e_home4",
+     "who": "halloranx",
+     "shot": "cu",
+     "mood": "eerie",
+     "gest": "none",
+     "look": "front",
+     "text": "I thought nobody was home."
+    }
+   ],
+   "fx": {},
+   "end": "home"
+  },
+  "e_over": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "e_over1",
+     "say": "e_over1",
+     "who": "pruitt",
+     "shot": "med",
+     "mood": "polite",
+     "gest": "none",
+     "look": "front",
+     "text": "And where are you off to, Pamela?"
+    },
+    {
+     "id": "e_over2",
+     "say": "e_over2",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "panic",
+     "gest": "tag",
+     "look": "pruitt",
+     "text": "I'm not even Pamela!",
+     "if": "soup==0"
+    },
+    {
+     "id": "e_over3",
+     "say": "e_over3",
+     "who": "dee",
+     "shot": "cu",
+     "mood": "scared",
+     "gest": "none",
+     "look": "pruitt",
+     "text": "Our shift's over."
+    },
+    {
+     "id": "e_over4",
+     "say": "e_over4",
+     "who": "pruitt",
+     "shot": "cu",
+     "mood": "eerie",
+     "gest": "none",
+     "look": "dee",
+     "text": "There's a guest still here, dear. There's always a guest still here."
+    }
+   ],
+   "fx": {},
+   "end": "over"
+  },
+  "e_follow": {
+   "set": "van",
+   "beats": [
+    {
+     "id": "e_follow1",
+     "say": "e_follow1",
+     "who": "kid",
+     "shot": "vankid",
+     "mood": "thinking",
+     "gest": "none",
+     "look": "rosalind",
+     "text": "There's a car behind us."
+    },
+    {
+     "id": "e_follow2",
+     "say": "e_follow2",
+     "who": "rosalind",
+     "shot": "vancu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "window",
+     "text": "At this hour?"
+    },
+    {
+     "id": "e_follow_behind",
+     "act": "behind",
+     "len": 3.6
+    },
+    {
+     "id": "e_follow3",
+     "say": "e_follow3",
+     "who": "kid",
+     "shot": "vankid",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "front",
+     "text": "It's Mommy and Daddy. They always find me."
+    }
+   ],
+   "fx": {},
+   "end": "follow"
+  },
+  "e_split": {
+   "set": "van",
+   "beats": [
+    {
+     "id": "e_split1",
+     "say": "e_split1",
+     "who": "marcus",
+     "shot": "vancu",
+     "mood": "hopeful",
+     "gest": "none",
+     "look": "rosalind",
+     "text": "What's in the bag?"
+    },
+    {
+     "id": "e_split2",
+     "say": "e_split2",
+     "who": "rosalind",
+     "shot": "vancu",
+     "mood": "smug",
+     "gest": "none",
+     "look": "window",
+     "text": "Towels, dear."
+    },
+    {
+     "id": "e_split3",
+     "say": "e_split3",
+     "who": "marcus",
+     "shot": "vancu",
+     "mood": "shock",
+     "gest": "cash",
+     "look": "cash",
+     "text": "There's a president on this towel."
+    },
+    {
+     "id": "e_split4",
+     "say": "e_split4",
+     "who": "dee",
+     "shot": "vancu",
+     "mood": "guilt",
+     "gest": "none",
+     "look": "road",
+     "text": "I was going to tell you."
+    },
+    {
+     "id": "e_split5",
+     "say": "e_split5",
+     "who": "marcus",
+     "shot": "vancu",
+     "mood": "sad",
+     "gest": "none",
+     "look": "front",
+     "text": "Stop the van."
+    }
+   ],
+   "fx": {},
+   "end": "split"
+  },
+  "e_free": {
+   "set": "van",
+   "beats": [
+    {
+     "id": "e_free1",
+     "say": "e_free1",
+     "who": "marcus",
+     "shot": "vancu",
+     "mood": "uneasy",
+     "gest": "none",
+     "look": "window",
+     "text": "There's a light on. Fourth floor."
+    },
+    {
+     "id": "e_free2",
+     "say": "e_free2",
+     "who": "dee",
+     "shot": "vancu",
+     "mood": "guilt",
+     "gest": "none",
+     "look": "window",
+     "text": "That's four-oh-eight."
+    },
+    {
+     "id": "e_free3",
+     "say": "e_free3",
+     "who": "kid",
+     "shot": "storytime",
+     "mood": "tender",
+     "gest": "book",
+     "look": "page",
+     "text": "And the rabbit went home."
+    }
+   ],
+   "fx": {},
+   "end": "free"
+  },
+  "e_club": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "e_club1",
+     "say": "e_club1",
+     "who": "kid",
+     "shot": "cu",
+     "mood": "thinking",
+     "gest": "none",
+     "look": "dee",
+     "text": "So there isn't a Kids' Club."
+    },
+    {
+     "id": "e_club2",
+     "say": "e_club2",
+     "who": "dee",
+     "shot": "desk",
+     "mood": "tender",
+     "gest": "none",
+     "look": "kid",
+     "text": "There is now."
+    },
+    {
+     "id": "e_club3",
+     "say": "e_club3",
+     "who": "mom",
+     "shot": "cu",
+     "mood": "delighted",
+     "gest": "clasp",
+     "look": "dee",
+     "text": "Oh, marvelous! Is there face painting?"
+    },
+    {
+     "id": "e_club4",
+     "say": "e_club4",
+     "who": "dee",
+     "shot": "desk",
+     "mood": "gentle",
+     "gest": "none",
+     "look": "front",
+     "text": "Thursdays."
+    }
+   ],
+   "fx": {},
+   "end": "club"
+  },
+  "e_arm": {
+   "set": "lobbydawn",
+   "beats": [
+    {
+     "id": "e_arm1",
+     "say": "e_arm1",
+     "who": "dennis",
+     "shot": "cu",
+     "mood": "sad",
+     "gest": "clasp",
+     "look": "marcus",
+     "text": "My shift's over, sir. May I shake your hand?"
+    },
+    {
+     "id": "e_arm_handshake",
+     "act": "handshake",
+     "len": 3.4
+    },
+    {
+     "id": "e_arm2",
+     "say": "e_arm2",
+     "who": "dennis",
+     "shot": "cu",
+     "mood": "touched",
+     "gest": "none",
+     "look": "marcus",
+     "text": "That's Walter's, sir."
+    },
+    {
+     "id": "e_arm3",
+     "say": "e_arm3",
+     "who": "marcus",
+     "shot": "cu",
+     "mood": "tender",
+     "gest": "none",
+     "look": "dennis",
+     "text": "I know. He wanted to say goodbye too."
+    }
+   ],
+   "fx": {},
+   "end": "arm"
   }
  },
  "ends": {
@@ -3173,6 +5758,86 @@
   "stars": {
    "t": "Five stars",
    "s": "You stayed. You stopped counting the nights."
+  },
+  "promo": {
+   "t": "Promotion",
+   "s": "Assistant manager, Belvedere Miami. The water’s lovely."
+  },
+  "captain": {
+   "t": "Last one out",
+   "s": "Everyone you saved got home. They send you a card every Christmas."
+  },
+  "roof": {
+   "t": "Roof rack",
+   "s": "Six seats and a roof. Nobody got left behind."
+  },
+  "paid": {
+   "t": "Paid until Sunday",
+   "s": "Mr. Halloran held the door. His card still came that Christmas."
+  },
+  "bye": {
+   "t": "The end",
+   "s": "Birdie read them the last page herself."
+  },
+  "noon": {
+   "t": "Not noon yet",
+   "s": "Birdie asks every day. You still haven’t told her."
+  },
+  "dry": {
+   "t": "Three dry days",
+   "s": "Two hundred guests got better. The reviews are still terrible."
+  },
+  "print": {
+   "t": "The small print",
+   "s": "They could have got better. You’d read that part."
+  },
+  "brk": {
+   "t": "Breakfast included",
+   "s": "Two hundred guests sat down to eat. Nobody noticed you leave."
+  },
+  "quar": {
+   "t": "Do not disturb",
+   "s": "You told the truth. The boats stayed a mile out, all winter."
+  },
+  "chain": {
+   "t": "Now in forty cities",
+   "s": "He said there was plenty of room. There was."
+  },
+  "plus": {
+   "t": "Plus one",
+   "s": "Marcus is married now. She lets him pick the songs."
+  },
+  "offday": {
+   "t": "Day off",
+   "s": "The staff are still on the beach. The guests made their own beds."
+  },
+  "home": {
+   "t": "Nobody home",
+   "s": "You turned out the lights on him. He got the door."
+  },
+  "over": {
+   "t": "Overtime",
+   "s": "You put on the badge. Pamela works weekends now."
+  },
+  "follow": {
+   "t": "Are we nearly there yet?",
+   "s": "They’ve followed the van for six hundred miles. They wave at every stop."
+  },
+  "split": {
+   "t": "Splitting the bill",
+   "s": "You all got out. Marcus walked home."
+  },
+  "free": {
+   "t": "Kids stay free",
+   "s": "Birdie never checked out. She does the reading now."
+  },
+  "club": {
+   "t": "Kids’ Club",
+   "s": "It’s real now. Face painting is on Thursdays."
+  },
+  "arm": {
+   "t": "A helping hand",
+   "s": "Dennis went home. So did most of Walter."
   }
  }
 }

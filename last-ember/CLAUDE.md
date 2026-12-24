@@ -98,16 +98,20 @@ window into it. README.md is the player-facing reference (controls, enemies, gea
   read-back from the game canvas; reads are only from the look's own small offscreen canvases at build time). Light
   is added in `lk.over` as warm additive glows and a flashlight wedge (the darkness alone made lit areas too faint).
   `STYLES[].more` hides a look behind "View more" in the Graphics panel (woodcut, watercolour).
-  A device with no stored look gets `Renderer.DEFAULT_STYLE` (`charcoal`, owner's choice) and, if it has never chosen a
+  A device with no stored look gets `Renderer.DEFAULT_STYLE` (`lastlight`, owner's choice 2026-12-23) and, if it has never chosen a
   sound either, that look's music and guns. He rejected a choose-your-look screen on first load.
-- **Last Light** (`lastlight`, on trial: the owner tests it before any default changes; do not touch `DEFAULT_STYLE` for it). A real-time 3D
+- **Last Light** (`lastlight`, the default since 2026-12-23). A real-time 3D
   look: `ll-gl.js` is the WebGL2 deferred renderer (oblique camera, screenY = y - K*z with K = 0.62, up to 200 lights, shadows, fog,
   blood and corpses baked into a cached ground), `look-lastlight.js` poses and stages it. It is one more look, but render.js asks
   `lk.gl` and then skips the 2D ground, darkness and world drawing (`paintGrid`/`paintWorld`/`paintOverlay`); names, bars and HUD stay 2D
-  and are lifted by `zombieLift`/`labelLift`; mouse aim is lifted by `aimLift` in host.js. No WebGL2, art that fails to load, or more than
-  20 draw errors: it behaves as Ember. Quality follows `R.ar.lvl` (soft shadows off at 1, moon shadows at 2). Keep it hitch-free:
+  and are lifted by `zombieLift`/`labelLift`; mouse aim is lifted by `aimLift` in host.js. No WebGL2, only software WebGL, art that fails to load, or more than
+  20 draw errors: it behaves as Ember. Quality follows `R.ar.lvl` (soft shadows off at 1, moon shadows at 2, a smaller 3D picture at 4 and 5; under
+  20 fps at 5 a device that never chose a look is moved to `PLAIN_STYLE`). Keep it hitch-free:
   `G.warm()` draws every program and mesh once on the first frame (add new ones there), the ground is repainted a strip per frame, and
   each shadow map draws only what stands in its light (`castersFor`).
+  **Check every shader or vertex change on Direct3D**, which all Windows browsers use: `tools/lastlight/lab/bench/bench.sh chrome|edge|firefox` (real card,
+  hidden browser). The headless Linux Chrome renders in software and missed a white screen (Chrome 146 misreads slot 0 when all vertex data is
+  per instance, so quads take their corner from a real buffer) and a 4 s first-visit freeze (`texture()` inside loops compiles for seconds: use `textureLod`).
   Art is baked by `tools/lastlight/` (`build.py` models from the SDF sculpts in `sculpt/horde/abomination/things.py`, `skin.py` the bodies'
   texture sheets `skin*.webp` (needs `pip install xatlas`; one 4096x2048 sheet for all, `-s` = half size for phones; looks are set in
   `horde.SKIN`; keep the total within 2048 rows or video memory grows by half), `textures.py` ground,

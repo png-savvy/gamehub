@@ -12,7 +12,7 @@ def put(b, x, t, *k, **q): return put_(b, x, t, *k, **q) if 0 <= t < N / SR - .0
 def start(s): global N, bus; N = int(round(s * SR)); bus = {k: np.zeros((N, 2)) for k in ('voice', 'room', 'fx', 'amb', 'music')}
 ONE = 18 * bt; loop = mz[:int(ONE * SR)]
 def room(s, k, lo=180, hi=5200): r = np.random.default_rng(3); n = int(s * SR); x = np.stack([filt(r.standard_normal(n), lo, hi) * np.exp(-np.arange(n) / SR * k) for _ in (0, 1)], 1); x[:int(.010 * SR)] = 0; return x / np.sqrt((x ** 2).sum(0))
-IR = dict(big=room(1.7, 3.9), small=room(.5, 13, 220, 4200), tile=room(2.4, 2.6, 260, 7000), dead=room(.22, 28, 200, 2600), hall=room(1.1, 6.0)); ROOM = dict(lobby=('big', .24), lobbydark=('big', .26), lobbydawn=('big', .20), corridor=('hall', .24), corridor4=('hall', .24), lift=('big', .22), cabin=('small', .30), bedroom=('small', .24), underbed=('dead', .35), ballroom=('big', .30), dining=('small', .28), spa=('tile', .32), van=('dead', .30), outside=('hall', .1), shore=('dead', .05))
+IR = dict(big=room(1.7, 3.9), small=room(.5, 13, 220, 4200), tile=room(2.4, 2.6, 260, 7000), dead=room(.22, 28, 200, 2600), hall=room(1.1, 6.0)); ROOM = dict(lobby=('big', .24), lobbydark=('big', .26), lobbydawn=('big', .20), corridor=('hall', .24), corridor4=('hall', .24), lift=('big', .22), cabin=('small', .30), bedroom=('small', .24), underbed=('dead', .35), ballroom=('big', .30), dining=('small', .28), spa=('tile', .32), van=('dead', .30), outside=('hall', .1), shore=('dead', .05), nursery=('small', .22), laundry=('tile', .22), penthouse=('hall', .20), vanout=('dead', .06), car=('dead', .08))
 tm = lambda s: np.arange(int(s * SR)) / SR
 bell = lambda fs, s=2.6: sum(np.sin(2 * np.pi * q * tm(s)) * np.exp(-tm(s) * k) * a for q, k, a in fs); ding = bell(((1318, 2.2, 1), (2641, 3.6, .45), (3960, 6, .22), (5290, 9, .1))); desk = bell(((2093, 2.4, 1), (4230, 3.2, .7), (6300, 5, .4), (9100, 9, .2)), 3.0)
 env = lambda x, a, r: x * np.minimum(1, np.minimum(tm(len(x) / SR)[:len(x)] / a, (len(x) / SR - tm(len(x) / SR)[:len(x)]) / r))
@@ -37,6 +37,14 @@ heart = lambda: np.concatenate([np.sin(2 * np.pi * 52 * tm(.14)) * np.exp(-tm(.1
 def fx(x, t, k, pan=0, wet=.3): put('fx', x, t, k, pan, wet)
 def steps(t0, t1, gap=.28, k=-15, pan=0, hard=.4, wet=.35): t = t0; i = 0; [fx(step(1 + .15 * (i % 2), hard), t0 + i * gap + g.uniform(-.015, .015), k, pan, wet) for i in range(int((t1 - t0) / gap) + 1)]
 def tune_(a, s, k, speed=1, frm=0): x = np.tile(loop, 4); n = int(s * SR); x = np.interp((np.arange(n) + frm * SR) * speed, np.arange(len(x)), x); r = min(4000, n // 4); x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r); put('music', x, a, k, .1, .5)
+def paper(): x = noise(.42); t = tm(.42)[:len(x)]; return env(filt(x, 1800, 9000) * (.35 + .65 * np.abs(np.sin(2 * np.pi * 9 * t)) ** 3) * np.exp(-((t - .2) / .16) ** 2), .03, .06)
+def shush(): return env(filt(noise(.42), 2600, 9500), .06, .16) * .8
+def cloth_(s): return env(filt(noise(s), 300, 3200), s * .15, s * .6)
+def hiss(s): return env(filt(noise(s), 3000, 12000), .04, s * .7)
+def clang(p, s=1.1): return bell(((p, 5 / s, 1), (p * 2.76, 7 / s, .6), (p * 5.4, 10 / s, .35), (p * 8.9, 14 / s, .2)), s)
+def motor(s, k=1.): t = tm(s); e = sum(np.sin(2 * np.pi * 27 * k * h * t + .8 * np.sin(2 * np.pi * 3.1 * t) + h) / h for h in range(1, 9)); fx(env(filt(e, 40, 700) + filt(noise(s), 60, 900)[:len(t)], .1, .1), 0, -17, 0, .05)
+def wind(s): t = tm(s); fx(env(filt(noise(s), 200, 1700)[:len(t)] * (1 + .5 * np.sin(t * 5)), .1, .1), 0, -19, 0, .05); motor(s)
+nn_ = lambda i: next(n for n, d in STORY['nodes'].items() if any(b['id'] == i for b in d['beats']))
 # ---------------------------------------------------------------- what is heard in each moment
 at = json.loads((A / 'cut.json').read_text())['at']; REUSE = dict(open_bang='wide', open6='door', open7='marcus1', open8='dee1', hall3='dennis1', hall5='dennis2', hall7='dennis3')
 def moment(i, b, L):
@@ -89,6 +97,40 @@ def moment(i, b, L):
     elif a == 'rundoor': steps(0, L, .19, -11, 0, .8); steps(.1, L, .21, -13, .2, .8)
     elif a == 'bell': fx(desk, 1.05, -13, 0, .7); fx(click(1500), 1.05, -15)
     elif a == 'seawalk': [fx(env(filt(noise(2.2), 200, 3800), 1.0, 1.1), q, -20, p, .1) for q, p in ((.0, -.3), (1.8, .3), (3.0, 0))]; steps(.2, L, .34, -21, 0, .2, .1); [put('music', box_(m), .3 + k * .55, -20, (-1) ** k * .2, .9) for k, m in enumerate((64, 69, 73, 76, 73, 81, 76, 73))]
+    # ---- the longer night
+    elif a == 'armback': steps(0, 2.4, .42, -16, 0, .3, .6); put('music', rise(2.5, (45, 46, 52)), 0, -27, 0, .4); fx(creak(.3, 160, 220), 2.55, -20, 0, .4)
+    elif a == 'nursery': [put('music', box_(m, 2.6), .1 + k * .62, -23, (-1) ** k * .2, .9) for k, m in enumerate((64, 69, 72, 71, 69, 64, 63))]; fx(paper(), 1.0, -20, -.3, .3); fx(creak(.5, 100, 130), 2.5, -26, .3, .4); fx(shush(), 2.95, -20, .05, .3)
+    elif a == 'grabkid': steps(0, .6, .18, -11); fx(cloth_(.5), .62, -13, .1, .3); steps(1.0, 1.9, .16, -10, .1, .6); put('music', sting(), 1.15, -20, .2, .8); fx(paper(), 2.0, -20, -.3, .3)
+    elif a == 'runkid': steps(0, L, .18, -12, 0, .5); steps(.07, L, .20, -16, -.2, .5); steps(.03, L, .17, -17, .2, .5)
+    elif a == 'nightlight': steps(1.05, 1.5, .24, -22, .3); fx(click(2400), 1.62, -12, .3, .3); put('music', box_(64, 3), 1.75, -22, .1, .9); put('music', sting((33, 45, 46)), 1.7, -26, 0, .7); fx(cloth_(.3), 1.2, -24)
+    elif a == 'chute':
+        for q, k in ((.25, 1), (2.0, 1.25)): fx(slide(.55, 160, 1900) * k, q - .1, -13, -.4, .5); fx(clang(210), q + .02, -15, -.4, .6); fx(cloth_(.5), q + .55, -9, -.3, .3); fx(step(1.6 * k), q + .55, -10, -.3, .3)
+        put('voice', filt(slide(1.0, 200, 900), 200, 900), 1.05, -20, -.5, .7); fx(squeak(.5), 1.55, -26, -.5, .8)
+    elif a == 'presser': [fx(slide(.5, 200, 1500), q, -21, .05 * (-1) ** k, .3) for k, q in enumerate((0, .5, 1.0))]; fx(hiss(.9), .3, -19, .1, .4); fx(clang(330, .4), 1.42, -19, 0, .4); put('music', sting((45, 46, 52)), 2.2, -23, 0, .8)
+    elif a == 'irondown': fx(clang(300, .6), .82, -14, .1, .4); fx(hiss(.7), .9, -20, .1, .4); [put('music', box_(m), 1.2 + k * .5, -25, 0, .9) for k, m in enumerate((69, 73))]
+    elif a == 'basket': [fx(squeak(1 if q % 2 else .6), .05 + q * .42, -27, .4 - q * .1, .6) for q in range(int(L / .42))]; fx(env(filt(noise(L), 60, 380), .2, .3), 0, -18, 0, .3); steps(.1, L, .40, -19, .3, .2); [fx(cloth_(.2), q, -22, 0, .2) for q in (.7, .95, 1.2, 1.9)]
+    elif a == 'incart': fx(env(filt(noise(L), 60, 340), .2, .3), 0, -21, 0, .2); [fx(squeak(1 if q % 2 else .6), .1 + q * .42, -32, .3, .5) for q in range(int(L / .42))]
+    elif a == 'pent': steps(0, 1.4, .36, -17, .2, .8, .5); steps(.2, 1.0, .40, -21, -.2, .6, .5); fx(thunk(120), 1.75, -22, .4, .4); fx(thunder(2.4, .4), .4, -20, 0, .2); [put('music', box_(m, 3), .5 + k * .8, -26, (-1) ** k * .2, .9) for k, m in enumerate((57, 64, 68, 72))]
+    elif a == 'hangup': fx(clang(520, .5), .40, -14, .1, .4); fx(thunk(150), .40, -9, .1, .3); fx(bell(((1050, 7, 1), (1320, 7, .8)), .6), .41, -21, .1, .5)
+    elif a == 'phonecu' and b['who'] == 'dee': fx(filt(noise(L), 1500, 6000) * .3, 0, -44)
+    elif a == 'pinch': fx(env(filt(noise(.9), 5000, 14000), .1, .4), .62, -27, .3, .2); [fx(blip(), q, -28, .3, .4) for q in (.95, 1.1, 1.3)]; put('music', rise(.9, (57, 61, 64)), 1.15, -26, 0, .4); put('music', bell(((880, 1.6, .7), (1318, 1.9, .5), (1760, 2.4, .4)), .6), 2.05, -22, 0, .8)
+    elif a == 'roofrack': motor(L); [fx(thunk(130), q, -20, .1, .1) for q in (.4, 1.5, 2.3)]; tune_(0, L, -20, 1.1)
+    elif a == 'rooftop': wind(L)
+    elif a == 'behind': motor(L, 1.12); fx(env(sum(np.sin(2 * np.pi * q * tm(.5)) for q in (392, 494)), .02, .1), 1.5, -24, 0, .1); put('music', rise(L - .1, (33, 45, 46, 52)), 0, -22, 0, .4)
+    elif a == 'parents': [fx(step(.9, .3), .15 + q * .46, -17, .1 * (-1) ** q, .6) for q in range(4)]; [fx(step(1.1, .3), .19 + q * .46, -17, .2, .6) for q in range(4)]; put('music', rise(2.6, (45, 52, 53)), 0, -26, 0, .4); put('music', box_(64, 3), 2.6, -22, 0, .9)
+    elif a == 'handsea': [fx(env(filt(noise(2.6), 200, 3800), 1.2, 1.3), q, -20, p, .1) for q, p in ((.0, -.3), (1.9, .3), (3.4, 0))]; steps(.2, 3.0, .46, -22, 0, .2, .1); [put('music', box_(m, 3), .3 + k * .62, -19, (-1) ** k * .2, .9) for k, m in enumerate((64, 69, 72, 71, 69, 64, 69))]
+    elif a == 'threedays': [fx(filt(noise(.02), 1800, 6000) * np.linspace(1, 0, 960), q * .11, -22 if q % 2 else -19, .2, .3) for q in range(int(L / .11))]; [fx(whoosh(.9, 150, 900), q * L / 3 - .45, -20, 0, .4) for q in (1, 2)]; [put('music', box_(m, 2.4), .2 + k * .42, -21, (-1) ** k * .25, .9) for k, m in enumerate((57, 61, 64, 69, 64, 69, 73, 69, 73, 76, 81))]
+    elif a == 'allturn': [fx(creak(.3, 90 + 14 * q, 130), .5 + q * .09, -26, .2 * (q - 2), .5) for q in range(5)]; [fx(step(.8, .3), 1.0 + q * .10 + g.uniform(-.03, .03), -20, g.uniform(-.7, .7), .6) for q in range(10)]; put('music', bell(((880, 1.6, .7), (1108, 1.9, .5), (1318, 2.4, .4)), 1.7), 1.7, -23, 0, .8)
+    elif a == 'deckchairs': [fx(env(filt(noise(2.6), 200, 3800), 1.2, 1.3), q, -20, p, .1) for q, p in ((.0, -.3), (1.9, .3), (3.4, 0))]; [fx(creak(.3, 190, 250), q, -24, p, .1) for q, p in ((.6, .3), (1.9, .3), (1.0, -.5))]; tune_(.2, L - .2, -19, .9)
+    elif a == 'chaircu': fx(env(filt(noise(L), 200, 3400), L * .4, L * .4), 0, -23)
+    elif a in ('hail', 'shorecu'):
+        [fx(env(filt(noise(2.6), 200, 3600), 1.2, 1.3), q, -23, .3 * np.sin(q), .1) for q in np.arange(0, max(.1, L - 1), 1.9)]
+        if a == 'hail' and nn_(i) == 'e_quar': fx(env(sum(np.sin(2 * np.pi * 27 * h * tm(L) * 1.6) / h for h in range(1, 7)), .3, .3), 0, -29, 0, .1); put('music', sting((33, 45, 46)), .0, -25, 0, .5) if i == 'e_quar1' else None
+        if a == 'hail' and nn_(i) == 'e_chain': fx(env(sum(np.sin(2 * np.pi * q * tm(.6)) for q in (330, 415)), .03, .15), .02, -21, .2, .4); fx(env((np.abs(np.sin(2 * np.pi * 7 * tm(L))) ** 6) * filt(noise(L), 80, 500)[:int(L * SR)], .1, .3), 0, -17, .2, .1)
+    elif a == 'handshake': fx(cloth_(.4), .5, -20); [fx(creak(.16, 190, 240), 1.35 + q * .22, -25, 0, .3) for q in range(6)]; [put('music', box_(m), 1.2 + k * .55, -23, 0, .9) for k, m in enumerate((69, 73, 76))]
+    if b.get('gest') == 'book': fx(paper(), max(.1, L - .5), -22, -.05, .3)
+    if b.get('gest') == 'tray': [fx(bell(((2300 + 300 * (q % 3), 20, 1), (3900, 28, .5)), .15), .15 + q * .21, -29, .1, .3) for q in range(int(L / .21))]; steps(.1, L, .3, -20)
+    if b.get('gest') == 'tag' and nn_(i) == 'badges': fx(click(2600), .15, -18, 0, .3)
     if b.get('gest') in ('keys',): fx(jingle(), .32, -20, .1, .3)
     if b.get('gest') == 'bucket': fx(creak(.3, 200, 240), .3, -24); [fx(blip(), .2 + q * .5, -23, 0, .3) for q in range(3)]
     if b.get('gest') == 'press' and a != 'press': fx(click(), .3, -14)
@@ -96,8 +138,10 @@ def dress(i, b, x, L, who): # what the room, the glass or the water does to a vo
     if b['shot'] == 'glass' or i == 'open6': return filt(filt(x, 180, 1500), None, 2300) * 1.7 + filt(x, 1500, 5200) * .17
     if b['shot'] == 'locked': return filt(x, 120, 1700) * 1.5
     if b['shot'] == 'radio': y = filt(filt(x, 380, 3200), 380, 3200) * 1.9; return np.tanh(y * 6) / 6 + filt(noise(len(x) / SR), 1500, 6000)[:len(x)] * .0035
+    if b['shot'] == 'phonecu' and who == 'coast': y = filt(filt(x, 420, 3100), 420, 3100) * 1.9; return np.tanh(y * 7) / 7 + filt(noise(len(x) / SR), 1800, 5200)[:len(x)] * .003 # the other end of a telephone
+    if b['shot'] == 'hail': y = filt(filt(x, 340, 3600), 340, 3600) * 1.8; y = np.tanh(y * 9) / 9; e = np.zeros(len(y) + int(.5 * SR)); e[:len(y)] += y; e[int(.21 * SR):int(.21 * SR) + len(y)] += filt(y, 300, 1500) * .30; e[int(.47 * SR):int(.47 * SR) + len(y)] += filt(y, 300, 1100) * .15; return e # a loudhailer, and the water giving it back
     if who in ('dennis',): return x + .18 * filt(x, None, 240)
-    if who in ('marcusx', 'deex', 'vanex', 'guest'): d = librosa.effects.pitch_shift(x.astype(np.float32), sr=SR, n_steps=-5); return x * .92 + filt(d, 60, 1400) * (.30 if b['mood'] not in ('relief', 'gentle') else .12)
+    if who in ('marcusx', 'deex', 'vanex', 'guest', 'halloranx', 'mom', 'dad', 'presser'): d = librosa.effects.pitch_shift(x.astype(np.float32), sr=SR, n_steps=-5); return x * .92 + filt(d, 60, 1400) * (.30 if b['mood'] not in ('relief', 'gentle', 'hopeful', 'touched', 'sad', 'tender') else .12) * (.6 if who in ('mom', 'presser') else 1)
     return x
 def finish(ir, wetk): wet = np.stack([fftconvolve(bus['room'][:, c], ir[:, c]) for c in (0, 1)], 1); return wet
 def beats():
@@ -108,7 +152,7 @@ def beats():
             if 'say' in b and b['say'] not in C: continue
             if i in REUSE: L = at[REUSE[i]]['len']; t0 = (at[REUSE[i]]['lines'] or [[0, 0]])[0][1]
             else: L = max(1, round((b['len'] if 'act' in b else .30 + C[b['say']]['len'] + .55 + dict(locked=.6, radio=.5, garycu=.4).get(b['shot'], 0)) * 12)) / 12; t0 = .30
-            pl = dict(hallman='corridor4', locked='bedroom', shutdoor='bedroom', seawalk='shore', est='outside', radio='ballroom').get(b.get('act') or b.get('shot'), d['set']); ir, wk = ROOM[pl]; start(L); moment(i, b, L)
+            pl = dict(hallman='corridor4', locked='bedroom', shutdoor='bedroom', seawalk='shore', est='outside', radio='ballroom', runkid='corridor4', storytime='nursery', handsea='shore', deckchairs='shore', chaircu='shore', roofrack='vanout', rooftop='vanout', behind='car').get(b.get('act') or b.get('shot'), d['set']); ir, wk = ROOM[pl]; start(L); moment(i, b, L)
             if 'say' in b: w, sr = sf.read(A / 'lines' / f"{b['say']}.wav", dtype='float32'); x = filt(norm(librosa.resample(w, orig_sr=sr, target_sr=SR).astype(float)), 70); x = dress(i, b, x, L, b['who']); x = norm(x) ; put('voice', x, t0, dict(cabincu=-1.5, under=-.5).get(b['shot'], 0) + (1.0 if b['mood'] in ('panic', 'terror', 'joy') else 0), dict(rosalind=-.08, toby=.08, marcus=.07, dee=-.03).get(b['who'], 0), wk)
             wet = finish(IR[ir], wk); m = bus['voice'] + bus['fx'] + bus['music']; m = np.concatenate([m, np.zeros((len(wet) - len(m), 2))]) + wet * .85; sf.write(A / 'beats' / f'{i}.wav', (np.tanh(m * 1.5) / 1.5).astype(np.float32), SR, subtype='FLOAT'); n += 1 # the ring of the room runs on into the next shot
     print(n, 'beats sounded')
@@ -141,6 +185,10 @@ def beds():
         for q in np.arange(-2, N / SR, 4.1): x = env(filt(noise(5.0), 160, 3600), 2.4, 2.4); put('amb', x if q >= 0 else x[int(-q * SR):], max(0, q), k, .3 * np.sin(q), 0)
     per(L); t = np.arange(N) / SR; e = sum(np.sin(2 * np.pi * 27 * h * t + .8 * np.sin(2 * np.pi * 3.1 * t) + h) / h for h in range(1, 9)); bus['amb'] += np.stack([filt(e, 30, 480) + filt(noise(N / SR), 60, 700)[:N] * .9] * 2, 1) * .016; sea(-33); low((45, 52), -35); close('van', L, ir='dead')
     per(L); sea(-25); low((45, 52, 57), -33); [put('fx', env(np.sin(2 * np.pi * np.cumsum(np.interp(tm(.35), [0, .1, .35], [1500, 2300, 1350])) / SR) * (1 + .4 * np.sin(2 * np.pi * 28 * tm(.35))), .05, .15), q + r * .42, -36, .6, .8) for q, n in ((5, 3), (14, 2), (21, 4)) for r in range(n)]; close('lobbydawn', L)
+    per(L); sea(-22); low((33, 45, 52), -34); close('shore', L)
+    per(L); storm_(.10, 250, 2600); ticks(1.0, -31); low((33, 41, 45), -34); [put('music', box_(m - 12, 3), q * bt + k * ONE, -29, (-1) ** q * .3, .9) for k in (0, 2) for q, m, _ in tune if q % 2 == 0]; close('nursery', L, ir='small')
+    per(L); hum(1.2, ((50, 0, 1), (100, 1, .5), (150, 2, .4))); bus['amb'] += np.stack([filt(noise(N / SR), 40, 260)[:N] * (1 + .4 * np.sin(np.arange(N) / SR * 1.7 + c)) for c in (0, 1)], 1) * .018; [fx(drip(), g.uniform(0, L), -30, g.uniform(-.6, .6), .9) for _ in range(9)]; [fx(hiss(1.4), q, -33, .4, .5) for q in (3.5, 11, 19)]; [fx(clang(g.uniform(120, 190), .6), q, -34, .5, .8) for q in (6.2, 6.6, 15.3, 22.8)]; low((33, 39), -33); close('laundry', L, ir='tile')
+    per(L); storm_(.16, 250, 2600); ticks(1.0, -30); low((33, 40, 44), -31); close('penthouse', L, ir='hall')
     (H / 'public' / 'sound' / 'beds.json').write_text(json.dumps(TURN))
     for name, ms, notes in (('good', (45, 52, 57, 61), (69, 73, 76, 81, 80, 76, 73, 76, 81)), ('bad', (33, 40, 45, 46), (76, 74, 72, 71, 69, 68, 69, 63))): s = 12.; start(s); put('music', drone(ms, s, .3, 5), 0, -24, 0, .5); [put('music', box_(m, 3.2), .4 + k * .62, -17, (-1) ** k * .25, .9) for k, m in enumerate(notes)]; m = bus['music'] + finish(IR['big'], 1)[:N] * .85; m[-SR * 2:] *= np.linspace(1, 0, SR * 2)[:, None]; sf.write('/tmp/bed.wav', np.tanh(m * 1.5) / 1.5, SR); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/bed.wav', '-c:a', 'aac', '-b:a', '128k', str(H / 'public' / 'sound' / f'end_{name}.m4a')], check=True)
     start(.5); fx(click(1500), 0, -10, 0, 0); fx(bell(((1318, 9, 1), (2641, 12, .4)), .45), 0, -20, 0, 0); sf.write('/tmp/bed.wav', bus['fx'], SR); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/bed.wav', '-c:a', 'aac', str(H / 'public' / 'sound' / 'pick.m4a')], check=True)

@@ -179,3 +179,24 @@ ol,ul{list-style:none;padding:0}
 @keyframes slam{from{scale:1.2;opacity:0}}
 @keyframes burn{from{transform:none}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.fuse i{animation-duration:revert!important}}
+
+/* who you were: the doctor's notes, on the waterproof paper everybody here writes on */
+.after{--page:#dfe8ea;--type:#0c1418;--mark:#a81d19;--head:Stencil,sans-serif}
+.after article,.after .together{border-top:.6em solid #a9bac2}
+.tv .after{align-items:flex-end;background:linear-gradient(270deg,#04070acc 30%,#0000 70%)}
+.tv .after:has(.together){align-items:stretch;background:#04070ad9}
+.tv .after .foot{width:56%}
+.tv .after:has(.together) .foot{width:auto}
+.tv .after .who .like{right:auto;left:3em;background:none;color:var(--ice);width:30%;text-shadow:0 0 .5em #000,0 .06em .25em #000;padding:0}
+.tv .after .like small{color:var(--torch)}
+.after h2,.after .facts b,.crew strong{font-weight:700}
+.after .award{border-radius:0}
+
+/* overriding the vote */
+.open .note{animation-delay:0s}
+.phone .force{margin-top:auto;flex:none;min-height:4.4rem;padding:.7rem 1rem;border:.14rem solid var(--red);border-radius:.15rem;background:#0004;text-align:center;font-weight:700;font-size:1.15rem}
+.phone .force small{display:block;font:500 .95rem Barlow,sans-serif;opacity:.85}
+.phone .force:not(:disabled){background:var(--red);color:#fff}
+.phone .force:disabled{opacity:.55}
+.phone .vote>.opt{min-height:3.6rem;flex:none}
+.phone .or{margin-top:1.2rem;font-size:1.1rem}

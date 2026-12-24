@@ -1,5 +1,6 @@
 // The page. On the TV it runs the pictures, the torch, the sound and the votes; on a phone it is a small controller and a notebook.
 import * as SND from './sound.js';
+import { page, room } from './who.js';
 import { Stage, GORE } from './stage.js';
 
 const base = location.pathname.replace(/[^/]*$/, '');
@@ -103,12 +104,17 @@ async function raise() {
 const DEAD = ['burst', 'taken', 'comes', 'nest', 'burnt', 'gas', 'boatcrush', 'passenger'];
 function light() {
   if (!stage || !st) return;
-  const now = st.stage, sc = st.scene;
+  const now = st.stage, sc = st.scene, like = now === 'end' && st.album?.card?.like;
   stage.gore = st.settings.gore;
+  if (like) {
+    // whoever you are most like stands beside your notes and says so
+    stage.show(like.tape ? 'tape' : like.who + '_in');
+    return void Object.assign(stage, { who: like.tape ? '' : like.who, want: 1, dimTo: 1, hurting: 0 });
+  }
   stage.show(now === 'lobby' || !sc ? 'jetty' : now === 'title' ? ['sea', 'mess', 'corridor', 'storedoor', 'map', 'launch'][st.ch] : sc.shot, now === 'title' || now === 'end' || now === 'lobby');
   stage.who = now === 'scene' && !st.paused ? sc.breath : '';
   stage.want = now === 'title' ? 0.25 : st.paused ? 0.4 : 1;
-  stage.dimTo = st.paused ? 0.35 : now === 'title' ? 0.6 : now === 'end' ? 0.42 : ['choose', 'result', 'look'].includes(now) ? 0.82 : 1;
+  stage.dimTo = st.paused ? 0.35 : now === 'title' ? 0.6 : now === 'end' ? 0.42 : ['choose', 'override', 'result', 'look'].includes(now) ? 0.82 : 1;
   stage.hurting = now === 'action' ? 0.7 : now === 'end' && !st.good ? 1 : 0;
 }
 const FEAR = { sea: 'quiet', jetty: 'quiet', mess: 'quiet', corridor: 'fear', stove: 'quiet', room: 'quiet', store: 'fear', nest: 'fear', dark: 'fear' };
@@ -132,15 +138,20 @@ function perform(was) {
       SND.preload(base, s.next);
     }
     SND.score(DEAD.includes(s.scene.shot) ? 'tense' : FEAR[s.scene.amb]);
+  } else if (s.album?.card?.like) {
+    const { clip: c, tape } = s.album.card.like;
+    if (clip !== c) ((clip = c), SND.hush(), SND.sfx('click'), setTimeout(() => clip === c && SND.say(base, c, { radio: tape }), 1500));
+    SND.score('quiet');
   } else {
     if (clip) SND.hush();
     clip = null;
-    SND.score({ lobby: 'lobby', title: null, choose: 'choose', look: 'look', result: 'quiet', action: 'tense', actionDone: 'fear', end: s.good ? 'live' : 'die' }[now]);
+    SND.score({ lobby: 'lobby', title: null, choose: 'choose', override: 'choose', look: 'look', result: 'quiet', action: 'tense', actionDone: 'fear', end: s.good ? 'live' : 'die' }[now]);
   }
   if (fresh && (!was || was.stage !== now)) {
-    SND.sfx({ choose: 'choose', look: 'look', result: 'punch', action: 'action', title: 'title', actionDone: s.ok ? 'ok' : 'fail', end: s.good ? 'live' : 'death' }[now]);
+    SND.sfx({ choose: 'choose', look: 'look', override: 'punch', result: was?.stage === 'override' ? null : 'punch', action: 'action', title: 'title', actionDone: s.ok ? 'ok' : 'fail', end: s.good ? 'live' : 'death' }[now]);
     if (now === 'action' && stage) stage.shake = 1;
   }
+  if (now === 'override' && was?.stage === 'override' && was.by !== s.by) SND.sfx('punch');
   if (now === 'choose' && was?.stage === 'choose' && was.votes.length < s.votes.length) SND.sfx('vote');
   if (now === 'look' && was?.stage === 'look' && was.at !== s.at) SND.sfx('click');
 }
@@ -149,7 +160,8 @@ function perform(was) {
 const lampOf = (seat) => (seat < 0 ? '#ffb648' : LAMPS[seat % LAMPS.length]);
 const chip = (p, i, extra = '') => `<span class="chip ${p.online ? '' : 'off'}" style="--c:${lampOf(i)}"><i></i>${esc(p.name)}${extra}</span>`;
 const holder = () => (st.lantern >= 0 && st.people.length > 1 ? st.people[st.lantern].name : '');
-let painted = '';
+let painted = '',
+  since = 0; // when this screen came up
 function render() {
   if (!st) {
     sub.innerHTML = '';
@@ -158,7 +170,7 @@ function render() {
   document.body.dataset.stage = st.stage;
   document.body.classList.toggle('paused', st.paused);
   const f = (me.host ? TV : PHONE)[st.stage];
-  paint(`${st.stage}:${['action', 'choose', 'look'].includes(st.stage) ? st.seq : ''}`, f ? f() : '');
+  paint(`${st.stage}:${['action', 'choose', 'look', 'override'].includes(st.stage) ? st.seq : st.album ? `${st.album.page}${!!st.album.card}` : ''}`, f ? f() : '');
   subtitles();
   clock();
   if (['scene', 'action', 'title'].includes(st.stage)) book(false);
@@ -172,6 +184,7 @@ function paint(id, html) {
   if (typed && id === painted) return;
   ui.dataset.html = html;
   ui.classList.toggle('same', id === painted);
+  if (id !== painted) since = performance.now();
   painted = id;
   ui.innerHTML = html;
 }
@@ -202,6 +215,9 @@ function options(o = {}) {
     })
     .join('')}</ol>`;
 }
+const spare = () => { const n = st.people[st.me].overrides; return n === 1 ? 'This is your last one.' : `You have ${n}.`; };
+// with one left, anybody can lock their own answer in for everybody
+const force = () => (st.can ? `<button class="force" ${st.mine < 0 ? 'disabled' : `data-force="${st.mine}"`}>Override the vote<small>${st.mine < 0 ? 'Pick an answer first.' : `Locks in your answer. ${spare()}`}</small></button>` : '');
 const bar = () => (st.limit && st.left ? `<div class="fuse"><i style="animation-duration:${st.limit}ms;animation-delay:${st.left - st.limit}ms"></i></div>` : '');
 const hour = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
 const corner = () => (st.clock === null ? '' : `<div class="goal"><span>${hour(st.clock)}</span><b>${esc(st.goal)}</b></div>`);
@@ -216,14 +232,18 @@ const TV = {
   lobby: () => `<section class="lobby"><div class="left">${logo}<p class="tag">Skarn Island, 1974. Eleven people stopped answering the radio.<br>It can be survived. It cannot be survived carelessly.</p>
       <div class="people">${st.people.length ? st.people.map((p, i) => `<button class="bare" data-kick="${i}" title="Remove ${esc(p.name)}">${chip(p, i)}</button>`).join('') : '<span class="hint">No phones yet. You can also play alone, right here.</span>'}</div>
       <button class="go" data-do="start">${st.people.length ? `Go ashore with ${st.people.length}` : 'Go ashore alone'}</button>
-      ${seg('Time to choose', ['45 s', '25 s', 'No limit'], st.settings.timer)}${seg('Pace', ['Slower', 'Normal', 'Faster'], st.settings.pace)}${seg('Wounds and bodies', ['Show them', 'Shadows only'], st.settings.gore)}${warning}</div>
+      ${seg('Time to choose', ['45 s', '25 s', 'No limit'], st.settings.timer)}${seg('Pace', ['Slower', 'Normal', 'Faster'], st.settings.pace)}${seg('Overrides each', ['None', '1', '2', '3'], st.settings.overrides)}${seg('Wounds and bodies', ['Show them', 'Shadows only'], st.settings.gore)}${warning}</div>
     <div class="pass">${qr ? `<img src="${qr}" alt="QR code to join">` : ''}<b>${esc(me.code)}</b><span>Scan to join</span><small>${esc(url.replace(/^https?:\/\//, ''))}</small></div></section>${controls()}`,
   title: () => `<section class="chapter"><small>${esc(st.when)}</small><h2>${esc(st.title)}</h2><p>${esc(st.where)}</p></section>${controls()}${paused()}`,
   scene: () => corner() + controls() + (st.paused ? paused() : ''),
   choose: () => `<section class="ask"><h2>${esc(st.ask)}</h2>${options({ live: st.solo })}
       <div class="foot">${st.solo ? `<span>Take your time. Click, or press a number.${st.notes.length ? ' N opens your notebook.' : ''}</span>` : `<span class="people">${st.people.map((p, i) => (st.votes.some((v) => v.seat === i) ? '' : p.online ? chip(p, i) : '')).join('') || 'All in.'}</span>${holder() ? `<span>In a tie, ${esc(holder())} decides. They hold the torch.</span>` : ''}`}</div>${bar()}</section>${corner()}${controls()}${paused()}`,
+  // somebody forced an answer, and for a moment the others may do the same
+  override: () => `<section class="ask done open"><h2>${esc(st.ask)}</h2>${options({ picked: st.picked })}
+      <p class="note"><b>${esc(st.forced)}</b> Does anybody override that?</p>
+      <div class="foot"><span class="people">${st.able.map((i) => chip(st.people[i], i)).join('')}</span></div>${bar()}</section>${controls()}${paused()}`,
   result: () => `<section class="ask done"><h2>${esc(st.ask)}</h2>${options({ picked: st.picked })}
-      <p class="note">${st.byLantern >= 0 ? `<b>A tie. ${esc(st.people[st.byLantern]?.name)} decided.</b> ` : st.silent ? '<b>Nobody chose, so the night did.</b> ' : ''}${esc(st.note)}</p></section>`,
+      <p class="note">${st.forced ? `<b>${esc(st.forced)}</b> ` : ''}${st.byLantern >= 0 ? `<b>A tie. ${esc(st.people[st.byLantern]?.name)} decided.</b> ` : st.silent ? '<b>Nobody chose, so the night did.</b> ' : ''}${esc(st.note)}</p></section>`,
   look: () => {
     const all = !st.solo && st.people.filter((p) => p.online).length, left = st.looks - st.mine.length, seen = st.solo && st.at >= 0 ? st.spots[st.at] : null;
     return `<section class="ask look"><h2>${esc(st.ask)}</h2><p class="how">${st.solo ? (left > 0 ? `You have time for ${left === st.looks ? '' : 'another '}${['', 'one', 'two', 'three'][left]}.` : 'There is no more time.') : `Pick ${st.looks > 1 ? `${['', 'one', 'two', 'three'][st.looks]} things` : 'one thing'} on your phone. Only you will see it up close. Then tell the others.`}</p>
@@ -233,10 +253,11 @@ const TV = {
   action: () => `<section class="act ${st.kind}"><h2>${esc(st.label)}</h2><div class="rope"><i id="live"></i></div><p>${st.solo ? (st.kind === 'pull' ? 'Tap the space bar, fast' : 'Hold the space bar, and do not let go') : 'On your phones'}</p>${st.solo ? '<button class="pad" data-pad>' + (st.kind === 'pull' ? 'Tap' : 'Hold') + '</button>' : ''}</section>`,
   actionDone: () => `<section class="act done"><h2>${esc(st.note)}</h2></section>`,
   end: () => {
+    if (st.album?.page) return files();
     const seen = found().add(st.n);
     localStorage.setItem(FOUND, JSON.stringify([...seen]));
     return `<section class="end ${st.good ? 'lived' : 'died'}"><small>${['You did not survive this one', 'You lived. It cost something', 'You survived'][st.good]}</small><h2>${esc(st.title)}</h2><p class="epi">${esc(st.text)}</p>
-      <div class="again"><h3>Go back to</h3>${st.chapters.map((c, i) => `<button data-retry="${i}">${esc(c)}</button>`).join('')}</div>
+      <div class="again"><button class="go small" data-turn="1">Read the doctor’s notes on you</button><h3>or go back to</h3>${st.chapters.map((c, i) => `<button data-retry="${i}">${esc(c)}</button>`).join('')}</div>
       <div class="cols"><div><h3>${st.good ? 'What saved you' : 'What went wrong'}</h3><p class="why">${esc(st.why)}</p>
       <h3>Where the answer was</h3><ul class="clues">${st.clues.map((c) => `<li class="${c.clue ? 'saw' : 'missed'}"><b>${esc(c.t)}</b> ${c.clue ? esc(c.clue) : 'You did not look at this.'}</li>`).join('')}</ul></div>
       <div><h3>What you decided</h3><ul>${st.log.map((l) => `<li>${esc(l.after)}</li>`).join('')}</ul>
@@ -244,15 +265,30 @@ const TV = {
       <p class="hint">Endings found on this screen: ${seen.size} of ${st.of}. <button class="link" data-do="lobby">Leave the island</button></p></section>${controls()}`;
   },
 };
+// ---------- who everybody was: the pages after the ending ----------
+const WHO = { t: { was: 'Dr Halloran’s notes', moment: 'Observed', like: 'Most like', room: 'The party as a whole' }, pic: (who) => `cast/${who}.webp`, color: lampOf };
+const files = () => {
+  const a = st.album, end = a.page === a.last;
+  return `<section class="after">${a.card ? page(a.card, WHO) : room(a.all, WHO)}<div class="foot"><button class="link" data-turn="-1">Back</button>${end ? '<button class="go small" data-do="lobby">Leave the island</button>' : `<button class="go small" data-turn="1">${a.page < a.count ? 'Next' : 'Everybody together'}</button>`}${a.last > 1 ? `<span class="hint">${a.page} of ${a.last}</span>` : ''}</div></section>${controls()}`;
+};
+const mine = (over) => (st.album?.card ? `<section class="after">${page(st.album.card, WHO)}</section>` : over());
 const wait = (t, s = '') => `<section class="wait">${head()}<h2>${t}</h2><p>${s}</p></section>`;
 const head = () => `<header>${chip(st.people[st.me], st.me)}${st.lantern === st.me && st.people.length > 1 ? '<span class="lan">You hold the torch. Ties are yours.</span>' : ''}</header>`;
 const pages = () => (st.notes.length ? `<details class="pages"><summary>Your notes (${st.notes.length})</summary>${st.notes.map(card).join('')}</details>` : '');
+const allowed = () => { const n = st.settings.overrides; return n ? ` You can override the vote ${['', 'once', 'twice', 'three times'][n]} in this story.` : ''; };
 const PHONE = {
-  lobby: () => wait('You are on the boat.', 'Watch the big screen. The host takes you ashore.') + '<button class="link foot" data-do="leave">Leave</button>',
+  lobby: () => wait('You are on the boat.', 'Watch the big screen. The host takes you ashore.' + allowed()) + '<button class="link foot" data-do="leave">Leave</button>',
   title: () => wait(esc(st.title), esc(st.when)),
   scene: () => `<section class="wait">${head()}<p class="eyes">Watch the big screen.</p>${pages()}<button class="link foot" data-do="skip" ${st.skipped ? 'disabled' : ''}>${st.skipped ? `Waiting for the others (${st.skips})` : 'Skip this line'}</button></section>`,
-  choose: () => `<section class="vote">${head()}<h2>${esc(st.ask)}</h2>${options({ live: true })}${bar()}${pages()}</section>`,
-  result: () => wait(esc(st.options[st.picked]), esc(st.note)),
+  choose: () => `<section class="vote">${head()}<h2>${esc(st.ask)}</h2>${options({ live: true })}${bar()}${force()}${pages()}</section>`,
+  override: () => {
+    const picked = esc(st.options[st.picked]);
+    if (st.by === st.me) return wait(picked, 'You overrode it. Somebody can still override you.');
+    if (!st.can) return wait(picked, esc(st.forced));
+    return `<section class="vote">${head()}<h2>${esc(st.forced)}</h2><p>${picked}</p><button class="opt mine" data-fine>Let it stand</button>
+      <p class="or">Or override it. ${spare()}</p>${st.options.map((t, i) => (i === st.picked || st.no[i] ? '' : `<button class="opt" data-force="${i}"><span>${esc(t)}</span></button>`)).join('')}${bar()}</section>`;
+  },
+  result: () => wait(esc(st.options[st.picked]), `${st.forced ? `<b>${esc(st.forced)}</b> ` : ''}${esc(st.note)}`),
   look: () => {
     const left = st.looks - st.mine.length;
     const clues = st.mine.map((i) => `<div class="clue"><img src="shots/${esc(st.spots[i].shot)}.s.webp" alt=""${st.settings.gore && GORE.has(st.spots[i].shot) ? ' class="shade"' : ''}><b>${esc(st.spots[i].t)}</b><p>${esc(st.spots[i].clue)}</p></div>`).join('');
@@ -261,7 +297,7 @@ const PHONE = {
   },
   action: () => (st.mine ? `<section class="hands ${st.kind}"><h2>${esc(st.label)}</h2><button class="pad" data-pad>${st.kind === 'pull' ? 'Tap!' : 'Hold here'}</button><div class="rope"><i id="live"></i></div></section>` : wait(esc(st.label))),
   actionDone: () => wait(esc(st.note)),
-  end: () => wait(esc(st.title), `Ending ${st.n} of ${st.of}`),
+  end: () => mine(() => wait(esc(st.title), `Ending ${st.n} of ${st.of}. The doctor has been taking notes about you.`)),
 };
 function book(open) {
   const b = $('#book');
@@ -335,9 +371,13 @@ addEventListener('click', (e) => {
   }
   const d = b.dataset;
   if (d.do) DO[d.do]?.();
+  if (d.turn) act('turn', { d: +d.turn });
+  // a thumb still on its way to an answer does not count as an override
+  if (d.force && (st.stage === 'choose' || performance.now() - since > 700)) (act('force', { o: +d.force }), navigator.vibrate?.([30, 40, 60]));
+  if ('fine' in d) act('fine');
   if (d.vote) (act('vote', { o: +d.vote }), navigator.vibrate?.(12));
   if (d.look) act('look', { i: +d.look });
-  if (d.set) send({ action: 'settings', settings: { [{ Pace: 'pace', 'Time to choose': 'timer' }[d.set] || 'gore']: +d.i } });
+  if (d.set) send({ action: 'settings', settings: { [{ Pace: 'pace', 'Time to choose': 'timer', 'Overrides each': 'overrides' }[d.set] || 'gore']: +d.i } });
   if (d.retry) act('retry', { ch: +d.retry });
   if (d.kick && confirm(`Remove ${st.people[d.kick]?.name}?`)) act('remove', { seat: +d.kick });
   b.blur();
@@ -358,6 +398,7 @@ addEventListener('keydown', (e) => {
   if (k === 'm') return DO.mute();
   if (k === 'n' && st.solo) return DO.book();
   if (k === 'f') return DO.full();
+  if (st.stage === 'end' && (k === 'arrowleft' || k === 'arrowright')) return act('turn', { d: k === 'arrowleft' ? -1 : 1 });
   if (k >= '1' && k <= '9' && st.solo) return act(st.stage === 'look' ? 'look' : 'vote', st.stage === 'look' ? { i: k - 1 } : { o: k - 1 });
   if (k === ' ' || k === 'enter') {
     e.preventDefault();

@@ -75,8 +75,8 @@
     { id: 'swirl', name: 'Swirling night', blurb: 'Ropes of paint that curl round the campfire. The dark is violet streaked with cream, and it moves.', sound: { music: 'requiem', guns: 'real' } },
     { id: 'stitch', name: 'Cross-stitch sampler', blurb: 'The whole game embroidered on linen, one X of thread at a time. Every kill leaves a loose red thread on the cloth.', sound: { music: 'musicbox', guns: 'cap' } },
   ];
-  // Last Light: the whole scene in real-time 3D (look-lastlight.js + ll-gl.js). Opt-in: pick it in the Graphics panel.
-  STYLES.splice(1, 0, { id: 'lastlight', name: 'Last Light', blurb: 'The clearing in real-time 3D. Every light casts real shadows, the dead come apart, and beyond your torch there is only what it touches.', sound: { music: 'lastlight', guns: 'field' } });
+  // Last Light: the whole scene in real-time 3D (look-lastlight.js + ll-gl.js). The default; a device without a real graphics card gets Ember's picture.
+  STYLES.unshift( { id: 'lastlight', name: 'Last Light', blurb: 'The clearing in real-time 3D. Every light casts real shadows, the dead come apart, and beyond your torch there is only what it touches.', sound: { music: 'lastlight', guns: 'field' } });
   const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
   // The look is more than the picture: menus (looks.css keys off <html data-look>) and, if wanted, the sound follow it.
@@ -94,11 +94,20 @@
       if (own) { AF.setMusicStyle(own.music); AF.setGunStyle(own.guns); lsSet('le_snd_own', ''); }
     }
   }
-  const DEFAULT_STYLE = 'ember';
+  const DEFAULT_STYLE = 'lastlight', PLAIN_STYLE = 'ember';      // plain: for a device that cannot keep up with the 3D one
   // Undo the previous automatic Tide rollout once. Subsequent choices are per device.
   if (!lsGet('le_ember_restored_v1')) {
-    if (lsGet('le_tide_v1') && lsGet('le_style') === 'tide') lsSet('le_style', DEFAULT_STYLE);
+    if (lsGet('le_tide_v1') && lsGet('le_style') === 'tide') lsSet('le_style', PLAIN_STYLE);
     lsSet('le_ember_restored_v1', '1');
+  }
+  // Ember used to be the default and wrote its own sound into every device that had never chosen any. Let go of it once, or those
+  // devices would get the new picture with the old sound.
+  if (!lsGet('le_lastlight_v1')) {
+    if (!lsGet('le_style') && lsGet('le_musicstyle') === 'ember' && lsGet('le_gunstyle') === 'heavy' && lsGet('le_snd_own')) {
+      let own = null; try { own = JSON.parse(lsGet('le_snd_own')); } catch (e) { /* not ours */ }
+      const AF = root.AudioFX, o = STYLES.find((q) => q.id === DEFAULT_STYLE); if (own && AF && lsGet('le_looksound') !== '0') { AF.setMusicStyle(o.sound.music); AF.setGunStyle(o.sound.guns); }
+    }
+    lsSet('le_lastlight_v1', '1');
   }
   { const st = lsGet('le_style'), known = STYLES.some((o) => o.id === st); setTheme(known ? st : DEFAULT_STYLE, false);
     const o = STYLES.find((q) => q.id === DEFAULT_STYLE), AF = root.AudioFX;
@@ -429,24 +438,29 @@
     // The first few seconds after loading are ignored (they always stutter). "Always sharp" turns it off.
     autoRes(now) {
       const a = this.ar || (this.ar = { last: now, gaps: [], t0: now, born: now, vs: 0, good: 0, bad: 0, lvl: 0, dropAt: 0 });
-      const gap = now - a.last;
+      const gap = now - a.last, gl = !!this.glOn, LV = gl ? [1, 0.85, 0.72, 0.6, 0.6, 0.6] : [1, 0.85, 0.72, 0.6];      // a 3D look has two more steps: it shrinks its own picture, not the text
       a.last = now;
+      if (a.lvl >= LV.length) a.lvl = LV.length - 1;
       if (this.sharp) { if (a.lvl) { a.lvl = 0; this.resScale = 1; this.diag.resScale = 1; this.resize(); } return; }
-      if (gap <= 0 || gap > 250 || now - a.born < 5000) return;     // hidden tab, a stall, or still starting up
+      if (gap <= 0 || gap > (gl ? 1000 : 250) || now - a.born < 5000) return;     // hidden tab, a stall, or still starting up
       a.gaps.push(gap);
       if (now - a.t0 < 2000) return;
       const g = a.gaps.sort((x, y) => x - y);
       a.gaps = []; a.t0 = now;
-      if (g.length < 20) return;
+      if (g.length < (gl ? 4 : 20)) return;
       const p5 = g[Math.floor(g.length * 0.05)];
       a.vs = a.vs ? Math.min(a.vs, Math.max(6, p5)) : Math.max(6, p5);   // the display's own frame interval
       let slow = 0;
       for (const x of g) if (x > a.vs * 1.5 + 2) slow++;
-      const frac = slow / g.length;
-      const LV = [1, 0.85, 0.72, 0.6];
+      // "slow" is measured against the device's own best, so one that never gets above 25 frames a second would pass for a slow
+      // display. (30 a second, a capped phone or TV, is left alone.)
+      const med = g[g.length >> 1], crawl = gl && med > 36, frac = crawl ? 1 : slow / g.length;
+      // the smallest picture and still under 20 frames a second: unless the player asked for this look, go back to the flat one
+      a.lost = gl && med > 50 && a.lvl === LV.length - 1 ? (a.lost || 0) + 1 : 0;
+      if (a.lost >= 3 && !lsGet('le_style')) { a.lvl = a.lost = a.bad = 0; this.resScale = this.diag.resScale = 1; this.setStyle(PLAIN_STYLE); this.resize(); return; }
       // every change reallocates the canvases (a visible hitch), so change rarely: drop only after two bad windows in a
       // row, and climb back only after 30 s of smooth frames
-      if (frac > 0.25 && a.lvl < LV.length - 1) { if (++a.bad < 2) return; a.lvl++; a.good = 0; a.bad = 0; a.dropAt = now; }
+      if (frac > 0.25 && a.lvl < LV.length - 1) { if (++a.bad < 2 && !(gl && med > 60)) return; a.lvl = Math.min(LV.length - 1, a.lvl + (gl && med > 60 ? 2 : 1)); a.good = 0; a.bad = 0; a.dropAt = now; }
       else if (frac < 0.05 && a.lvl > 0 && now - a.dropAt > 30000) { a.bad = 0; if (++a.good >= 5) { a.lvl--; a.good = 0; a.dropAt = now; } else return; }
       else { if (frac >= 0.05) a.good = 0; if (frac <= 0.25) a.bad = 0; return; }
       this.resScale = LV[a.lvl];

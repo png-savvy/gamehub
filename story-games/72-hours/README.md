@@ -24,3 +24,10 @@ Six chapters, 30 endings, about half an hour a run. `npm start`, then open http:
   recorder and the tests both use it. After changing `tools/three-entry.js`, run `npm run vendor`.
 
 The screen remembers which endings it has shown (`72-hours:endings` in the browser's storage).
+
+## After the ending
+
+Each player gets a printed page about who they turned out to be, on the TV and on their phone. The words are in `story/character.js`;
+how it works is in [`../profile/README.md`](../profile/README.md).
+
+With two or more phones, anybody can override the vote, as often as the players agreed in the lobby (`../override/README.md`).

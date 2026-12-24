@@ -26,7 +26,10 @@ LIST = """
 const {playthrough}=require('./tools/playthrough'),S=require('./story'),{voiceKey}=require('./story/key');
 const all={};const add=(l,m)=>all[voiceKey(l.who,l.text)]={who:l.who,text:l.text,mood:l.d.mood||''};
 const {Party}=require('./engine');const d=Party.prototype.direct;Party.prototype.direct=function(){add(this.cur.lines[this.cur.i]);return d.call(this)};
-for(let i=1;i<20000;i++)playthrough(i);console.log(JSON.stringify(all));
+for(let i=1;i<20000;i++)playthrough(i);
+// what they say to the players afterwards
+for(const [who,c] of Object.entries(require('./story/character').cast))for(const text of c.says)add({who,text,d:{}});
+console.log(JSON.stringify(all));
 """
 
 

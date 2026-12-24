@@ -1,0 +1,86 @@
+/* A copy. Edit story-games/profile/who.css, then run: node story-games/profile/copy.js */
+/* The layout of the profile pages. Each game's own style.css says what they are printed on:
+   --page and --type the paper and its ink, --mark the colour that matters, --head the display face. */
+.after{--page:#eee;--type:#111;--mark:#b22;--head:serif;--soft:color-mix(in srgb,var(--type) 72%,var(--page));--rule:color-mix(in srgb,var(--type) 26%,#0000)}
+.after ul{list-style:none;padding:0;margin:0}
+.after small{font-size:.92em}
+.after q{quotes:"\201c" "\201d"}
+.after article,.after .together{background:var(--page);color:var(--type)}
+.after h2{font-family:var(--head)}
+.who header{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.who .name{font-size:1.7em;line-height:1.1;display:flex;align-items:center;gap:.4em}
+.after .name::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--c);box-shadow:0 0 0 .1em var(--type);flex:none}
+.after .award{font-weight:700;color:var(--mark);border:.14em solid;padding:.2em .7em;rotate:-2deg;text-align:center;text-wrap:balance}
+.who .is{display:grid;gap:.15em}
+.who .is h2{color:var(--mark);text-shadow:none;line-height:1.02;margin:0}
+.who .is p{font-size:1.3em;line-height:1.3;text-wrap:pretty}
+.after small{color:var(--soft)}
+.scales{display:grid;gap:.42em}
+.scales li{display:grid;grid-template-columns:8.6em 1fr 8.6em;align-items:center;gap:.9em;color:var(--soft)}
+.scales span:first-child{text-align:right}
+.scales .l span:first-child,.scales .r span:last-child{color:var(--type);font-weight:700}
+.scales i{position:relative;height:.2em;background:var(--rule)}
+.scales i::before{content:"";position:absolute;left:50%;top:-.3em;width:.12em;height:.8em;background:var(--rule)}
+.scales i::after{content:"";position:absolute;left:var(--at);top:50%;width:1em;height:1em;translate:-50% -50%;border-radius:50%;background:var(--mark)}
+.who .moment{border-left:.25em solid var(--mark);padding-left:1em;display:grid;gap:.1em}
+.who .moment q{font-size:1.3em;line-height:1.25;font-weight:700}
+.who .moment em{color:var(--mark);font-style:normal;font-weight:700}
+.after .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+.after .facts li{border-top:.12em solid var(--rule);padding-top:.35em;line-height:1.2}
+.after .facts b{display:block;font:400 1.7em/1.1 var(--head);text-wrap:balance}
+.after .like{margin:0}
+.like img{object-fit:cover;display:block}
+.like small b{color:inherit}
+.like q{display:block;line-height:1.25;text-wrap:balance}
+.together header{display:block}
+.together header h2{margin:0;color:var(--mark);text-shadow:none}
+.crew li{display:flex;align-items:center;gap:.8em;min-width:0}
+.crew img,.crew .blank{flex:none;object-fit:cover;background:var(--rule)}
+.crew li>div{display:grid;justify-items:start;gap:.12em;min-width:0}
+.crew .name{display:flex;align-items:center;gap:.4em;line-height:1.1}
+.crew strong{font:400 1.25em/1.1 var(--head);color:var(--mark);text-wrap:balance}
+.crew .award{font-size:.78em;padding:.1em .45em;border-width:.1em;rotate:none}
+
+/* the big screen: a sheet on one side, whoever you are most like on the other */
+.tv .after{position:absolute;inset:0;font-size:min(1em,2.12vh);overflow:auto;padding:1.2em 3em 1em;display:flex;flex-direction:column;justify-content:safe center;gap:.8em}
+.tv .who{width:56%;padding:1.2em 1.8em 1.1em;display:grid;gap:.85em}
+.tv .who .is h2{font-size:3.1em}
+.tv .after .facts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tv .after .foot{display:flex;justify-content:flex-start;align-items:center;gap:1em;margin:0;min-height:0}
+.tv .who .like{position:absolute;right:3em;bottom:5em;width:33%;background:var(--page);padding:1em 1.3em 1.1em}
+.tv .like img{display:none}
+.tv .like q{font-size:1.6em;font-weight:600;margin-top:.15em}
+.tv .together{padding:1.5em 2em;display:grid;gap:1.2em}
+.tv .together header h2{font-size:3em}
+.tv .together header p{font-size:1.3em}
+.tv .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:1em 1.4em}
+.tv .crew img,.tv .crew .blank{width:5em;height:5em}
+.tv .crew.n4{grid-template-columns:repeat(2,1fr);font-size:1.3em}
+.tv .crew.n12 img,.tv .crew.n12 .blank{width:4.2em;height:4.2em}
+/* it is read out in order: who, what, why */
+.tv .who>*{animation:told .7s both}
+.tv .who header{animation-delay:.2s}
+.tv .who .is{animation-delay:.7s}
+.tv .who .like{animation-delay:1.4s}
+.tv .who .scales{animation-delay:2.4s}
+.tv .who .scales i::after{animation:lean 1.1s 2.8s both}
+.tv .who .moment{animation-delay:3.8s}
+.tv .who .facts{animation-delay:5s}
+.tv .crew li{animation:told .6s both}
+.tv .crew li:nth-child(n+2){animation-delay:.12s}.tv .crew li:nth-child(n+4){animation-delay:.3s}.tv .crew li:nth-child(n+7){animation-delay:.5s}.tv .crew li:nth-child(n+10){animation-delay:.7s}
+.tv .same .after *,.tv .same .after ::after{animation-duration:0s;animation-delay:0s}
+@keyframes told{from{opacity:0;translate:0 .6em}}
+@keyframes lean{from{left:50%}}
+@media(prefers-reduced-motion:reduce){.after *,.after ::after{animation:none!important}}
+
+/* in the hand */
+.phone .after{display:block}
+.phone .who{padding:1.1rem 1.15rem 1.3rem;display:grid;gap:1.1rem}
+.phone .who .is h2{font-size:2.1rem}
+.phone .who .is p{font-size:1.12rem}
+.phone .who header{flex-wrap:wrap}
+.phone .like{display:grid;gap:.6rem}
+.phone .like img{width:100%;aspect-ratio:1.25;object-position:50% 20%}
+.phone .like q{font-size:1.25rem;font-weight:600}
+.phone .scales li{grid-template-columns:5.6rem 1fr 5.6rem;gap:.6rem;font-size:.95rem}
+.phone .after .facts{grid-template-columns:1fr 1fr}

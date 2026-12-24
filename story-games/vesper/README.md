@@ -9,7 +9,7 @@ Six chapters, 36 endings, 17 to 22 minutes a run. The whole story and what decid
 
 ## How it plays
 
-- **Vote.** Choices are train tickets, and your vote punches one. In a tie, whoever holds the lantern decides. The lantern moves on each chapter.
+- **Vote.** Choices are train tickets, and your vote punches one. In a tie, whoever holds the lantern decides. The lantern moves on each chapter. Anybody can also override the vote, as often as the players agreed in the lobby (`../override/README.md`).
 - **Look.** Everyone picks a different part of the scene and privately sees something the others cannot. Nobody has all the
   clues, so you have to talk. Some clues open new choices.
 - **Act.** Pull together by tapping, or keep still by holding a finger down. The group's average counts.
@@ -38,3 +38,8 @@ There are no picture files. Everything on screen is drawn in code as layers of c
 - `public/voice/`: one fixed voice per character. After changing lines, run `python3 tools/voices.py` and restart
   (`tools/voices_check.py` transcribes every clip and shows the ones that do not say their line).
 - `npm run vendor` rebuilds `public/vendor/three.js`.
+
+## After the ending
+
+Each player gets a page from the Office's file about who they turned out to be, on the TV and on their phone. The words are in `story/character.js`;
+how it works is in [`../profile/README.md`](../profile/README.md).

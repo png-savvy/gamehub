@@ -79,4 +79,9 @@ function lines(node, s) {
   (node.lines || []).forEach(add);
   return out;
 }
-module.exports = { cast, chapters, nodes, initial, at, lines, fates: ENDINGS.fates, alive: CH6.helpers.alive, stage: STAGING, start: 'c1_open' };
+// A line outside the scenes, made the same way.
+function say(who, text, mood) {
+  const line = { who, text: text.replace(/ *\| */g, ' '), say: text, mood };
+  return { ...line, clip: voiceKey({ ...line, text }) };
+}
+module.exports = { say, cast, chapters, nodes, initial, at, lines, fates: ENDINGS.fates, alive: CH6.helpers.alive, stage: STAGING, start: 'c1_open' };

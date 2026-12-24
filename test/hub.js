@@ -37,7 +37,7 @@ const req = (port, p, o) => new Promise((res) => {
     assert(shelf.s === 200 && shelf.b.includes('class="back" href="/"') && !shelf.b.includes('href="/rival-park/"'), 'the card opens their own page, with a way back');
     for (const g in STORY) {
       const page = await req(HUB, '/' + g + '/');
-      assert(shelf.b.includes(`href="/${g}/"`) && (await req(HUB, `/${g}.jpg`)).s === 200 && page.s === 200 && (await req(HUB, `/${g}/app.js`)).s === 200, g + ' is on the story page, and runs in its folder');
+      assert(shelf.b.includes(`href="/${g}/"`) === (g !== 'canopy') && (await req(HUB, `/${g}.jpg`)).s === 200 && page.s === 200 && (await req(HUB, `/${g}/app.js`)).s === 200, g + (g === 'canopy' ? ' is left off the story page, and still runs in its folder' : ' is on the story page, and runs in its folder'));
     }
     const ut = await req(HUB, '/canopy/');
     assert(ut.s === 200 && ut.b.includes('<title>Canopy</title>') && (await req(HUB, '/canopy/app.js')).s === 200 && (await req(HUB, '/canopy/art.json')).s === 200, 'Canopy runs in its folder');

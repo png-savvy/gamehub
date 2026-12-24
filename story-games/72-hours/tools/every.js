@@ -38,6 +38,8 @@ function every(runs = 3000, tries = 20000) {
       } catch {} // a state no story can reach
     }
   }
+  // what they say to the players afterwards
+  for (const [who, c] of Object.entries(require('../story/character').cast)) for (const [text, mood] of c.says) note(STORY.say(who, text, mood), 'profile');
   return clips;
 }
 module.exports = { every };

@@ -11,7 +11,12 @@
   "vane": "A wealthy hotel owner in his fifties, male, smooth upper-class English baritone, bored, cold and charming. Natural film acting, not an announcer.",
   "guest": "A middle-aged man speaking in a dry, hollow, very polite whispery American voice, slow and slightly wrong. Natural film acting, not an announcer.",
   "bride": "A young American woman, high sweet breathy voice with a frozen smile in it, sugary and dangerous. Natural film acting, not an announcer.",
-  "groom": "A terrified young American man in his twenties, shaky mid-range voice, trying to stay quiet. Natural film acting, not an announcer."
+  "groom": "A terrified young American man in his twenties, shaky mid-range voice, trying to stay quiet. Natural film acting, not an announcer.",
+  "kid": "A seven-year-old American girl, small clear high child voice, calm, curious and matter-of-fact. Natural film acting, not an announcer.",
+  "mom": "An American mother in her thirties, female, bright warm polished voice stretched too thin, dreamy and slightly hollow. Natural film acting, not an announcer.",
+  "dad": "An American father in his forties, male, soft low bedtime-story voice, slow, tender, hollow, stuck. Natural film acting, not an announcer.",
+  "presser": "A small meek old man, male, thin dry reedy voice, northern English accent, weary and literal. Natural film acting, not an announcer.",
+  "coast": "An American coastguard radio operator in his forties, male, brisk friendly clear voice, relaxed and professional. Natural film acting, not an announcer."
  },
  "lines": [
   {
@@ -147,16 +152,16 @@
    "note": "Low, ashamed, barely holding together."
   },
   {
-   "id": "hall1",
+   "id": "hall1r",
    "who": "dee",
-   "text": "There's a van. Mister Vane keeps the keys in his suite, fourth floor. We take the lift.",
-   "note": "Practical, making a plan, brisk and low."
+   "text": "There's a van out front. The keys are up in Mister Vane's suite. Fourth floor.",
+   "note": "Practical, brisk and low, making the plan up as she goes, a beat before the last two words because she knows how bad they sound."
   },
   {
-   "id": "hall2",
+   "id": "hall2r",
    "who": "marcus",
-   "text": "You want to go further into the hotel? On purpose?",
-   "note": "Incredulous, voice climbing, scared and comic."
+   "text": "So the plan to get out... is to go further in?",
+   "note": "Incredulous, slow at first, then his voice climbs and cracks on the last three words, scared and very funny."
   },
   {
    "id": "n1",
@@ -285,10 +290,10 @@
    "note": "Polite, hollow, a slow smile in it."
   },
   {
-   "id": "lift4",
+   "id": "lift4r",
    "who": "dee",
-   "text": "Halloran said let them do their jobs. In a lift, that's standing still and saying nothing.",
-   "note": "Quick, quiet, thinking on her feet, a plan forming."
+   "text": "Halloran said, let them do their jobs. So we're passengers. Passengers face the wall.",
+   "note": "Quick intense whisper, thinking on her feet, a plan forming as she speaks."
   },
   {
    "id": "ride1",
@@ -645,6 +650,426 @@
    "note": "Barely a breath, ashamed."
   },
   {
+   "id": "arm1",
+   "who": "dennis",
+   "text": "There you are, sir. You left without your arm.",
+   "note": "Relieved and kindly, a little out of breath from the stairs, elderly English manners, not a trace of menace."
+  },
+  {
+   "id": "arm2",
+   "who": "marcus",
+   "text": "He followed us up four floors. With the arm.",
+   "note": "Flat disbelief, a whisper through his teeth, almost impressed."
+  },
+  {
+   "id": "arm3",
+   "who": "dee",
+   "text": "Dennis, honey. Whose arm is that?",
+   "note": "Very gentle, the way you ask a child, dreading the answer."
+  },
+  {
+   "id": "arm4",
+   "who": "dennis",
+   "text": "Walter's, miss. He was giving me a hand with the luggage.",
+   "note": "Perfectly innocent, helpful, not noticing the joke at all, a soft wheeze."
+  },
+  {
+   "id": "take1",
+   "who": "marcus",
+   "text": "Thank you, Dennis. It's... just what I wanted.",
+   "note": "Forced politeness, like opening a terrible present in front of the person who bought it."
+  },
+  {
+   "id": "take2",
+   "who": "dennis",
+   "text": "Oh, sir. I'd better come along. In case you drop it.",
+   "note": "Overjoyed and trying to be dignified about it, voice trembling."
+  },
+  {
+   "id": "take3",
+   "who": "marcus",
+   "text": "It's holding my hand. Dee. It's holding my hand.",
+   "note": "Rigid with horror, barely moving his lips, each sentence higher than the last."
+  },
+  {
+   "id": "walter1",
+   "who": "dee",
+   "text": "I think Walter might want it back.",
+   "note": "Kind and careful, steering him away."
+  },
+  {
+   "id": "walter2",
+   "who": "dennis",
+   "text": "That's very thoughtful, miss. He's in the boiler room. Mostly.",
+   "note": "Touched, considering it sincerely, then one small honest afterthought."
+  },
+  {
+   "id": "walter3",
+   "who": "marcus",
+   "text": "Mostly?",
+   "note": "One tiny horrified word."
+  },
+  {
+   "id": "walter4",
+   "who": "rosalind",
+   "text": "Never ask a bellhop a follow-up question.",
+   "note": "Bone dry, worldly advice."
+  },
+  {
+   "id": "kid1",
+   "who": "kid",
+   "text": "Shh. You'll make him lose his place.",
+   "note": "A hushed little voice, bossy and calm, completely at home."
+  },
+  {
+   "id": "kid2",
+   "who": "dad",
+   "text": "And the rabbit went home. And the rabbit went home.",
+   "note": "A soft bedtime voice, tender and empty, saying the same sentence twice in exactly the same way."
+  },
+  {
+   "id": "kid3",
+   "who": "kid",
+   "text": "It's been that page since Tuesday.",
+   "note": "Matter-of-fact, a tiny shrug in it."
+  },
+  {
+   "id": "kid4",
+   "who": "marcus",
+   "text": "Dee. They're infected. We can't leave a kid in there.",
+   "note": "Urgent whisper, shaken, all the jokes gone."
+  },
+  {
+   "id": "kid5",
+   "who": "kid",
+   "text": "They never used to read to me. They're nicer now.",
+   "note": "Quiet and honest, a little defensive, breaking your heart without trying."
+  },
+  {
+   "id": "kid6",
+   "who": "mom",
+   "text": "Bedtime, Birdie. Say goodnight to the staff.",
+   "note": "Bright hostess voice, beaming, one shade too sweet."
+  },
+  {
+   "id": "snatch1",
+   "who": "kid",
+   "text": "I haven't got my shoes!",
+   "note": "Shouting over someone's shoulder, bounced about, upset about the wrong thing."
+  },
+  {
+   "id": "snatch2",
+   "who": "mom",
+   "text": "That is our daughter.",
+   "note": "All the sweetness gone, low, slow and completely still."
+  },
+  {
+   "id": "snatch3",
+   "who": "dad",
+   "text": "And the rabbit... ran.",
+   "note": "The bedtime voice again, one new word in it, and that word is terrifying."
+  },
+  {
+   "id": "club1",
+   "who": "dee",
+   "text": "Good evening! The Kids' Club is open. It's drop-off only.",
+   "note": "Dazzling holiday-rep cheerfulness, lying with her whole chest, terrified underneath."
+  },
+  {
+   "id": "club2",
+   "who": "mom",
+   "text": "Oh, how marvelous. Is there face painting?",
+   "note": "Delighted, breathy, the ordinary question makes it worse."
+  },
+  {
+   "id": "club3",
+   "who": "dee",
+   "text": "There's everything. Pick-up is at noon.",
+   "note": "Smooth, smiling, not blinking."
+  },
+  {
+   "id": "club4",
+   "who": "dad",
+   "text": "Noon. We're never late.",
+   "note": "Slow, grave, a promise he will certainly keep."
+  },
+  {
+   "id": "club5",
+   "who": "kid",
+   "text": "Is there really a Kids' Club?",
+   "note": "A small suspicious whisper, wanting it to be true."
+  },
+  {
+   "id": "club6",
+   "who": "marcus",
+   "text": "Kid, you're looking at it.",
+   "note": "Warm, a crooked smile, trying to be brave for her."
+  },
+  {
+   "id": "leavekid1",
+   "who": "kid",
+   "text": "Okay. Night night.",
+   "note": "Trusting and sleepy, not disappointed, which is worse."
+  },
+  {
+   "id": "leavekid2",
+   "who": "marcus",
+   "text": "That was the right thing. Right?",
+   "note": "Low, wanting very badly to be told yes."
+  },
+  {
+   "id": "leavekid3",
+   "who": "rosalind",
+   "text": "Ask me in ten years.",
+   "note": "Quiet, no joke in it, not looking at him."
+  },
+  {
+   "id": "down1",
+   "who": "marcus",
+   "text": "So how do we get down? And don't say the lift.",
+   "note": "Fed up and frightened, whispering loudly, comic."
+  },
+  {
+   "id": "down2",
+   "who": "dee",
+   "text": "There's music. That's the ballroom stairs. Or there's the laundry chute.",
+   "note": "Listening, working it out, not liking either."
+  },
+  {
+   "id": "down3",
+   "who": "rosalind",
+   "text": "I haven't been down a chute since nineteen seventy-four.",
+   "note": "Fond, wicked nostalgia, a purr."
+  },
+  {
+   "id": "down4",
+   "who": "kid",
+   "text": "Daddy says the chute is only for towels.",
+   "note": "Serious little rule-follower, helpful."
+  },
+  {
+   "id": "down5",
+   "who": "dee",
+   "text": "Or we use Mrs. Pruitt's keys. They open everything. Even Vane's suite.",
+   "note": "An idea lighting her up, quick and quiet."
+  },
+  {
+   "id": "laundry1",
+   "who": "marcus",
+   "text": "I got stuck. Twice. We don't talk about it.",
+   "note": "Winded, humiliated, laying down the law."
+  },
+  {
+   "id": "laundry2",
+   "who": "rosalind",
+   "text": "Oh, we'll be talking about it for years.",
+   "note": "Flushed and gleeful, thirty years younger, laughing."
+  },
+  {
+   "id": "laundry3",
+   "who": "toby",
+   "text": "You sent the trolley down first. I was still on it.",
+   "note": "Small wounded voice, dignified, traumatized."
+  },
+  {
+   "id": "laundry4",
+   "who": "presser",
+   "text": "You're out of uniform.",
+   "note": "Flat, mild, reproachful, not looking up at first."
+  },
+  {
+   "id": "laundry5",
+   "who": "dee",
+   "text": "We're... new.",
+   "note": "A thin nervous smile, making it up."
+  },
+  {
+   "id": "laundry6",
+   "who": "presser",
+   "text": "If it isn't staff, it's laundry.",
+   "note": "Quietly reciting a rule, meek and utterly chilling."
+  },
+  {
+   "id": "badges1",
+   "who": "marcus",
+   "text": "Why am I Pamela?",
+   "note": "Plaintive, honestly hurt, looking down at his own chest."
+  },
+  {
+   "id": "badges2",
+   "who": "rosalind",
+   "text": "I'm Gary. I've been married to a Gary.",
+   "note": "Breezy, amused, admiring the badge."
+  },
+  {
+   "id": "badges3",
+   "who": "presser",
+   "text": "Welcome to the team. Shift ends when the last guest checks out.",
+   "note": "Dry and official, a small bow in the voice."
+  },
+  {
+   "id": "badges4",
+   "who": "dee",
+   "text": "Nobody's checked out since Tuesday.",
+   "note": "Hushed, the smile sliding off her face."
+  },
+  {
+   "id": "dayoff1",
+   "who": "dee",
+   "text": "Actually, it's our day off.",
+   "note": "Bright, breezy, bluffing hard."
+  },
+  {
+   "id": "dayoff2",
+   "who": "presser",
+   "text": "Day... off?",
+   "note": "Lost, tasting two words he has never heard side by side."
+  },
+  {
+   "id": "dayoff3",
+   "who": "dee",
+   "text": "You get one too, you know. Every week.",
+   "note": "The bluff falls away, suddenly really kind."
+  },
+  {
+   "id": "dayoff4",
+   "who": "presser",
+   "text": "Nineteen years. Nobody said.",
+   "note": "Very quiet, a whole life in it, not angry."
+  },
+  {
+   "id": "dayoff5",
+   "who": "presser",
+   "text": "I should like to see the sea.",
+   "note": "Shy, wondering, almost a child."
+  },
+  {
+   "id": "dayoff6",
+   "who": "marcus",
+   "text": "Buddy, you won't have to go far.",
+   "note": "Soft and rueful, liking him in spite of everything."
+  },
+  {
+   "id": "towels1",
+   "who": "presser",
+   "text": "Clean towels. For the spa.",
+   "note": "Dutiful, to himself, setting off."
+  },
+  {
+   "id": "towels2",
+   "who": "marcus",
+   "text": "We're being delivered.",
+   "note": "Muffled whisper from under towels, appalled."
+  },
+  {
+   "id": "towels3",
+   "who": "rosalind",
+   "text": "Best service I've had all week.",
+   "note": "Muffled, luxuriously comfortable."
+  },
+  {
+   "id": "pent1",
+   "who": "rosalind",
+   "text": "So this is where the money sleeps.",
+   "note": "Slow, appraising, contempt and envy in equal parts."
+  },
+  {
+   "id": "pent2",
+   "who": "dee",
+   "text": "The hook's empty. He's got the keys with him. Down at the spa.",
+   "note": "Bitter, a held breath let go, thinking what to do next."
+  },
+  {
+   "id": "pent3",
+   "who": "marcus",
+   "text": "Dee! There's a phone! It's got a little light on!",
+   "note": "Bursting with hope, trying to shout in a whisper."
+  },
+  {
+   "id": "pent4",
+   "who": "coast",
+   "text": "Coastguard here. We can have a boat to you by dawn. Is anybody there sick?",
+   "note": "Easy, friendly and professional, an ordinary checklist question at the end."
+  },
+  {
+   "id": "pent5",
+   "who": "rosalind",
+   "text": "Say yes, and they'll burn it. Say no, and they'll catch it.",
+   "note": "Very low and fast, laying out the hand like a card player."
+  },
+  {
+   "id": "truth1",
+   "who": "dee",
+   "text": "Yes. Two hundred people. Maybe more.",
+   "note": "Steady with an effort, choosing to say it."
+  },
+  {
+   "id": "truth2",
+   "who": "coast",
+   "text": "Understood. Stay in the building. Nobody leaves.",
+   "note": "The friendliness switched off, flat, reading from a different card now."
+  },
+  {
+   "id": "truth3",
+   "who": "dee",
+   "text": "And if somebody does?",
+   "note": "Careful, already afraid of the answer."
+  },
+  {
+   "id": "truth4",
+   "who": "coast",
+   "text": "Ma'am. Nobody leaves.",
+   "note": "Slow and heavy, almost sorry, final."
+  },
+  {
+   "id": "truth5",
+   "who": "marcus",
+   "text": "That's good, right? That sounded good.",
+   "note": "Desperately cheerful, looking from face to face."
+  },
+  {
+   "id": "lie1",
+   "who": "dee",
+   "text": "No! No, everybody's... fine.",
+   "note": "Much too bright, a wobble before the last word."
+  },
+  {
+   "id": "lie2",
+   "who": "coast",
+   "text": "Great! My wife loves that place. How's the food?",
+   "note": "Relaxed, chatty, really pleased."
+  },
+  {
+   "id": "lie3",
+   "who": "dee",
+   "text": "Nobody ever leaves.",
+   "note": "Dead level, staring at nothing."
+  },
+  {
+   "id": "lie4",
+   "who": "rosalind",
+   "text": "That was a very good lie, honey. I'd know.",
+   "note": "Quiet professional respect with worry under it."
+  },
+  {
+   "id": "hangup1",
+   "who": "marcus",
+   "text": "You hung up? On the coastguard?",
+   "note": "Strangled whisper, outraged, hands in his hair."
+  },
+  {
+   "id": "hangup2",
+   "who": "dee",
+   "text": "There wasn't a right answer.",
+   "note": "Shaken, defensive, not convinced herself."
+  },
+  {
+   "id": "hangup3",
+   "who": "rosalind",
+   "text": "There never is, dear. That's why they ask.",
+   "note": "Dry but gentle, the nearest she gets to comfort."
+  },
+  {
    "id": "wed1",
    "who": "guest",
    "text": "Excuse me. We pressed for the lobby.",
@@ -795,6 +1220,84 @@
    "note": "Warm at first, then a low rumbling threat."
   },
   {
+   "id": "dinner_tied",
+   "who": "chef",
+   "text": "And you brought me meat! On a trolley!",
+   "note": "Thrilled, generous, rubbing his hands, completely sincere."
+  },
+  {
+   "id": "dinner_tied2",
+   "who": "toby",
+   "text": "Hi, Chef. It's just me.",
+   "note": "A tiny squeak, waving, desperately casual."
+  },
+  {
+   "id": "dinner_kid",
+   "who": "kid",
+   "text": "No, thank you. I've brushed my teeth.",
+   "note": "Very good manners, firm, an unarguable child's reason."
+  },
+  {
+   "id": "salt1",
+   "who": "toby",
+   "text": "Chef? About Tuesday. I said it needed salt.",
+   "note": "Terrified, dutiful, like a boy sent to the headmaster."
+  },
+  {
+   "id": "salt2",
+   "who": "chef",
+   "text": "I remember. I bit you.",
+   "note": "Very deep and slow, no apology in it at all."
+  },
+  {
+   "id": "salt3",
+   "who": "toby",
+   "text": "You did. Quite hard.",
+   "note": "A small polite gulp, agreeing with him."
+  },
+  {
+   "id": "salt4",
+   "who": "chef",
+   "text": "Thirty years. Everybody says \"delicious.\" Nobody says \"salt.\"",
+   "note": "The bass voice cracking, an artist's loneliness, heartbroken."
+  },
+  {
+   "id": "salt5",
+   "who": "chef",
+   "text": "SALT! The boy was right!",
+   "note": "Roaring with joy, a revelation, close to tears."
+  },
+  {
+   "id": "salt6",
+   "who": "rosalind",
+   "text": "I've seen marriages end over less.",
+   "note": "Dry aside, faintly moved."
+  },
+  {
+   "id": "serve1",
+   "who": "chef",
+   "text": "Pamela! Table nine!",
+   "note": "A barked kitchen order, like a cannon."
+  },
+  {
+   "id": "serve2",
+   "who": "marcus",
+   "text": "Yes, Chef! Right away, Chef!",
+   "note": "Instant terrified obedience, voice cracking."
+  },
+  {
+   "id": "serve3",
+   "who": "dee",
+   "text": "Keep walking. Smile. Keep walking.",
+   "note": "Through a fixed smile, lips barely moving, urgent."
+  },
+  {
+   "id": "serve4",
+   "who": "rosalind",
+   "text": "Somebody tipped me.",
+   "note": "Astonished and thrilled, a guilty giggle."
+  },
+  {
    "id": "eat1",
    "who": "dee",
    "text": "Oh, that's... that's actually wonderful.",
@@ -913,6 +1416,12 @@
    "who": "vane",
    "text": "I have luggage.",
    "note": "Bored, final, no shame at all."
+  },
+  {
+   "id": "spa_kid",
+   "who": "kid",
+   "text": "Is that the man who owns the water?",
+   "note": "Clear little voice in a big room, pointing out the obvious."
   },
   {
    "id": "grab1",
@@ -1047,9 +1556,15 @@
    "note": "Numb, ashamed, staring out of a window."
   },
   {
-   "id": "deal3",
+   "id": "deal_pass",
    "who": "vane",
-   "text": "Damn. That was my last imported bottle. What was this one?",
+   "text": "Pass me that bottle, would you? I'm parched.",
+   "note": "Idle, entitled, not even looking at her."
+  },
+  {
+   "id": "sip1",
+   "who": "vane",
+   "text": "Hm. That isn't my usual. What is it?",
    "note": "Swallowing, idle, then a flicker of worry."
   },
   {
@@ -1063,6 +1578,42 @@
    "who": "vane",
    "text": "Where to... madam?",
    "note": "Hollow, polite, empty, slow smile."
+  },
+  {
+   "id": "warn1",
+   "who": "dee",
+   "text": "Don't. It's from the spa.",
+   "note": "Hating herself for saying it, abrupt."
+  },
+  {
+   "id": "warn2",
+   "who": "vane",
+   "text": "You could have let me drink it.",
+   "note": "A pause, then real curiosity, amused."
+  },
+  {
+   "id": "warn3",
+   "who": "dee",
+   "text": "I thought about it.",
+   "note": "Flat, honest, not looking at him."
+  },
+  {
+   "id": "warn4",
+   "who": "vane",
+   "text": "You're promoted. Miami opens in May.",
+   "note": "Delighted, silky, like handing over a flower."
+  },
+  {
+   "id": "warn5",
+   "who": "dee",
+   "text": "Does it have a spa?",
+   "note": "Barely audible, already knowing."
+  },
+  {
+   "id": "warn6",
+   "who": "vane",
+   "text": "Not yet.",
+   "note": "Two soft contented words."
   },
   {
    "id": "last1",
@@ -1101,6 +1652,72 @@
    "note": "Wild, breathless, shouting from a doorway."
   },
   {
+   "id": "last_cruel",
+   "who": "halloran",
+   "text": "Morning, Dee. I've got the door.",
+   "note": "Warm, neighborly and hollow, a smile with nothing behind it."
+  },
+  {
+   "id": "last_sleeve",
+   "who": "halloran",
+   "text": "You were right to ask, sweetheart. I'd have asked.",
+   "note": "Hollow and kind, forgiving her, which is unbearable."
+  },
+  {
+   "id": "last_ride",
+   "who": "guest",
+   "text": "You faced the wall. So few people do.",
+   "note": "Polite, hollow, sincerely appreciative."
+  },
+  {
+   "id": "last_badge",
+   "who": "pruitt",
+   "text": "Remember, dears. Shift ends when the last guest's gone.",
+   "note": "Sing-song, encouraging, like a friendly supervisor."
+  },
+  {
+   "id": "last_salt",
+   "who": "chef",
+   "text": "Breakfast in five minutes! With salt!",
+   "note": "Booming, radiant, a man reborn."
+  },
+  {
+   "id": "last_off",
+   "who": "presser",
+   "text": "I told the others, miss. About the day off.",
+   "note": "Shy, conspiratorial, hopeful."
+  },
+  {
+   "id": "last_bride",
+   "who": "bride",
+   "text": "Marcus. You owe me a groom.",
+   "note": "Sugary, patient, holding a grudge like a bouquet."
+  },
+  {
+   "id": "last_quar",
+   "who": "rosalind",
+   "text": "There are your boats. They've stopped a mile out.",
+   "note": "Low, reading the table and not liking it."
+  },
+  {
+   "id": "last_wife",
+   "who": "rosalind",
+   "text": "There's your boat. He's brought his wife.",
+   "note": "Dry, then quietly appalled."
+  },
+  {
+   "id": "last_page",
+   "who": "dee",
+   "text": "There's a page two. \"Three days without the water, and it wears off.\"",
+   "note": "Reading, slowing down, hope arriving like a blow."
+  },
+  {
+   "id": "last_hung",
+   "who": "rosalind",
+   "text": "You mean they're not dead? They're hungover?",
+   "note": "Astonished, for once completely off balance."
+  },
+  {
    "id": "desk1",
    "who": "dee",
    "text": "Good morning. Checkout is now open. Who's first, please?",
@@ -1123,6 +1740,150 @@
    "who": "dee",
    "text": "Somebody's going to come looking. Somebody should be here.",
    "note": "Slowly deciding, calm, a little frightening."
+  },
+  {
+   "id": "seats1",
+   "who": "rosalind",
+   "text": "Six seats. I've counted us twice.",
+   "note": "Quiet, checking the sum again, no joke this time."
+  },
+  {
+   "id": "seats2",
+   "who": "marcus",
+   "text": "So who isn't coming?",
+   "note": "Asking what nobody wants to ask, very soft."
+  },
+  {
+   "id": "captain1",
+   "who": "rosalind",
+   "text": "Get in the van, Dee.",
+   "note": "Gruff, already knowing she won't, voice catching."
+  },
+  {
+   "id": "captain2",
+   "who": "dee",
+   "text": "Somebody has to check them in. Go on.",
+   "note": "Calm and warm, letting them go, smiling through it."
+  },
+  {
+   "id": "captain3",
+   "who": "marcus",
+   "text": "I'll make you a playlist.",
+   "note": "Crying and trying to joke."
+  },
+  {
+   "id": "captain4",
+   "who": "dee",
+   "text": "Good morning. Welcome to the Belvedere Grand.",
+   "note": "Tired, warm, completely human, meaning every word."
+  },
+  {
+   "id": "roof1",
+   "who": "dennis",
+   "text": "Lovely view, miss!",
+   "note": "Shouted against the wind, upside down, the happiest man alive."
+  },
+  {
+   "id": "roof2",
+   "who": "marcus",
+   "text": "He's taking people's luggage. As we pass them.",
+   "note": "Helpless laughter, amazed."
+  },
+  {
+   "id": "roof3",
+   "who": "rosalind",
+   "text": "Let him work, dear.",
+   "note": "Dry and deeply fond."
+  },
+  {
+   "id": "paid1",
+   "who": "halloran",
+   "text": "You go. I'm paid up until Sunday.",
+   "note": "A brave little joke, very tired, already decided."
+  },
+  {
+   "id": "paid2",
+   "who": "dee",
+   "text": "Mister Halloran...",
+   "note": "His name only, breaking."
+  },
+  {
+   "id": "paid3",
+   "who": "halloran",
+   "text": "Twenty-two Christmases you've held that door for me. Let me get this one.",
+   "note": "Full of love, steady, a hand on her shoulder in the voice."
+  },
+  {
+   "id": "noon1",
+   "who": "mom",
+   "text": "We're here for our daughter.",
+   "note": "Bright, patient, perfectly mannered."
+  },
+  {
+   "id": "noon2",
+   "who": "dee",
+   "text": "Pick-up is at noon.",
+   "note": "A receptionist's voice with nothing holding it up."
+  },
+  {
+   "id": "noon3",
+   "who": "dad",
+   "text": "We didn't want to be late.",
+   "note": "Slow, humble, a father trying to do one thing right."
+  },
+  {
+   "id": "noon4",
+   "who": "kid",
+   "text": "Mommy?",
+   "note": "One small word, everything in it."
+  },
+  {
+   "id": "bye1",
+   "who": "kid",
+   "text": "Are you going swimming?",
+   "note": "Trying to understand, half guessing."
+  },
+  {
+   "id": "bye2",
+   "who": "mom",
+   "text": "Just a quick dip, darling.",
+   "note": "The hollow voice softens, for a moment she is really there."
+  },
+  {
+   "id": "bye3",
+   "who": "dad",
+   "text": "And the rabbit went home.",
+   "note": "The same sentence as always, a little slower."
+  },
+  {
+   "id": "bye4",
+   "who": "kid",
+   "text": "It says \"the end,\" Daddy. You can stop now.",
+   "note": "Very gentle, grown up all at once, giving him permission."
+  },
+  {
+   "id": "asleep1",
+   "who": "dee",
+   "text": "She's asleep. I'll tell her you came.",
+   "note": "Soft professional kindness, her throat closing."
+  },
+  {
+   "id": "asleep2",
+   "who": "mom",
+   "text": "Thank you. You've been wonderful with her.",
+   "note": "Warm and sincere and far away."
+  },
+  {
+   "id": "asleep3",
+   "who": "kid",
+   "text": "Is it noon yet?",
+   "note": "Bright, patient, asking again."
+  },
+  {
+   "id": "asleep4",
+   "who": "dee",
+   "text": "Not yet, honey.",
+   "note": "A whisper, a lie she will tell every day."
   },
   {
    "id": "e_meal1",
@@ -1345,6 +2106,396 @@
    "who": "dee",
    "text": "No. They don't.",
    "note": "Calm, tired, too still, a small smile."
+  },
+  {
+   "id": "dry1",
+   "who": "dee",
+   "text": "Nobody checks out today. Sit down, everybody. We're turning off the water.",
+   "note": "Ringing, brave, kind, taking charge of two hundred people."
+  },
+  {
+   "id": "dry2",
+   "who": "guest",
+   "text": "But I'd like a bath.",
+   "note": "Lost, polite, plaintive."
+  },
+  {
+   "id": "dry3",
+   "who": "dee",
+   "text": "I know. Three days. I'll stay with you.",
+   "note": "Soft, tired, a nurse's promise."
+  },
+  {
+   "id": "dry4",
+   "who": "kid",
+   "text": "Mommy and Daddy too?",
+   "note": "Hardly daring to ask."
+  },
+  {
+   "id": "dry5",
+   "who": "guest",
+   "text": "Excuse me. Why am I in a bathrobe?",
+   "note": "A completely ordinary confused man, normal and alive, a bit embarrassed."
+  },
+  {
+   "id": "dry6",
+   "who": "dennis",
+   "text": "Miss? I've had the strangest week.",
+   "note": "Dazed, warm, no wheeze, an old man waking up."
+  },
+  {
+   "id": "dry7",
+   "who": "marcus",
+   "text": "Did I play? Was I good?",
+   "note": "Croaky, hungover, sincerely worried about the set."
+  },
+  {
+   "id": "dry8",
+   "who": "mom",
+   "text": "Birdie? Baby, have you eaten?",
+   "note": "The real mother, hoarse, breaking, everything flooding back."
+  },
+  {
+   "id": "dry9",
+   "who": "rosalind",
+   "text": "Go to bed, Dee.",
+   "note": "Low, proud of her, almost a mother herself."
+  },
+  {
+   "id": "dry10",
+   "who": "dee",
+   "text": "Checkout's at eleven.",
+   "note": "Exhausted, wrecked, a tiny proud smile."
+  },
+  {
+   "id": "e_print1",
+   "who": "rosalind",
+   "text": "What did it say, on page two?",
+   "note": "Quiet, giving her the chance to say it first."
+  },
+  {
+   "id": "e_print2",
+   "who": "dee",
+   "text": "\"Three days without the water. And it wears off.\"",
+   "note": "Reading it out in a dead voice."
+  },
+  {
+   "id": "e_print3",
+   "who": "rosalind",
+   "text": "Marcus was third in the queue.",
+   "note": "Barely holding, looking at the sea."
+  },
+  {
+   "id": "e_print4",
+   "who": "rosalind",
+   "text": "You'd read that when you rang the bell.",
+   "note": "Not a question, not cruel, just true."
+  },
+  {
+   "id": "e_print5",
+   "who": "dee",
+   "text": "I know when I read it.",
+   "note": "A whisper with nowhere to go."
+  },
+  {
+   "id": "brk1",
+   "who": "chef",
+   "text": "BREAKFAST!",
+   "note": "One enormous joyful bellow that shakes the room."
+  },
+  {
+   "id": "brk2",
+   "who": "guest",
+   "text": "Is it... included?",
+   "note": "Trembling hope, polite, hollow."
+  },
+  {
+   "id": "brk3",
+   "who": "chef",
+   "text": "Everything is included!",
+   "note": "Magnificent, generous, close to tears."
+  },
+  {
+   "id": "brk4",
+   "who": "toby",
+   "text": "He's using salt.",
+   "note": "Whispered, choked up, proud of him."
+  },
+  {
+   "id": "brk5",
+   "who": "rosalind",
+   "text": "Don't look back, dear. He'll want feedback.",
+   "note": "Brisk, out of the corner of her mouth."
+  },
+  {
+   "id": "boat1",
+   "who": "dee",
+   "text": "Slowly. Hands where they can see them.",
+   "note": "Low, tense, leading them out."
+  },
+  {
+   "id": "boat2",
+   "who": "dee",
+   "text": "Come on. Before anybody asks for a towel.",
+   "note": "Urgent, falsely light, glancing behind her."
+  },
+  {
+   "id": "e_quar1",
+   "who": "coast",
+   "text": "Go back inside and close the door. This is your only warning.",
+   "note": "A flat voice through a loudhailer across water, no friendliness left."
+  },
+  {
+   "id": "e_quar2",
+   "who": "dee",
+   "text": "We're not sick!",
+   "note": "Shouting across water, hoarse, desperate."
+  },
+  {
+   "id": "e_quar3",
+   "who": "coast",
+   "text": "That's what everybody says, ma'am.",
+   "note": "Weary, almost kind, through a loudhailer."
+  },
+  {
+   "id": "e_quar4",
+   "who": "rosalind",
+   "text": "Well. I'll deal.",
+   "note": "A long breath out, giving in with style."
+  },
+  {
+   "id": "e_chain1",
+   "who": "coast",
+   "text": "Good morning! Plenty of room! Bring everybody!",
+   "note": "Cheerful, generous, calling across water, no idea at all."
+  },
+  {
+   "id": "e_chain2",
+   "who": "dee",
+   "text": "Everybody?",
+   "note": "Tiny, horrified."
+  },
+  {
+   "id": "e_chain3",
+   "who": "guest",
+   "text": "Is there a buffet?",
+   "note": "Hollow, courteous, very interested."
+  },
+  {
+   "id": "e_chain4",
+   "who": "guest",
+   "text": "Welcome to the Belvedere Grand... Chicago.",
+   "note": "Smooth, hollow, professional, a slow smile on the last word."
+  },
+  {
+   "id": "plus1",
+   "who": "rosalind",
+   "text": "You did promise, dear.",
+   "note": "Wicked, enjoying it far too much."
+  },
+  {
+   "id": "plus2",
+   "who": "marcus",
+   "text": "Fine! I do! Give it up... for me!",
+   "note": "Full wedding DJ boom, wobbling between terror and showmanship."
+  },
+  {
+   "id": "plus3",
+   "who": "bride",
+   "text": "He does his own music!",
+   "note": "Thrilled, girlish, bragging to her friends."
+  },
+  {
+   "id": "plus4",
+   "who": "groom",
+   "text": "Go! Go, go, go! Thank you! Go!",
+   "note": "Hysterical gratitude, already running."
+  },
+  {
+   "id": "plus5",
+   "who": "marcus",
+   "text": "She's actually kind of nice.",
+   "note": "Puzzled, quietly surprised at himself."
+  },
+  {
+   "id": "offday1",
+   "who": "dee",
+   "text": "Attention, all staff! Everybody has the day off!",
+   "note": "Ringing, giddy, making history."
+  },
+  {
+   "id": "offday2",
+   "who": "chef",
+   "text": "Off... what?",
+   "note": "Deep, suspicious, completely lost."
+  },
+  {
+   "id": "offday3",
+   "who": "pruitt",
+   "text": "Oh, my poor feet.",
+   "note": "Realising it slowly, melting, near tears."
+  },
+  {
+   "id": "offday4",
+   "who": "presser",
+   "text": "So that's what it looks like.",
+   "note": "Hushed, reverent, a man seeing the sea for the first time."
+  },
+  {
+   "id": "e_home1",
+   "who": "halloran",
+   "text": "Evening, Dee. Where's everybody going?",
+   "note": "Neighborly, unhurried, hollow."
+  },
+  {
+   "id": "e_home2",
+   "who": "dee",
+   "text": "Mister Halloran. Please. Open the door.",
+   "note": "Pleading quietly, hearing herself."
+  },
+  {
+   "id": "e_home3",
+   "who": "halloran",
+   "text": "Sorry, sweetheart. The lights were off.",
+   "note": "Mild, reasonable, no anger at all."
+  },
+  {
+   "id": "e_home4",
+   "who": "halloran",
+   "text": "I thought nobody was home.",
+   "note": "Soft, smiling, final."
+  },
+  {
+   "id": "e_over1",
+   "who": "pruitt",
+   "text": "And where are you off to, Pamela?",
+   "note": "Sweet, sing-song, blocking the way."
+  },
+  {
+   "id": "e_over2",
+   "who": "marcus",
+   "text": "I'm not even Pamela!",
+   "note": "A wail, at the end of his rope."
+  },
+  {
+   "id": "e_over3",
+   "who": "dee",
+   "text": "Our shift's over.",
+   "note": "Thin, hopeful, no conviction."
+  },
+  {
+   "id": "e_over4",
+   "who": "pruitt",
+   "text": "There's a guest still here, dear. There's always a guest still here.",
+   "note": "Tender, patient, endless."
+  },
+  {
+   "id": "e_follow1",
+   "who": "kid",
+   "text": "There's a car behind us.",
+   "note": "Interested, looking back, not worried at all."
+  },
+  {
+   "id": "e_follow2",
+   "who": "rosalind",
+   "text": "At this hour?",
+   "note": "Light, then not light."
+  },
+  {
+   "id": "e_follow3",
+   "who": "kid",
+   "text": "It's Mommy and Daddy. They always find me.",
+   "note": "Contented, sleepy, a fact of life."
+  },
+  {
+   "id": "e_split1",
+   "who": "marcus",
+   "text": "What's in the bag?",
+   "note": "Cheerful, making conversation."
+  },
+  {
+   "id": "e_split2",
+   "who": "rosalind",
+   "text": "Towels, dear.",
+   "note": "Smooth as cream, far too quick."
+  },
+  {
+   "id": "e_split3",
+   "who": "marcus",
+   "text": "There's a president on this towel.",
+   "note": "Slow, baffled, then it lands."
+  },
+  {
+   "id": "e_split4",
+   "who": "dee",
+   "text": "I was going to tell you.",
+   "note": "Weak, ashamed, knowing how it sounds."
+  },
+  {
+   "id": "e_split5",
+   "who": "marcus",
+   "text": "Stop the van.",
+   "note": "Quiet, really hurt, no joke left in him."
+  },
+  {
+   "id": "e_free1",
+   "who": "marcus",
+   "text": "There's a light on. Fourth floor.",
+   "note": "Hushed, wishing he hadn't looked."
+  },
+  {
+   "id": "e_free2",
+   "who": "dee",
+   "text": "That's four-oh-eight.",
+   "note": "Barely a voice."
+  },
+  {
+   "id": "e_free3",
+   "who": "kid",
+   "text": "And the rabbit went home.",
+   "note": "Reading aloud slowly and carefully to somebody, content, in a silent room."
+  },
+  {
+   "id": "e_club1",
+   "who": "kid",
+   "text": "So there isn't a Kids' Club.",
+   "note": "Flat little statement, she has worked it out, disappointed but fair."
+  },
+  {
+   "id": "e_club2",
+   "who": "dee",
+   "text": "There is now.",
+   "note": "Deciding it as she says it, a slow smile."
+  },
+  {
+   "id": "e_club3",
+   "who": "mom",
+   "text": "Oh, marvelous! Is there face painting?",
+   "note": "Thrilled all over again, exactly as before."
+  },
+  {
+   "id": "e_club4",
+   "who": "dee",
+   "text": "Thursdays.",
+   "note": "One calm word, completely at home, slightly unhinged."
+  },
+  {
+   "id": "e_arm1",
+   "who": "dennis",
+   "text": "My shift's over, sir. May I shake your hand?",
+   "note": "Shy, formal, brave about it."
+  },
+  {
+   "id": "e_arm2",
+   "who": "dennis",
+   "text": "That's Walter's, sir.",
+   "note": "Gentle correction, trying not to laugh or cry."
+  },
+  {
+   "id": "e_arm3",
+   "who": "marcus",
+   "text": "I know. He wanted to say goodbye too.",
+   "note": "Choked up, completely sincere, absurd and lovely."
   }
  ]
 }

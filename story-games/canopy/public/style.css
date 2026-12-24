@@ -1440,3 +1440,92 @@ body.phone #pad .label {
 body.fb-paused .pause {
   display: none;
 }
+
+/* ---------- who you were: a field report over the last picture ---------- */
+.after {
+  --page: #0c140f;
+  --type: var(--ink);
+  --mark: var(--gold);
+  --head: var(--title);
+}
+.after h2 {
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.after p {
+  margin: 0;
+}
+.after article,
+.after .together {
+  border: 1px solid var(--line);
+  border-left: 0.3em solid var(--gold);
+}
+.after .award {
+  border-width: 1px;
+  rotate: none;
+}
+.tv .after {
+  font-size: min(1.32vw, 2.12vh);
+  background: linear-gradient(90deg, rgba(5, 8, 6, 0.9), rgba(5, 8, 6, 0.55));
+}
+.tv .after .like {
+  top: 3em;
+  bottom: 5em;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+}
+.tv .after .like img {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-position: 100% 20%;
+}
+.tv .after .like figcaption {
+  padding: 1em 1.3em 1.2em;
+}
+.after .crew img {
+  object-position: 100% 20%;
+}
+.after .foot button {
+  font-size: 1.1em;
+}
+.ph-ending .after {
+  padding: 1rem;
+}
+.after ~ .tools {
+  inset: 0.4rem 1rem auto auto;
+}
+
+/* ---------- overriding the vote ---------- */
+.ph-choose .force {
+  width: 100%;
+  margin-top: 1.4rem;
+  padding: 0.8rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid #a5312b;
+  border-radius: 0.8rem;
+  color: inherit;
+  font-size: 1.15rem;
+}
+.ph-choose .force small {
+  display: block;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+.ph-choose .force:not(:disabled) {
+  background: #a5312b;
+  color: #fff;
+}
+.ph-choose .force:disabled {
+  opacity: 0.55;
+}
+.same * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+.same .timer::after {
+  animation-duration: var(--t) !important;
+}

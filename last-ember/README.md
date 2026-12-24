@@ -215,12 +215,14 @@ Each device has its own settings: **Graphics** button on the big screen (waiting
 **MENU -> Graphics** on a phone. Pick a look from the picture cards; gore and sharpness are there too.
 - **The Drowned Sun**. Lantern keepers defend a flooded shrine from masked spirits.
   The central lantern is the campfire. At night, the gold ring around it fills as you clear the wave.
-- **Ember & Iron** is the default. It places the camp in a dark forest with painted survivors and defenses.
-- **Last Light** (new, on trial, not the default) draws the camp in real 3D on the graphics card: every zombie is a sculpted, jointed body
+- **Ember & Iron** places the camp in a dark forest with painted survivors and defenses.
+- **Last Light** is the default. It draws the camp in real 3D on the graphics card: every zombie is a sculpted, jointed body
   with its own painted skin (rot, veins, torn flesh, ripped cloth, rust) that loses limbs. The Abomination is a furnace of sewn-together
   corpses that burns hotter as it is cut down and rears up inside a red ring before it slams the ground. The fire,
-  torches and muzzle flashes are the only lights and throw real shadows. It needs WebGL 2; a device
-  without it gets Ember & Iron. It brings its own recorded sound (see below).
+  torches and muzzle flashes are the only lights and throw real shadows. It needs WebGL 2 and a
+  real graphics card or phone chip; a device without one gets Ember & Iron's picture. A slow device draws a smaller 3D picture first, and one that
+  still stays under 20 frames a second is moved to Ember & Iron, unless its player picked Last Light. A device downloads about
+  14 MB the first time (10 MB on a phone) and keeps it. It brings its own recorded sound (see below).
 - **Whiteout** takes the fight to a frozen offshore rig. Select it in Graphics. Full gore adds dismemberment,
   drag marks and spreading pools. Reduced keeps lighter blood effects. Off disables combat gore.
 - **Classic**: the painted look.
@@ -245,10 +247,10 @@ Dread drone, War drums, Horror strings, Chiptune, Synthwave, Creepy music box, I
 Cathedral, Abyss, Funeral march, Last Light). Choices are
 kept per device. The **sound test page** (`/sounds`, no longer linked from the lobby: type the address) plays every gun
 one shot at a time and every soundtrack's day, night and boss music without changing your choice.
-Play individual game cues over a preview to check the balance. **Afterglow** is the default for new devices
-using Charcoal and ember. Its percussion builds with the horde, with extra parts for bosses and blood moons.
+Play individual game cues over a preview to check the balance. **Last Light** and **Field recordings** are the default for new devices.
+**Afterglow** goes with Ember & Iron and Charcoal and ember. Its percussion builds with the horde, with extra parts for bosses and blood moons.
 **Field recordings** and **Last Light** are recorded, not synthesized: real shots, creatures, timber and wind, and a small orchestra
-played live to the state of the fight. Field recordings also replaces the other effects. The files (3 MB) load only when chosen.
+played live to the state of the fight. Field recordings also replaces the other effects. The files are 3 MB and load only while in use.
 Wind and campfire sounds follow the effects slider. Saved music choices stay in place.
 
 ## Saving

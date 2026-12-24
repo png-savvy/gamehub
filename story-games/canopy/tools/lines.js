@@ -20,6 +20,8 @@ function collect(runs = 12000) {
   };
   for (let i = 1; i <= runs; i++) playthrough(i, { onLine: add });
   for (const e of story.endings) for (const text of e.epilogue) add({ who: e.who, text, radio: e.who === 'LUZ', thought: false });
+  // what they say to the players afterwards
+  for (const [who, c] of Object.entries(require('../story/character').cast)) for (const text of c.says) add({ who, text });
   return all;
 }
 

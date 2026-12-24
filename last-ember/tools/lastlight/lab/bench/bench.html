@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>bench</title><style>html,body{margin:0;background:#000;overflow:hidden}iframe{border:0;width:100vw;height:100vh}</style><iframe id=f></iframe><script>
+const q=new URLSearchParams(location.search),tag=q.get('tag')||'?',f=document.getElementById('f'),post=o=>fetch('/result',{method:'POST',body:JSON.stringify({tag,...o})}).catch(()=>{});
+const cases=(q.get('c')||'lastlight:70:1,lastlight:240:3,ember:240:3').split(',').map(s=>s.split(':'));
+const pc=(a,p)=>{a=[...a].sort((x,y)=>x-y);return a.length?+a[Math.min(a.length-1,a.length*p|0)].toFixed(2):null};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{ for(const [s,n,bosses] of cases){ try{
+ await new Promise(r=>{f.onload=r;f.src=`/lab.html?scene=night&night=20&n=${n}&s=${s}`}); const w=f.contentWindow; for(let i=0;i<300&&!w.ready;i++)await nap(100); if(!w.ready){await post({s,n,err:'not ready'});continue}
+ const {sim,R}=w; sim.dev.god=true; for(let i=4;i<8;i++){sim.addPlayer('p'+i,'N'+i);const p=sim.players[i];p.x=900+i*30;p.y=500+i*20;p.aim=i;p.hp=p.maxhp;}
+ for(let i=0;i<+bosses;i++)sim.spawnZombie('boss',500+i*400,250);
+ // 1. first frames
+ const first=[];for(let i=0;i<4;i++){const a=w.performance.now();w.draw();first.push(+(w.performance.now()-a).toFixed(0));await new Promise(r=>w.requestAnimationFrame(r));}
+ // 2. live play, paced by the display
+ const gaps=[],draws=[];let l=0,t0=0; await new Promise(done=>{const tick=now=>{ if(l)gaps.push(now-l);else t0=now;l=now; w.step(1/60,true); while(sim.zombies.length<+n)sim.spawnZombie('walker',Math.random()<.5?60:1860,100+Math.random()*880); sim.fireHp=sim.fireMax; const a=w.performance.now();w.draw();draws.push(w.performance.now()-a); if(now-t0<15000)w.requestAnimationFrame(tick);else done();};w.requestAnimationFrame(tick);});
+ const o={s,n:sim.zombies.length,pl:sim.players.length,canvas:[R.canvas.width,R.canvas.height],first,fps:+(gaps.length/15).toFixed(1),gap:[pc(gaps,.5),pc(gaps,.99),pc(gaps,.9999)],over33:gaps.filter(x=>x>33.5).length,drawJs:[pc(draws,.5),pc(draws,.99),pc(draws,.9999)],err:R.diag.errors.slice(0,2)};
+ // 3. the whole cost of a frame, card included: wait for the pixels every time
+ const G=R.lk&&R.lk.scene3d&&R.lk.scene3d.G; if(G){const gl=G.gl,px=new Uint8Array(4),di=gl.getExtension('WEBGL_debug_renderer_info');o.gpu=gl.getParameter(di?di.UNMASKED_RENDERER_WEBGL:gl.RENDERER);
+  const ext=gl.getExtension('EXT_disjoint_timer_query_webgl2');
+  for(const lvl of [0,3,5]){ R.resScale=[1,.85,.72,.6,.6,.6][lvl];R.ar=R.ar||{lvl:0};R.ar.lvl=lvl;R.resize(); for(let i=0;i<5;i++){w.draw();await nap(16);} const full=[],qs=[];
+   for(let i=0;i<60;i++){let qu; const a=w.performance.now(); if(ext){qu=gl.createQuery();gl.beginQuery(ext.TIME_ELAPSED_EXT,qu);} w.draw(); if(ext){gl.endQuery(ext.TIME_ELAPSED_EXT);qs.push(qu);} gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); full.push(w.performance.now()-a); await nap(4);}
+   await nap(300); const g=qs.map(x=>gl.getQueryParameter(x,gl.QUERY_RESULT)/1e6); o['lvl'+lvl]={px:[R.canvas.width,R.canvas.height],whole:[pc(full,.5),pc(full,.95)],gpuMs:g.length?[pc(g,.5),pc(g,.95)]:null}; } }
+ await post(o);}catch(e){await post({s,n,err:String(e.stack).slice(0,400)})} } await post({done:1}); })();
+</script>

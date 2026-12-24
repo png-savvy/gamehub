@@ -16,7 +16,9 @@ vec3 octD(vec2 e){ e=e*2.-1.; vec3 n=vec3(e,1.-abs(e.x)-abs(e.y)); float t=max(-
 float h21(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 `;
   const FSQ = `out vec2 vU; void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); vU=p; gl_Position=vec4(p*2.-1.,0.,1.); }`;
-  const QUAD = `vec2 qv(){ int i=gl_VertexID; return vec2(float(i&1),float((i>>1)&1))*2.-1.; }`;
+  // The corner comes from a real vertex buffer in slot 0, not from gl_VertexID: with only per-instance data Chrome 146 on Direct3D reads slot 0's
+  // floats as integers, so each spark filled the screen (white picture, 25 ms a frame). Software rendering does not show it: see tools/lastlight/lab/bench.
+  const QUAD = `layout(location=0) in vec2 aQ; vec2 qv(){ return aQ; }`;
 
   const VS_MODEL = `layout(location=0) in vec3 aP; layout(location=1) in vec2 aGE; layout(location=2) in vec3 aN; layout(location=3) in float aM; layout(location=4) in vec4 aC; layout(location=5) in vec2 aB; layout(location=6) in float aW; layout(location=7) in vec2 aUV;
 layout(location=8) in vec4 iA; layout(location=9) in vec4 iB; uniform sampler2D uBones;
@@ -54,23 +56,25 @@ void main(){ if(vB.y<0.&&h21(floor(gl_FragCoord.xy))>-vB.y) discard;
  oA=vec4(sqrt(clamp(c*shade,0.,1.)),em); oN=vec4(octE(N),gl,1.); }`;
 
   // ---- the ground, painted once into the cache
-  const FS_GROUND = `in vec2 vU; uniform sampler2DArray uG,uGN; uniform sampler2D uNoise; uniform vec4 uMap; uniform vec4 uPath[24]; uniform int uNP; uniform vec2 uFire;
+  // painted at one fixed scale, so every lookup names its mip level (uPx = map units per texel): with automatic ones inside the loops
+  // Direct3D needs 3 s to compile this, twice, and the second time freezes the page
+  const FS_GROUND = `in vec2 vU; uniform sampler2DArray uG,uGN; uniform sampler2D uNoise; uniform vec4 uMap; uniform vec4 uPath[24]; uniform int uNP; uniform vec2 uFire; uniform float uPx;
 layout(location=0) out vec4 oA; layout(location=1) out vec4 oN;
-float nz(vec2 p){ return texture(uNoise,p).r; }
-float fb(vec2 p){ return nz(p)*.5+nz(p*2.03+.3)*.27+nz(p*4.1+.7)*.15+nz(p*8.3)*.08; }
-void lay(int i,vec2 p,float s,out vec3 c,out vec3 n){ vec2 u=p*s; mat2 r=mat2(.83,.56,-.56,.83); float k=smoothstep(.42,.58,nz(p*.0011+float(i)*.37)); vec2 v=r*u*1.13+.41; float L=float(i); vec3 a=texture(uG,vec3(u,L)).rgb,b=texture(uG,vec3(v,L)).rgb; c=mix(a,b,k); c*=c; vec3 na=texture(uGN,vec3(u,L)).rgb,nb=texture(uGN,vec3(v,L)).rgb; nb.xy=(nb.xy-.5)*r+.5; n=mix(na,nb,k); }
-void main(){ vec2 s=vec2(uMap.x+vU.x*uMap.z,uMap.y+(1.-vU.y)*uMap.w), p=s; float dF=distance(p,uFire); vec2 wp=p+(vec2(fb(p*.0016),fb(p*.0016+.5))-.5)*170.;
+float nz(vec2 p,float l){ return textureLod(uNoise,p,l).r; }
+float fb(vec2 p,float s){ float l=log2(256.*s*uPx); return nz(p,l)*.5+nz(p*2.03+.3,l+1.021)*.27+nz(p*4.1+.7,l+2.036)*.15+nz(p*8.3,l+3.053)*.08; }
+void lay(int i,vec2 p,float s,out vec3 c,out vec3 n){ vec2 u=p*s; mat2 r=mat2(.83,.56,-.56,.83); float k=smoothstep(.42,.58,nz(p*.0011+float(i)*.37,log2(256.*.0011*uPx))); vec2 v=r*u*1.13+.41; float L=float(i), l=log2(float(textureSize(uG,0).x)*s*uPx), m=l+.176; vec3 a=textureLod(uG,vec3(u,L),l).rgb,b=textureLod(uG,vec3(v,L),m).rgb; c=mix(a,b,k); c*=c; vec3 na=textureLod(uGN,vec3(u,L),l).rgb,nb=textureLod(uGN,vec3(v,L),m).rgb; nb.xy=(nb.xy-.5)*r+.5; n=mix(na,nb,k); }
+void main(){ vec2 s=vec2(uMap.x+vU.x*uMap.z,uMap.y+(1.-vU.y)*uMap.w), p=s; float dF=distance(p,uFire); vec2 wp=p+(vec2(fb(p*.0016,.0016),fb(p*.0016+.5,.0016))-.5)*170.;
  float pd=1e5; for(int i=0;i<uNP;i++){ vec4 q=uPath[i]; vec2 a=q.xy,b=q.zw-a; float t=clamp(dot(wp-a,b)/dot(b,b),0.,1.); pd=min(pd,length(wp-a-b*t)); }
- float big=fb(p*.0008+.13), mid=fb(p*.0031+.6), fine=fb(p*.011);
+ float big=fb(p*.0008+.13,.0008), mid=fb(p*.0031+.6,.0031), fine=fb(p*.011,.011);
  float path=smoothstep(46.,12.,pd+(fine-.5)*34.), clear=smoothstep(345.,130.,dF+(mid-.5)*260.), ash=smoothstep(92.,30.,dF+(fine-.5)*46.);
  vec2 e=min(p,vec2(1960.,1080.)-p); float edge=smoothstep(230.,20.,min(e.x,e.y)+(big-.5)*260.);
- float gr=smoothstep(.44,.56,big+(mid-.5)*.5), lit=smoothstep(.46,.6,fb(p*.0019+.9));
+ float gr=smoothstep(.44,.56,big+(mid-.5)*.5), lit=smoothstep(.46,.6,fb(p*.0019+.9,.0019));
  float w[6]; w[0]=.34; w[1]=lit*.72; w[2]=edge*1.3; w[3]=gr*1.05*(1.-edge*.7); w[4]=path*1.5; w[5]=ash*2.6; w[0]+=clear*1.3; w[1]*=1.-clear*.85; w[3]*=(1.-clear*.95)*(1.-path*.9); w[2]*=1.-path*.7; w[4]*=1.-ash;
  float sc[6]=float[6](.0036,.0044,.0052,.0042,.0040,.0058); vec3 ti[6]=vec3[6](vec3(.42,.34,.26),vec3(.235,.195,.15),vec3(.40,.35,.23),vec3(.175,.185,.11),vec3(.48,.40,.30),vec3(.40,.35,.32));
  vec3 C=vec3(0.),N=vec3(0.); float W=0.,mx=0.; vec3 cs[6],ns[6]; for(int i=0;i<6;i++){ if(w[i]<.02){ w[i]=0.; continue; } lay(i,p,sc[i],cs[i],ns[i]); w[i]=w[i]+ns[i].z*.55; mx=max(mx,w[i]); }
  float H=0.; for(int i=0;i<6;i++){ if(w[i]<=0.) continue; float k=max(0.,w[i]-mx+.22); C+=cs[i]*ti[i]*k; N+=ns[i]*k; W+=k; } C/=W; N/=W; H=N.z;
- C*=.62+.8*fb(p*.0055+.2); C*=mix(vec3(1.),vec3(.80,.92,1.06),edge*.7); vec2 nx=(N.xy-.5)*2.; float gl=.16+.16*(1.-H);
- float wet=smoothstep(.63,.72,fb(p*.0042+.45))*(1.-ash)*smoothstep(150.,240.,dF)*max(clear*1.2,max(path*1.2,.55)); float pud=smoothstep(.62,.92,wet*1.35-H*.4);
+ C*=.62+.8*fb(p*.0055+.2,.0055); C*=mix(vec3(1.),vec3(.80,.92,1.06),edge*.7); vec2 nx=(N.xy-.5)*2.; float gl=.16+.16*(1.-H);
+ float wet=smoothstep(.63,.72,fb(p*.0042+.45,.0042))*(1.-ash)*smoothstep(150.,240.,dF)*max(clear*1.2,max(path*1.2,.55)); float pud=smoothstep(.62,.92,wet*1.35-H*.4);
  C*=mix(1.,.55,wet); gl=mix(gl,.55,wet*.8); C=mix(C,vec3(.018,.02,.022),pud*.85); gl=mix(gl,.93,pud); nx*=1.-pud*.97; H*=1.-pud;
  C=mix(C,C*vec3(.5,.42,.4),ash*.5);
  vec3 n=normalize(vec3(nx.x*1.15,-nx.y*1.15,1.)); oA=vec4(sqrt(clamp(C*(.55+.6*H),0.,1.)),0.); oN=vec4(octE(n),gl,1.); gl_FragDepth=1.-(H*4.-4.+ZB)/ZR; }`;
@@ -78,7 +82,7 @@ void main(){ vec2 s=vec2(uMap.x+vU.x*uMap.z,uMap.y+(1.-vU.y)*uMap.w), p=s; float
 void main(){ vec2 c=(vU*2.-1.-uCam.zw)/uCam.xy; vec2 u=(c-uMap.xy)/uMap.zw; u.y=1.-u.y; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.){ oA=vec4(0.); oN=vec4(.5,.5,0.,1.); gl_FragDepth=.999; return; } oA=textureLod(uA,u,0.); oN=textureLod(uN,u,0.); gl_FragDepth=textureLod(uD,u,0.).r; }`;
 
   // ---- marks on the ground (blood, scorch, tar) and soft contact shadows
-  const VS_STAMP = QUAD + `layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; out vec2 vQ; flat out vec4 v1,v2; void main(){ vec2 q=qv(); vQ=q; v1=a1; v2=a2; float c=cos(a0.w),s=sin(a0.w); vec2 r=vec2(q.x*a1.w,q.y)*a0.z; r=vec2(r.x*c-r.y*s,r.x*s+r.y*c); gl_Position=vec4((a0.x+r.x)*uCam.x+uCam.z,(a0.y+r.y)*uCam.y+uCam.w,0.,1.); }`;
+  const VS_STAMP = QUAD + `layout(location=1) in vec4 a0; layout(location=2) in vec4 a1; layout(location=3) in vec4 a2; out vec2 vQ; flat out vec4 v1,v2; void main(){ vec2 q=qv(); vQ=q; v1=a1; v2=a2; float c=cos(a0.w),s=sin(a0.w); vec2 r=vec2(q.x*a1.w,q.y)*a0.z; r=vec2(r.x*c-r.y*s,r.x*s+r.y*c); gl_Position=vec4((a0.x+r.x)*uCam.x+uCam.z,(a0.y+r.y)*uCam.y+uCam.w,0.,1.); }`;
   const FS_STAMP = `in vec2 vQ; flat in vec4 v1,v2; uniform sampler2D uNoise; layout(location=0) out vec4 oA; layout(location=1) out vec4 oN;
 void main(){ float ty=v1.x,sd=v1.y,al=v1.z; vec2 q=vQ; float l=length(q),a=atan(q.y,q.x),cov=0.,th=1.; vec2 u=vec2(cos(a),sin(a))*.13+sd; float n1=texture(uNoise,u).r,n2=texture(uNoise,u*3.7+.3).r,n3=texture(uNoise,q*.16+sd).r;
  if(ty<.5){ float w1=texture(uNoise,q*.10+sd).r,w2=texture(uNoise,q*.27-sd).g; float r=.40+(w1-.5)*.85+(w2-.5)*.42+.26*smoothstep(.62,.95,n2); r=max(r,.14); cov=smoothstep(r,r-.06,l)*smoothstep(1.,.93,l); vec2 g=q*5.+sd*31.,f=fract(g)-.5; float h=h21(floor(g)+floor(sd*97.)); float dr=smoothstep(.34*h*(1.15-l),.2*h*(1.15-l),length(f+vec2(h-.5,fract(h*7.)-.5)*.4))*step(.55,h)*step(l,.98); cov=max(cov,dr); th=smoothstep(.0,.35,r-l)*.6+.4*n3; }
@@ -100,7 +104,7 @@ float shTap(int i,vec3 p,float r,float rn){ vec4 c=uSM[i]*vec4(p,1.); if(c.w<=0.
 }
 float shade(int i,vec3 p,vec3 lp,float rn){ if(i<0) return 1.; if(i==0){ vec3 d=p-lp; if(abs(d.x)>abs(d.y)) i=d.x>0.?0:1; else i=d.y>0.?2:3; return shTap(i,p,.0016+.0035*smoothstep(60.,420.,length(d.xy)),rn); } return shTap(i,p,.0018,rn); }
 `;
-  const VS_LIGHT = QUAD + `layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; layout(location=3) in vec4 a3; flat out vec4 l0,l1,l2,l3; uniform float uTop; void main(){ l0=a0; l1=a1; l2=a2; l3=a3; vec2 q=qv(); float y=a0.y-K*a0.z; float r=a0.w; vec2 p=vec2(a0.x+q.x*r,q.y>0.?a0.y+r+4.:min(a0.y-r-K*uTop,y-r)); gl_Position=vec4(p.x*uCam.x+uCam.z,p.y*uCam.y+uCam.w,0.,1.); }`;
+  const VS_LIGHT = QUAD + `layout(location=1) in vec4 a0; layout(location=2) in vec4 a1; layout(location=3) in vec4 a2; layout(location=4) in vec4 a3; flat out vec4 l0,l1,l2,l3; uniform float uTop; void main(){ l0=a0; l1=a1; l2=a2; l3=a3; vec2 q=qv(); float y=a0.y-K*a0.z; float r=a0.w; vec2 p=vec2(a0.x+q.x*r,q.y>0.?a0.y+r+4.:min(a0.y-r-K*uTop,y-r)); gl_Position=vec4(p.x*uCam.x+uCam.z,p.y*uCam.y+uCam.w,0.,1.); }`;
   // l0 = position, radius; l1 = colour, shadow index; l2 = direction, outer cosine (-2 = not a cone); l3 = inner cosine, fog amount, core size, wrap
   const LIGHTFN = `float fall(float d,float r,float c){ float x=d/r; x=1.-x*x*x*x; return max(0.,x)*max(0.,x)/(1.+d*d/(c*c)); }`;
   const FS_LIGHT = SH + LIGHTFN + `flat in vec4 l0,l1,l2,l3; uniform sampler2D uA,uN,uD; uniform vec2 uRes; layout(location=0) out vec4 o;
@@ -126,14 +130,14 @@ void main(){ vec2 uv=gl_FragCoord.xy/uRes; float d=textureLod(uD,uv,0.).r; float
 
   const FS_FOGC = `in vec2 vU; uniform sampler2D uA; layout(location=0) out vec4 o; void main(){ vec4 c=textureLod(uA,vU,0.); float m=max(c.r,max(c.g,c.b)); o=vec4(c.rgb/(1.+m*5.),c.a); }`;      // haze never whites the picture out
   // ---- flames
-  const VS_FLAME = QUAD + `layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; out vec2 vQ; flat out vec4 v1; void main(){ vec2 q=qv(); vQ=vec2(q.x,q.y*.5+.5); v1=a1; vec3 p=a0.xyz; gl_Position=vec4((p.x+q.x*a0.w)*uCam.x+uCam.z,(p.y-K*p.z-(q.y*.5+.5)*a1.x*a0.w)*uCam.y+uCam.w,1.-2.*(p.z+a0.w*.9+ZB)/ZR,1.); }`;
+  const VS_FLAME = QUAD + `layout(location=1) in vec4 a0; layout(location=2) in vec4 a1; out vec2 vQ; flat out vec4 v1; void main(){ vec2 q=qv(); vQ=vec2(q.x,q.y*.5+.5); v1=a1; vec3 p=a0.xyz; gl_Position=vec4((p.x+q.x*a0.w)*uCam.x+uCam.z,(p.y-K*p.z-(q.y*.5+.5)*a1.x*a0.w)*uCam.y+uCam.w,1.-2.*(p.z+a0.w*.9+ZB)/ZR,1.); }`;
   const FS_FLAME = `in vec2 vQ; flat in vec4 v1; uniform sampler2D uNoise; uniform float uT; layout(location=0) out vec4 o;
 void main(){ vec2 q=vQ; float t=uT*v1.w+v1.y*7., y=q.y; float n=texture(uNoise,vec2(q.x*.16+v1.y,y*.13-t*.17)).r, n2=texture(uNoise,vec2(q.x*.42+v1.y*3.,y*.30-t*.36)).g, n3=texture(uNoise,vec2(q.x*.95-v1.y,y*.62-t*.72)).b;
  float x=q.x+(n-.5)*1.5*y*(.5+y)+(n2-.5)*.45*y; float w=.60*pow(max(0.,1.-y),.72)*smoothstep(-.03,.16,y)+.02; float f=1.-abs(x)/w; f=f*.9+(n2-.5)*1.15*(.25+y)+(n3-.5)*.7*(.2+y)-y*.28; f*=smoothstep(1.,.72,y);
  float h=smoothstep(.02,.95,f); if(h<=.004) discard; vec3 c=mix(vec3(.42,.03,.004),vec3(1.25,.24,.018),smoothstep(0.,.45,h)); c=mix(c,vec3(1.9,.74,.10),smoothstep(.36,.8,h)); c=mix(c,vec3(2.7,1.65,.55),smoothstep(.78,1.,h)); float a=smoothstep(0.,.28,h); o=vec4(c*a*v1.z,a*.55); }`;
 
   // ---- every other bit in the air. a0 = position, size; a1 = rotation, stretch, type, seed; a2 = colour, alpha; a3 = age 0..1, lit, additive, -
-  const VS_FX = QUAD + `layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; layout(location=3) in vec4 a3; out vec2 vQ; out vec3 vL; flat out vec4 v1,v2,v3; uniform vec4 uPL[24]; uniform int uNL; uniform vec3 uAmb;
+  const VS_FX = QUAD + `layout(location=1) in vec4 a0; layout(location=2) in vec4 a1; layout(location=3) in vec4 a2; layout(location=4) in vec4 a3; out vec2 vQ; out vec3 vL; flat out vec4 v1,v2,v3; uniform vec4 uPL[24]; uniform int uNL; uniform vec3 uAmb;
 void main(){ vec2 q=qv(); vQ=q; v1=a1; v2=a2; v3=a3; float c=cos(a1.x),s=sin(a1.x); vec2 r=vec2(q.x*a1.y,q.y)*a0.w; r=vec2(r.x*c-r.y*s,r.x*s+r.y*c); vec3 p=a0.xyz; vL=vec3(1.); if(a3.y>0.){ vL=uAmb; for(int i=0;i<uNL;i++){ vec4 a=uPL[i*2],b=uPL[i*2+1]; float d=distance(p,a.xyz); float x=max(0.,1.-d/a.w); vL+=b.rgb*x*x/(1.+d*d/(b.w*b.w)); } vL=mix(vec3(1.),min(vL,vec3(1.5)),a3.y); }
  gl_Position=vec4((p.x+r.x)*uCam.x+uCam.z,(p.y-K*p.z+r.y)*uCam.y+uCam.w,1.-2.*(min(p.z,ZR-ZB-2.)+ZB)/ZR,1.); }`;
   const FS_FX = `in vec2 vQ; in vec3 vL; flat in vec4 v1,v2,v3; uniform sampler2D uNoise; uniform float uT; layout(location=0) out vec4 o;
@@ -166,7 +170,7 @@ void main(){ vec2 u=vU; vec2 c=(u*2.-1.-uCam.zw)/uCam.xy; vec2 h=(c-uHaze.xy)/uH
  r+=(h21(gl_FragCoord.xy+fract(uT)*61.)-.5)*.022; o=vec4(r,1.); }`;
 
   function create(canvas) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance', desynchronized: false });
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance', desynchronized: false, failIfMajorPerformanceCaveat: !root.LE_SOFT_GL });      // no real graphics card: null, and the flat look stands in (the lab sets LE_SOFT_GL)
     if (!gl) return null;
     const cbf = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
     if (!cbf) return null;
@@ -247,7 +251,7 @@ void main(){ vec2 u=vU; vec2 c=(u*2.-1.-uCam.zw)/uCam.xy; vec2 h=(c-uHaze.xy)/uH
     const tri = () => { gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     // fade: instead of a fresh coat, blend a thin one over whatever lies on the ground (old blood sinks in; props keep their depth).
     // part: [from, how much] of the map's height, so that a coat can be spread over several frames
-    G.paintGround = (paths, fire, fade, part) => { if (part) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, Math.floor(C.h * part[0]), C.w, Math.ceil(C.h * part[1])); } gl.bindFramebuffer(gl.FRAMEBUFFER, C.f); gl.viewport(0, 0, C.w, C.h); if (fade) { state({ depth: 1, blend: [gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA, gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA] }); gl.blendColor(0, 0, 0, fade); } else state({ depth: 1, write: 1, always: 1 }); use(progs.ground); U('uG', arr.ground, gl.TEXTURE_2D_ARRAY); U('uGN', arr.groundN, gl.TEXTURE_2D_ARRAY); U('uNoise', noise); U('uMap', C.map); U('uPath', paths); U('uNP', paths.length / 4); U('uFire', fire); tri(); if (part) gl.disable(gl.SCISSOR_TEST); };
+    G.paintGround = (paths, fire, fade, part) => { if (part) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, Math.floor(C.h * part[0]), C.w, Math.ceil(C.h * part[1])); } gl.bindFramebuffer(gl.FRAMEBUFFER, C.f); gl.viewport(0, 0, C.w, C.h); if (fade) { state({ depth: 1, blend: [gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA, gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA] }); gl.blendColor(0, 0, 0, fade); } else state({ depth: 1, write: 1, always: 1 }); use(progs.ground); U('uG', arr.ground, gl.TEXTURE_2D_ARRAY); U('uGN', arr.groundN, gl.TEXTURE_2D_ARRAY); U('uNoise', noise); U('uMap', C.map); U('uPx', C.map[2] / C.w); U('uPath', paths); U('uNP', paths.length / 4); U('uFire', fire); tri(); if (part) gl.disable(gl.SCISSOR_TEST); };
 
     // ---- instances. add(model, matrices 3x4 per bone (Float32Array 12*n) or null + base matrix, tint, fx)
     const bones = new Float32Array(MAXB * 12 * ROWS); let rows = 0; const queues = new Map();
@@ -264,8 +268,8 @@ void main(){ vec2 u=vU; vec2 c=(u*2.-1.-uCam.zw)/uCam.xy; vec2 h=(c-uHaze.xy)/uH
     G.bake = (pass, solid) => { flushBones(); flushInst(); gl.bindFramebuffer(gl.FRAMEBUFFER, C.f); gl.viewport(0, 0, C.w, C.h); state({ depth: 1, write: 1 }); if (!solid) gl.depthMask(true); models2(C.cam, pass); };
 
     // ---- plain instanced quads
-    const qBuf = gl.createBuffer(), qVao = {};
-    function quads(data, n, k) { gl.bindBuffer(gl.ARRAY_BUFFER, qBuf); gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * k * 4), gl.STREAM_DRAW); let v = qVao[k]; if (!v) { v = qVao[k] = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, qBuf); for (let i = 0; i < k; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, k * 16, i * 16); gl.vertexAttribDivisor(i, 1); } } gl.bindVertexArray(v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); gl.bindVertexArray(null); }
+    const qBuf = gl.createBuffer(), qVao = {}, qCorner = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qCorner); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    function quads(data, n, k) { gl.bindBuffer(gl.ARRAY_BUFFER, qBuf); gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * k * 4), gl.STREAM_DRAW); let v = qVao[k]; if (!v) { v = qVao[k] = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, qBuf); for (let i = 0; i < k; i++) { gl.enableVertexAttribArray(i + 1); gl.vertexAttribPointer(i + 1, 4, gl.FLOAT, false, k * 16, i * 16); gl.vertexAttribDivisor(i + 1, 1); } gl.bindBuffer(gl.ARRAY_BUFFER, qCorner); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); } gl.bindVertexArray(v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); gl.bindVertexArray(null); }
     const DECAL = [gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE_MINUS_SRC_ALPHA];
     G.stamp = (data, n) => { if (!n || !C) return; gl.bindFramebuffer(gl.FRAMEBUFFER, C.f2); gl.viewport(0, 0, C.w, C.h); state({ blend: DECAL }); use(progs.stamp); U('uCam', C.cam); U('uNoise', noise); quads(data, n, 3); };
 

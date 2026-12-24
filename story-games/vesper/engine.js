@@ -1,11 +1,15 @@
 'use strict';
 // Plays the story: walks the nodes, stages each line, counts votes. One TV (seat -1) and up to 12 phones.
-// Stages: lobby > title > scene > look | choose > result | action > actionDone > ... > end.
+// Stages: lobby > title > scene > look | choose > override > result | action > actionDone > ... > end.
 // With no phone online the TV itself votes, looks and plays the action moments. Ties go to whoever holds the lantern,
 // which passes to the next player each chapter.
 const STORY = require('./story');
 const { voiceKey } = require('./story/key');
 const { at } = STORY;
+
+const { Book, Album, read } = require('./story/profile.mjs');
+const { Overrides, MOST, COUNTER } = require('./story/override.mjs');
+const CHARACTER = require('./story/character');
 
 const CAP = 12;
 const TIMERS = [45, 25, 0]; // seconds to choose; 0 waits for everyone
@@ -18,7 +22,7 @@ try {
 
 class Party {
   constructor(clock = Date.now, rand = Math.random) {
-    Object.assign(this, { clock, rand, people: [], stage: 'lobby', seq: 0, settings: { timer: 0, pace: 1 }, deadline: 0, cur: {}, paused: null, s: null, log: [], scene: null });
+    Object.assign(this, { clock, rand, people: [], stage: 'lobby', seq: 0, settings: { timer: 0, pace: 1, overrides: 1 }, deadline: 0, cur: {}, paused: null, s: null, log: [], scene: null, tv: {}, book: new Book(), album: null, overrides: new Overrides() });
   }
 
   // ---------- people ----------
@@ -28,7 +32,8 @@ class Party {
     return this.people.length - 1;
   }
   remove(seat) {
-    this.people.splice(seat, 1);
+    const [gone] = this.people.splice(seat, 1);
+    this.album?.forget(gone);
     const shift = (i) => (i > seat ? i - 1 : i);
     for (const k of ['votes', 'results', 'picks', 'live']) {
       if (this.cur[k]) this.cur[k] = new Map([...this.cur[k]].filter(([i]) => i !== seat).map(([i, v]) => [shift(i), v]));
@@ -56,6 +61,7 @@ class Party {
   presence() {
     if (this.stage === 'choose' && this.cur.votes.size) this.hurryVote();
     else if (this.stage === 'look') this.checkLook();
+    else if (this.stage === 'override') this.checkOverride();
     else if (this.stage === 'action') this.checkAction();
     else if (this.stage === 'scene' && this.cur.skips.size) this.checkSkip();
   }
@@ -71,6 +77,9 @@ class Party {
   start() {
     this.s = Object.assign(STORY.initial(), { node: null, ch: -1, seen: {}, met: {} });
     this.log = [];
+    this.book = new Book();
+    this.album = null;
+    this.overrides = new Overrides(this.settings.overrides);
     this.scene = { set: 'platform', amb: 'station', env: {}, on: {}, cam: 'wide' };
     for (const p of this.people) Object.assign(p, { votes: 0, agree: 0 });
     this.go(STORY.start);
@@ -165,6 +174,7 @@ class Party {
     if (taken.includes(i) && new Set(taken).size < c.spots.length) return false;
     c.picks.set(seat, [...mine, i]);
     this.s.saw[c.spots[i].id] = 1;
+    this.book.found(this.who(seat), c.spots[i].id);
     return true;
   }
   ready(seat) {
@@ -183,17 +193,20 @@ class Party {
     const s = this.s,
       options = node.choice.options.filter((o) => !o.if || o.if(s));
     const limit = TIMERS[this.settings.timer] * 1000;
+    this.overrides.open();
     this.setStage(
       'choose',
       { ask: at(node.choice.ask, s), options, labels: options.map((o) => at(o.t, s)), no: options.map((o) => (o.no && o.no(s)) || ''), votes: new Map(), lantern: this.lantern(), limit },
       limit,
     );
+    this.book.ask(node.id, this.cur.ask, this.cur.labels, options.map((o) => CHARACTER.tags[node.id][node.choice.options.indexOf(o)]), this.cur.no, this.clock());
   }
   vote(seat, o) {
     const c = this.cur;
     if (this.paused || this.stage !== 'choose' || !Number.isInteger(o) || !c.options[o] || c.no[o]) return false;
     if (seat < 0 && !this.solo()) return false;
     c.votes.set(seat, o);
+    this.book.hand(this.who(seat), o, this.clock());
     this.hurryVote();
     return true;
   }
@@ -212,22 +225,54 @@ class Party {
     const held = c.votes.get(c.lantern);
     const tie = votes.length > 0 && tied.length > 1;
     const o = tie && tied.includes(held) ? held : tied[Math.floor(this.rand() * tied.length)];
-    const option = c.options[o];
-    for (const [seat, v] of votes) {
+    this.settleChoice({ picked: o, tally, tie, byLantern: tie && tied.includes(held) ? c.lantern : -1, silent: !votes.length });
+  }
+  settleChoice({ picked: o, tally, tie, byLantern, silent, forced = '' }) {
+    const c = this.cur,
+      s = this.s,
+      option = c.options[o];
+    for (const [seat, v] of c.votes) {
       const p = this.people[seat];
       if (!p) continue;
       p.votes++;
       if (v === o) p.agree++;
     }
     const late = s.late;
+    this.book.settle(o, byLantern >= 0 ? this.who(byLantern) : null);
     if (option.fx) option.fx(s);
     this.log.push({ ch: s.ch, picked: c.labels[o], after: at(option.after, s) });
     this.setStage(
       'result',
-      { ask: c.ask, labels: c.labels, no: c.no, picked: o, tally, tie, byLantern: tie && tied.includes(held) ? c.lantern : -1, silent: !votes.length, note: at(option.note, s), late: s.late - late, votes: c.votes },
+      { ask: c.ask, labels: c.labels, no: c.no, picked: o, tally, tie, byLantern, silent, forced, note: at(option.note, s), late: s.late - late, votes: c.votes },
       this.ms(4200),
     );
     this.after = () => this.go(at(option.to, s));
+  }
+
+  // ---------- overrides (story/override.mjs): one person forces an answer, and somebody else may override that ----------
+  here() {
+    return this.online().map((i) => this.people[i]);
+  }
+  force(seat, o) {
+    const c = this.cur, who = this.people[seat], open = this.stage === 'choose';
+    if (this.paused || !(open || this.stage === 'override') || !Number.isInteger(o) || !c.options[o] || c.no[o] || (!open && o === c.picked)) return false;
+    const forced = this.overrides.force(who, this.here(), (w) => w.name);
+    if (!forced) return false;
+    if (open) (c.votes.set(seat, o), this.book.hand(who, o, this.clock()));
+    this.book.forced(who);
+    const v = { picked: o, tally: c.options.map((_, i) => [...c.votes.values()].filter((x) => x === i).length), tie: false, byLantern: -1, silent: false, forced };
+    if (!this.overrides.able(this.here()).length) return (this.settleChoice(v), true);
+    const limit = this.ms(COUNTER);
+    this.setStage('override', { ...c, ...v, limit }, limit);
+    return true;
+  }
+  fine(seat) {
+    if (this.paused || this.stage !== 'override' || !this.overrides.fine(this.people[seat], this.here())) return false;
+    this.checkOverride();
+    return true;
+  }
+  checkOverride() {
+    if (!this.paused && !this.overrides.able(this.here()).length) this.settleChoice(this.cur);
   }
 
   // ---------- action moments ----------
@@ -258,7 +303,9 @@ class Party {
     const c = this.cur,
       s = this.s,
       a = STORY.nodes[c.node].action;
-    const scores = c.voters.filter((v) => c.results.has(v) || v < 0 || this.people[v]?.online).map((v) => c.results.get(v) ?? c.live.get(v) ?? 0);
+    const there = c.voters.filter((v) => c.results.has(v) || v < 0 || this.people[v]?.online);
+    const scores = there.map((v) => c.results.get(v) ?? c.live.get(v) ?? 0);
+    this.book.hands(there.map((v, i) => [this.who(v), scores[i]]));
     const score = scores.length ? scores.reduce((x, y) => x + y, 0) / scores.length : 0;
     const ok = score >= at(a.need, s);
     (ok ? a.okFx : a.failFx)?.(s);
@@ -269,11 +316,35 @@ class Party {
 
   finish(end) {
     this.setStage('end', { ...end, of: STORY.ENDINGS, fates: STORY.fates(this.s).map((x) => ({ ...x, name: STORY.cast[x.who].name, color: STORY.cast[x.who].color })), log: this.log.map((l) => ({ ch: l.ch, after: l.after })), agree: this.people.map((p) => ({ name: p.name, agree: p.votes ? Math.round((100 * p.agree) / p.votes) : 0 })) });
+    this.portraits();
+  }
+
+  // ---------- who everybody was (story/profile.mjs) ----------
+  who(seat) {
+    return seat < 0 ? this.tv : this.people[seat];
+  }
+  portraits() {
+    const phones = this.people.some((who) => this.book.asks(who).length);
+    const people = phones ? this.people.map((who) => ({ who, name: who.name })) : [{ who: this.tv, name: 'You' }];
+    const speak = (who, text) => ({ name: STORY.cast[who].name, color: STORY.cast[who].color, text, clip: voiceKey(who, text) });
+    this.album = new Album(read(this.book, people, CHARACTER, { speak }), (l) => timings[l.clip]);
+    this.hold();
+  }
+  hold() {
+    const ms = this.album.time(!this.solo());
+    this.deadline = ms ? this.clock() + ms : 0;
+  }
+  turn(d) {
+    if (this.stage !== 'end' || !this.album?.turn(d)) return false;
+    this.seq++;
+    this.hold();
+    return true;
   }
 
   // ---------- controls ----------
   advance() {
     if (this.paused) return false;
+    if (this.stage === 'end') return this.turn(1);
     if (this.stage === 'scene') this.nextLine();
     else if (this.stage === 'title') this.enter(this.cur.id);
     else if (this.stage === 'result' || this.stage === 'actionDone') this.after();
@@ -297,9 +368,10 @@ class Party {
       // a line that was interrupted is spoken again from its beginning
       const left = this.stage === 'scene' ? this.lineTime(this.cur.lines[this.cur.i]) : this.paused.left;
       if (left) this.deadline = this.clock() + left;
+      this.book.wait(this.clock() - this.paused.at);
       this.paused = null;
     } else if (!['lobby', 'end', 'action'].includes(this.stage)) {
-      this.paused = { left: this.deadline ? Math.max(800, this.deadline - this.clock()) : 0 };
+      this.paused = { left: this.deadline ? Math.max(800, this.deadline - this.clock()) : 0, at: this.clock() };
       this.deadline = 0;
     } else return false;
     this.seq++;
@@ -309,6 +381,7 @@ class Party {
     if (!this.deadline || this.clock() < this.deadline) return false;
     this.deadline = 0;
     if (this.stage === 'choose') this.resolveChoice();
+    else if (this.stage === 'override') this.settleChoice(this.cur);
     else if (this.stage === 'action') this.resolveAction();
     else if (this.stage === 'look') this.go(STORY.nodes[this.cur.node].look.then);
     else this.advance();
@@ -329,7 +402,7 @@ class Party {
       paused: !!this.paused,
       left: this.paused ? this.paused.left : this.deadline ? Math.max(0, this.deadline - this.clock()) : 0,
       settings: this.settings,
-      people: this.people.map((p) => ({ name: p.name, online: p.online })),
+      people: this.people.map((p) => ({ name: p.name, online: p.online, overrides: this.overrides.left(p) })),
       lantern: this.stage === 'lobby' ? -1 : this.lantern(),
       late: s ? s.late : 0,
       ch: s ? s.ch : -1,
@@ -343,9 +416,12 @@ class Party {
       const l = c.lines[c.i];
       Object.assign(v, { line: { ...cast(l), fx: l.d.fx }, next: c.lines[c.i + 1]?.clip, skipped: c.skips.has(me), skips: c.skips.size });
     } else if (this.stage === 'choose')
-      Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, mine: c.votes.has(me) ? c.votes.get(me) : -1, votes: [...c.votes].map(([seat, o]) => ({ seat, o })), limit: c.limit });
-    else if (this.stage === 'result')
-      Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, picked: c.picked, tally: c.tally, tie: c.tie, byLantern: c.byLantern, silent: c.silent, note: c.note, lateBy: c.late, votes: [...c.votes].map(([seat, o]) => ({ seat, o })) });
+      Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, mine: c.votes.has(me) ? c.votes.get(me) : -1, can: this.overrides.can(this.people[me], this.here()), votes: [...c.votes].map(([seat, o]) => ({ seat, o })), limit: c.limit });
+    else if (this.stage === 'override') {
+      const o = this.overrides, able = o.able(this.here());
+      Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, picked: c.picked, forced: c.forced, limit: c.limit, votes: [...c.votes].map(([seat, o]) => ({ seat, o })), by: this.people.indexOf(o.by), can: able.includes(this.people[me]), able: able.map((p) => this.people.indexOf(p)) });
+    } else if (this.stage === 'result')
+      Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, picked: c.picked, tally: c.tally, tie: c.tie, byLantern: c.byLantern, silent: c.silent, forced: c.forced, note: c.note, lateBy: c.late, votes: [...c.votes].map(([seat, o]) => ({ seat, o })) });
     else if (this.stage === 'look') {
       const mine = c.picks.get(me) || [];
       const by = c.spots.map((_, i) => [...c.picks].filter(([, p]) => p.includes(i)).map(([seat]) => seat));
@@ -354,9 +430,10 @@ class Party {
     } else if (this.stage === 'action') {
       const live = [...c.live.values()];
       Object.assign(v, { kind: c.kind, label: c.label, ms: c.ms, mine: c.voters.includes(me), done: c.results.has(me), live: live.length ? live.reduce((a, b) => a + b, 0) / Math.max(1, this.playing().length) : 0 });
-    } else if (this.stage === 'actionDone' || this.stage === 'end') Object.assign(v, c);
+    } else if (this.stage === 'actionDone') Object.assign(v, c);
+    else if (this.stage === 'end') Object.assign(v, c, { album: this.album?.see(tv ? null : this.people[me], this.people) });
     return v;
   }
 }
 
-module.exports = { Party, CAP, TIMERS, PACES };
+module.exports = { Party, CAP, TIMERS, PACES, MOST };

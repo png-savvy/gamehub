@@ -191,11 +191,11 @@ def _(b, place): sh = Shot(b['len'], place); act('dee', [(0, dict(down, at=(-1.5
 @moment('locked', at='bedroom')
 def _(b, place): b['set'] = 'bedroom'; sh = Shot(length(b) + .6, place); m = (-1.30, 2.95, 20); say(b, 'toby', place, m, sh, 'door', first=dict(sink=.52, feet=(-.36, .04), turn=30, body=(-8, 0, 0), aL=(.10, -.36, .66), aR=(-.08, -.36, .68), pL=IN, pR=IN), extra=[(0, dict(nod=(-6, 30, 6), look=(16, 0, 0)))]); G.camera((-.45, .95, .82), (-1.32, 2.95, .78), 40, 2, (-1.3, 2.8, .85), 0); light('AREA', (-1.75, 3.30, .06), (-1.3, 2.6, .8), 5, (1, .66, .34), .5, size_y=.05); light('AREA', (-.3, 2.2, 1.5), (-1.3, 2.9, .85), 13, (.36, .56, 1), .4); light('AREA', (-2.2, 2.0, 1.0), (-1.3, 2.9, .85), 6, (1, .7, .42), .3); return sh
 # ---------------------------------------------------------------- the fourth floor
-def tie(place, sh, b=None):
-    t = place['trolley']; t.location = (.16, 2.05, 0); t.rotation_euler.z = 4 * D
-    for o in t.children_recursive:
-        if o.name.startswith(('case', 'coat')) or (o.parent and o.parent.name.startswith('case')): o.hide_render = True
-    k = dict(at=(.16, 2.02, -.16), turn=-4, sink=.24, feet=(-.42, .05), aL=(.20, -.10, .70), aR=(-.20, -.10, .70)); rp = K.wool((.62, .48, .26), 1.5); U.locks('rope', [[(.16 + (.222 + .008 * S(i * 2)) * C(a), 2.02 - .03 + (.150 + .008 * S(i)) * S(a), z + .012 * S(a * 2 + i)) for a in (j * 6.283 / 16 for j in range(17))] for i, z in enumerate((.44, .475, .51, .575, .61))], .013, rp, None, 1); return k
+def tie(place, sh, b=None, o=(0, 0)):
+    t = place['trolley']; t.location = (.16 + o[0], 2.05 + o[1], 0); t.rotation_euler.z = 4 * D
+    for q in t.children_recursive:
+        if q.name.startswith(('case', 'coat')) or (q.parent and q.parent.name.startswith('case')): q.hide_render = True
+    k = dict(at=(.16 + o[0], 2.02 + o[1], -.16), turn=-4, sink=.24, feet=(-.42, .05), aL=(.20, -.10, .70), aR=(-.20, -.10, .70)); rp = K.wool((.62, .48, .26), 1.5); U.locks('rope', [[(.16 + o[0] + (.222 + .008 * S(i * 2)) * C(a), 2.02 + o[1] - .03 + (.150 + .008 * S(i)) * S(a), z + .012 * S(a * 2 + i)) for a in (j * 6.283 / 16 for j in range(17))] for i, z in enumerate((.44, .475, .51, .575, .61))], .013, rp, None, 1); return k
 @moment('tied')
 def _(b, place):
     b['set'] = 'corridor4'; sh = Shot(b['len'] if 'act' in b else length(b), place); k = tie(place, sh)
@@ -258,6 +258,15 @@ def table(b, place):
     who = b['who']; w = base(who); sh = Shot(length(b), place); m = place['marks'][who if who in place['marks'] else w]; h = 1.07 * U.CAST[w]['tall'] + .22 - (.20 if w != 'chef' else 0)
     if w == 'chef': seated(place, sh); say(b, 'chef', place, m, sh); med = b['shot'] == 'med'; G.camera((.62 if not med else .55, .62 if not med else -.30, h + .02), (1.70, 2.3, h - (.08 if not med else .30)), 48 if not med else 40, 2, (1.7, 2.15, h), -1.5); keylight('dining', m, h, -1, 1.35); return sh
     if b['node'] == 'togo': m = (.55 if w == 'marcus' else -.35, .35, -10 if w == 'marcus' else 24); place['marks'][w] = m; h += .20; say(b, who, place, m, sh); [sh.still.append(bystander('chef', place, place['marks']['chef'], 'dee'))]; G.camera((m[0] - .3, m[1] - 2.35, h), (m[0] + .06, m[1], h - .30), 42, 2.2, (m[0], m[1], h), 1); keylight('dining', m, h, 1, 1.2); return sh
+    if b['id'] == 'dinner_tied2':
+        place['trolley'] = Z.trolley((0, 0, 0)); o = (-1.86, -1.10); k = tie(place, sh, o=o); x, y = .16 + o[0], 2.02 + o[1]; place['marks']['chef'] = (1.2, 1.2, 0); say(b, 'toby', place, (x, y, -8), sh, first=dict(k, turn=8)); G.camera((x + .34, y - 1.95, 1.16), (x + .08, y, .94), 42, 2.2, (x, y - .1, 1.05), 1); keylight('dining', (x, y, 0), 1.10, 1, 1.2); return sh
+    if b['node'] == 'serve': # on their feet, in front of the table, with the wrong names on
+        m = dict(marcus=(.42, .30, -8), dee=(-.34, .42, 14), rosalind=(-.62, .50, 24)).get(w, m); place['marks'][w] = m; h += .20; walk = [(LEAD * .4, dict(walk=4))] if w != 'rosalind' else []
+        say(b, who, place, m, sh, extra=walk); sh.still.append(bystander('chef', place, place['marks']['chef'], 'front', mood='menace')); guests(place, [(-1.0, 2.14, 4), (-.05, 2.14, 0), (.92, 2.14, -6)], sh=sh, seed=11, quiet='smile')
+        for p, pf in sh.still[-3:]: [pf.S.__getitem__(c_)[0].__setitem__(slice(None), list(v_ if hasattr(v_, '__len__') else (v_,))) for c_, v_ in SIT.items() if c_ in pf.S]; pf.cur = None; pf.step = -1
+        G.camera((m[0] - .34, m[1] - 2.35, h + .02), (m[0] + .10, m[1], h - .26), 42, 2.2, (m[0], m[1] - .1, h), 1); keylight('dining', m, h, 1, 1.2); return sh
+    if w in ('toby', 'kid'): # standing at the corner of the cloth
+        h += .20; say(b, who, place, m, sh); seated(place, sh); s = 1 if w == 'toby' else -1; med = b['shot'] == 'med'; G.camera((m[0] + s * .36, m[1] - (2.35 if med else 1.95), h + .06), (m[0] + s * .05, m[1], h - (.24 if med else .12)), 46, 2, (m[0], m[1] - .15, h), 1.2); keylight('dining', m, h, -s, 1.3); return sh
     f = dict(SIT); ex = [(0, SIT)]
     if b['mood'] == 'bliss' or b['id'] == 'eat2': p = actor(who); give(p, 'spoon', 1, (0, -.01, .02), (10, 0, 0), plumb=True); ex = [(0, SIT), (0, dict(aR=(-.05, -.27, 1.02), pR=LEFT, hR='grip')), (LEAD + .3, dict(aR=(-.14, -.36, .86)))]
     if b['gest'] == 'mic': f = dict(sink=.20, feet=(-.3, 0)); ex = [(0, f)]
@@ -299,17 +308,17 @@ def _(b, place): sh = Shot(b['len'], place); m = place['marks']['vane']; give(ac
 # ---------------------------------------------------------------- the van
 VSIT = dict(sink=.18, feet=(-.34, 0), aL=(.12, -.34, .74), aR=(-.12, -.34, .74), pL=FLOOR, pR=FLOOR)
 def vm(place, w): x, y, t = place['marks'][w]; return (x, y, t)
-CREW = dict(deal=('dee', 'vane'), e_valet=('dee', 'rosalind'), e_left=('dee', 'rosalind', 'marcus'), e_song=('dee', 'rosalind'), e_room=('dee', 'dennis', 'marcus', 'rosalind'), e_vacancy=('dee', 'marcus', 'rosalind'))
-SEAT = dict(e_valet=dict(dee=(-.42, .78, 3)), e_room=dict(dee=(.42, .78, -2), dennis=(-.42, .78, 3)), e_vacancy=dict(dee=(.42, .78, -2), marcus=(-.42, .78, 3), rosalind=(-.42, 1.98, 3)), e_left=dict(dee=(.42, .78, -2), rosalind=(-.42, .78, 3), marcus=(.46, 1.98, -3)), e_song=dict(dee=(.42, .78, -2), rosalind=(-.42, .78, 3)))
-@moment('van', 'vancu')
+CREW = dict(sip=('dee', 'vane'), warn=('dee', 'vane'), roof=('dee', 'marcus', 'rosalind', 'toby'), e_follow=('dee', 'rosalind', 'kid'), e_split=('dee', 'marcus', 'rosalind', 'toby'), e_free=('dee', 'marcus', 'rosalind', 'toby'), deal=('dee', 'vane'), e_valet=('dee', 'rosalind'), e_left=('dee', 'rosalind', 'marcus'), e_song=('dee', 'rosalind'), e_room=('dee', 'dennis', 'marcus', 'rosalind'), e_vacancy=('dee', 'marcus', 'rosalind'))
+SEAT = dict(roof=dict(toby=(.07, 2.06, -2), dee=(.42, .78, -2), marcus=(-.42, .78, 3), rosalind=(-.42, 1.98, 3)), e_follow=dict(dee=(.42, .78, -2), rosalind=(-.42, .78, 3)), e_split=dict(toby=(.07, 2.06, -2), dee=(.42, .78, -2), marcus=(-.42, .78, 3), rosalind=(-.42, 1.98, 3)), e_free=dict(toby=(.07, 2.06, -2), dee=(.42, .78, -2), marcus=(-.42, .78, 3), rosalind=(-.42, 1.98, 3)), e_valet=dict(dee=(-.42, .78, 3)), e_room=dict(dee=(.42, .78, -2), dennis=(-.42, .78, 3)), e_vacancy=dict(dee=(.42, .78, -2), marcus=(-.42, .78, 3), rosalind=(-.42, 1.98, 3)), e_left=dict(dee=(.42, .78, -2), rosalind=(-.42, .78, 3), marcus=(.46, 1.98, -3)), e_song=dict(dee=(.42, .78, -2), rosalind=(-.42, .78, 3)))
+@moment('van', 'vancu', 'vankid')
 def _(b, place):
     b['set'] = 'van'; sh = Shot(length(b), place); n = b['node']; place['marks'].update(SEAT.get(n, {})); w = b['who']; m = place['marks'][w]; crew = [x for x in CREW[n] if x != base(w) and x != w]; drv = m[0] > .2 and m[1] < 1; f = dict(VSIT); moving = n != 'e_valet'
     if drv: f.update(aL=(.14, -.52, .80), aR=(-.14, -.52, .80), hL='grip', hR='grip')
     ex = [(0, {k: v for k, v in f.items() if not (k[0] in 'ap' and b['gest'] not in ('none', 'drive')) and not (k == 'hR' and b['gest'] in ('drink', 'read', 'mic', 'up'))})]; say(b, w, place, m, sh, first=f, extra=ex)
-    for q in crew: mm = place['marks'][q]; d = mm[0] > .2 and mm[1] < 1; p, pf = bystander(q, place, mm, w if n in ('e_valet',) or b['mood'] in ('panic', 'joy') else 'front', first=dict(VSIT, **(dict(aL=(.14, -.52, .80), aR=(-.14, -.52, .80), hL='grip', hR='grip') if d else {})), mood='bored' if q == 'vane' else None); sh.still.append((p, pf))
-    h = 1.07 * U.CAST[w]['tall'] + .22 - .18
+    for q in crew: mm = place['marks'][q]; d = mm[0] > .2 and mm[1] < 1; p, pf = bystander(q, place, mm, w if n in ('e_valet',) or b['mood'] in ('panic', 'joy') else 'front', first=dict(VSIT, **(dict(aL=(.14, -.52, .80), aR=(-.14, -.52, .80), hL='grip', hR='grip') if d else {})), mood='bored' if q == 'vane' else ('delighted' if n == 'e_split' else 'hopeful') if q == 'toby' else None); sh.still.append((p, pf))
+    h = 1.07 * U.CAST[w]['tall'] + .22 - .18 + (m[3] if len(m) > 3 else 0)
     if b['shot'] == 'van': G.camera((-.12, -1.42, 1.34), (.0, 1.0, 1.10), 36, 2.6, (m[0], m[1] - .15, h), 1)
-    elif m[1] > 1.5: G.camera((0, m[1] - .84, h + .08), (m[0] * .97, m[1], h - .05), 26, 1.9, (m[0], m[1] - .15, h), 1.2) # from between the front seats
+    elif m[1] > 1.5: G.camera((0, m[1] - (.84 if 'toby' not in crew else 1.02), h + .08), (m[0] * (.97 if 'toby' not in crew else .50), m[1], h - (.05 if 'toby' not in crew else -.02)), 26, 1.9, (m[0], m[1] - .15, h), 1.2) # from between the front seats
     elif U.CAST[w]['tall'] < .95: G.camera((m[0] * .50, m[1] - 1.24, h + .16), (m[0] * .97, m[1], h - .06), 40, 1.9, (m[0], m[1] - .15, h), 1.2) # over the dashboard
     else: G.camera((m[0] * .55 + (.10 if m[0] < 0 else -.10), m[1] - 1.62, h + .04), (m[0] * .96, m[1], h - .06), 50, 1.9, (m[0], m[1] - .15, h), 1.2)
     v = place['van']; sh.full = moving and b['shot'] == 'van'; k = keylight('van', m, h, 1, .8); return sh
@@ -365,3 +374,258 @@ def _(b, place): sh = Shot(ALEN, place); seated(place, sh); dinelight(); act('ch
 def _(b, place): sh = Shot(ALEN, place); bathers(place, sh); m = (1.00, 1.05, -18); give(actor('vane'), 'keys', 1, (0, -.02, -.02), plumb=True); act('vane', [(0, dict(at=(m[0], m[1], 0), turn=m[2], nod=(1, -4, 5), look=(-4, 0, 0), aR=(-.17, -.37, 1.10), hR='grip', pR=OUT, fR=(0, 0, .3), aL=(.20, -.18, .74), pL=IN)), (.7, dict(aR=(-.13, -.37, 1.12))), (1.4, dict(aR=(-.19, -.37, 1.10), nod=(2, 4, -5))), (2.1, dict(aR=(-.14, -.37, 1.12)))], sh, 'smile', show=('keys',)); G.camera((-.15, -1.25, 1.42), (.42, 1.3, 1.08), 36, 2.4, (.95, .95, 1.3), 1); keylight('spa', m, 1.4, -1, 1.25); sh.tick = None; return sh
 @moment('ask_last')
 def _(b, place): sh = Shot(ALEN, place); dawnlight(); guests(place, QUEUE, sh=sh, cases=.75, seed=9); act('dee', [(0, dict(down, at=(-.62, .95, 0), turn=150, nod=(0, -14, 0), look=(-6, 0, 0), aL=(.12, -.22, .84), pL=IN)), (1.2, dict(nod=(0, 24, 4), look=(12, 0, 0)))], sh, 'rest'); act('rosalind', [(0, dict(down, at=(-1.14, .85, 0), turn=160, nod=(0, -10, 0)))], sh, 'rest'); G.camera((.70, -1.95, 1.80), (-.05, 2.9, .98), 29, 3, (.0, 2.2, 1.1), 1.5); return sh
+# ================================================================ the longer night
+ASLEEP = dict(lid=(8, -40, 0))
+def shot(b, place, w, m, off, tgt, lens, h=None, side=1, k=1., roll=1., f=2., look=None, **kw):
+    """One person speaking, with the camera wherever it is put."""
+    sh = Shot(length(b), place); place['marks'][w] = m; say(b, b['who'], place, m, sh, look, **kw); h = h or 1.07 * U.CAST[w]['tall'] + .22 + (m[3] if len(m) > 3 else 0); G.camera((m[0] + off[0], m[1] + off[1], h + off[2]), (m[0] + tgt[0], m[1], h + tgt[1]), lens, f, (m[0], m[1] - .15, h), roll); keylight(b['set'], m, h, side, k); return sh
+# ---------------------------------------------------------------- the arm
+@moment('armback')
+def _(b, place):
+    sh = Shot(b['len'], place); place['trolley'].location = (.86, 6.6, 0); p = actor('dennis'); give(p, 'arm', 1, (-.06, -.05, -.05), (0, 70, 90)); act('dennis', [(0, dict(down, at=(.05, 7.4, 0), turn=0, walk=6, w=dict(at=1.35), aL=(.13, -.32, .84), aR=(-.10, -.32, .82), pL=UP, pR=UP, hL='open', hR='open', nod=(-5, 0, 9), look=(0, 0, -5), lid=(32, -28, 8))), (.03, dict(at=(-.02, 1.95, 0))), (2.35, dict(walk=0, w=dict(at=9))), (2.6, dict(aL=(.13, -.42, .92), aR=(-.10, -.42, .90), nod=(-2, 0, 14), quiet='grin'))], sh, 'smile', carry=1, stare=1, show=('arm',))
+    G.camera((-.34, -.35, 1.18), (.0, 3.2, 1.06), 34, 2.4, (0, 2.0, 1.2), 2); light('AREA', (-.8, .4, 2.1), (0, 1.9, 1.2), 44, (1, .72, .46), .4); light('AREA', (.8, .6, .7), (0, 1.9, 1.2), 14, (.45, .42, .95), .4); return sh
+# ---------------------------------------------------------------- 408
+BED = dict(aL=(.13, -.30, .92), aR=(-.13, -.30, .90), pL=FLOOR, pR=FLOOR, hL='relaxed', hR='relaxed')
+DADSIT = dict(sink=.24, feet=(-.34, 0))
+BOOK = dict(aL=(.115, -.30, .93), aR=(-.115, -.30, .93), pL=IN, pR=IN, hL='relaxed', hR='relaxed', fL=(-.2, 0, .9), fR=(.2, 0, .9))
+CLASP = dict(aL=(.03, -.26, 1.00), aR=(-.03, -.27, .98), pL=RIGHT, pR=LEFT, fL=(-.2, 0, .8), fR=(.2, 0, .8))
+def hold(who, k, *a, **kw): p = actor(who); give(p, k, 1, *a, plumb=True, **kw); return p
+def tableau(place, sh, but=(), kid=True):
+    """The family, as it has been since Tuesday."""
+    m = place['marks']
+    if 'dad' not in but: hold('dad', 'book', (.11, -.05, .05), (-24, 0, 0)); x, y, t = m['dad']; act('dad', [(0, dict(DADSIT, **BOOK, at=(x, y, 0), turn=t - 34, nod=(-13, 0, 3), look=(0, -13, 0)))], sh, 'rest', still=True, stare=1, pant=.8, show=('book',))
+    if 'mom' not in but: x, y, t = m['mom']; act('mom', [(0, dict(CLASP, at=(x, y, 0), turn=t + 30, nod=(-2, -8, 7), look=(-4, 0, 0)))], sh, 'smile', still=True, stare=1, pant=.8)
+    if 'kid' not in but and kid: x, y, t, z = m['kid']; act('kid', [(0, dict(BED, at=(x, y, z), turn=t, nod=(-1, -8, 0), look=(-10, 0, 0), brow=(4, 6, 0)))], sh, 'rest', still=True)
+def bedlight(): light('AREA', (-.9, .9, 2.2), (.7, 2.5, .9), 30, (1, .70, .42), .5); light('AREA', (1.9, .8, 1.7), (.7, 2.6, .9), 15, (.36, .54, 1), .5)
+@moment('nursery')
+def _(b, place):
+    sh = Shot(b['len'], place); m = place['marks']; bedlight(); hold('dad', 'book', (.11, -.05, .05), (-24, 0, 0)); x, y, t = m['dad']; act('dad', [(0, dict(DADSIT, **BOOK, at=(x, y, 0), turn=t - 34, nod=(-13, 0, 3), look=(0, -13, 0)))] + [(.3 + i * .32, dict(quiet=q)) for i, q in enumerate(('A', 'M', 'E', 'O', 'A', 'M', 'E', 'rest'))], sh, 'rest', stare=1, pant=.8, show=('book',))
+    x, y, t, z = m['kid']; act('kid', [(0, dict(BED, at=(x, y, z), turn=t, nod=(0, -26, 0), look=(-18, 0, 0), brow=(6, 8, 0))), (1.9, dict(nod=(-2, -6, 0), look=(-10, -2, 0), brow=(10, 6, 0))), (2.9, dict(aR=(-.02, -.28, 1.06), hR='point', pR=RIGHT, fR=(.1, 0, 1.6), quiet='U'))], sh, 'rest'); x, y, t = m['mom']; act('mom', [(0, dict(CLASP, at=(x, y, 0), turn=t, nod=(-10, 10, 4), look=(0, -8, 0))), (2.5, dict(turn=t + 30, nod=(-2, -14, 9), look=(-10, 0, 0), w=dict(nod=4, turn=4), quiet='smile'))], sh, 'smile', stare=1, pant=.7)
+    G.camera((-.62, -1.15, 1.55), (.42, 2.55, .92), 30, 3, (.6, 2.5, 1), 1); return sh
+def fam(b, place):
+    """Anyone speaking in 408, with whoever else is in the room behind them."""
+    w = base(b['who']); m = place['marks'][w]; n = b['node']; gone = n == 'snatch'
+    if w == 'kid':
+        if n == 'club': bedlight()
+        sh = shot(b, place, 'kid', m, (-.42, -1.50, .10), (.04, -.10), 46, side=-1, k=1.1, first=dict(BED)); tableau(place, sh, ('kid',)); return sh
+    if w == 'dad': sh = shot(b, place, 'dad', (m[0], m[1], m[2] - 40), (.60, -1.62, -.06), (.05, -.30), 46, h=1.07 * 1.07 + .22 - .17, side=1, first=dict(DADSIT)); tableau(place, sh, ('dad',), not gone); return sh
+    if w == 'mom': sh = shot(b, place, 'mom', (m[0], m[1], m[2] + 40), (-.55, -1.95 if b['shot'] == 'cu' else -2.5, .02), (-.08, -.14 if b['shot'] == 'cu' else -.30), 48, side=-1, k=1.15); tableau(place, sh, ('mom',), not gone); return sh
+    sh = single(b, place, 'med' if b['shot'] == 'med' else 'cu', crowd=False); bedlight(); tableau(place, sh, (), not gone); return sh
+for _b in BEATS.values():
+    if _b['node'] in ('kid', 'snatch', 'club', 'leavekid') and 'say' in _b and _b['shot'] != 'runkid': SPECIAL[_b['id']] = fam
+@moment('grabkid')
+def _(b, place):
+    sh = Shot(b['len'], place); bedlight(); m = place['marks']; kx, ky, _t, kz = m['kid']; T1, T2 = .62, .95
+    def mr(t): # Marcus: in from the front, one swing, and out again past the camera
+        if t < T1: u = ez(t / T1); return (-.70 + .95 * u, .10 + 1.35 * u, 168)
+        if t < T2: return (.25, 1.45, 168)
+        u = min(1, (t - T2) / .42); v = max(0, t - T2 - .25); return (.25 + .55 * v, 1.45 - 2.9 * v, 168 - 160 * ez(u))
+    def kr(t):
+        x, y, a = mr(t); hx, hy = x + .30 * S(a * D), y - .30 * C(a * D); u = ez((t - T1) / .30); return (kx + (hx - kx) * u, ky + (hy - ky) * u, a * u if t > T2 else 0)
+    act('marcus', [(0, dict(down, at=(0, 0, 0), walk=14, aL=(.20, -.40, 1.0), aR=(-.20, -.40, 1.0), hL='open', hR='open', brow=(14, 18, 0), lid=(56, -50, 6))), (T1, dict(walk=0, body=(14, 0, 0), aL=(.13, -.50, .92), aR=(-.13, -.50, .92), pL=RIGHT, pR=LEFT)), (T2, dict(walk=15, body=(-4, 0, 0), aL=(.13, -.36, .92), aR=(-.13, -.36, .92)))], sh, 'grit', ride=mr, carry=1, trem=1); act('kid', [(0, dict(BED, at=(kx, ky, kz))), (T1 - .1, dict(brow=(16, 14, 0), lid=(54, -46, 6), quiet='O', nod=(4, 0, 0))), (T1 + .05, dict(at=(0, 0, .46), w=dict(at=12), aL=(.24, -.24, 1.12), aR=(-.24, -.24, 1.16), hL='open', hR='open', feet=(-.12, .02), quiet='A'))], sh, 'rest', ride=kr, trem=.4); tableau(place, sh, ('kid',)); x, y, t = m['mom']
+    sh.still = [q for q in sh.still if q[0].who != 'mom']; act('mom', [(0, dict(CLASP, at=(x, y, 0), turn=t, nod=(-10, 10, 4), look=(0, -8, 0))), (1.15, dict(nod=(0, -34, 0), look=(-24, 0, 0), turn=t + 26, w=dict(nod=7), aL=(.20, -.44, 1.0), hL='claw', quiet='rest', brow=(-2, -16, 0)))], sh, 'smile', stare=1); G.camera((-.38, -1.35, 1.42), (.44, 2.3, .98), 30, 3, (.3, 1.6, 1.1), -2); light('AREA', (-.9, -1.7, 2.1), (.5, .3, 1.1), 26, (1, .72, .46), .5); return sh
+@moment('runkid', at='corridor4')
+def _(b, place):
+    b['set'] = 'corridor4'; sh = Shot(length(b), place); place['trolley'].location = (.88, 8.2, 0); T = sh.T; y = lambda t: 5.6 - 3.3 * t / T; r = lambda t: (-.05 + .03 * S(t * 7), y(t), 3 * S(t * 7)); act('marcus', [(0, dict(at=(0, 0, 0), walk=14, body=(2, 0, 0), aL=(.20, -.42, .84), aR=(.02, -.42, .76), pL=IN, pR=IN, hL='relaxed', hR='relaxed', fL=(-1, 0, 0), fR=(1, 0, 0), brow=(14, 20, 0), lid=(58, -52, 8), nod=(-2, -4, -9), look=(-4, 0, 0)))], sh, 'grit', ride=r, carry=1, trem=1)
+    say(b, 'kid', place, (0, 0, 0, .44), sh, 'front', ride=lambda t: (r(t)[0] + .17, y(t) - .28, r(t)[2]), first=dict(at=(0, 0, .44), aL=(.26, -.24, 1.10), aR=(-.24, .10, 1.10), hL='open', hR='open', feet=(-.10, .02), nod=(0, 0, 0), look=(0, 0, 0))); [act(w, [(0, dict(down, turn=t0, walk=14, brow=(12, 16, 0), lid=(52, -46, 4)))], sh, 'grit', ride=(lambda x, d: lambda t: (x, y(t) + d))(x, d)) for w, x, d, t0 in (('dee', .52, .75, -2), ('rosalind', -.62, 1.0, 3))]
+    G.camera((.16, -.05, 1.30), (-.03, 3.0, 1.24), 38, 2.4, (0, 2.6, 1.35), -2.5); light('AREA', (-.7, .8, 2.1), (0, 2.6, 1.3), 50, (1, .72, .46), .4); light('AREA', (.8, 1.0, .7), (0, 2.6, 1.3), 14, (.45, .42, .95), .4); sh.full = True; sh.tick = lambda t: round(t, 2); sh.apply = lambda t: None; return sh
+@moment('nightlight')
+def _(b, place):
+    sh = Shot(b['len'], place); bedlight(); m = place['marks']; tableau(place, sh, ('mom', 'kid')); x, y, t, z = m['kid']; act('kid', [(0, dict(BED, at=(x, y, z), turn=t, nod=(-2, -10, 6), look=(-10, 0, 0), aR=(-.20, -.20, 1.16), hR='open', pR=OUT, fR=(0, 0, 1.6))), (.45, dict(aR=(-.27, -.20, 1.16))), (.75, dict(aR=(-.17, -.20, 1.17))), (1.05, dict(aR=(-.27, -.20, 1.16))), (1.4, dict(aR=BED['aR'], fR=(0, 0, 0), pR=FLOOR, nod=(-9, -4, 8), lid=(4, -28, 6)))], sh, 'smile'); act('mom', [(0, dict(down, at=(1.62, 2.52, 0), turn=-40, nod=(-2, -16, 6), look=(-12, 0, 0))), (1.0, dict(turn=160, aR=(-.10, -.44, .98), hR='point', pR=FLOOR, nod=(-10, 0, 0), w=dict(turn=6))), (1.95, dict(turn=-30, nod=(0, -14, 9), look=(-14, 0, 0), aR=down['aR'], w=dict(turn=3)))], sh, 'smile', stare=1, pant=.7)
+    G.camera((-.50, -.75, 1.45), (.72, 2.6, .98), 34, 3, (.8, 2.5, 1), 0); warm = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.color[0] > .95]; e = [o.data.energy for o in warm]; gl = place['moon'].data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; g0 = gl.default_value; sh.full = True; sh.tick = lambda t: 1. if t < 1.62 else .10
+    def ap(k): lights_on(warm, e, k); gl.default_value = g0 * k * k
+    sh.apply = ap; return sh
+@moment('storytime', at='nursery')
+def _(b, place):
+    b['set'] = 'nursery'; m = place['marks']; sh = shot(b, place, 'kid', m['kid'], (-.30, -2.05, .16), (.02, -.24), 40, side=-1, k=1.0, first={}); bedlight(); act('dad', [(0, dict(DADSIT, at=(m['dad'][0], m['dad'][1], 0), turn=m['dad'][2] - 16, nod=(-4, 22, 8), look=(16, 0, 0), aL=(.12, -.34, .72), aR=(-.12, -.34, .72), pL=FLOOR, pR=FLOOR))], sh, 'smile', still=True, stare=1, pant=.7); act('mom', [(0, dict(CLASP, at=(1.62, 2.46, 0), turn=-50, nod=(-8, -14, 9), look=(-14, -6, 0)))], sh, 'smile', still=True, stare=1, pant=.7); return sh
+@moment('ask_kid')
+def _(b, place):
+    sh = Shot(ALEN, place); bedlight(); tableau(place, sh, ('kid',)); x, y, t, z = place['marks']['kid']; act('kid', [(0, dict(BED, at=(x, y, z), turn=t - 6, nod=(-3, -4, 6), look=(-6, 2, 0), brow=(8, 14, 0))), (1.0, dict(nod=(-3, -30, 2), look=(-18, 0, 0))), (2.0, dict(nod=(-3, -4, -5), look=(-6, 2, 0), aL=(.08, -.29, .96)))], sh, 'rest'); G.camera((-.10, .10, 1.36), (.36, 2.6, 1.06), 34, 2.4, (x, y - .1, 1.1), 1); return sh
+# ---------------------------------------------------------------- the arm, and how to get downstairs
+@moment('ask_arm')
+def _(b, place):
+    sh = Shot(ALEN, place); place['trolley'].location = (.86, 6.6, 0); p = actor('dennis'); give(p, 'arm', 1, (-.06, -.05, -.05), (0, 70, 90)); act('dennis', [(0, dict(at=(.32, 1.75, 0), turn=-10, nod=(-5, -4, 9), look=(-6, 3, -5), brow=(12, 24, 0), lid=(36, -30, 12), aL=(.13, -.34, .86), aR=(-.10, -.34, .84), pL=UP, pR=UP, hL='open', hR='open')), (1.1, dict(aL=(.13, -.42, .92), aR=(-.10, -.42, .90), nod=(-6, 6, -6), look=(4, 3, -5))), (2.1, dict(aL=(.13, -.34, .86), aR=(-.10, -.34, .84), nod=(-9, -4, 6)))], sh, 'smile', stare=1, show=('arm',)); G.camera((-.28, -.45, 1.30), (-.04, 1.75, 1.12), 38, 2, (.3, 1.6, 1.3), 1); keylight('corridor4', (.32, 1.75, -10), 1.36, -1, 1.1); return sh
+@moment('ask_down')
+def _(b, place):
+    sh = Shot(ALEN, place); place['trolley'].location = (.86, 6.6, 0); act('dee', [(0, dict(down, at=(.34, 1.70, 0), turn=-12, nod=(0, -8, 4), look=(-8, 0, 0), aL=(.05, -.25, .98), pL=IN)), (1.0, dict(nod=(0, 26, 2), look=(18, 0, 0))), (2.0, dict(nod=(-2, -14, 5), look=(-14, 0, 0), brow=(6, 12, 0)))], sh, 'rest'); act('marcus', [(0, dict(down, at=(.86, 2.15, 0), turn=-24, nod=(0, -6, 0), look=(-12, 0, 0), aL=(.09, -.28, .98), aR=(-.08, -.29, .95), pL=IN, pR=IN, hL='claw', hR='claw', brow=(12, 18, 0)))], sh, 'grit', trem=.8); act('rosalind', [(0, dict(down, at=(-.06, 2.30, 0), turn=6, nod=(3, 0, 5), look=(6, 0, 0), aL=(.08, -.24, .84), pL=IN))], sh, 'smile'); G.camera((-.22, -.55, 1.38), (.02, 1.9, 1.16), 36, 2.4, (.3, 1.7, 1.3), 1); keylight('corridor4', (.34, 1.70, -12), 1.3, -1, 1.2); return sh
+# ---------------------------------------------------------------- the laundry
+def puffs(at, n=5, seed=1, r=.05):
+    """Steam, which in here is curls of white wool."""
+    g = random.Random(seed); w = K.wool((.93, .93, .90), 1.6); q = [(U.locks('steam', [U.corkscrew(V((0, 0, 0)), V((g.uniform(-.2, .2), 0, 1)), g.uniform(.16, .26), r * g.uniform(.45, .8), g.uniform(1.6, 2.4), g.uniform(0, 6))], .0085, w, None, .15), i / n, g.uniform(-.09, .09), g.uniform(-.04, .04)) for i in range(n)]
+    def ap(t):
+        for o, ph, dx, dy in q: u = (t * .55 + ph) % 1; o.location = (at[0] + dx * (1 + u), at[1] + dy, at[2] + u * .30); k = max(.001, S(u * 3.14)) ** .6; o.scale = (k, k, k); o.rotation_euler.z = u * 3
+    return [o for o, *_ in q], ap
+@moment('chute', at='laundry')
+def _(b, place):
+    sh = Shot(b['len'], place); fl = place['flap']; place['cart'].location = (1.9, 3.0, 0); light('AREA', (-.4, .2, 2.2), (-2.1, 2.4, .8), 60, (1, .82, .6), .5); light('AREA', (-.6, 3.6, 1.4), (-2.2, 2.6, 1), 14, (.36, .85, .62), .5)
+    def fly(t0, land, z1): # out of the wall, over the edge, into the washing
+        def r(t): u = max(0, min(1, (t - t0) / .50)); return (-3.0 + (land[0] + 3.0) * u, 2.55 + (land[1] - 2.55) * u)
+        return r
+    def slide(w, t0, land, q0, q1, face): z = lambda u: 1.25 + .1 * u - 1.1 * u * u; act(w, [(0, dict(at=(0, 0, 1.30), turn=90, tip=-74, gone=True, aL=(.40, -.2, 1.35), aR=(-.40, -.2, 1.35), hL='open', hR='open', feet=(-.05, .04), brow=(16, 14, 0), lid=(56, -46, 0))), (t0, dict(gone=False)), (t0 + .10, dict(at=(0, 0, .75), w=dict(at=9, tip=7))), (t0 + .34, dict(at=(0, 0, .20), tip=-38, quiet=q1)), (t0 + .62, dict(turn=face, tip=-14, sink=.34, feet=(-.42, .10), aL=(.30, -.18, .74), aR=(-.30, -.18, .74), w=dict(turn=5)))], sh, q0, ride=fly(t0, land, z)); return t0
+    slide('rosalind', .35, (-1.75, 2.10), 'grin', 'grin', 24); slide('marcus', 2.10, (-2.05, 2.62), 'scream', 'grit', 40); act('dee', [(0, dict(down, at=(-1.02, 1.72, 0), turn=-30, nod=(-4, -20, 0), look=(-20, 0, 0), aL=(.12, -.26, .84), pL=IN)), (.55, dict(w=dict(at=8), at=(-.82, 1.58, 0), aL=(.24, -.3, 1.1), hL='open', brow=(12, 8, 0))), (2.2, dict(at=(-.62, 1.45, 0), aR=(-.2, -.3, 1.1), hR='open'))], sh, 'rest'); G.camera((-.30, -1.15, 1.52), (-1.72, 2.45, .92), 31, 3, (-1.7, 2.2, .9), -2); sh.movers = [fl]; sh.tick = lambda t: round(-8 - 70 * max(ez((t - .25) / .12) * (1 - ez((t - 1.0) / .5)), ez((t - 2.0) / .12) * (1 - ez((t - 2.9) / .5))), 1); sh.apply = lambda a: setattr(fl.rotation_euler, 'y', a * D); return sh
+def ironing(place, sh, T, stop=None, look=True):
+    """Him, his table, and nineteen years of the same movement."""
+    ir = place['iron']; path = lambda t: (.20 + .20 * S(t * 3.1), 2.32 + .05 * C(t * 3.1)); x, y, t0 = place['marks']['presser']; e = stop if stop is not None else T + 9; k = [(0, dict(at=(x, y, 0), turn=t0, nod=(-15, 0, 0), look=(0, -13, 0), body=(8, 0, 0), aL=(.20, -.42, .97), pL=FLOOR, hL='flat', fL=(0, -1, .2), hR='grip', pR=LEFT))]; i = 0.
+    while i < min(T, e): px, py = path(i); k.append((max(.001, i - .08), dict(aR=(px - x, py - y + .02, 1.06), body=(8, 4 * S(i * 3.1), 0)))); i += .16
+    if stop is not None and look: k += [(e, dict(body=(2, 0, 0), nod=(-15, 0, 0))), (e + .5, dict(nod=(-2, 0, 0), look=(0, -8, 0), w=dict(nod=4))), (e + .95, dict(look=(0, 2, 0), lid=(34, -30, 6), brow=(6, 2, 0)))]
+    act('presser', k, sh, 'rest', stare=1, pant=1.0); ps, ap = puffs((.52, 2.36, .84), 5, 3, .05); sh.movers = [ir] + ps; sh.tick = lambda t: round(t, 2)
+    def go(t): px, py = path(min(t, e)); ir.location = (px, py, .815); ap(t)
+    sh.apply = go; return sh
+@moment('presser')
+def _(b, place): sh = Shot(b['len'], place); ironing(place, sh, b['len'], 1.35); G.camera((.62, -.62, 1.46), (.10, 2.7, 1.02), 38, 2.4, (.18, 2.7, 1.15), -1); keylight('laundry', place['marks']['presser'], 1.16, 1, 1.35); return sh
+def pressing(b, place):
+    """The presser says something, from behind his table."""
+    m = place['marks']['presser']; med = b['shot'] == 'med'; first = dict(aL=(.24, -.46, .97), pL=FLOOR, hL='flat', fL=(0, -1, .2)) if b['gest'] == 'none' else {}
+    if b['node'] == 'towels': first = {}
+    sh = shot(b, place, 'presser', m, (.40, -2.35 if med else -1.72, .16), (.0, -.24 if med else -.11), 44 if med else 52, side=1, k=1.3, first=first, look='front' if b['look'] == 'down' else None, extra=[(LEAD - .1, dict(nod=(-14, 0, 6), look=(0, -12, 0)))] if b['look'] == 'down' else ())
+    if b['id'] == 'dayoff5': ir = place['iron']; ir.location = (.52, 2.36, .815 + .11); ir.rotation_euler = (82 * D, 0, 10 * D); return sh # he has just stood it on its end, and it stays there, cold
+    ps, ap = puffs((.62, 2.4, .85), 4, 5, .045); sh.movers = ps; sh.tick = lambda t: round(t, 2); sh.apply = ap; return sh
+for _b in BEATS.values():
+    if _b['set'] == 'laundry' and _b.get('who') == 'presser': SPECIAL[_b['id']] = pressing
+@moment('irondown')
+def _(b, place):
+    sh = Shot(b['len'], place); ir = place['iron']; x, y, t0 = place['marks']['presser']; act('presser', [(0, dict(at=(x, y, 0), turn=t0, nod=(-12, 0, 0), look=(0, -12, 0), body=(6, 0, 0), aR=(.12, -.50, 1.06), hR='grip', pR=LEFT, aL=(.24, -.46, .97), hL='flat', pL=FLOOR, fL=(0, -1, .2), brow=(8, 18, 0))), (.45, dict(aR=(.34, -.48, 1.10))), (.95, dict(aR=(.34, -.40, 1.12), hR='open')), (1.35, dict(aR=(-.10, -.34, .96), aL=(.10, -.34, .96), pL=UP, pR=UP, hL='open', nod=(-16, 0, 8), body=(0, 0, 0), look=(0, -14, 0)))], sh, 'sad'); G.camera((-.28, .52, 1.42), (.24, 2.6, .98), 42, 2.2, (.25, 2.5, 1), 1); keylight('laundry', (x, y, 0), 1.16, -1, 1.25); sh.movers = [ir]; sh.tick = lambda t: round(ez((t - .3) / .5), 2)
+    def ap(u): ir.location = (.28 + .24 * u, 2.34 + .02 * u, .815 + .10 * S(u * 3.14) + .11 * u); ir.rotation_euler = (82 * u * D, 0, (24 - 14 * u) * D)
+    sh.apply = ap; return sh
+def incart(place, sh, x, y, turn, but=None, peep=0):
+    """Three people who are, for the moment, towels."""
+    out = []
+    for i, (w, dx, dz, t) in enumerate((('rosalind', -.32, -.50, 10), ('dee', .02, -.62, -4), ('marcus', .33, -.66, -10))):
+        if w == but: continue
+        a = turn * D; act(w, [(0, dict(at=(x + dx * C(a), y + dx * S(a), dz), turn=t + turn, aL=(.10, -.16, .90), aR=(-.10, -.16, .90), pL=IN, pR=IN, nod=(-3, 6 * (i - 1), 0), look=(0, 0, 0), lid=(54, -46, 2) if w != 'rosalind' else (34, -34, 6), brow=(12, 14, 0) if w != 'rosalind' else (6, 0, 8)))], sh, 'grit' if w == 'marcus' else 'smile' if w == 'rosalind' else 'rest', still=True); out.append(w)
+    return out
+def towels(x, y, z, turn, n=16, seed=2, clear=None):
+    g = random.Random(seed); cols = [K.cloth('terry_cloth', c, .22, .8, grey=.6) for c in ((.95, .92, .84), (.88, .84, .76), (.72, .88, .84))]; a = turn * D; out = []
+    for i in range(n): dx, dy = g.uniform(-.40, .40), g.uniform(-.22, -.05) if i % 2 else g.uniform(.08, .22); out.append(box((x + dx * C(a) - dy * S(a), y + dx * S(a) + dy * C(a), z + g.uniform(-.02, .10)), (.34, .24, .07), g.choice(cols), (g.uniform(-16, 16), g.uniform(-16, 16), g.uniform(0, 180)), .028))
+    return out
+@moment('basket')
+def _(b, place):
+    sh = Shot(b['len'], place); ct = place['cart']; ct.rotation_euler.z = 0; tw = towels(0, 0, .80, 0, 20); hat = [box((dx, -.05, z), (.30, .30, .06), K.cloth('terry_cloth', c, .22, .8, grey=.6), (0, 6, 8), .028) for dx, z, c in ((-.32, 1.02, (.72, .88, .84)), (.02, 1.02, (.95, .92, .84)), (.33, 1.05, (.88, .84, .76)))]; x = lambda t: 1.75 - 1.15 * t; Y = 1.25; ride = lambda dx, d: lambda t: (x(t) + dx, Y + d)
+    for w, dx, dz, h_ in (('rosalind', -.32, -.06, 0), ('dee', -.02, -.16, 1), ('marcus', .25, -.20, 2)): act(w, [(0, dict(at=(0, 0, dz - .22), turn=0, nod=(-2, 0, 0), look=(-14, 0, 0), aL=(.10, -.12, .80), aR=(-.10, -.12, .80), lid=(50, -44, 4), brow=(10, 12, 0))), (.7 + .25 * h_, dict(at=(0, 0, dz - .04), look=(14, 0, 0))), (1.9, dict(at=(0, 0, dz - .24), look=(0, 0, 0)))], sh, 'grit' if w == 'marcus' else 'rest', ride=ride(dx, 0), gest=0)
+    act('presser', [(0, dict(at=(0, 0, 0), turn=-84, walk=4.4, body=(10, 0, 0), nod=(4, 0, 0), aL=(.16, -.44, .98), aR=(-.16, -.44, .98), hL='grip', hR='grip', pL=FLOOR, pR=FLOOR))], sh, 'smile', ride=ride(.98, 0), carry=1, stare=1); G.camera((-.15, -2.35, 1.30), (-.05, 1.6, .92), 31, 3, (0, 1.2, .9), 1); light('AREA', (-1.0, -1.0, 2.2), (0, 1.3, .9), 62, (1, .82, .60), .6); light('AREA', (1.8, -.6, 1.4), (0, 1.3, .9), 20, (.36, .85, .62), .6); rest = [(o, V(o.location)) for o in tw + hat]; sh.movers = [ct] + tw + hat; sh.tick = lambda t: round(t, 2)
+    def ap(t):
+        X = x(t); ct.location = (X, Y, .006 * (int(t * 6) % 2)); pk = lambda i: max(0, S(max(0, min(1, (t - .55 - .25 * i) / 1.4)) * 3.14)) * .16
+        for j, (o, v) in enumerate(rest): i = j - len(tw); o.location = (X + v.x, Y + v.y, v.z + (pk(i) if i >= 0 else 0) + (-.05 if i >= 0 else 0))
+    sh.apply = ap; return sh
+@moment('incart', at='laundry')
+def _(b, place):
+    w = b['who']; ct = place['cart']; ct.location = (0, 1.4, 0); ct.rotation_euler.z = 0; dx, dz = dict(marcus=(.20, -.27), rosalind=(-.16, -.08))[w]; o, oz = (('rosalind', 'marcus')[w == 'rosalind']), (-.10, -.32)[w == 'rosalind']; ox = -.26 if w == 'marcus' else .28; sh = Shot(length(b), place); m = (dx, 1.36, -2, dz); place['marks'][w] = m; place['marks'][o] = (ox, 1.46, 0, oz); say(b, w, place, m, sh, b['look'], first=dict(aL=(.15, -.25, (.90 - dz) / U.CAST[w]['tall']), aR=(-.15, -.25, (.90 - dz) / U.CAST[w]['tall']), pL=FLOOR, pR=FLOOR, hL='claw', hR='claw')); act(o, [(0, dict(at=(ox, 1.46, oz), turn=0, nod=(-2, 12 if ox < 0 else -12, 4), look=(10 if ox < 0 else -10, 0, 0), aL=(.15, .02, .60), aR=(-.15, .02, .60), hL='relaxed', hR='relaxed', lid=(52, -44, 4) if o == 'marcus' else (34, -34, 6), brow=(12, 16, 0) if o == 'marcus' else (6, 0, 8)))], sh, 'grit' if o == 'marcus' else 'smile', still=True); towels(0, 1.4, .82, 0, 22, 4); h = 1.07 * U.CAST[w]['tall'] + .22 + dz; box((dx + .02, 1.40, h + .19), (.32, .30, .06), K.cloth('terry_cloth', (.72, .88, .84), .22, .8, grey=.6), (0, -7, 10), .028); box((ox, 1.48, 1.07 * U.CAST[o]['tall'] + .22 + oz + .18), (.30, .30, .06), K.cloth('terry_cloth', (.95, .92, .84), .22, .8, grey=.6), (0, 8, -10), .028); G.camera((dx - .18, -.55, h + .10), (dx * .7, 1.4, h - .10), 44, 2, (dx, 1.25, h), 1.5); keylight('laundry', m, h, -1, 1.2); return sh
+@moment('ask_laundry')
+def _(b, place): sh = Shot(ALEN, place); x, y, t0 = place['marks']['presser']; act('presser', [(0, dict(at=(x + .24, y, 0), turn=-8, nod=(-3, -4, 6), look=(-6, 2, 0), aR=(-.16, -.40, 1.16), hR='grip', pR=LEFT, aL=(.24, -.46, .97), hL='flat', pL=FLOOR, fL=(0, -1, .2), lid=(26, -28, 10))), (1.1, dict(aR=(-.13, -.44, 1.20), nod=(-4, 6, -5), look=(4, 2, 0))), (2.1, dict(aR=(-.17, -.40, 1.15), nod=(-3, -6, 5)))], sh, 'rest', stare=1, pant=1.2); p = sh.cast[-1][0]; ir = place['iron']; ps, ap = puffs((.10, 2.40, .98), 5, 7, .05); G.camera((-.22, .30, 1.36), (.02, 2.7, 1.08), 38, 2.2, (.4, 2.6, 1.15), 1); keylight('laundry', (x + .24, y, -8), 1.16, -1, 1.35); return iron_in_hand(sh, p, ir, ps, ap)
+def iron_in_hand(sh, p, ir, ps, ap):
+    sh.movers = [ir] + ps; sh.tick = lambda t: round(t % 1.8182, 2)
+    def go(t): bpy.context.view_layer.update(); g = p.limbs[1]['grip'].matrix_world.translation; ir.location = g + V((0, -.075, -.135)); ir.rotation_euler = (12 * D, 0, -6 * D); ap(t)
+    sh.apply = go; return sh
+# ---------------------------------------------------------------- Vane's suite
+@moment('pent')
+def _(b, place):
+    sh = Shot(b['len'], place); act('dee', [(0, dict(down, at=(2.36, 1.55, 0), turn=182, walk=7, w=dict(at=2.2))), (.03, dict(at=(2.52, 3.92, 0))), (1.45, dict(walk=0, aR=(.16, -.36, 1.30), hR='open', pR=OUT, fR=(0, -.3, .8), nod=(4, 0, 0))), (2.35, dict(turn=334, aR=down['aR'], hR='relaxed', w=dict(turn=6), nod=(-3, -14, 0), look=(-14, 0, 0), brow=(10, 18, 0))), (2.9, dict(aL=(.34, -.26, .96), pL=UP, hL='open'))], sh, 'sad'); act('rosalind', [(0, dict(down, at=(-.62, 1.55, 0), turn=20, nod=(6, -20, 0), look=(-10, 6, 0), walk=3.5, w=dict(at=2.6))), (.05, dict(at=(-.80, 2.0, 0))), (1.0, dict(walk=0, nod=(8, 24, 6), look=(16, 4, 0), aL=(.36, -.24, 1.0), hL='open', pL=UP, w=dict(nod=4))), (2.4, dict(nod=(2, 6, 8), look=(8, 0, 0), aL=(.10, -.24, .86)))], sh, 'smile'); act('marcus', [(0, dict(down, at=(-.05, 3.72, 0), turn=186, nod=(4, 20, 0), look=(12, 0, 0), aL=(.09, -.28, .98), aR=(-.08, -.29, .95), pL=IN, pR=IN)), (1.3, dict(nod=(6, -26, 0), look=(-14, 0, 0), w=dict(nod=4)))], sh, 'rest'); light('AREA', (2.2, 2.9, 2.5), (2.55, 4.1, 1.2), 26, (1, .74, .46), .4); G.camera((-.42, -2.05, 1.72), (.45, 2.9, 1.18), 26, 3, (.6, 2.8, 1.2), 1); light('AREA', (-.4, -.4, 2.8), (.2, 2.2, .9), 60, (1, .76, .48), .8); return sh
+def calling(place, m, sh, b=None, **kw):
+    place['handset'].children and [o.__setattr__('hide_render', True) for o in place['handset'].children]; p = actor('dee'); give(p, 'redphone', 1); return dict(aR=(-.205, -.075, 1.175), hR='grip', pR=LEFT, fR=(-.28, .30, 1.4), eR=(-.6, -.05, .85), aL=(.10, -.24, .90), pL=IN)
+@moment('phonecu', at='penthouse')
+def _(b, place):
+    b['set'] = 'penthouse'; m = (.10, 2.10, 6); sh = Shot(length(b), place); f = calling(place, m, sh); me = b['who'] == 'dee'; T = sh.T; h = 1.29; lines = dict(truth4=('grim', 5), lie2=('worried', 6), truth2=('worried', 7), pent4=('hopeful', 6)); mood = b['mood'] if me else lines.get(b['id'], ('worried', 6))[0]
+    if me: say(b, 'dee', place, m, sh, 'front', gest='none', first=f, show=('redphone',), extra=[(LEAD + .1, dict(aL=(.06, -.30, .96), hL='relaxed'))])
+    else: # she listens
+        br, ld, hd, q, g, tr, pa = M[mood]; L0 = U.CAST['dee']['lids']; act('dee', [(0, dict(f, at=(m[0], m[1], 0), turn=m[2], nod=(-2, 8, -5), look=(8, 0, 0), brow=br, lid=(L0[0] + ld[0], L0[1] + ld[1], L0[2] + ld[2]))), (T * .35, dict(nod=(-6, -6, -5), look=(-8, -4, 0))), (T * .62, dict(nod=(1, -4, -3), look=(-2, 2, 0), brow=(br[0] + 5, br[1] + 3, 0))), (T * .82, dict(nod=(-3, 4, -6)))], sh, q, trem=tr, pant=pa, show=('redphone',))
+    sh.still.append(bystander('rosalind', place, (-.66, 2.9, 24), 'dee')); G.camera((m[0] + (.36 if me else .30), m[1] - 1.66, h - .01), (m[0] - .06, m[1], h - .09), 50, 1.9, (m[0], m[1] - .15, h), 1); keylight('penthouse', m, h, 1, 1.05); return sh
+@moment('hangup')
+def _(b, place):
+    sh = Shot(b['len'], place); m = (.34, 2.62, 34); hs = place['handset']; at = V(hs.location); act('dee', [(0, dict(down, at=(m[0], m[1], 0), turn=m[2], nod=(-10, 20, 0), look=(10, -10, 0), aL=(.20, -.42, 1.22), hL='grip', pL=FLOOR, body=(8, 0, 0), brow=(-2, -12, 0))), (.38, dict(aL=(.16, -.42, .98), w=dict(aL=24), body=(12, 0, 0))), (.95, dict(aL=(.13, -.36, 1.02), hL='open', body=(0, 0, 0), brow=(12, 20, 0), nod=(-8, 14, 0)))], sh, 'grit'); G.camera((.95, .35, 1.32), (.55, 2.5, 1.02), 44, 2, (.6, 2.45, 1.0), -1.5); keylight('penthouse', m, 1.25, 1, 1.0); sh.movers = [hs]; sh.tick = lambda t: round(ez((t - .30) / .16), 2); sh.apply = lambda u: (setattr(hs, 'location', at + V((-.03, 0, .22 * (1 - u)))), setattr(hs.rotation_euler, 'y', 26 * (1 - u) * D)); return sh
+@moment('ask_pent')
+def _(b, place): sh = Shot(ALEN, place); m = (.36, 2.02, -10); f = calling(place, m, sh); act('dee', [(0, dict(f, at=(m[0], m[1], 0), turn=m[2], nod=(-3, -4, -5), look=(-8, 0, 0), brow=(9, 18, 0), aL=(-.02, -.28, 1.06), hL='flat', pL=IN, fL=(-.8, 0, .4))), (1.0, dict(nod=(-6, 18, -2), look=(18, 0, 0))), (2.0, dict(nod=(-2, -10, -6), look=(-12, 2, 0)))], sh, 'rest', trem=.4, show=('redphone',)); sh.still.append(bystander('rosalind', place, (-.42, 2.75, 14), 'dee')); G.camera((-.28, .05, 1.34), (.06, 2.05, 1.14), 38, 2, (m[0], m[1] - .15, 1.29), 1); keylight('penthouse', m, 1.29, -1, 1.1); return sh
+# ---------------------------------------------------------------- dinner, reconsidered
+@moment('pinch')
+def _(b, place):
+    sh = Shot(b['len'], place); dinelight(); seated(place, sh); sc = V((1.32, 1.12, .755)); lathe(tuple(sc), [(0, 0), (.040, 0), (.052, .03), (.046, .034), (.038, .012), (0, .012)], K.glass((.8, .95, 1), .03)); cyl(tuple(sc + V((0, 0, .022))), .043, .016, K.paint((.96, .96, .94), .8, 0)); sh.still.append(bystander('toby', place, (1.02, 2.72, 10), 'chef', mood='scared')); salt = K.paint((1, 1, 1), .6, 0); g = random.Random(2); gr = [(ball((0, 0, -5), .0065, salt), g.uniform(0, .5), g.uniform(-.03, .03), g.uniform(-.03, .03)) for _ in range(34)]
+    act('chef', [(0, dict(at=(1.86, 2.10, 0), turn=-24, nod=(-10, -8, 0), look=(-4, -12, 0), aR=(-.30, -.42, 1.06), hR='claw', pR=FLOOR, aL=(.24, -.24, .90), pL=FLOOR, brow=(6, 6, 0))), (.55, dict(aR=(-.16, -.44, 1.18))), (1.25, dict(aR=(-.13, -.44, 1.20))), (1.75, dict(aR=(-.24, -.30, 1.0), nod=(-4, 0, 0))), (2.05, dict(brow=(18, 14, 0), lid=(62, -50, 0), quiet='O', nod=(6, 0, 0), look=(0, 0, 0)))], sh, 'rest', stare=1, pant=1.4); G.camera((.62, -.62, 1.36), (1.60, 1.9, 1.12), 40, 2.2, (1.62, 1.5, 1.05), -1); keylight('dining', (1.8, 2.05, -24), 1.4, -1, 1.2); sh.movers = [o for o, *_ in gr]; sh.tick = lambda t: round(t, 2)
+    def ap(t):
+        for o, d, x, y in gr: u = t - .62 - d; o.location = (1.62 + x, 1.40 + y, 1.34 - 2.2 * u * u - .1 * u) if 0 < u < .36 else (0, 0, -5)
+    sh.apply = ap; return sh
+# ---------------------------------------------------------------- the road
+@moment('ask_deal', at='van')
+def _(b, place):
+    b['set'] = 'van'; sh = Shot(ALEN, place); hold('vane', 'bottle', (0, -.01, .02)); act('vane', [(0, dict(VSIT, at=(.42, .78, 0), turn=-2, nod=(0, -10, 5), look=(-14, 0, 0), aL=(.14, -.52, .80), hL='grip', aR=(-.17, -.36, 1.02), hR='grip', pR=LEFT)), (1.1, dict(aR=(-.12, -.33, 1.06), nod=(2, 4, -3), look=(2, 0, 0))), (2.1, dict(aR=(-.18, -.36, 1.01), nod=(0, -12, 5), look=(-16, 0, 0)))], sh, 'smile', show=('bottle',)); act('dee', [(0, dict(VSIT, at=(-.42, .78, 0), turn=3, nod=(-2, 26, 0), look=(18, -4, 0), brow=(9, 16, 0), lid=(34, -36, 0))), (1.5, dict(nod=(-2, 10, 0), look=(26, -4, 0)))], sh, 'grit', trem=.5); G.camera((-.05, -1.38, 1.36), (-.04, 1.0, 1.10), 37, 2.4, (.3, .65, 1.2), 1); keylight('van', (.42, .78, -2), 1.25, -1, .9); return sh
+@moment('roofrack', at='vanout')
+def _(b, place):
+    b['set'] = 'vanout'; sh = Shot(b['len'], place); rooftop(place, sh); act('dennis', [(0, dict(DSIT, turn=6, nod=(4, -30, 6), look=(-16, 0, 0), lid=(46, -36, 6), brow=(12, 6, 0))), (1.1, dict(nod=(4, 24, 0), look=(12, 0, 0), w=dict(nod=5))), (2.0, dict(nod=(6, -6, 10), look=(-4, 0, 0), aR=(-.30, -.10, 1.36), hR='open', pR=OUT, fR=(0, 0, 1.6), w=dict(aR=14)))], sh, 'grin', stare=1); [act(w, [(0, dict(VSIT, at=(x, y, 0), turn=t, nod=(-1, 0, 0), look=(0, 0, 0), **(dict(aL=(.14, -.52, .80), aR=(-.14, -.52, .80), hL='grip', hR='grip') if w == 'dee' else {})))], sh, q, still=True) for w, x, y, t, q in (('dee', .42, .78, -2, 'rest'), ('marcus', -.42, .78, 3, 'smile'), ('rosalind', -.42, 1.98, 3, 'smile'), ('toby', .46, 1.98, -3, 'smile'))]; G.camera((1.55, -4.75, 2.25), (.02, .5, 1.86), 34, 5, (0, .4, 1.8), 1.5); return sh
+DSIT = dict(at=(-.05, .95, 1.94), sink=.50, feet=(-.36, .06), aL=(.20, -.30, .70), aR=(-.30, -.12, .52), pL=FLOOR, pR=FLOOR, hL='flat', hR='flat')
+def rooftop(place, sh):
+    """Dennis's idea of a good seat: on top, with the luggage."""
+    [L.case((x, y, z), r, c, s) for x, y, z, r, c, s in ((-.55, 1.35, 2.31, 14, (.55, .30, .16), (.52, .20, .34)), (.52, 1.30, 2.27, -20, (.10, .20, .17), (.46, .18, .30)), (.05, 1.95, 2.37, 4, (.40, .08, .07), (.62, .22, .40)), (-.62, .72, 2.19, 82, (.62, .46, .26), (.40, .18, .22)))]; light('AREA', (-1.6, -2.4, 3.2), (0, .8, 2.0), 60, (1, .74, .52), .8); light('AREA', (2.2, -.6, 2.9), (0, .9, 2.2), 36, (.45, .55, 1), .8)
+@moment('rooftop', at='vanout')
+def _(b, place): b['set'] = 'vanout'; sh = Shot(length(b), place); rooftop(place, sh); f = dict(DSIT); at = f.pop('at'); m = (at[0], at[1], 4, at[2] - .50); say(b, 'dennis', place, m, sh, 'front', first=dict(f, at=at, lid=(46, -36, 6)), extra=[(LEAD, dict(aR=(-.40, -.28, 1.0), hR='open', pR=UP)), (LEAD + cut(b)[2], dict(quiet='grin'))]); h = 1.07 * 1.08 + .22 + 1.94 - .50; G.camera((.55, -1.35, h - .02), (-.04, .95, h - .20), 42, 2.4, (0, .8, h), -2); return sh
+@moment('behind', at='car')
+def _(b, place):
+    b['set'] = 'car'; sh = Shot(b['len'], place); L.rabbit((.02, -.34, .945), .62, 6); act('dad', [(0, dict(VSIT, at=(.42, .78, 0), turn=-2, aL=(.14, -.52, .80), aR=(-.14, -.52, .80), hL='grip', hR='grip', nod=(-2, 0, 0), look=(0, 0, 0), lid=(38, -32, 0))), (2.2, dict(nod=(-2, 0, 12), w=dict(nod=4)))], sh, 'smile', stare=1, pant=.7); act('mom', [(0, dict(VSIT, **CLASP | dict(aL=(.04, -.30, .86), aR=(-.04, -.31, .84)), at=(-.42, .78, 0), turn=3, nod=(-2, 0, 0), look=(0, 0, 0), lid=(48, -38, 0))), (1.4, dict(aR=(-.24, -.26, 1.18), hR='open', pR=OUT, fR=(0, 0, 1.6))), (1.75, dict(aR=(-.32, -.26, 1.18))), (2.1, dict(aR=(-.22, -.26, 1.18))), (2.45, dict(aR=(-.32, -.26, 1.18)))], sh, 'grin', stare=1, pant=.7); G.camera((-.62, -4.35, 1.52), (.0, .2, 1.10), 46, 4, (0, .6, 1.2), 1); light('AREA', (0, -.32, 1.0), (0, .8, 1.25), 7, (.55, .85, 1), .9, size_y=.2); light('AREA', (-1.4, -2.4, 2.4), (0, .6, 1.1), 42, (1, .70, .48), .7); return sh
+# ---------------------------------------------------------------- checkout time
+@moment('parents', at='lobbydawn')
+def _(b, place):
+    sh = Shot(b['len'], place); dawnlight(); guests(place, [q for q in QUEUE if q[0] < -.55 or q[0] > 1.25 or q[1] > 4.2], sh=sh, cases=.6, seed=9); [act(w, [(0, dict(down, at=(x, 4.9, 0), turn=t, walk=4.2, w=dict(at=1.9), nod=(-2, 0, 0), look=(0, 0, 0), **{a_: h_, p_: IN, 'h' + a_[1]: 'grip'})), (.04, dict(at=(x, 2.05, 0))), (2.0, dict(walk=0)), (2.6, dict(nod=(-2, 0, 11 * s_), w=dict(nod=4)))], sh, 'smile', stare=1, pant=.7, carry=1) for w, x, t, a_, p_, h_, s_ in (('mom', -.02, -2, 'aL', 'pL', (.26, -.06, .66), 1), ('dad', .56, -4, 'aR', 'pR', (-.29, -.06, .62), -1))]; G.camera((.10, -1.55, 1.45), (.24, 2.8, 1.06), 33, 2.8, (.3, 2.1, 1.2), 1); return sh
+@moment('handsea', at='shore')
+def _(b, place):
+    sh = Shot(b['len'], place); v = .62; y = lambda t: -1.05 + v * t; z = lambda q: -max(0, (q - .0) / .42 * .12) if q < 2.6 else -.74; ps = [act(w, [(0, dict(down, at=(0, 0, 0), turn=180, walk=4.4, nod=(0, 0, 0), **{a_: h_, p_: IN, 'h' + a_[1]: 'grip'}))] + ([(2.6, dict(nod=(0, 34 * s_, 6 * s_), look=(14 * s_, 0, 0), w=dict(nod=3)))] if w == 'mom' else []), sh, 'smile', ride=(lambda x: lambda t: (x, y(t)))(x), carry=1, stare=1)[0] for w, x, a_, p_, h_, s_ in (('dad', -.02, 'aL', 'pL', (.29, -.04, .62), 1), ('mom', .56, 'aR', 'pR', (-.26, -.04, .66), -1))]
+    if b['node'] == 'bye': k = actor('kid'); give(k, 'rabbit', 1, (0, -.02, -.02), plumb=True); act('kid', [(0, dict(down, at=(-.70, -1.95, 0), turn=192, nod=(2, 6, 0), aR=(-.17, -.04, .60), hR='grip')), (1.5, dict(aL=(.24, -.14, 1.34), hL='open', pL=OUT, fL=(0, 0, 1.6))), (1.9, dict(aL=(.32, -.14, 1.32))), (2.3, dict(aL=(.20, -.14, 1.34))), (2.7, dict(aL=(.32, -.14, 1.32))), (3.2, dict(aL=down['aL'], pL=RIGHT, hL='relaxed', fL=(0, 0, 0)))], sh, 'sad', show=('rabbit',)); act('dee', [(0, dict(down, at=(-1.22, -2.05, 0), turn=188, nod=(-6, 22, 0), aL=(.30, -.04, .74), hL='open'))], sh, 'sad', still=True); G.camera((-.10, -4.45, 1.34), (.02, 3.2, .80), 33, 4, (0, -.6, .9), 1)
+    else: G.camera((.32, -4.1, 1.42), (.27, 4, .88), 34, 4, (.3, 0, .9), 0)
+    sh.full = True; sh.tick = lambda t: round(t, 2)
+    def ap(t):
+        flow(place, t * .14)
+        for p in ps: p.root.location.z = z(p.root.location.y)
+    sh.apply = ap; return sh
+@moment('threedays', at='lobbydawn')
+def _(b, place):
+    """Three days in five seconds. The sun goes over; they sit down, slump, and one by one sit up."""
+    sh = Shot(b['len'], place); spots = [(-1.35, 3.0, -30), (-.70, 3.35, -14), (-.05, 2.75, 8), (.62, 3.3, 20), (1.30, 2.8, 32), (1.75, 3.9, 30), (-1.75, 4.1, -30), (.30, 4.3, 0), (-.60, 4.5, -10)]; q = guests(place, spots, sh=None, seed=9); r = random.Random(4); D1, D2 = b['len'] / 3, b['len'] * 2 / 3; SITF = lambda s_: dict(sink=.46, feet=(-.40, .08), aL=(.20, -.30, .56), aR=(-.20, -.30, .56), pL=FLOOR, pR=FLOOR)
+    for i, (p, pf) in enumerate(q): x, y, t = spots[i]; j = r.uniform(-.15, .15); act(p.who, [(0, dict(down, at=(x, y, 0), turn=-t, nod=(-4, 10 * (-1) ** i, 8), lid=(28, -28, 6), aL=(.26, -.34, 1.0) if i % 3 == 0 else down['aL'], hL='open', pL=UP)), (D1 * .55 + j, dict(aL=(.30, -.30, 1.08) if i % 2 else down['aL'], nod=(-8, -16 * (-1) ** i, 4))), (D1 + j, dict(snap=dict(SITF(i), nod=(-26, 8 * (-1) ** i, 10 * (-1) ** i), body=(12, 5 * (-1) ** i, 0), lid=(-6, -14, 8), at=(x + r.uniform(-.12, .12), y - .15, 0)))), (D1 * 1.5 + j, dict(nod=(-30, -6, -12 * (-1) ** i))), (D2 + .1 * i, dict(nod=(-4, 0, 0), body=(0, 0, 0), lid=(46, -40, 6), brow=(12, 12, 0), w=dict(nod=5))), (D2 + .55 + .1 * i, dict(nod=(-14, 0, 0), look=(0, -14, 0), aL=(.12, -.32, .86), aR=(-.12, -.32, .86), pL=UP, pR=UP, hL='open', hR='open'))], sh, 'smile', pant=1.2, seed=i + 1)
+    act('dee', [(0, dict(down, at=(-1.30, 1.55, 0), turn=150, walk=3, nod=(-4, 0, 0))), (D1, dict(snap=dict(at=(.72, 1.85, 0), turn=190), walk=0, body=(16, 0, 0), aR=(-.10, -.44, .82), hR='open')), (D2, dict(snap=dict(at=(-.30, 1.75, 0), turn=26, sink=.46, feet=(-.40, .08)), nod=(-24, 0, 12), body=(6, 0, 0), lid=(-14, -20, 0)))], sh, 'rest'); act('rosalind', [(0, dict(down, at=(.10, 1.95, 0), turn=196, aR=(-.12, -.42, .92))), (D1, dict(snap=dict(at=(-1.25, 1.95, 0), turn=140))), (D2, dict(snap=dict(at=(-.86, 1.90, 0), turn=20), nod=(-8, 20, 0), look=(14, -8, 0)))], sh, 'rest'); G.camera((.62, -1.95, 1.95), (.0, 3.0, .86), 29, 3, (0, 2.8, .9), 1); sun = light('SPOT', (-3, 7, 3), (0, 3, .5), 900, (1, .62, .34), .4, 60, .5); amb = light('AREA', (0, 0, 3.0), (0, 3, .5), 40, (.5, .6, 1), 1.6); warm = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.location.y > 7.5]; e = [o.data.energy for o in warm]; sky = [m for m in bpy.data.materials if m.name.startswith('sky')][0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; s0 = sky.default_value; sh.full = True; sh.tick = lambda t: round(t, 2)
+    def ap(t): u = (t % D1) / D1; day = max(0, S(u * 3.14)) ** .6; lights_on(warm, e, .10 + .9 * day); sky.default_value = s0 * (.06 + .94 * day); sun.data.energy = 1400 * day; sun.location = (3.2 - 6.4 * u, 7.0, 1.0 + 2.4 * day); G.look(sun, (.2, 3, .5)); amb.data.energy = 30 + 40 * day; amb.data.color = (.45 + .5 * day, .55 + .3 * day, 1 - .3 * day)
+    sh.apply = ap; return sh
+@moment('allturn', at='lobbydawn')
+def _(b, place):
+    sh = Shot(b['len'], place); dawnlight(); q = guests(place, [k for k in QUEUE if k[1] < 5][:14], sh=None, cases=.6, seed=9); ch = (-1.35, 1.75)
+    for i, (p, pf) in enumerate(q): t = math.degrees(p.root.rotation_euler.z); x, y = p.root.location.x, p.root.location.y; a = math.degrees(math.atan2(ch[0] - x, -(ch[1] - y))); a = a if a > -180 else a + 360; act(p.who, [(0, dict(at=(x, y, 0), turn=t, nod=(-5, 0, 5 * (-1) ** i), lid=(24, -26, 6), aL=down['aL'], aR=(-.26, -.02, .60) if 'case' in p.props else down['aR'], pL=RIGHT, pR=LEFT, hR='grip' if 'case' in p.props else 'relaxed')), (.45 + .10 * (i % 5), dict(nod=(0, 20, 0), look=(20, 0, 0), w=dict(nod=9))), (1.0 + .12 * (i % 6), dict(turn=t + ((a - t + 180) % 360 - 180) * .8, nod=(3, 4, 6), look=(0, 0, 0), lid=(48, -36, 0), brow=(12, 8, 0), quiet='smile', w=dict(turn=7)))], sh, 'rest', stare=1, pant=.8, seed=i + 1, show=('case',) if 'case' in p.props else ())
+    act('chef', [(0, dict(at=(ch[0], ch[1], 0), turn=150, aL=(.44, -.20, 1.30), aR=(-.44, -.20, 1.30), hL='open', hR='open', pL=UP, pR=UP, nod=(6, 0, 0), body=(-5, 0, 0))), (1.8, dict(aL=(.36, -.34, 1.0), aR=(-.36, -.34, 1.0)))], sh, 'grin', pant=2); G.camera((.90, -1.85, 1.95), (-.10, 2.9, .98), 28, 3, (.2, 2.8, 1.1), 1.5); return sh
+@moment('deckchairs', at='shore')
+def _(b, place):
+    sh = Shot(b['len'], place); cols = ((.72, .14, .10), (.10, .30, .42), (.16, .36, .20), (.80, .52, .12)); X = (-1.55, -.55, .45, 1.45); ps = ('pruitt', 'presser', 'chef', 'guest'); R_ = dict(sink=.26, feet=(-.52, .05), body=(-22, 0, 0), aL=(.27, -.20, .70), aR=(-.27, -.20, .70), pL=FLOOR, pR=FLOOR, hL='relaxed', hR='relaxed')
+    for i, (x, w) in enumerate(zip(X, ps)):
+        L.deckchair((x, -.75, 0), 180 + (i - 1.5) * 5, cols[i]); k = [(0, dict(R_, at=(x, -.80, .06), turn=180 + (i - 1.5) * 5, nod=(6, 0, 0)))]
+        if w == 'presser': k += [(1.3, dict(nod=(10, 12, 0))), (2.8, dict(nod=(8, -10, 8), w=dict(nod=3)))]
+        if w == 'chef': k += [(.6, dict(aL=(.46, -.10, 1.24), aR=(-.46, -.10, 1.24), hL='open', hR='open')), (1.9, dict(aL=(.30, .10, 1.30), aR=(-.30, .10, 1.30), nod=(12, 0, 0)))] # hands behind his hat
+        if w == 'pruitt': k += [(1.0, dict(feet=(-.62, .10))), (1.6, dict(feet=(-.56, .03))), (2.2, dict(feet=(-.62, .10)))]
+        act(w, k, sh, 'smile', pant=1.1)
+    G.camera((-.25, -4.15, 1.62), (.02, 3.0, .92), 33, 5, (0, -.7, .8), 0); light('AREA', (-1.8, -3.2, 2.6), (0, -.8, .8), 34, (.55, .60, 1), 1.0); sh.tick = lambda t: round(t, 2); sh.apply = lambda t: flow(place, t * .14); sh.full = True; return sh
+def seaside(b, place, m, w, first=None, side=-1, dist=1.72, cam=-.30, **kw):
+    """Somebody on the steps with the sea behind them, talking to it over their shoulder."""
+    sh = Shot(length(b), place); place['marks'][w] = m; h = 1.07 * U.CAST[w]['tall'] + .22 - (first or {}).get('sink', 0); say(b, b['who'], place, m, sh, None, first=first, **kw); G.camera((m[0] + cam, m[1] - dist, h + .02), (m[0] + .10, m[1], h - .10), 46, 2.2, (m[0], m[1] - .15, h), 1); q, wa, g, bl = KEY['shore']; light('AREA', (m[0] - .9, m[1] - 1.1, h + .5), (m[0], m[1], h), 13, (.62, .68, 1), .4); light('AREA', (m[0] + 1.1, m[1] - .3, h + .2), (m[0], m[1], h), 22, (1, .62, .36), .4); light('AREA', (m[0] + .3, m[1] + 1.2, h + .4), (m[0], m[1], h), 24, (1, .50, .26), .4); return sh
+@moment('chaircu', at='shore')
+def _(b, place): b['set'] = 'shore'; L.deckchair((-.10, -1.0, 0), 42, (.10, .30, .42)); sh = seaside(b, place, (-.10, -1.0, 42), 'presser', first=dict(sink=.26, feet=(-.52, .05), body=(-16, 0, 0), aL=(.27, -.20, .70), aR=(-.27, -.20, .70), pL=FLOOR, pR=FLOOR, at=(-.10, -1.0, .06)), cam=.05, dist=1.60); return sh
+BOATS = dict(e_quar=((-9.5, 15, 1.0, 14, 0), (-3.4, 17, 1.05, -6, 0), (3.6, 16, 1.1, 8, 0), (9.5, 14.5, 1.0, 166, 0)), e_chain=((1.5, 8.2, .95, 196, 1),))
+@moment('hail', at='shore')
+def _(b, place):
+    n = b['node']; sh = Shot(length(b), place); bs = [(L.boat((x, y, -.62), s, t, f), y, i) for i, (x, y, s, t, f) in enumerate(BOATS[n])]; quar = n == 'e_quar'; m = dict(dee=(-.42, -.70, 176), rosalind=(-1.10, -.85, 170)); [act(w, [(0, dict(down, at=(*m[w][:2], 0), turn=m[w][2], nod=(0, 0, 0), **(dict(aL=(.34, -.16, 1.34), aR=(-.34, -.16, 1.34), hL='open', hR='open', pL=OUT, pR=OUT, fL=(0, 0, 1.4), fR=(0, 0, 1.4)) if quar else {}))), (LEAD + .6, dict(nod=(0, 10, 0)))], sh, 'rest', trem=1.0 if quar else .2) for w in m]
+    G.camera((.05, -3.75, 1.52), (.15, 7, .90) if quar else (.40, 7, .85), 36 if quar else 38, 5, (0, 2, 1), 0); beams = [light('SPOT', (x + .3, y - .4, .42), (0, 0, .8), 900 if quar else 0, (.85, .92, 1), .05, 9, .5) for x, y, s, t, f in BOATS[n][1:3]] if quar else []; sh.full = True; sh.tick = lambda t: round(t, 2)
+    def ap(t):
+        flow(place, t * .14)
+        for e, y, i in bs: e.location.z = -.62 + .05 * S(t * 1.7 + i * 2); e.rotation_euler.x = .04 * S(t * 1.4 + i)
+        for i, o in enumerate(beams): G.look(o, (-.7 + 1.3 * S(t * .9 + i * 2.2), -.6, .7))
+    sh.apply = ap; return sh
+@moment('shorecu', at='shore')
+def _(b, place):
+    b['set'] = 'shore'; w = b['who']; n = b['node']; m = dict(dee=(-.20, -1.00, 26), rosalind=(-.35, -.95, 30), guest=(-.10, -.95, 20))[w]; [L.boat((x, y, -.62), s, t, f) for x, y, s, t, f in (((-6.5, 15, 1.0, 14, 0), (1.8, 16, 1.0, 8, 0), (7.5, 15.5, 1.0, -8, 0)) if n == 'e_quar' else ((4.4, 9.5, .9, 196, 1),))]
+    f = dict(aL=(.30, -.26, 1.26), aR=(-.30, -.26, 1.26), hL='open', hR='open', pL=OUT, pR=OUT, fL=(0, 0, 1.4), fR=(0, 0, 1.4)) if n == 'e_quar' and w == 'dee' else None
+    if b['id'] == 'e_quar4': return seaside(b, place, m, w, gest='cards')
+    sh = seaside(b, place, m, w, first=f, dist=1.95 if f else 1.72)
+    if w == 'guest': guests(place, [(-1.5, -.1, 176), (-.95, .2, 182), (1.0, .0, 180), (1.6, .25, 186)], sh=sh, seed=5, cases=.8)
+    return sh
+@moment('handshake', at='lobbydawn')
+def _(b, place):
+    b['set'] = 'lobbydawn'; sh = Shot(b['len'], place); p = actor('marcus'); give(p, 'arm', 1, (0, -.27, .0), (-90, 0, 0), plumb=True); J = [(1.35 + i * .22, i) for i in range(6)]; mk, dk = (-.56, 1.75, 70), (.60, 1.75, -72)
+    act('marcus', [(0, dict(down, at=(mk[0], mk[1], 0), turn=mk[2], nod=(-4, 0, 3), look=(0, 0, 0), brow=(12, 20, 0), aR=(-.04, -.20, .84), hR='grip', pR=LEFT, fR=(0, -.6, 0))), (.55, dict(aR=(-.03, -.24, .98)))] + [(t, dict(aR=(-.03, -.24, .98 + .05 * (-1) ** i))) for t, i in J], sh, 'grit', trem=.5, show=('arm',)); act('dennis', [(0, dict(down, at=(dk[0], dk[1], 0), turn=dk[2], nod=(-6, 0, 8), look=(0, 0, -5), brow=(12, 24, 0), lid=(38, -32, 12), aR=(-.06, -.34, .92), hR='open', pR=LEFT, fR=(0, -1, .2))), (1.0, dict(aR=(-.03, -.44, .94), hR='grip'))] + [(t, dict(aR=(-.03, -.44, .94 + .05 * (-1) ** i))) for t, i in J] + [(2.7, dict(nod=(-14, 0, 4), look=(0, -12, 0), quiet='rest', brow=(16, 16, 0)))], sh, 'smile', stare=1); G.camera((.06, -.55, 1.34), (.05, 1.85, 1.10), 38, 2.2, (.05, 1.7, 1.2), 1); dawnlight(); keylight('lobbydawn', (.05, 1.75, 0), 1.35, 1, 1.0); return sh
+@moment('ask_seats')
+def _(b, place):
+    sh = Shot(ALEN, place); dawnlight(); m = dict(dee=(.10, 2.45, 8), rosalind=(-.52, 2.9, 20), marcus=(.86, 2.75, -14), toby=(1.42, 3.2, -22)); act('dee', [(0, dict(down, at=(*m['dee'][:2], 0), turn=m['dee'][2], nod=(-4, 0, 3), look=(0, -4, 0), aR=(-.14, -.32, .98), hR='grip', pR=OUT, brow=(8, 18, 0))), (1.0, dict(nod=(-2, -26, 0), look=(-20, 0, 0))), (2.0, dict(nod=(-2, 24, 0), look=(20, 0, 0)))], sh, 'sad', show=('keys',)); give(actor('dee'), 'keys', 1, (0, -.02, -.02), plumb=True); [act(w, [(0, dict(down, at=(*m[w][:2], 0), turn=m[w][2], nod=(-3, n_, 3), look=(n_ * .6, 0, 0), brow=(8, 16, 0))), (1.4, dict(nod=(-9, n_ * .3, -3), look=(0, -10, 0)))], sh, 'sad', pant=2) for w, n_ in (('rosalind', 18), ('marcus', -20), ('toby', -22))]; G.camera((-.36, -.45, 1.46), (-.16, 2.8, 1.12), 34, 2.6, (.1, 2.35, 1.3), 1); keylight('lobbydawn', m['dee'], 1.29, -1, 1.1); return sh
+@moment('ask_noon')
+def _(b, place): sh = Shot(ALEN, place); dawnlight(); [act(w, [(0, dict(down, at=(x, 1.95, 0), turn=t, nod=(-3, 0, 5 * s_), look=(0, 2, 0), **{a_: h_, p_: IN, 'h' + a_[1]: 'grip'})), (.9 + .3 * (s_ > 0), dict(nod=(-4, 6 * s_, -7 * s_), look=(-4 * s_, 2, 0))), (2.1, dict(nod=(-2, -4 * s_, 6 * s_)))], sh, 'smile', stare=1, pant=.8) for w, x, t, a_, p_, h_, s_ in (('mom', .16, -6, 'aL', 'pL', (.26, -.06, .66), 1), ('dad', .74, -10, 'aR', 'pR', (-.29, -.06, .62), -1))]; G.camera((-.42, -.45, 1.42), (.10, 2.0, 1.16), 38, 2.2, (.4, 1.8, 1.3), 1); keylight('lobbydawn', (.45, 1.95, -8), 1.3, -1, 1.2); return sh
+ASKS.update({'ask_arm': dict(set='corridor4'), 'ask_kid': dict(set='nursery'), 'ask_down': dict(set='corridor4'), 'ask_laundry': dict(set='laundry'), 'ask_pent': dict(set='penthouse'), 'ask_deal': dict(set='van'), 'ask_seats': dict(set='lobbydawn'), 'ask_noon': dict(set='lobbydawn')})
+PLACE['e_chain4'] = 'lobbydawn'

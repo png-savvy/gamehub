@@ -155,8 +155,12 @@ const SHOTS = {
 };
 
 const LATER = require('./staging2');
-Object.assign(PICTURES, LATER.PICTURES);
-Object.assign(SHOTS, LATER.SHOTS);
+// A name used in both files would quietly replace the first chapters' picture with a later one (Rosa's airstrip once became an empty village).
+for (const [mine, later] of [[PICTURES, LATER.PICTURES], [SHOTS, LATER.SHOTS]])
+  for (const name in later) {
+    if (Object.hasOwn(mine, name)) throw new Error(`staging2.js uses the name "${name}", which staging.js already has`);
+    mine[name] = later[name];
+  }
 
 // The whole tableau for one line, for this state. moods: how everybody was feeling when they last spoke in this picture.
 function tableau(shot, who, mood, s, moods) {

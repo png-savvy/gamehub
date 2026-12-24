@@ -12,6 +12,17 @@ CAST['groom'] = dict(head=dict(skull=(.124, .140, .140), jaw=(.096, .096, .100),
 CAST['gary'] = dict(CAST['dennis'], head=dict(CAST['dennis']['head'], skull=(.128, .142, .136), jaw=(.108, .102, .098), nose=(.017, .030), nl=.046, chz=-.150, lines=.2, skin=(.40, .43, .36), ear=.055), lids=(16, -24, 0), tall=1.02, shoulders=.175, belly=.01, haircol=(.10, .05, .02))
 CAST['guest'] = dict(CAST[U.guest(3, False)], tall=1.04, robe=(.88, .64, .30), lids=(36, -30, 4)); CAST['guest']['head'] = dict(CAST['guest']['head'], skin=(.45, .47, .40), lines=.8)
 for a, b in (('marcusx', 'marcus'), ('deex', 'dee'), ('vanex', 'vane')): CAST[a] = dict(CAST[b], head=dict(CAST[b]['head'], skin=pale(CAST[b]['head']['skin'], .62 if b != 'dee' else .45), blush=pale(CAST[b]['head']['blush'], .6, (.28, .26, .22)), **DEADC), iris=(.42, .44, .26), dead=1, lids=(30, -28, 6), base=b)
+# ---- the longer night: the family in 408, the man in the laundry, and three people who got better
+CAST['kid'] = dict(head=dict(skull=(.126, .136, .134), jaw=(.092, .092, .080), jz=-.054, cheek=.056, cx=.066, cz=-.040, chz=-.104, chy=-.074, chin=.026, nose=(.0085, .0155), nl=.022, nw=.010, nz=-.020, eye=.044, ex=.056, mz=-.076, mw=.034, lip=.0068, ear=.044, neck=.034, necklen=.15, skin=(.74, .47, .37), lipc=(.60, .24, .22), blush=(.82, .27, .20), under=(.54, .30, .27), tooth=.0135), iris=(.10, .24, .16), lids=(30, -32, 8), brow=(.024, .0062, .013), browcol=(.34, .10, .03), shoulders=.112, belly=.012, tall=.70, towel=False, haircol=(.46, .13, .035), robe=(.30, .56, .66))
+CAST['mom'] = dict(head=dict(skull=(.118, .138, .142), jaw=(.082, .092, .090), jz=-.062, cheek=.046, cx=.066, cz=-.030, chz=-.134, chin=.028, nose=(.0110, .0190), nl=.040, nw=.013, nz=-.024, eye=.041, ex=.054, mz=-.086, mw=.046, lip=.0086, neck=.040, skin=(.47, .49, .42), lipc=(.50, .06, .07), blush=(.54, .30, .27), under=(.17, .12, .15), lines=.3), iris=(.40, .46, .30), lids=(34, -30, 4), brow=(.030, .0060, .011), browcol=(.26, .08, .03), shoulders=.145, belly=.0, tall=.99, dead=1, towel=False, haircol=(.38, .10, .03), robe=(.84, .46, .44))
+CAST['dad'] = dict(head=dict(skull=(.126, .142, .142), jaw=(.106, .102, .102), jz=-.072, cheek=.046, cx=.074, cz=-.036, chz=-.150, chin=.038, nose=(.0150, .0270), nl=.046, nw=.018, nz=-.026, eye=.037, ex=.054, mz=-.096, mw=.046, ear=.050, neck=.052, skin=(.45, .47, .39), lipc=(.24, .12, .11), blush=(.42, .28, .22), under=(.18, .13, .13), lines=.6), iris=(.42, .44, .28), lids=(20, -28, 8), brow=(.028, .0100, .011), browcol=(.24, .08, .03), shoulders=.185, belly=.035, tall=1.07, dead=1, towel=False, haircol=(.30, .085, .028), robe=(.30, .44, .34))
+CAST['presser'] = dict(head=dict(skull=(.120, .136, .132), jaw=(.092, .094, .096), jz=-.070, cheek=.040, cx=.066, cz=-.038, chz=-.144, chin=.030, nose=(.0135, .0270), nl=.060, nw=.015, nz=-.036, eye=.038, ex=.053, mz=-.096, mw=.040, lip=.0058, lines=1.0, ear=.062, neck=.040, necklen=.18, skin=(.50, .50, .43), lipc=(.27, .16, .16), blush=(.44, .30, .26), under=(.20, .15, .16)), iris=(.40, .44, .36), lids=(16, -26, 13), brow=(.030, .0090, .016), browcol=(.62, .60, .56), shoulders=.142, belly=.02, tall=.88, dead=1, haircol=(.66, .64, .60))
+CAST['halloranx'] = dict(CAST['halloran'], head=dict(CAST['halloran']['head'], skin=pale(CAST['halloran']['head']['skin'], .60), blush=pale(CAST['halloran']['head']['blush'], .6, (.28, .26, .22)), **DEADC), iris=(.42, .44, .26), dead=1, lids=(32, -28, 6), base='halloran')
+LIVE = dict(skin=(.66, .40, .30), lipc=(.50, .19, .16), blush=(.74, .22, .16), under=(.44, .23, .21)) # what three dry days do for a complexion
+CAST['guestw'] = dict(CAST['guest'], head=dict(CAST['guest']['head'], **LIVE), iris=(.10, .17, .24), dead=0, lids=(46, -42, 10), base='guest')
+CAST['dennisw'] = dict(CAST['dennis'], head=dict(CAST['dennis']['head'], **LIVE), iris=(.16, .11, .05), dead=0, lids=(34, -32, 12), base='dennis')
+CAST['momw'] = dict(CAST['mom'], head=dict(CAST['mom']['head'], **dict(LIVE, skin=(.72, .46, .36), lipc=(.56, .22, .20))), iris=(.10, .24, .16), dead=0, lids=(36, -36, 12), base='mom')
+WELL = ('kid', 'guestw', 'dennisw', 'momw') # nobody here has been bitten, or not any more: clean clothes
 BASE = lambda who: CAST[who].get('base', who)
 # ---- hair and clothes for the newcomers
 _hair, _dress = U.hair, U.Puppet.dress
@@ -19,10 +30,40 @@ def cap_(c, h, mat, f0, b0): k = c['skull']; fn = lambda P: S.smax(S.ell(P, (0, 
 def hair(who, c, h):
     b = BASE(who); g = random.Random(b); col = CAST[who]['haircol']; st = []
     if b in ('chef', 'gary'): b = 'dennis'
-    if b not in ('vane', 'pruitt', 'bride', 'groom'):
+    if b not in ('vane', 'pruitt', 'bride', 'groom', 'kid', 'mom', 'dad', 'presser'):
         if CAST[who].get('towel') is not None or b in ('dee', 'marcus', 'rosalind', 'toby', 'dennis'):
             keep = CAST.get(b); CAST[b] = CAST[who]; r = _hair(b, c, h); CAST[b] = keep; return r
     m = K.wool(col, 1.7); sc = U.scalp
+    if b == 'kid': # a parting, a fringe and two pigtails that somebody did in a hurry
+        cap_(c, h, m, .074, -.10); red = K.cloth('velour_velvet', (.62, .10, .09), .2, .5, .8, .4, .5); o = []
+        for i in range(108):
+            az = -180 + i * 360 / 108 + g.uniform(-2, 2); f = abs(az); sx = 1 if az > 0 else -1; e0 = 30 - f * .10 if f < 62 else 22 - (f - 62) * .22; e0 += g.uniform(-4, 4); st.append([sc(c, (az + (sx * 92 - az) * (.55 * (1 - u)) if f > 62 else az + sx * 10 * (1 - u)), e0 + (86 - e0) * u ** .8, .006 + .013 * math.sin(u * 3)) for u in (0, .2, .45, .7, 1)])
+        for sx in (-1, 1):
+            r0 = sc(c, sx * 98, 8, .012); o.append(U.mesh('band', S.make(lambda P, r0=r0: S.ell(P, tuple(r0), (.026, .026, .022)) + S.lumps(P, .003, 60, 4), tuple(np.array(r0) - .04), tuple(np.array(r0) + .04), .004), red, h))
+            for i in range(26): a = i * 2.4; q = .020 * math.sqrt((i % 9 + 1) / 9); d = Vector((sx * (.075 + g.uniform(0, .03)), .01, .012)); st.append([tuple(r0 + Vector((0, q * math.cos(a) * .5, q * math.sin(a) * .5))), tuple(r0 + d * .55 + Vector((0, q * math.cos(a) * 1.5, q * math.sin(a) * 1.5))), tuple(r0 + d + Vector((sx * .012, q * math.cos(a) * 1.7, q * math.sin(a) * 1.4 - .045))), tuple(r0 + d + Vector((sx * (.018 + g.uniform(-.01, .02)), q * math.cos(a), q * math.sin(a) - .100 - g.uniform(0, .035))))])
+        fr = K.paint((.50, .20, .10), .8, 0); fy_ = lambda x, z: U.front_y(lambda P: S.face(P, c), x, z)
+        for i in range(17): x = g.uniform(-.075, .075); z = c['nz'] + g.uniform(-.020, .022) - abs(x) * .10; e = U.empty('freckle', (x, fy_(x, z) - .0002, z), h); bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=.0027 + g.uniform(-.0006, .0009)); q = bpy.context.object; q.scale = (1, .35, 1); q.data.materials.append(fr); q.parent = e
+        return [U.locks('hair', st, .0088, K.wool(col, 1.9), h, .4)] + o
+    if b == 'mom': # it was set on Tuesday and has not moved since: a roll across the top, a flip at the bottom
+        cap_(c, h, m, .082, -.10)
+        for i in range(96):
+            az = -180 + i * 360 / 96 + g.uniform(-1.5, 1.5); f = abs(az); sx = 1 if az > 0 else -1; lo = 34 if f < 58 else -34 if f > 74 else 0
+            if f < 58: st.append([sc(c, az + sx * 26 * u, 40 + 46 * u, .010 + .040 * math.sin(min(1, u * 1.25) * 3.0)) for u in (0, .18, .4, .65, 1)])
+            else: st.append([sc(c, az, 84, .010), sc(c, az, 48, .024), sc(c, az, 14, .026), sc(c, az, -14, .022), tuple(Vector(sc(c, az, -34, .026)) + Vector((0, 0, -.018))), tuple(Vector(sc(c, az, -40, .062)) + Vector((0, 0, -.010 + g.uniform(-.004, .004)))), tuple(Vector(sc(c, az, -30, .074)))])
+        return [U.locks('hair', st, .0100, K.wool(col, 1.8), h, .5)]
+    if b == 'dad': # side parting, moustache, reading glasses
+        cap_(c, h, m, .088, -.09); fc = lambda x, z: U.front_y(lambda P: S.face(P, c), x, z)
+        for i in range(104):
+            az = g.uniform(-112, 112) if i < 74 else g.uniform(112, 248); a0 = az if az < 180 else az - 360
+            if abs(a0) <= 112: e0 = 50 - abs(a0) * .32 + g.uniform(-3, 3); st.append([sc(c, a0 + (128 - a0) * u ** 1.2 * .55, e0 + math.sin(u * 2.4) * (40 - abs(a0) * .22) - u * 26, .003 + .024 * math.sin(min(1, u * 1.5) * 2.0)) for u in (0, .17, .34, .5, .67, .84, 1)])
+            else: st.append([sc(c, az, 34 - 56 * u, .009 + .006 * u) for u in (0, .33, .66, 1)])
+        zz = c['mz'] + .024; mo = [[(s_ * (.003 + .0052 * k), fc(.003 + .0052 * k, zz + .012) - .003, zz + .013 - .0006 * k), (s_ * (.007 + .0060 * k), fc(.007 + .005 * k, zz) - .008, zz - .001), (s_ * (.010 + .0064 * k), fc(.010 + .0052 * k, zz - .01) - .006, zz - .011 - .0006 * k)] for s_ in (-1, 1) for k in range(9)]; gl = K.paint((.05, .035, .02), .2, .8); o = [U.locks('hair', st, .0108, K.wool(col, 1.8), h, .4), U.locks('moustache', mo, .0064, K.wool(col, 1.8), h, .5)]
+        for sx in (1, -1): bpy.ops.mesh.primitive_torus_add(major_radius=.040, minor_radius=.0040, major_segments=40, location=(sx * .053, c['ey'] - .060, c['ez'] - .026), rotation=(math.radians(76), 0, 0)); q = bpy.context.object; q.scale = (1.05, .78, 1); bpy.ops.object.shade_smooth(); q.data.materials.append(gl); q.parent = h; o.append(U.locks('arm', [[(sx * .094, c['ey'] - .056, c['ez'] - .022), (sx * .116, c['ey'] - .01, c['ez'] - .008), (sx * .132, .004, c['ez'] + .004)]], .0036, gl, h, 1))
+        o.append(U.locks('bridge', [[(-.014, c['ey'] - .064, c['ez'] - .020), (0, c['ey'] - .070, c['ez'] - .015), (.014, c['ey'] - .064, c['ez'] - .020)]], .0042, gl, h, 1)); return o
+    if b == 'presser': # bald, with two white clouds over the ears
+        for sx in (-1, 1):
+            for i in range(54): az = sx * g.uniform(66, 172); p = sc(c, az, g.uniform(-16, 26), .000); d = (p - Vector((0, .02, c['skz']))).normalized(); st.append(U.corkscrew(p, d + Vector((0, .1, g.uniform(-.1, .5))), g.uniform(.030, .052), .012, 1.3, g.uniform(0, 6)))
+        return [U.locks('hair', st, .0062, K.wool(col, 1.5), h, .6)]
     if b in ('vane', 'groom'): # combed back, or parted and sweaty
         cap_(c, h, m, .086, -.09)
         for i in range(120 if b == 'groom' else 90):
@@ -50,11 +91,29 @@ def hair(who, c, h):
     gz = K.G('veil'); gz.set(Base_Color=(.96, .95, .92), Roughness=.6, Alpha=.55, Sheen_Weight=.6); gz.m.surface_render_method = 'DITHERED' if hasattr(gz.m, 'surface_render_method') else None; ve = lambda P: S.smax(np.abs(S.smin(S.ell(P, (0, .040, c['skz'] + .01), tuple(q + .045 for q in c['skull'])), S.cap(P, (0, .10, .05), (0, .20, -.42), .15, .20), .06)) - .0022, -.030 - P[..., 1] + .5 * np.maximum(0, -P[..., 2]), .01) + .004 * np.sin(np.arctan2(P[..., 1], P[..., 0]) * 13)
     fl = [U.mesh('flower', S.make(lambda P, x=x: S.ell(P, (x, -.055 + abs(x) * .5, c['skz'] + c['skull'][2] + .012 - abs(x) * .55), (.022, .022, .016)) + .004 * np.sin(np.arctan2(P[..., 1] + .055, P[..., 0] - x) * 5), (-.14, -.11, .10), (.14, .06, .26), .004), K.cloth('rough_linen', (.95, .86, .80), .25, .4, grey=.6), h) for x in (-.085, -.045, 0, .045, .085)]
     return [U.locks('hair', st, .0085, m, h, .6), U.mesh('veil', S.make(ve, (-.30, -.12, -.46), (.30, .42, .30), .008), gz.m, h)] + fl
+def strip(s, names, *es):
+    """Takes pieces of a costume off again."""
+    gone = []
+    for o in s.root.children_recursive:
+        up = o
+        while up is not None and up not in es and up.name.split('.')[0] not in names: up = up.parent
+        if up is not None: gone.append(o)
+    [bpy.data.objects.remove(o) for o in gone]
 def dress(s):
     b = BASE(s.who)
-    if b in ('dee', 'marcus', 'rosalind', 'toby', 'dennis') and b != s.who: w = s.who; s.who = b; _dress(s); s.who = w; return
+    s.T_ = s.d['tall']
+    if s.who == 'dennisw': keep = K.cloth; K.cloth = lambda tex, *a, **k: keep(tex, *a, **{**k, 'stain': None}); s.who = 'dennis'; _dress(s); s.who = 'dennisw'; K.cloth = keep; strip(s, ('drip', 'wound', 'stitch')); return
+    if b in ('dee', 'marcus', 'rosalind', 'toby', 'dennis', 'halloran') and b != s.who: w = s.who; s.who = b; _dress(s); s.who = w; return
     if b == 'gary': # the valet: Dennis's uniform in green, and a flat cap
         s.who = 'dennis'; keep = K.cloth; K.cloth = lambda tex, tint=(1, 1, 1), *a, **k: keep(tex, (.05, .17, .10) if tint == (.40, .022, .024) else tint, *a, **k); _dress(s); K.cloth = keep; s.who = 'gary'; return
+    if b == 'presser': # the same coat as Dennis, boiled until it was cream
+        s.who = 'dennis'; keep = K.cloth; K.cloth = lambda tex, tint=(1, 1, 1), *a, **k: keep(tex, (.80, .74, .60) if tint == (.40, .022, .024) else tint, *a, **{**k, 'stain': None}); _dress(s); K.cloth = keep; s.who = 'presser'; strip(s, ('drip', 'wound', 'stitch', 'badge', 'strap'), s.hatpivot)
+        fy = lambda x, q: U.front_y(s.torso, x, q); nb = s.sz + .02; tp = K.paint((.86, .66, .12), .5, .2); tk = K.paint((.06, .05, .04), .6, 0); path = [(sx * .078, fy(.078, z_) - .016, z_) for sx, z_ in ((1, .72 * s.T_), (1, .84 * s.T_), (1, .96 * s.T_))] + [(.074, -.05, nb + .012), (.055, .07, nb + .030), (-.055, .07, nb + .030), (-.074, -.05, nb + .012)] + [(-.078, fy(.078, z_) - .016, z_) for z_ in (.96 * s.T_, .86 * s.T_, .79 * s.T_)]
+        o = U.locks('tape', [path], .0085, tp, s.body, 1); [s.ball((sx * .078, fy(.078, q) - .0245, q), .0042, tk, (1.3, .5, .5)) for sx in (1, -1) for q in (.98 * s.T_, .94 * s.T_, .90 * s.T_, .86 * s.T_, .82 * s.T_)]; return
+    if b in ('kid', 'mom', 'dad'):
+        keep = K.cloth; K.cloth = (lambda tex, tint=(1, 1, 1), *a, **k: keep(tex, tint, *a, **{**k, 'stain': None})) if s.who in WELL else keep; _dress(s); K.cloth = keep
+        if b == 'kid': pj = K.cloth('rough_linen', (.92, .80, .52), .22, .5, grey=.6); s.cuff = pj; s.trouser = pj; s.ball((.052, U.front_y(s.torso, .052, .92 * s.T_) - .020, .92 * s.T_), .015, K.paint((.92, .62, .10), .4), (1, .5, .8)); s.ball((.066, U.front_y(s.torso, .066, .955 * s.T_) - .022, .955 * s.T_), .010, K.paint((.92, .62, .10), .4), (1, .6, 1)) # a duck, on the pocket
+        return
     _dress(s)
     if b not in ('chef', 'vane', 'pruitt', 'bride', 'groom'): return
     d, T, sw, be = s.d, s.d['tall'], s.d['shoulders'], s.d['belly']; z = lambda q: q * T; w = sw / .155; torso = s.torso; lo, hi = (-.40, -.36, z(.58)), (.40, .34, z(1.18)); nb = s.sz + .02; nk = s.c['neck']; fy = lambda x, q: U.front_y(torso, x, q); A = lambda pts, r=.007, t=.005, m=False: U.applique(torso, pts, r, t, m); collar = lambda r, h, k=.007: (lambda P: S.smax(np.abs(np.hypot(P[..., 0], P[..., 1] - .012) - r - (P[..., 2] - nb) * .1) - k, np.abs(P[..., 2] - nb - h * .3) - h, .006)); cb = ((-.20, -.20, nb - .07), (.20, .20, nb + .08), .004)
@@ -114,7 +173,7 @@ class Actor(U.Puppet):
         s.lidkey = None
 def build(who, mouths=ALLM):
     """Sculpts one puppet, takes it apart at the joints and stores it."""
-    G.reset(); far = (((.3, 0, .8), (.3, 0, .5), 'relaxed', (0, -1, 0)), ((-.3, 0, .8), (-.3, 0, .5), 'relaxed', (0, -1, 0))); p = U.Puppet(who, mouths=mouths, arms=far, legs=False); T = p.d['tall']; sw = p.d['shoulders']; W = {'marcus': 1.22, 'chef': 1.34, 'pruitt': 1.10}.get(BASE(who), 1.0)
+    G.reset(); far = (((.3, 0, .8), (.3, 0, .5), 'relaxed', (0, -1, 0)), ((-.3, 0, .8), (-.3, 0, .5), 'relaxed', (0, -1, 0))); p = U.Puppet(who, mouths=mouths, arms=far, legs=False); T = p.d['tall']; sw = p.d['shoulders']; W = {'marcus': 1.22, 'chef': 1.34, 'pruitt': 1.10, 'kid': .80, 'dad': 1.08}.get(BASE(who), 1.0)
     for v in p.armcache.values():
         for o in v: bpy.data.objects.remove(o)
     for v in p.lidsets.values():
@@ -123,15 +182,19 @@ def build(who, mouths=ALLM):
     for o, k in ((p.root, 'root'), (hip, 'hip'), (p.body, 'body'), (p.neck, 'neck'), (p.head, 'head'), (p.eyes[0], 'eye0'), (p.eyes[1], 'eye1'), (p.brows[0], 'brow0'), (p.brows[1], 'brow1')): tag(o, k)
     for o, r in zip(p.brows, p.browrest): o['rest'] = r
     for m, ps in p.mouths.items(): [tag(o, 'mouth:' + m) for o in ps]
-    A, B = .275 * T, .235 * T; fz = {'dee': (14000, .006), 'dennis': (14000, .0042), 'marcus': (13000, .006), 'gary': (14000, .0042), 'toby': (9000, .005), 'chef': (6000, .004), 'vane': (8000, .0035), 'groom': (8000, .0035), 'pruitt': (8000, .0035)}.get(BASE(who)) or ((12000, .009) if p.d.get('towel') is not None and who != 'halloran' else None)
+    A, B = .275 * T, .235 * T; fz = {'dee': (14000, .006), 'dennis': (14000, .0042), 'marcus': (13000, .006), 'gary': (14000, .0042), 'toby': (9000, .005), 'chef': (6000, .004), 'vane': (8000, .0035), 'groom': (8000, .0035), 'pruitt': (8000, .0035)}.get(BASE(who)) or ((12000, .009) if p.d.get('towel') is not None and BASE(who) != 'halloran' else None)
     for i, sx in enumerate((1, -1)):
         up = p.part('up', lambda P: S.cap(P, (0, 0, 0), (0, 0, -A), .064 * W, .053 * W) + S.lumps(P, .0032, 34, 11 + i) + .003 * np.sin(P[..., 2] * 130) * np.exp(-((P[..., 2] + A) / .05) ** 2), p.sleeve, (-.12, -.12, -A - .1), (.12, .12, .1), furry=(p.sleeve, fz[0], fz[1]) if fz else None); fo = p.part('fo', lambda P: S.cap(P, (0, 0, 0), (0, 0, -B + .024), .0535 * W, .047 * W) + S.lumps(P, .0032, 34, 13 + i) + .003 * np.sin(P[..., 2] * 130) * np.exp(-(P[..., 2] / .05) ** 2), p.sleeve, (-.12, -.12, -B - .1), (.12, .12, .1), furry=(p.sleeve, fz[0], fz[1]) if fz else None); cu = p.part('cuff', lambda P: S.cap(P, (0, 0, -B + .030), (0, 0, -B + .006), .0480 * W) + S.lumps(P, .001, 50), p.cuff, (-.1, -.1, -B - .06), (.1, .1, -B + .1), .004); cu.parent = fo; tag(up, f'up{i}'); tag(fo, f'fo{i}'); tag(cu, 'thing')
-        for h in HANDS: v, fc, _ = S.hand(h, 1.0 * {'marcus': 1.12, 'chef': 1.2, 'rosalind': .92, 'bride': .92}.get(BASE(who), 1.0)); v = v * S.V(sx, 1, 1); fc = fc if sx > 0 else fc[:, ::-1].copy(); mat = p.skinmat if BASE(who) not in ('dennis', 'gary') else K.cloth('knitted_fleece', (.85, .82, .72), .22, .5, grey=.55, stain=((.0, -.02, -.085), .050) if i == 1 else None); o = U.mesh('hand', (v.astype(np.float32), fc, np.tile(S.V(*p.c['skin']), (len(v), 1))), mat, p.body); o.rotation_mode = 'QUATERNION'; tag(o, f'hand{i}:{h}')
+        for h in HANDS: v, fc, _ = S.hand(h, 1.0 * {'marcus': 1.12, 'chef': 1.2, 'rosalind': .92, 'bride': .92, 'kid': .74, 'mom': .92}.get(BASE(who), 1.0)); v = v * S.V(sx, 1, 1); fc = fc if sx > 0 else fc[:, ::-1].copy(); mat = p.skinmat if BASE(who) not in ('dennis', 'gary') else K.cloth('knitted_fleece', (.85, .82, .72), .22, .5, grey=.55, stain=((.0, -.02, -.085), .050) if i == 1 and who != 'dennisw' else None); o = U.mesh('hand', (v.astype(np.float32), fc, np.tile(S.V(*p.c['skin']), (len(v), 1))), mat, p.body); o.rotation_mode = 'QUATERNION'; tag(o, f'hand{i}:{h}')
         w = sw / .155; l1, l2 = .30 * T, .29 * T
         a = p.part('thigh', lambda P: S.cap(P, (0, 0, 0), (0, 0, -l1), .083 * w, .068 * w) + S.lumps(P, .004, 24, 9 + i), p.trouser, (-.18, -.18, -l1 - .12), (.18, .18, .14), .007, p.root); b = p.part('shin', lambda P: S.cap(P, (0, 0, 0), (0, 0, -l2 + .03), .068 * w, .060 * w) + S.lumps(P, .004, 24, 8), p.trouser, (-.15, -.15, -l2 - .1), (.15, .15, .12), .007, p.root); c = p.part('shoe', lambda P: S.smax(S.smin(S.ell(P, (0, -.055, .030), (.050, .098, .044)), S.ell(P, (0, .03, .04), (.044, .055, .046)), .02), .004 - P[..., 2], .004), K.paint((.030, .014, .010), .22, .8), (-.08, -.18, -.01), (.08, .12, .12), .005, p.root); tag(a, f'thigh{i}'); tag(b, f'shin{i}'); tag(c, f'shoe{i}')
     for i in (0, 1):
         for o in bpy.data.objects:
             if o.get('part') in (f'up{i}', f'fo{i}', f'thigh{i}', f'shin{i}'): o.rotation_mode = 'QUATERNION'
+    if who == 'kid': # socks: she hasn't got her shoes
+        wl = K.wool((.62, .10, .09), 1.5)
+        for o in bpy.data.objects:
+            if o.get('part') in ('shoe0', 'shoe1'): o.data.materials.clear(); o.data.materials.append(wl); o.scale = (.74,) * 3
     if BASE(who) == 'toby': K_ = K.cloth('rough_linen', (.95, .92, .84), .2, .6, grey=.5, stain=((0, -.05, -.12), .04)); fo = next(o for o in bpy.data.objects if o.get('part') == 'fo1'); o = p.part('bandage', lambda P: S.cap(P, (0, 0, -.05), (0, 0, -B + .055), .058) + .003 * np.sin(P[..., 2] * 230 + P[..., 0] * 60), K_, (-.1, -.1, -B - .02), (.1, .1, .04), .004); o.parent = fo; tag(o, 'bandage')
     if BASE(who) == 'halloran':
         rd = K.cloth('brown_leather', p.d['robe'], .5, .35, .28, 0, .6, stain=((0, -.03, -.12), .17))
@@ -140,5 +203,5 @@ def build(who, mouths=ALLM):
     f = G.OUT / 'cast'; f.mkdir(exist_ok=True); bpy.data.libraries.write(str(f / f'{who}.blend'), set(bpy.data.objects), fake_user=True); print('CAST', who, flush=True)
 if __name__ == '__main__':
     for w in sys.argv[sys.argv.index('--') + 1].split(','):
-        if w.startswith('guest') and w != 'guest': U.guest(int(w[5:]), int(w[5:]) not in (21, 25, 27))
-        build(w, ALLM if not (w.startswith('guest') and w != 'guest') else ('rest', 'smile', 'grin'))
+        if w[5:].isdigit(): U.guest(int(w[5:]), int(w[5:]) not in (21, 25, 27))
+        build(w, ALLM if not w[5:].isdigit() else ('rest', 'smile', 'grin'))

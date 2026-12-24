@@ -8,7 +8,7 @@ const { execFile } = require('node:child_process');
 const { randomBytes, randomInt } = require('node:crypto');
 const { WebSocketServer } = require('ws');
 const qr = require('qrcode');
-const { Party, CAP, TIMERS, PACES } = require('./engine');
+const { Party, CAP, TIMERS, PACES, MOST } = require('./engine');
 const STORY = require('./story');
 const { shots } = require('./story/shots');
 
@@ -267,7 +267,10 @@ function disconnect(room, id, ws) {
   if (!room || room.links.get(id) !== ws) return;
   room.links.delete(id);
   const i = room.ids.indexOf(id);
-  if (i >= 0) room.party.people[i].online = false;
+  if (i >= 0) {
+    room.party.people[i].online = false;
+    room.party.presence();
+  }
   update(room);
 }
 
@@ -350,8 +353,10 @@ wss.on('connection', (ws, req) => {
     if (room.links.get(id) !== ws) return;
     let ok = false;
     const a = m.action;
-    if (['vote', 'skip', 'act'].includes(a) && m.seq !== p.seq) return;
+    if (['vote', 'force', 'fine', 'skip', 'act'].includes(a) && m.seq !== p.seq) return;
     if (a === 'vote') ok = p.vote(seat, m.o);
+    else if (a === 'force') ok = p.force(seat, m.o);
+    else if (a === 'fine') ok = p.fine(seat);
     else if (a === 'act') ok = p.act(seat, Number(m.score));
     else if (a === 'skip' && !host) ok = p.skip(seat);
     else if (a === 'leave' && !host && p.stage === 'lobby') {
@@ -363,6 +368,7 @@ wss.on('connection', (ws, req) => {
       ok = true;
     } else if (host) {
       if (a === 'next' && m.seq === p.seq) ok = p.advance();
+      else if (a === 'turn' && m.seq === p.seq) ok = p.turn(m.d);
       else if (a === 'pause') ok = p.pause();
       else if (a === 'start' && (p.stage === 'lobby' || p.stage === 'ending')) (p.start(), (ok = true));
       else if (a === 'lobby' && (p.stage === 'ending' || p.paused)) (p.setStage('lobby', {}, 0), (ok = true));
@@ -370,6 +376,7 @@ wss.on('connection', (ws, req) => {
         const s = m.settings;
         if (Number.isInteger(s.timer) && TIMERS[s.timer] !== undefined) p.settings.timer = s.timer;
         if (Number.isInteger(s.pace) && PACES[s.pace] !== undefined) p.settings.pace = s.pace;
+        if (Number.isInteger(s.overrides) && s.overrides >= 0 && s.overrides <= MOST) p.settings.overrides = s.overrides;
         p.seq++;
         ok = true;
       } else if (

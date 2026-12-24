@@ -13,7 +13,7 @@ It is a test. Something on the island follows fixed rules, and the station is fu
 
 - **Look.** You never have time to see everything. Each person picks something and sees it privately on their phone, so talk.
   Alone, you get three looks. Everything you saw stays in your **notebook**. What it means is up to you.
-- **Vote.** By default there is no time limit. In a tie, whoever holds the lantern decides.
+- **Vote.** By default there is no time limit. In a tie, whoever holds the torch decides. Anybody can also override the vote, as often as the players agreed in the lobby (`../override/README.md`).
 - **Act.** Pull together by tapping, or lie still by holding a finger down. The group's average counts.
 - **Try again.** An ending tells you what went wrong and which clues held the answer. You can go back to the start of any chapter.
 
@@ -47,3 +47,8 @@ python3 render/fetch.py                         # once: the CC0 assets, about 42
 rm render/out/done/<shot>; BLENDER=/path/to/blender render/all.sh     # renders whatever is missing, a few minutes each
 python3 render/develop.py                       # needs OpenEXR, OpenCV: writes public/shots/
 ```
+
+## After the ending
+
+Each player gets a page of Dr Halloran's notes about who they turned out to be, on the TV and on their phone. The words are in `story/character.js`;
+how it works is in [`../profile/README.md`](../profile/README.md).

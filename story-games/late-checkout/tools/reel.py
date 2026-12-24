@@ -14,17 +14,33 @@ def frames(i):
     return None
 def glow(im): # light bleeds off lamps and wet edges, as it does through a real lens
     a = np.asarray(im, np.float32) / 255; l = a.max(2, keepdims=True); b = Image.fromarray(np.clip(a * np.clip((l - .80) / .2, 0, 1) * 255, 0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR); g = sum(np.asarray(b.filter(ImageFilter.GaussianBlur(r)).resize((W, H), Image.BILINEAR), np.float32) / 255 * k for r, k in ((4, .20), (14, .20))); return Image.fromarray(np.clip((1 - (1 - a) * (1 - np.clip(g, 0, 1))) * 255, 0, 255).astype(np.uint8))
+# Every line was filmed with the same breath before it and after it, which is how a metronome talks. Here people get to interrupt, and silences get to sit.
+BY = {b['id']: b for d in S['nodes'].values() for b in d['beats']}; FAST = {'panic', 'terror', 'joy', 'scared', 'upset', 'fury', 'shock'}; HANG = dict(menace=7, eerie=6, deadpan=6, dry=5, grim=5, realise=5, sad=5, guilt=5, haunted=5, tender=4, touched=3, bored=4, sly=3)
+def pace(i, before, after):
+    """(pictures dropped at the start, pictures dropped at the end or, below nought, held there)"""
+    b = BY.get(i, {}); q, n = BY.get(before, {}), BY.get(after, {})
+    if 'say' not in b or i in REUSE: return 0, 0
+    quick = b['mood'] in FAST; ans = 'say' in q and q['who'] != b['who'] and q['mood'] in FAST | {'delighted', 'smug', 'eager'}; short = len(b['text'].split())
+    head = 2 if quick and ans else 1 if quick or ans else 0
+    if 'say' in n and n['who'] != b['who'] and n['mood'] in FAST and (quick or short > 5): return head, 4 # cut off
+    if quick and 'say' in n: return head, 2
+    return head, -HANG.get(b['mood'], 0) if after or b['mood'] in HANG else -3
+def cutdown(i, f, x):
+    h, t = x; f = f[h:]
+    if t > 0: return f[:-t]
+    tail = f[-6:]; back = (tail[-2::-1] + tail[1:]) * 3; return f + back[:-t] if t else f # the last half second, there and back: breathing, not frozen
 def film(name, ids, ask=False):
-    fs = [frames(i) for i in ids]
+    fs = [frames(i) for i in ids]; P = [(0, 0)] * len(ids) if ask else [pace(i, ids[k - 1] if k else None, ids[k + 1] if k + 1 < len(ids) else None) for k, i in enumerate(ids)]
     if any(f is None for f in fs): return None, [i for i, f in zip(ids, fs) if f is None]
+    fs = [cutdown(i, f, x) for i, f, x in zip(ids, fs, P)]; HEAD[name] = [x[0] / FPS for x in P]
     out = OUT / f'{name}.mp4'; wavs = [] if ask else [R / 'audio/beats' / f'{i}.wav' for i in ids]; T = [len(f) / FPS for f in fs]
     if any(not w.exists() for w in wavs): return None, [w.stem for w in wavs if not w.exists()]
-    newest = max(p.stat().st_mtime for p in {q for f in fs for q in f} | set(wavs))
+    newest = max(p.stat().st_mtime for p in {q for f in fs for q in f} | set(wavs) | {Path(__file__)})
     if not out.exists() or out.stat().st_mtime < newest:
         seq = [(i, p) for i, f in zip(ids, fs) for p in f]; seq += seq[-2:0:-1] if ask else []; cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-framerate', str(FPS), '-i', '-']
         if not ask:
             n = int(sum(T) * SR); m = np.zeros((n + SR * 6, 2), np.float32); t = 0
-            for w, d in zip(wavs, T): x, _ = sf.read(w, dtype='float32'); k = int(t * SR); x = x[:len(m) - k]; m[k:k + len(x)] += x; t += d
+            for w, d, (h, _t) in zip(wavs, T, P): x, _ = sf.read(w, dtype='float32'); x = x[int(h / FPS * SR):]; k = int(t * SR); x = x[:len(m) - k]; m[k:k + len(x)] += x; t += d
             m = m[:n]; m[-3600:] *= np.linspace(1, 0, 3600)[:, None]; sf.write(f'/tmp/reel_{name}.wav', np.clip(m, -.98, .98), SR); cmd += ['-i', f'/tmp/reel_{name}.wav', '-af', 'acompressor=threshold=-24dB:ratio=2:attack=8:release=200:makeup=1.7,volume=3dB,alimiter=limit=.92:level=0', '-ar', '48000', '-c:a', 'aac', '-b:a', '128k']
         p = subprocess.Popen(cmd + ['-vf', 'fps=24,unsharp=5:5:.45,eq=gamma=1.10:saturation=1.04,vignette=PI/9', '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE); last = None; raw = b''
         for i, q in seq:
@@ -32,6 +48,7 @@ def film(name, ids, ask=False):
             p.stdin.write(raw)
         p.stdin.close(); assert p.wait() == 0; Path(f'/tmp/reel_{name}.wav').unlink(missing_ok=True); print('REEL', name, round(sum(T), 1), 's', out.stat().st_size // 1024, 'KB', flush=True)
     return T, []
+HEAD = {}
 def main():
     man, miss, total = {}, [], 0
     for n, d in S['nodes'].items():
@@ -45,8 +62,8 @@ def main():
             T, no = film(f'{n}{k}', [b['id'] for b in bs]); miss += no
             if T is None: continue
             t, sub = 0, []
-            for b, L in zip(bs, T):
-                if 'say' in b: a = (AT[REUSE[b['id']]]['lines'][0][1] if b['id'] in REUSE else .30); e = a + C[b['say']]['len']; sub.append([round(t + max(0, a - .1), 2), round(t + min(L, e + .45), 2), b['who'], b['text']])
+            for b, L, h in zip(bs, T, HEAD[f'{n}{k}']):
+                if 'say' in b: a = (AT[REUSE[b['id']]]['lines'][0][1] if b['id'] in REUSE else .30) - h; e = a + C[b['say']]['len']; sub.append([round(t + max(0, a - .1), 2), round(t + min(L, e + .45), 2), b['who'], b['text']])
                 t += L
             f = OUT / f'{n}{k}.mp4'; parts.append(dict(f=f.name, v=hashlib.md5(f.read_bytes()).hexdigest()[:8], len=round(t, 2), sub=sub, **({'if': c} if c else {}))); total += t
         man[n] = dict(parts=parts)

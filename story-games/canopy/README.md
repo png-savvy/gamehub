@@ -25,7 +25,7 @@ things to salvage. Action moments come without warning. There are five kinds:
 
 On a phone they use touch. On the TV they use the keyboard.
 
-Ties go to the **captain**, a role that passes to the next player each chapter.
+Ties go to the **captain**, a role that passes to the next player each chapter. Anybody can also override the vote, as often as the players agreed in the lobby (`../override/README.md`).
 
 **30 endings.** Ten outcomes are checked in order:
 1. Rosa dies
@@ -153,3 +153,8 @@ python3 render/fetch.py      # download the assets into render/assets/ (about 65
 - `render/scene.py`: the sets and their cameras (`wide`, `door`, `river` for the airstrip).
 
 A 1600x900 frame takes about 4 to 5 minutes on 24 CPU threads.
+
+## After the ending
+
+Each player gets a field report about who they turned out to be, on the TV and on their phone. The words are in `story/character.js`;
+how it works is in [`../profile/README.md`](../profile/README.md). `tools/voices.py` without `--engine gemini` also swaps the few studio clips back to the free voices: look at `git status` afterwards.

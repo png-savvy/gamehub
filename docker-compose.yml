@@ -150,8 +150,11 @@ services:
     image: late-checkout:latest
     container_name: late-checkout
     environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
       BASE_PATH: /late-checkout
       TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"          # only for rooms: playing alone never asks
+      MAX_ROOMS: "40"
       DATA_DIR: /data
     volumes:
       - late-checkout-picks:/data          # how many people chose what: only counts, nothing about anybody

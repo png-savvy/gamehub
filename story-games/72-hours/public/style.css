@@ -179,3 +179,22 @@ body:not(.tv):not(.phone){background:repeating-linear-gradient(172deg,#0000 0 7p
 @keyframes slam{from{scale:1.3;opacity:0}}
 @keyframes burn{from{transform:none}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.fuse i{animation-duration:revert!important}}
+
+/* who you were: a page from a booklet of prints, the kind sold on a string */
+.after{--page:var(--paper);--type:var(--ink);--mark:#b32c19;--head:'Alfa Slab One',serif}
+.after article,.after .together,.tv .after .like{border:.2em solid var(--ink);box-shadow:.4em .4em 0 var(--red),.4em .4em 0 .12em var(--ink)}
+.tv .after{background:linear-gradient(90deg,#17110f99,#0000 62%)}
+.tv .after:has(.together){background:#17110fcc}
+.after .award{border-style:double;border-width:.28em}
+.like img,.crew img,.crew .blank{border:.16em solid var(--ink)}
+.after .scales i::after{border-radius:0;rotate:45deg;width:.85em;height:.85em}
+
+/* overriding the vote */
+.open .note{animation-delay:0s}
+.phone .force{margin-top:auto;flex:none;min-height:4.4rem;padding:.7rem 1rem;border:.14rem solid var(--red);border-radius:.5rem;background:#0004;text-align:center;font-weight:700;font-size:1.15rem}
+.phone .force small{display:block;font:500 .95rem Cabin,sans-serif;opacity:.85}
+.phone .force:not(:disabled){background:var(--red);color:#fff}
+.phone .force:disabled{opacity:.55}
+.phone .vote>.ticket{text-align:center;min-height:4.4rem;font-size:1.2rem;flex:none}
+.phone .or{margin-top:1.2rem;font-size:1.1rem}
+.phone .vote .fuse{width:100%;flex:none;margin:.4rem 0 0}

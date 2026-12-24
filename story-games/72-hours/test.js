@@ -50,6 +50,11 @@ test('every line is spoken by someone in the cast, and by nobody who is off stag
     if (m) for (const who of m[2].split(',')) assert.ok(l.on[who], `${l.node}: camera on ${who}, who is not on stage`);
   }
 });
+// Pictures that show what the speaker is looking at (a falling plane, an empty hammock, the other boat), so the speaker is not in them.
+const LOOKING = new Set(['c1_takeoff', 'c1_mine', 'c1_crash', 'c2_wake', 'c4_midnight', 'c5_drift', 'c5_rapids', 'c5_landing', 'c5_slip', 'c5_chase', 'c5_grant_goes', 'c5_ram_ok', 'c5_ram_fail', 'c6_flee', 'c6_box']);
+test('whoever speaks is in the picture, unless it shows what they are looking at', () => {
+  for (const r of runs) for (const l of r.lines) if (!l.radio && !LOOKING.has(l.node)) assert.ok(l.on[l.who], `${l.node}: ${l.who} says "${l.text}" and is not in the picture`);
+});
 test('what you grab and who you save decide what you can do', () => {
   for (const { party: p } of runs) {
     const { f, took, hours } = p.s;

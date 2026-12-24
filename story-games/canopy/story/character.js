@@ -1,0 +1,66 @@
+'use strict';
+// Who the players were: read by story/profile.mjs, which explains the four scales and how all of this is used.
+// tags: one entry per answer, in the order the answers are written. '' says nothing about anybody. For a search, the last one is walking away.
+const tags = {
+  c1_open: ['careful wary', 'trust'],
+  c1_letter: ['honest', 'sly'],
+  c1_sam: ['heart', 'steel'],
+  c1_grant: ['trust bold', 'careful', 'wary honest'],
+  c1_storm: ['bold', 'careful'],
+  c1_takeoff: ['bold', 'careful'],
+  c2_wake: ['steel', 'heart', 'trust bold'],
+  c2_search: ['trust', 'bold', 'careful', 'heart', 'wary steel', ''],
+  c2_fall: ['heart', 'careful', 'steel!'],
+  c3_open: ['bold', 'careful', 'steel'],
+  c3_camp: ['steel', 'honest', 'heart'],
+  c3_ridge: ['wary', 'bold', 'careful'],
+  c3_sam_back: ['heart! bold', 'steel!'],
+  c3_water: ['heart', 'heart', 'trust', 'steel careful'],
+  c3_confess: ['trust heart', 'wary', 'steel wary'],
+  c4_open: ['heart bold', 'careful'],
+  c4_talk: ['careful', 'heart', 'trust'],
+  c4_vargas: ['steel!', 'sly!', 'bold heart', 'bold! wary'],
+  c5_landing: ['steel sly', 'heart! bold', 'heart', 'trust'],
+  c5_overboard: ['bold!', 'careful'],
+  c5_chase: ['heart', 'bold!', 'careful sly', 'steel'],
+  c6_choice: ['trust', 'honest bold', 'careful wary', 'sly! steel', 'honest!', 'sly'],
+};
+const cards = {
+  'heart bold': ['The Rescuer', 'You never ask how dangerous it is. You ask who is still in there.'],
+  'heart careful': ['The Medic', 'You move slowly, you listen to their breathing, and you do not leave until it is steady.'],
+  'heart honest': ['The Conscience', 'You make the group say out loud what it is about to do.'],
+  'heart sly': ['The Guardian Angel', 'You break the rules for people and never tell them. They think they were lucky.'],
+  'heart trust': ['The Believer', 'You think people are better than the worst thing they have done. Some of them try to be, because of you.'],
+  'heart wary': ['The Protector', 'Your people come first, and you decide very slowly who your people are.'],
+  'steel bold': ['The Spearhead', 'You pick the shortest way through. Everybody else finds out how short.'],
+  'steel careful': ['The Navigator', 'You count the hours, the litres and the kilometres. You count people last, and you know it.'],
+  'steel honest': ['The Commander', 'You give the order, you say what it will cost, and you put your own name on it.'],
+  'steel sly': ['The Fixer', 'Everything has a price. You find it before anybody else knows there is a sale.'],
+  'steel trust': ['The Captain', 'You hand out the jobs and believe they will get done. People walk further for that than for kindness.'],
+  'steel wary': ['The Survivor', 'The jungle does not take sides. Neither do you.'],
+  'bold honest': ['The Hothead', 'You say it, then you do it, then you think about it. In that order.'],
+  'bold sly': ['The Gambler', 'You play a bad hand fast, so nobody has time to ask to see it.'],
+  'bold trust': ['The Daredevil', 'If somebody says it will hold your weight, you are already halfway across.'],
+  'bold wary': ['The Fighter', 'You do not trust it, so you are going to hit it first.'],
+  'careful honest': ['The Witness', 'You watch, you remember, and you tell it exactly the way it happened.'],
+  'careful sly': ['The Ghost', 'Nobody hears you arrive. Nobody can quite say when you left.'],
+  'careful trust': ['The Anchor', 'You do not hurry, and you do not doubt your friends. Everybody else ties their rope to you.'],
+  'careful wary': ['The Tracker', 'A bent leaf, a late answer, a truck where no truck should be. You notice, and you wait.'],
+  'honest trust': ['The Open Book', 'You tell the truth, and you expect it back. It is a strange thing to carry through a jungle.'],
+  'honest wary': ['The Interrogator', 'You ask the question everybody else is too polite to ask. Then you ask it again.'],
+  'sly trust': ['The Double Agent', 'You will lie to anyone except your friends, and you are very open with your friends about that.'],
+  'sly wary': ['The Shadow', 'You keep one secret from everybody: you have noticed all of theirs.'],
+};
+// Said to the player whose choices come closest to the character's own.
+const cast = {
+  ROSA: { is: 'bold heart', says: ["You'd turn the plane around for somebody. I know, because I would.", 'You scare me a little. Fasten your seat belt.'] },
+  TEO: { is: 'trust bold honest', says: ["You're on my team. I already decided.", "You'd have let me fly her. Just for a minute. Admit it."] },
+  SAM: { is: 'heart honest', says: ["You tell people the truth, and you are gentle with it. I've known doctors who could only do one.", "I would trust you with a patient. I don't say that often."] },
+  GRANT: { is: 'sly bold', says: ["You lie well. Don't look so pleased. It gets harder to stop.", 'I know that look. I had it the day before I took the money.'] },
+  VARGAS: { is: 'steel! sly', says: ['You understand business. The others only understood each other.', 'I would have offered you a job. You would have asked how much.'] },
+  BRITO: { is: 'steel wary', says: ["You don't trust anybody. Good. That's how I got old.", 'You look behind you when you walk. I notice that sort of thing.'] },
+  LUZ: { is: 'careful heart', says: ["You're careful, sweetheart. I've had thirty years of pilots who weren't.", 'Slow is fine. Slow gets to hang up its jacket at night.'] },
+  ANA: { is: 'trust heart', says: ["You believe people. Don't let anybody tell you that is foolish.", 'Come and eat. You look like somebody who gave their share away.'] },
+};
+const words = { tie: 'the captain’s vote', late: ['The Passenger', 'You got on so late that the jungle never learned your name.'] };
+module.exports = { tags, cards, cast, words };

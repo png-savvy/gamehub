@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas#game{position:fixed;inset:0;display:block}</style>
 <canvas id="game"></canvas>
-<script>const q=new URLSearchParams(location.search);localStorage.clear();localStorage.setItem('le_ember_restored_v1','1');localStorage.setItem('le_style',q.get('s')||'ember');</script>
+<script>window.LE_SOFT_GL=1;const q=new URLSearchParams(location.search);localStorage.clear();localStorage.setItem('le_ember_restored_v1','1');localStorage.setItem('le_style',q.get('s')||'ember');</script>
 <script src="/js/data.js"></script><script src="/js/sim.js"></script><script src="/js/ll-sound.js"></script><script src="/js/audio.js"></script><script src="/js/render.js"></script>
 <script src="/js/ll-gl.js"></script><script>for(const id of ['ember','lastlight','tide','whiteout','charcoal','classic'])document.write('<script src="/js/look-'+id+'.js"><\/script>');</script>
 <script src="/js/lab.js"></script>

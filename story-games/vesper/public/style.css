@@ -159,3 +159,24 @@ body:not(.tv):not(.phone){background:radial-gradient(120% 70% at 70% 0,#3a3f78,#
 @keyframes burn{from{transform:none}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.fuse i{animation-duration:revert!important}}
 .again{display:flex;align-items:center;gap:1em}
+
+/* who you were: the file the Office kept, typed on its own paper */
+.after{--page:#e9dcbc;--type:#2a1a2c;--mark:#a32b23;--head:Limelight,serif}
+.after article,.after .together{background:linear-gradient(100deg,#fff4 0,#fff0 40%,#8a5a2a22),var(--page);border-radius:.2em .2em .5em .2em;box-shadow:0 .5em 1.6em #0007}
+.after article{border-top:1.1em solid #7a2632}
+.after .together{border-top:1.1em solid #7a2632}
+.tv .after{background:linear-gradient(90deg,#070a1a99,#0000 62%)}
+.tv .after:has(.together){background:#070a1acc}
+.tv .after .like{border-radius:.4em;box-shadow:0 .4em 1.2em #0007}
+.after .award{border-radius:.3em}
+.like img,.crew img,.crew .blank{border:.3em solid #fbf4e2;box-shadow:0 .1em .4em #0006}
+
+/* overriding the vote */
+.open .note{animation-delay:0s}
+.phone .force{margin-top:auto;flex:none;min-height:4.4rem;padding:.7rem 1rem;border:.14rem solid var(--red);border-radius:.5rem;background:#0004;text-align:center;font-weight:700;font-size:1.15rem}
+.phone .force small{display:block;font:500 .95rem Cabin,sans-serif;opacity:.85}
+.phone .force:not(:disabled){background:var(--red);color:#fff}
+.phone .force:disabled{opacity:.55}
+.phone .vote>.ticket{text-align:center;min-height:4.4rem;font-size:1.2rem;flex:none}
+.phone .or{margin-top:1.2rem;font-size:1.1rem}
+.phone .vote .fuse{width:100%;flex:none;margin:.4rem 0 0}
