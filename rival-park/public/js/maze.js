@@ -68,6 +68,7 @@
     const S = { g, K, R: Rn, B, gates, keys, need: K.KEYS[n], got: 0, lives: K.LIVES[n], energy: 2, hand: { x: 15.5, y: 9.5 }, sel: 0, time: total, total, t: 0, ev: [], over: null, lastTick: 99,
       W: { inp: { mx: 0, my: 0, a: false }, pa: false, bot: cfg.solo.bot ? { at: 0 } : null } };
     const byId = new Map(Rn.map((r) => [r.id, r])); byId.set(cfg.solo.id, S.W);
+    S.swap = RP.swap(Rn, byId);
     S.setInput = (id, inp) => {
       const e = byId.get(id); if (!e || e.bot) return;
       e.inp.mx = +inp.mx || 0; e.inp.my = +inp.my || 0; e.inp.a = !!inp.a;

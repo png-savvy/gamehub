@@ -1,13 +1,12 @@
 // Who the player was: read by story/profile.mjs, which explains the four scales and how all of this is used.
 // tags: what giving an answer says about you, by the place the answer leads to.
 export const tags = {
-  in: 'heart trust', sleeve: 'wary', dark: 'steel', case: 'heart', run: 'wary', job: 'trust bold', ride: 'bold', stairs: 'careful', buttons: 'sly',
-  money: 'honest', report: 'careful', secret: 'sly!', later: 'sly', under: 'careful', clean: 'trust bold', close: 'trust heart', tie: 'careful wary', leave: 'steel!',
-  take: 'heart bold', walter: 'honest', snatch: 'heart bold', club: 'sly', leavekid: 'steel', wed: 'trust', laundry: 'careful', pent: 'sly',
-  badges: 'sly', dayoff: 'bold', towels: 'careful', truth: 'honest', lie: 'sly!', hangup: 'wary', song: 'heart', object: 'honest bold', suite: 'sly',
-  eat: 'trust bold', togo: 'careful sly', taste: 'steel wary', salt: 'honest', serve: 'sly', deal: 'steel', grab: 'bold', pay: 'honest', bags: 'trust', soupv: 'steel sly', bill: 'bold sly',
-  sip: 'sly! steel', warn: 'honest! heart', go: 'steel', desk: 'heart bold', stay: 'trust', dry: 'careful', brk: 'sly', boat: 'honest trust', plus: 'bold', offday: 'heart',
-  captain: 'heart!', roof: 'sly', paid: 'steel', bye: 'honest heart', asleep: 'sly',
+  in: 'heart trust', hands: 'wary honest', dark: 'steel!', give: 'trust heart', keep: 'honest careful', page: 'heart careful', kit: 'wary sly', hand: 'trust', later: 'sly bold',
+  snatch: 'heart! bold', club: 'sly! heart', leavekid: 'steel trust', t_ros: 'wary! honest', t_marcus: 'wary', t_toby: 'wary steel', save: 'careful',
+  eat_r: 'steel trust', eat_m: 'steel sly', eat_t: 'steel!', eat_d: 'heart! bold', trade: 'sly steel', grab: 'bold!', walk: 'careful honest', job: 'steel! sly',
+  d_bag: 'heart!', d_marcus: 'steel careful', p_give: 'heart!', p_toby: 'steel careful', reveal: 'honest! wary', blame_t: 'steel! wary', blame_m: 'steel! wary', none: 'trust! heart',
+  bye: 'honest heart', clean: 'sly careful', giveback: 'steel trust', refuse: 'heart! bold', go: 'steel careful', send: 'heart!', wait: 'heart trust', desk: 'heart! trust', stay: 'bold! careful',
+  w_ros: 'wary', w_toby: 'steel!', w_marcus: 'steel!', push: 'bold steel',
 };
 // The annual appraisal.
 export const cards = {
@@ -46,6 +45,6 @@ export const cast = {
   vane: { name: 'Mr. Vane', is: 'steel sly', says: ['You put the hotel first. Do ask me for a raise. I could use a laugh.', 'Ruthless, discreet and on time. I’d promote you if I weren’t leaving.'] },
   chef: { name: 'Chef', is: 'steel bold', says: ['You do not ask the soup if it is ready! You tell the soup! Good!', 'Strong stomach. No tears. You start in my kitchen on Monday.'] },
   pruitt: { name: 'Mrs. Pruitt', is: 'careful wary', says: ['You look before you sit down, dear. Hardly anybody does.', 'Tidy mind. Clean hands. You’d be amazed what I find under people.'] },
-  bride: { name: 'The bride', is: 'wary bold', says: ['Somebody who doesn’t believe a word of it. Where were you on Wednesday?', 'You’d have thrown the bouquet at him. Hard.'] },
+  kid: { name: 'Birdie', is: 'wary bold', says: ['You don’t drink it either. I could tell.', 'You ask good questions. Grown-ups mostly don’t.'] },
 };
 export const words = { tie: 'the master key', late: ['Left Early', 'You were hardly here. The towels say otherwise.'] };

@@ -588,6 +588,30 @@ function detail() {
         write(g, 'italic 6.6px Georgia', '#2a2f5e', [mums[i]], 6, y, 0);
       });
     }, { puff: 0.3 }),
+    orders: card(1.5, 1.3, 900, (g) => {
+      piece(g, rect(-46, -116, 92, 106, 1), '#efe8d6', { lift: 3, edge: 3 });
+      piece(g, rect(-46, -116, 92, 15, 1), '#2b3352', { lift: 0 });
+      write(g, '7px Limelight', '#e9dcc0', ['OFFICE OF PUBLIC ORDER'], -41, -105.6, 0);
+      write(g, 'italic 7px Georgia', '#2a2433', ['If the child is found,', 'the corporal signs', 'the report alone.'], -38, -84, 12);
+      write(g, '600 6px Cabin', '#2a2433', ['CORPORAL JANEK'], -38, -40, 0);
+      g.fillStyle = '#2a2433'; g.fillRect(-38, -26, 46, 0.8);
+      g.save(); g.translate(28, -28); g.rotate(-0.2); g.globalAlpha = 0.85; g.strokeStyle = '#a8292c'; g.lineWidth = 1.6; g.stroke(disc(0, 0, 12)); write(g, '600 5px Cabin', '#a8292c', ['SECRET'], -9, 1.8, 0); g.restore();
+    }, { puff: 0.3 }),
+    glove: card(1.4, 1.3, 800, (g) => {
+      g.save(); g.translate(0, -8); g.rotate(-0.12);
+      for (const [x, y, a, l] of [[-19, -66, -0.16, 34], [-7, -70, -0.05, 41], [6, -69, 0.06, 38], [18, -63, 0.18, 30], [26, -44, 0.75, 27]]) { g.save(); g.translate(x, y); g.rotate(a); piece(g, rect(-6.4, -l, 12.8, l + 14, 6), '#7d8291', { edge: 3 }); g.restore(); }
+      piece(g, 'M-27 -70Q0 -80 26 -66L27 -34L22 0L-22 0Z', '#868b9a', { edge: 3, fade: [0, -76, 0, 0, 'rgba(255,255,255,.2)', 'rgba(30,20,50,.35)'] });
+      piece(g, rect(-24, -20, 48, 20, 2), '#5d6272', { edge: 3 });
+      write(g, 'italic 600 13px Georgia', '#9fc0ff', ['V. D.'], -14, -5.5, 0);
+      g.restore();
+    }, { puff: 1.2 }),
+    chalk: card(2.6, 1.6, 620, (g) => {
+      for (let i = 0; i < 5; i++) wood(g, -128, -152 + i * 30, 256, 29, i % 2 ? '#4a2a20' : '#533024', { lift: 0.8 });
+      g.save(); g.rotate(-0.03);
+      write(g, '15px "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive', 'rgba(240,238,228,.88)', ['DEEP SNOW BEFORE HALM', 'NEVER RAM IT WITH', 'A COLD BOILER'], -98, -92, 22);
+      g.strokeStyle = 'rgba(240,238,228,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-98, -38); g.quadraticCurveTo(-20, -33, 24, -40); g.stroke();
+      g.restore();
+    }, { puff: 0.7 }),
     hooks: card(2.6, 1.6, 620, (g) => {
       for (let i = 0; i < 5; i++) wood(g, -128, -152 + i * 30, 256, 29, i % 2 ? '#5a3325' : '#643a29', { lift: 0.8 });
       for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) for (const d of [0, 13]) {
@@ -754,7 +778,7 @@ export function loco(ppm) {
   return [engine, eg];
 }
 
-// The Vesper crossing the mountains: the cover, the chapter cards, the end.
+// The Vesper crossing the mountains: the cover, the opening card, the end.
 function exterior() {
   reseed(91);
   const root = new T.Group();
@@ -815,6 +839,7 @@ function exterior() {
       scroll(via, (2.6 * v * dt) / 8);
       train.position.y = -0.02 + Math.sin(t * 7) * 0.006;
       train.position.x = 2.6 + Math.sin(t * 0.12) * 0.5;
+      for (const o of [...train.children.slice(0, 4), smoke]) o.visible = !env.cut; // half a train, rolling home by itself
       smoke.box[0] = train.position.x + 0.95;
       smoke.tick(dt);
       snow.tick(dt, t, -2.4 * v);

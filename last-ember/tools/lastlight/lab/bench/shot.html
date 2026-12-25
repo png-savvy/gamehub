@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>shot</title><style>html,body{margin:0;background:#000;overflow:hidden}iframe{border:0;width:100vw;height:100vh}</style><iframe id=f></iframe><script>
+// takes pictures on the real card: /shots.json = [{name, url, js}], js is run in the lab page (it may be async) before the picture is taken
+const f=document.getElementById('f'),post=async(p,o)=>{for(let i=0;i<5;i++)try{return await fetch(p,{method:'POST',body:o})}catch(e){await nap(200)}},nap=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{ const L=await(await fetch('/shots.json')).json(); for(const s of L){ try{
+ await new Promise(r=>{f.onload=r;f.src='/lab.html?'+s.url}); const w=f.contentWindow; for(let i=0;i<400&&!w.ready;i++)await nap(100); if(!w.ready)throw Error('not ready');
+ const snap=async n=>{ w.draw(); const R=w.R,c=document.createElement('canvas'),g=c.getContext('2d'); c.width=R.canvas.width;c.height=R.canvas.height; if(R.lk&&R.lk.canvas)g.drawImage(R.lk.canvas,0,0,c.width,c.height); g.drawImage(R.canvas,0,0); await post('/img?'+n,await new Promise(r=>c.toBlob(r,'image/png'))); };
+ w.snap=snap; w.nap=nap; w.draw(); const v=await w.eval('(async()=>{'+(s.js||'')+'})()'); if(!s.own)await snap(s.name); await post('/result',JSON.stringify({name:s.name,v,err:w.R.diag.errors.slice(0,2)}));
+}catch(e){await post('/result',JSON.stringify({name:s.name,err:String(e.stack||e).slice(0,1500)}))} } await post('/result','{"done":1}'); })();
+</script>

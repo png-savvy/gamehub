@@ -251,6 +251,7 @@ module.exports = {
       kind: 'swipe',
       label: 'RUN',
       ms: 4800,
+      stakes: ['Somebody is shot', 'You lose them'],
       need: (s) => (s.danger >= 4 ? 0.75 : 0.5),
       ok: 'c4_run_ok',
       fail: 'c4_run_fail',

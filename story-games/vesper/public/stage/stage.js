@@ -4,9 +4,11 @@ import { T } from './paper.js';
 import { EffectComposer, ShaderPass, UnrealBloomPass, OutputPass } from '../vendor/three.js';
 import { SETS as FIRST } from './sets.js';
 import { MORE } from './sets2.js';
+import { WILD, crowd } from './sets3.js';
 import { Puppet } from './puppets.js';
+import { Move } from './moves.js';
 
-const SETS = { ...FIRST, ...MORE };
+const SETS = { ...FIRST, ...MORE, ...WILD };
 const FOV = 28,
   TAN = Math.tan((FOV * Math.PI) / 360);
 // Depth of field: blur by distance from the focal plane; sharp things in front never smear into the background.
@@ -144,6 +146,8 @@ export class Stage {
     if (prop) set.show(prop);
     this.set = set;
     this.env = sc.env || {};
+    if (this.env.crowd && !this.crowd) this.scene.add((this.crowd = crowd()));
+    if (this.crowd) (this.crowd.visible = !!this.env.crowd && !prop), (this.crowd.position.z = name === 'platform' ? 0.7 : 0);
     this.scene.fog = new T.Fog(set.fog[0], set.fog[1], set.fog[2]);
     for (const who in cast) {
       const a = this.actor(who),
@@ -153,7 +157,15 @@ export class Stage {
     }
     for (const who in this.actors) if (!cast[who]) this.actors[who].visible = false;
     this.frame(prop ? 'wide' : sc.cam, cast, fresh);
+    this.cue(sc.play);
     this.r.shadowMap.needsUpdate = true;
+  }
+  // what is being acted out right now, if anything (moves.js). `effort` is how the players are doing at it, 0..1
+  cue(play) {
+    if (this.move && (!play || play.id !== this.move.id)) (this.move.end(), (this.move = null));
+    if (!play) return;
+    if (!this.move) ((this.effort = 0), (this.move = new Move(this, play)));
+    this.move.turn(play.phase);
   }
   frame(shot = 'wide', cast, fresh) {
     const [kind, names = ''] = shot.split(':'),
@@ -203,6 +215,7 @@ export class Stage {
     } else this.fade = Math.min(1, this.fade + dt * 1.9);
     if (!this.set) return;
     this.set.tick(dt, this.t, this.env);
+    if (!this.leaving && !this.still) this.move?.tick(dt);
     const names = Object.keys(this.actors).filter((n) => this.actors[n].visible),
       level = this.talk.level(),
       sp = this.actors[this.talk.who];
@@ -249,6 +262,8 @@ export class Stage {
     this.r.render(this.scene, this.cam);
     this.r.setRenderTarget(null);
     this.fx.render(dt);
+    // a poster of what is on the stage right now has to be taken before the browser clears the picture
+    if (this.photo && this.fade === 1) (this.photo(this.r.domElement), (this.photo = null));
     this.pace(dt);
   }
   // Slower machines get fewer pixels rather than fewer frames.

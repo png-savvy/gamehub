@@ -1,5 +1,5 @@
 'use strict';
-// How each of Canopy's shots is staged here (chapters 3 to 6 and the endings are in staging2.js). A shot: [picture, camera, { pose, env, WHO: {changes} }].
+// How each of Canopy's shots is staged here (the rest are in staging2.js and staging3.js). A name with a plus, 'itai_landed+night', is the same picture in another light. A shot: [picture, camera, { pose, env, WHO: {changes} }].
 //   picture  one of PICTURES below: a set, its weather, and everybody's mark. null keeps the picture that is up.
 //   camera   'wide' | 'med:TEO' | 'cu:TEO' | 'two:TEO,SAM' | 'detail:cooler'
 //   pose     the speaker's gesture for this line only.
@@ -156,22 +156,25 @@ const SHOTS = {
 
 const LATER = require('./staging2');
 // A name used in both files would quietly replace the first chapters' picture with a later one (Rosa's airstrip once became an empty village).
-for (const [mine, later] of [[PICTURES, LATER.PICTURES], [SHOTS, LATER.SHOTS]])
-  for (const name in later) {
-    if (Object.hasOwn(mine, name)) throw new Error(`staging2.js uses the name "${name}", which staging.js already has`);
-    mine[name] = later[name];
-  }
+for (const file of [LATER, require('./staging3')])
+  for (const [mine, later] of [[PICTURES, file.PICTURES], [SHOTS, file.SHOTS]])
+    for (const name in later) {
+      if (Object.hasOwn(mine, name)) throw new Error(`Two staging files use the name "${name}"`);
+      mine[name] = later[name];
+    }
+// What time it is at Itai, read from the chapter title: 'Day 3, half past noon'.
+const hour = (when = '') => (/night|before dawn| 1:00 in the morning| [89]:\d\d in the evening/.test(when) ? 'night' : / [56]:\d\d in the morning/.test(when) ? 'dawn' : /morning|noon/.test(when) ? 'day' : 'eve');
 
+const FOUR = ['ROSA', 'TEO', 'SAM', 'GRANT'];
 // The whole tableau for one line, for this state. moods: how everybody was feeling when they last spoke in this picture.
 function tableau(shot, who, mood, s, moods) {
-  const [name, camera, o = {}] = SHOTS[shot];
+  const [plain, ...light] = shot.split('+'); // 'itai_landed+night'
+  const [name, camera, o = {}] = SHOTS[plain];
   const p = PICTURES[name];
   let on = p.on,
     cam = camera.replace('*', who);
-  // from chapter 3 on, a picture lists everybody who might be there, and only those who still are appear in it
-  if (p.crew) on = Object.fromEntries(Object.entries(on).filter(([k]) => p.keep?.includes(k) || o[k]?.stay || LATER.present(s, k)));
-  const nightAlone = name === 'night' && !s.f.samWith;
-  if (nightAlone) on = without(on, 'SAM');
+  // a picture lists everybody who might be there: of the four, only those who still are appear in it, and whoever it is about (keep)
+  on = Object.fromEntries(Object.entries(on).filter(([k]) => !FOUR.includes(k) || p.keep?.includes(k) || s.here.includes(k)));
   on = JSON.parse(JSON.stringify(on));
   for (const k in on) {
     if (moods[k]) on[k].mood = moods[k];
@@ -182,13 +185,19 @@ function tableau(shot, who, mood, s, moods) {
     if (o.pose) on[who].pose = o.pose;
   }
   const env = { ...p.env, ...o.env };
-  if (nightAlone) env.nolog = 1;
-  if (name === 'night' && s.f.samWith && s.items.machete && s.f.stretcher) env.stretcher = 1;
+  for (const l of light) env[l] = 1;
+  if (p.set === 'village' && !['night', 'day', 'dawn'].some((k) => env[k])) env[hour(s.card?.when)] = 1;
+  if (name === 'night' && !on.SAM) env.nolog = 1;
+  if (name === 'night' && on.SAM && s.f.stretcher) env.stretcher = 1;
   if (s.f.coolerCracked && p.env.wreck) env.nobox = 1;
+  // whoever they sent to the door is the one who leans out of it
+  if (name === 'passing' && s.f.samDoor && on.SAM && on.TEO) [on.SAM, on.TEO] = [{ ...on.TEO, mood: on.SAM.mood }, { ...on.SAM, mood: on.TEO.mood }];
   if (p.crew) LATER.adjust(s, p, env, on);
   const m = /^(cu|med|two):(.+)$/.exec(cam);
   if (m && !m[2].split(',').every((k) => on[k])) cam = m[2].split(',').some((k) => on[k]) ? 'med:' + m[2].split(',').find((k) => on[k]) : 'wide';
-  if (cam === 'detail:cooler') cam = `detail:${s.f.coolerCracked ? 'cracked' : 'cooler'}${o.temp ? o.temp(s) : ''}`;
+  if (o.temp) s.deg = o.temp(s) || 4; // and from now on every box in every picture reads the same
+  if (s.deg) env.deg = s.deg;
+  if (cam === 'detail:cooler') cam = `detail:${s.f.coolerCracked ? 'cracked' : 'cooler'}${s.deg > 4 ? s.deg : ''}`;
   return { set: p.set, env, on, cam };
 }
 module.exports = { PICTURES, SHOTS, tableau };

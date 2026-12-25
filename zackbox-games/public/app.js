@@ -47,6 +47,18 @@ document.addEventListener('pointerdown', () => {
 });
 let saved = JSON.parse(sessionStorage.getItem(storage) || 'null');
 if (room && saved?.code !== room) saved = null;
+// The hub in front of the games moves the whole party between them (hub/public/party.js). On its own, the game has no hub.
+const hub = window.GameHub;
+let brought = hub?.arrive();
+if (hub) hub.left = '23vw'; // beside the logo
+const pickGame = hub?.button(true); // player one's phone can switch to another game
+if (brought?.host && saved?.code !== brought.room) saved = null;
+function bring() {
+  const b = brought;
+  brought = null;
+  if (b?.host && (!locked || b.key)) send('create', { key: b.key });
+  else if (b && !b.host) send('join', { name: b.name, code: b.room });
+}
 function message(text) {
   const out = $('output');
   out.textContent = text;
@@ -71,18 +83,25 @@ function connect() {
       locked = m.locked;
       message('');
       if (saved) send('resume', saved);
-      else welcome();
+      else {
+        welcome();
+        bring();
+      }
     }
     if (m.reset) {
+      if (m.out) hub?.out();
       sessionStorage.removeItem(storage);
       saved = state = null;
       room = '';
       history.replaceState(null, '', location.pathname);
+      hold();
       welcome();
+      bring();
     }
     if (m.error) message(m.error);
     if (m.token) {
       room = m.code;
+      brought = null;
       saved = { token: m.token, code: room };
       sessionStorage.setItem(storage, JSON.stringify(saved));
     }
@@ -113,14 +132,22 @@ function connect() {
               final: [60, 64, 67, 72, 76, 79, 84],
             }[next.stage],
           );
-        else if (next.people.length > state.people.length) cue([72, 76]);
+        else if (next.people.length > state.people.length) {
+          cue([72, 76]);
+          if (next.stage !== 'lobby') message(next.people.at(-1).name + ' joined!');
+        }
       }
       if (next.stage === 'lobby' && next.selected !== state?.selected && next.selected < 10)
         shelf = Math.floor(next.selected / 5);
       if (changed) boardOpen = false;
       state = next;
+      if (hub) {
+        hub.here({ room, host: next.me < 0, name: next.people[next.me]?.name });
+        hub.busy = ['lobby', 'final'].includes(next.stage) ? 0 : 1;
+      }
       end = Date.now() + next.left;
       if (!preserve) render();
+      hold();
       if (changed) {
         window.scrollTo(0, 0);
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -152,7 +179,10 @@ main.onsubmit = (e) => {
   const data = Object.fromEntries(new FormData(e.target));
   if (e.target.id === 'bids') send('submit', { value: Object.values(data).map(Number) });
   else if (e.target.id === 'answer') send('submit', { value: data.answer });
-  else send(e.target.id, data);
+  else {
+    if (hub && data.key) hub.key = data.key;
+    send(e.target.id, data);
+  }
 };
 const btn = (action, label, value = '', style = '', disabled = false) =>
   `<button data-action="${action}" data-value="${value}" class="${style}" ${disabled ? 'disabled' : ''}>${label}</button>`;
@@ -490,7 +520,28 @@ function results(s) {
   if (s.me < 0) html += btn('next', s.round === s.rounds ? 'Final scores →' : 'Next round →');
   return html;
 }
+// Paused lies over the page, so a half-finished drawing underneath stays as it is. The big screen uses the moment to let people in.
+const curtain = document.createElement('section');
+curtain.id = 'paused';
+curtain.hidden = true;
+document.body.append(curtain);
+function hold() {
+  const on = !!state?.paused;
+  if (on === !curtain.hidden) return;
+  curtain.hidden = !on;
+  main.inert = on;
+  curtain.innerHTML = !on
+    ? ''
+    : `<h1>Paused</h1>${
+        state.me < 0 && state.people.length < state.capacity
+          ? `<div class="qr">${image ? `<img src="${image}" alt="Join QR code">` : ''}<div>Anybody can still join<div class="code">${room}</div><div class="url">${esc(url?.replace(/^https?:\/\//, ''))}</div></div></div>`
+          : ''
+      }${btn('pause', 'Keep going', 0)}`;
+  tick();
+}
+curtain.onclick = (e) => e.target.closest('button') && send('pause', { value: 0 });
 function tick() {
+  if (state?.paused) end = Date.now() + state.left;
   if ($('.timer')) $('.timer').textContent = Math.max(0, Math.ceil((end - Date.now()) / 1000)) + 's';
 }
 setInterval(tick, 200);
@@ -506,9 +557,10 @@ function render() {
     timed = ['write', 'caption', 'vote'].includes(s.stage);
   const sound = btn('sound', muted ? 'Sound off' : 'Sound on', '', 'ghost');
   main.innerHTML =
-    `<header>${brand}${inGame ? `<b>${menu[s.game].name} · ${s.round}/${s.rounds}</b>` : ''}${timed ? '<span class="timer"></span>' : ''}
-  <div class="row">${host ? sound + (inGame ? btn('lobby', 'Exit', '', 'ghost') : btn('fullscreen', 'Fullscreen', '', 'ghost') + btn('leave', 'End party', '', 'ghost')) : chip(s.me, '') + (!inGame ? btn('leave', 'Leave', '', 'ghost') : '')}</div></header>` +
+    `<header>${brand}${inGame ? `<b>${menu[s.game].name} · ${s.round}/${s.rounds}</b>` : ''}${timed ? '<span class="timer"></span>' : ''}${host && inGame && s.people.length < s.capacity ? `<span class="way">${image ? `<img src="${image}" alt="Join QR code">` : ''}Join any time <b>${room}</b></span>` : ''}
+  <div class="row">${timed ? btn('pause', 'Pause', 1, 'ghost') : ''}${host ? sound + (inGame ? btn('lobby', 'Exit', '', 'ghost') : btn('fullscreen', 'Fullscreen', '', 'ghost') + btn('leave', 'End party', '', 'ghost')) : chip(s.me, '') + (!inGame ? btn('leave', 'Leave', '', 'ghost') : '')}</div></header>` +
     (!inGame ? lobby(s) : timed ? play(s) : results(s));
+  if (!host && pickGame) $('header .row').append(pickGame);
   if (s.stage !== 'write') lines = [];
   if ($('#decode')) draw($('#decode'), s.item);
   else if ($('.artboard')) board();

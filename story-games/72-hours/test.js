@@ -1,88 +1,98 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs');
 const STORY = require('./story'), { Party } = require('./engine');
-const { playthrough } = require('./tools/playthrough'), { every } = require('./tools/every');
+const { playthrough } = require('./tools/playthrough'), { every, walk } = require('./tools/every');
 const runs = Array.from({ length: 5000 }, (_, i) => playthrough(i + 1));
-const spoken = every(1500, 8000); // every line, the rare ones too
+// Every scene in every state it can be entered in: { id, node, s, lines }. This is the whole game, not a sample of it.
+const scenes = [];
+walk((x) => scenes.push(x));
+const spoken = every();
+const ends = Object.values(STORY.nodes).filter((n) => n.end);
 
-test('random runs reach every node, every choice, and always end', () => {
-  const seen = new Set(), picked = new Set();
-  for (const r of runs) {
-    assert.equal(r.party.stage, 'end');
-    Object.keys(r.party.s.seen).forEach((n) => seen.add(n));
-    r.party.log.forEach((l) => picked.add(l.picked));
-  }
-  // the rarest endings need one run in a thousand, so a scene also counts if the wider search for lines found somebody speaking in it
-  Object.values(spoken).forEach((l) => l.real && seen.add(l.node));
+test('thirty endings have thirty roads: every part of the story has one way in, and no road ever joins another', () => {
+  const from = {}; // part > the parts that lead to it
+  for (const n of Object.values(STORY.nodes))
+    for (const id of STORY.leads(n)) {
+      const to = STORY.nodes[id];
+      assert.ok(to, `${n.id} leads to ${id}, which does not exist`);
+      if (to.part === n.part) continue;
+      assert.equal(STORY.parts[to.part][0], id, `${n.id} walks into the middle of ${to.part}`);
+      (from[to.part] ||= new Set()).add(n.part);
+    }
+  for (const part of Object.keys(STORY.parts)) assert.equal(from[part]?.size || 0, part === STORY.nodes[STORY.start].part ? 0 : 1, `${part} can be reached from ${[...(from[part] || [])]}`);
+  const road = (part) => (from[part] ? [...road([...from[part]][0]), part] : [part]);
+  assert.equal(new Set(ends.map((n) => road(n.part).join(' > '))).size, 30);
+  // what differs between two answers that do not fork never brings anybody onto somebody else's road
+  for (const n of ends) assert.equal(STORY.parts[n.part].filter((id) => STORY.nodes[id].end).length, 1, n.part);
+});
+test('every scene, answer and ending can be reached, and every random run ends', () => {
+  const seen = new Set(scenes.map((x) => x.id));
   assert.deepEqual(Object.keys(STORY.nodes).filter((n) => !seen.has(n)), []);
-  for (const n of Object.values(STORY.nodes)) {
-    for (const o of n.choice?.options || []) assert.ok(typeof o.t === 'function' || picked.has(o.t), o.t), assert.ok(o.after && o.note, String(o.t));
-  }
+  const open = new Set();
+  for (const { id, node, s } of scenes) node.choice?.options.forEach((o, i) => (!o.if || o.if(s)) && !o.no?.(s) && open.add(id + i));
+  for (const n of Object.values(STORY.nodes)) n.choice?.options.forEach((o, i) => (assert.ok(open.has(n.id + i), `${n.id}: nobody can ever pick "${o.t}"`), assert.ok(o.after && o.note, String(o.t))));
+  for (const r of runs) assert.equal(r.party.stage, 'end');
+  assert.equal(new Set(runs.map((r) => r.party.cur.ending.n)).size, 30);
 });
 test('there are thirty endings, each with its own title, words and a fate for everybody', () => {
-  const ends = Object.values(STORY.nodes).filter((n) => n.end);
   assert.deepEqual(ends.map((n) => n.end.n).sort((a, b) => a - b), Array.from({ length: 30 }, (_, i) => i + 1));
   assert.equal(new Set(ends.map((n) => n.end.title)).size, 30);
+  for (const { node, s } of scenes) {
+    if (!node.end) continue;
+    const text = STORY.at(node.end.text, s);
+    assert.ok(node.end.title && node.end.kicker && text.length > 60 && text.length < 325 && !/undefined/.test(text), node.end.title); // more than that needs scrolling
+    for (const [who, fate] of STORY.fates(node, s)) assert.ok(fate && fate.length < 80, `${node.end.title}: ${who}`);
+  }
   for (const { party } of runs) {
     const e = party.view(-1);
     assert.equal(e.total, 30);
-    assert.ok(e.ending.title && e.ending.kicker && e.ending.text.length > 60 && !/undefined/.test(e.ending.text), e.ending.title);
     assert.deepEqual(e.fates.map((f) => f.name), ['Rosa', 'Teo', 'Sam', 'Grant', 'Vargas']);
-    assert.ok(e.log.length > 12 && e.log.every((l) => typeof l.after === 'string' && l.after), 'an answer without a consequence');
+    assert.ok(e.log.length > 5 && e.log.every((l) => l.title && typeof l.after === 'string' && l.after), 'an answer without a consequence');
   }
 });
-test('the dead stay dead, and the people who left are not in the picture', () => {
-  for (const r of runs) {
-    const s = r.party.s;
-    for (const l of r.lines) {
-      if (/_dies$/.test(l.node)) continue; // wounds are settled on arrival, and played out here
-      assert.ok(!l.gone.includes(l.who) || l.radio, `${l.node}: ${l.who} speaks, and is gone: ${l.text}`);
-      if (!l.cam.startsWith('detail')) for (const who of Object.keys(l.on)) assert.ok(!l.gone.includes(who), `${l.node} ${l.cam}: ${who} is on stage, and is gone`);
+const FOUR = ['ROSA', 'TEO', 'SAM', 'GRANT'];
+// Pictures of somebody who is not with the group any more: the other boat, the man on the runway, the man under the tarpaulin.
+const APART = new Set(['a2b1a_wheel', 'a2b2_boat', 'c2_pass', 'c2b_slip']);
+const LOOKING = /^(sky|crown)$/; // the plane from outside: whoever speaks is in it
+// Shots of what the speaker is looking at: a falling plane, an empty hammock, the other boat, the man at the gate.
+const POINTED = new Set(['ana_waits', 'empty_hammock', 'gull_skims', 'takeoff', 'boats_smash', 'empty_water', 'pink_dolphin', 'rapids_ahead', 'vargas_rifle', 'yard_gate_far', 'tarp', 'tarp_brito', 'clinic_wreck_wide']);
+test('whoever speaks is there, and is in the picture unless it shows what they are looking at', () => {
+  const done = new Set();
+  for (const { id, s, lines } of scenes)
+    for (const l of lines) {
+      const key = [id, l.clip, l.shot, s.here].join();
+      if (done.has(key)) continue;
+      done.add(key);
+      assert.ok(STORY.cast[l.who], l.who);
+      assert.ok(l.text.length < 210, 'too long to read: ' + l.text);
+      const name = l.shot.split('+')[0], shot = STORY.stage.SHOTS[name];
+      assert.ok(shot, `${id}: nobody has staged ${name}`);
+      const t = STORY.stage.tableau(l.shot, l.who, l.mood, s, {});
+      if (FOUR.includes(l.who) && !l.radio && !APART.has(id)) assert.ok(s.here.includes(l.who) || t.on[l.who] || POINTED.has(name), `${id}: ${l.who} speaks, and is not there: ${l.text}`);
+      const m = /^(cu|med|two):(.+)$/.exec(t.cam);
+      if (m) for (const who of m[2].split(',')) assert.ok(t.on[who], `${id}: camera on ${who}, who is not on stage`);
+      if (!l.radio && !l.thought && !t.cam.startsWith('detail') && !LOOKING.test(t.set) && !POINTED.has(name)) assert.ok(t.on[l.who], `${id}: ${l.who} says "${l.text}" and is not in the picture (${l.shot})`);
     }
-    assert.ok(s.ch === 5);
-  }
-});
-test('every line is spoken by someone in the cast, and by nobody who is off stage unless it is staged that way', () => {
-  for (const r of runs) for (const l of r.lines) {
-    assert.ok(STORY.cast[l.who], l.who);
-    assert.ok(l.text.length < 210, 'too long to read: ' + l.text);
-    const m = /^(cu|med|two):(.+)$/.exec(l.cam);
-    if (m) for (const who of m[2].split(',')) assert.ok(l.on[who], `${l.node}: camera on ${who}, who is not on stage`);
-  }
-});
-// Pictures that show what the speaker is looking at (a falling plane, an empty hammock, the other boat), so the speaker is not in them.
-const LOOKING = new Set(['c1_takeoff', 'c1_mine', 'c1_crash', 'c2_wake', 'c4_midnight', 'c5_drift', 'c5_rapids', 'c5_landing', 'c5_slip', 'c5_chase', 'c5_grant_goes', 'c5_ram_ok', 'c5_ram_fail', 'c6_flee', 'c6_box']);
-test('whoever speaks is in the picture, unless it shows what they are looking at', () => {
-  for (const r of runs) for (const l of r.lines) if (!l.radio && !LOOKING.has(l.node)) assert.ok(l.on[l.who], `${l.node}: ${l.who} says "${l.text}" and is not in the picture`);
-});
-test('what you grab and who you save decide what you can do', () => {
-  for (const { party: p } of runs) {
-    const { f, took, hours } = p.s;
-    if (f.stretcher) assert.ok(took.machete);
-    assert.equal(Object.keys(took).length, 2);
-    if (took.case) assert.ok(!f.caseFell && f.sawLedger);
-    assert.ok(hours > -20 && hours <= 30, String(hours));
-  }
 });
 test('every line says how it is acted, and its pauses stay out of the subtitles', () => {
   const moods = new Set(['calm', 'warm', 'sly', 'stern', 'sad', 'worry', 'angry', 'afraid', 'shock', 'tired']);
-  for (const l of new Set(runs.flatMap((r) => r.lines))) assert.ok(moods.has(l.mood) && !l.text.includes('|') && !/  /.test(l.text), l.text);
+  for (const l of new Set(scenes.flatMap((x) => x.lines))) assert.ok(moods.has(l.mood) && !l.text.includes('|') && !/  /.test(l.text), l.text);
 });
-test('the clock never shows more than the 72 hours the vaccine has', () => {
-  for (const r of runs) for (const l of r.lines) assert.ok(l.hours <= 72, l.text);
+test('the clock only runs down, never past nothing, and a village that was saved had hours left', () => {
+  for (const { id, node, s } of scenes) {
+    assert.ok(s.hours >= 0 && s.hours <= 72, `${id} ${s.hours}`);
+    if (node.end && node.end.n % 3) assert.ok(s.hours > 0, `${id} ${s.hours}`);
+  }
 });
 test('every shot is staged', () => {
   for (const [id, [pic]] of Object.entries(STORY.stage.SHOTS)) assert.ok(STORY.stage.PICTURES[pic], id);
 });
 test('every spoken line has a recording', () => {
-  const all = [...Object.entries(spoken), ...runs.flatMap((r) => r.lines).map((l) => [l.clip, l])];
-  const missing = new Set(all.filter(([clip]) => !fs.existsSync(`${__dirname}/public/voice/${clip}.mp3`)).map(([, l]) => l.text));
-  assert.deepEqual([...missing], []);
+  assert.deepEqual(Object.entries(spoken).filter(([clip]) => !fs.existsSync(`${__dirname}/public/voice/${clip}.mp3`)).map(([, l]) => l.text), []);
 });
 test('every sound the game asks for has been rendered', () => {
   const src = fs.readFileSync(`${__dirname}/public/sound.js`, 'utf8'), app = fs.readFileSync(`${__dirname}/public/app.js`, 'utf8');
-  const need = new Set(runs.flatMap((r) => r.lines).map((l) => l.fx).filter(Boolean));
-  for (const c of ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'endings']) for (const m of fs.readFileSync(`${__dirname}/story/${c}.js`, 'utf8').matchAll(/, '\w+', '(\w+)', '(?:calm|warm|sly|stern|sad|worry|angry|afraid|shock|tired)'\]/g)) need.add(m[1]);
+  const need = new Set(scenes.flatMap((x) => x.lines).map((l) => l.fx).filter(Boolean));
   for (const n of ['choose', 'punch', 'vote1', 'vote4', 'action', 'dive', 'ok', 'fail', 'crash_soft', 'crash_hard', 'title', 'title_after', 'radio_off', 'bed_radio']) need.add(n);
   const places = src.slice(src.indexOf('const PLACES'), src.indexOf('const GROUPS'));
   for (const [, n] of places.matchAll(/room: '(\w+)'/g)) need.add('room_' + n);
@@ -91,7 +101,7 @@ test('every sound the game asks for has been rendered', () => {
   for (const [, parts] of src.matchAll(/(?:story|dread): \[([^\]]+)\]/g)) for (const [, n] of parts.matchAll(/'(\w+)'/g)) need.add('score_' + n);
   assert.ok(need.size > 70);
   assert.deepEqual([...need].filter((n) => !fs.existsSync(`${__dirname}/public/audio/${n}.mp3`)), []);
-  for (const n of Object.values(STORY.nodes)) for (const amb of typeof n.amb === 'function' ? [n.amb({ f: {} }), n.amb({ f: { fire: 1 } })] : [n.amb]) assert.ok(places.includes(`\n  ${amb}: `), `${n.id} ${amb}`);
+  for (const { id, node, s } of scenes) assert.ok(places.includes(`\n  ${STORY.at(node.amb, s)}: `), `${id} ${STORY.at(node.amb, s)}`);
   assert.ok(app.includes('audio/credits.txt') && /Alex Munro[^]*RHumphries[^]*ElemePodcast[^]*Museum of Slovenia/.test(fs.readFileSync(`${__dirname}/public/audio/credits.txt`, 'utf8')));
 });
 const party = (names) => {

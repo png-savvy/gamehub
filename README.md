@@ -11,16 +11,43 @@ folder of this repository.
 | `/last-ember/` | Last Ember: couch co-op zombie defense | `last-ember/` |
 | `/story-games/` | "Bad Decisions", the shelf of story games: one card on the hub, which opens a page with the ones below | `story-games/` |
 | `/canopy/` | Canopy: a jungle survival thriller, 30 endings. Left off the shelf page (`"hidden": true` in `hub/games.json`), but its address works | `story-games/canopy/` |
-| `/vesper/` | The Vesper: a night train, a hidden child and a man who says he is her father, 36 endings | `story-games/vesper/` |
+| `/vesper/` | The Vesper: a night train, a hidden child and a man who says he is her father, 32 endings | `story-games/vesper/` |
 | `/the-cold-keeps/` | The Cold Keeps: survival horror on a frozen whaling station, 27 endings, most of them bad. For adults | `story-games/the-cold-keeps/` |
-| `/72-hours/` | 72 Hours: Canopy's story in its own words, as a living woodcut, 30 endings | `story-games/72-hours/` |
-| `/late-checkout/` | Late Checkout: a stop-motion horror story, alone or with up to 12 phones voting, 34 endings | `story-games/late-checkout/` |
+| `/72-hours/` | 72 Hours: Canopy's people on 30 roads that never meet again, as a living woodcut, 30 endings | `story-games/72-hours/` |
+| `/late-checkout/` | Late Checkout: a stop-motion horror story, alone or with up to 12 phones voting, 13 endings | `story-games/late-checkout/` |
 
 Every Bad Decisions game ends with a profile of each player, drawn from the answers they gave: see `story-games/profile/`. Players can also override
-each other's votes, as often as they agree in the lobby: see `story-games/override/`.
+each other's votes, as often as they agree in the lobby: see `story-games/override/`. Player one's phone runs the story like the big
+screen does: see `story-games/lead/`. A heartbeat plays on the big screen while they choose: see `story-games/heart/`.
 
 Each game is a complete project with its own README, tests and Dockerfile, and still runs on its own (`npm start` in its
 folder for a game night at home). The story games play solo from the keyboard, or with up to 12 phones voting.
+
+## The party
+
+People join once and then move between games together.
+
+- On the hub, **Start a party** shows a QR code and a five-letter code. Phones scan it, or open `/join` and type the code and a name.
+  Pick a game on the big screen and every phone goes there, already named and seated. Up to 12 phones.
+- Starting on the hub is optional. Open a game and let people scan its own code as always: the first room makes the party.
+- **All games**, at the top of the big screen in every game, goes back to the hub with everybody. In the middle of a game it asks
+  first, and a story game waits, paused. Pick the same game again and it goes on in the same room, as long as that room still exists.
+- **Player one** is the first phone that joined and is still here. That phone can do all of this from the couch: pick the next game
+  (on `/join`, or with **All games** inside any game) and take people off the list. In the story games it also has the big
+  screen's controls: start, settings, next line, pause, sound, and everything after the ending. If that phone goes away, the next
+  one takes over until it is back. The big screen keeps working as before.
+- A phone that leaves, or that the host removes, stops following. **Show the code** on the hub removes people or ends the party.
+- Rival Park and Last Ember hold 8 phones; with more than that, their cards on the hub say so.
+- **Coming in late** works in every game: scan the code in the middle of a round. In a story you vote at once and your phone says what
+  you missed (`story-games/late/`); in Zackbox Games you start with the lowest score; in Rival Park you take over a robot, or watch until
+  the next round; in Last Ember you get catch-up cash. Late Checkout can open its room mid-story, from its pause menu.
+- **Anybody can pause**, and go on again, from their own phone. The paused big screen shows the QR code to join.
+- With `CREATE_KEY` set, the hub asks for the password at the first game and remembers it in that tab.
+
+Someone has to touch the big screen once at the start of the night (**Start a party** does it): browsers allow sound only after a
+click. If a game still needs one, it says so on the big screen. Browsers also leave fullscreen when a page changes, so press the fullscreen button again after switching (or start the browser itself in
+fullscreen, F11). The party lives in the hub's memory: if the hub restarts, pages that are in a game find each other again.
+Update the hub and the games together, since each game tells the hub's script which room it is in.
 
 ## Hosting
 
@@ -50,6 +77,12 @@ Updating: `git pull && docker compose up -d --build`.
 2. Add it to `hub/games.json` (`id` is the folder of the site, `upstream` is `http://<service>:<port>`), and put a
    16:9 card picture at `hub/public/<id>.webp` or `hub/public/<id>.jpg`. The hub prefers WebP when both exist.
 3. Add a service to `docker-compose.yml` like the others, and to the hub's `depends_on`.
+4. Let it take a party. The hub puts `hub/public/party.js` into the game's pages, which gives them `window.GameHub` (its first lines
+   list everything). The game calls `GameHub.here({ room, host, name })` whenever a page has a seat, uses `GameHub.arrive()` when it
+   opens to make or join a room without asking, and calls `GameHub.out()` when a phone leaves or is removed.
+   Put `GameHub.button()` somewhere on the phone's page: it shows itself on player one's phone and opens the list of games. Write `window.GameHub?.`,
+   since the game must also run without the hub. If its join address is not `/<id>/?room=CODE`, say so with `"join"` in
+   `hub/games.json` (`*` is the code). `"open": "new"` means a room is made by posting to `/<id>/new`, as the session gateways do.
 
 Games can share a shelf: an entry in `hub/games.json` with `games: [...]` in place of `upstream` is one card on the hub that
 opens its own page at `/<id>/`. The story games are grouped this way. A shelf needs a card picture too. `"hidden": true` on

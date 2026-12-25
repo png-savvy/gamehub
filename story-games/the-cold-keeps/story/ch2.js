@@ -57,7 +57,7 @@ module.exports = {
       ['NELL', 'Get away from the stove. Get away from it!', { shot: 'burst', mood: 'afraid', fx: 'burst' }],
     ],
     action: {
-      kind: 'still', label: 'Lie flat on the ice. Do not move.', ms: 8500, need: 0.7, shot: 'burst',
+      kind: 'still', label: 'Lie flat on the ice. Do not move.', ms: 8500, stakes: ['It notices you', 'It does not look at you'], need: 0.7, shot: 'burst',
       okFx: (s) => kill(s, human(s, 'TAM') ? 'TAM' : 'IDRIS'), failFx: () => {},
       okNote: 'It takes the stove, and the one beside it. It does not look at you.', failNote: 'You try to stand. It turns round.',
       after: 'It came through the wall for the stove, and for whoever stood beside it.', ok: 'c2_after', fail: 'e_warm',

@@ -16,6 +16,17 @@
   const cv = $('#stage'), ctx = cv.getContext('2d'), ui = $('#ui');
   let W = 0, H = 0, DPR = 1;
   let ws = null, L = null, build = null, joined = false, myName = qs.get('name') || store.get('rp_name') || '';
+  // The hub in front of the games moves the whole party between them (hub/public/party.js). On its own, the game has no hub.
+  const hub = window.GameHub, brought = hub?.arrive();
+  if (!SCREEN && brought?.name) { myName = brought.name.slice(0, 12); store.set('rp_name', myName); try { sessionStorage.setItem('rp_in', '1'); } catch (e) { /* private mode */ } }
+  if (hub) hub.left = '23vw';                    // beside the logo
+  const pickGame = hub?.button();                // player one's phone can switch to another game
+  if (pickGame) pickGame.style.margin = '8px 0 10px';
+  function tellHub() {
+    const code = /\/j\/([A-Z0-9]{4,10})$/.exec(L.url || ''); if (!hub || !code) return;
+    if (SCREEN || joined) hub.here({ room: code[1], host: SCREEN, name: myName });
+    hub.busy = L.phase === 'lobby' || L.phase === 'result' ? 0 : 2;
+  }
   let view = null, viewRound = -1, snaps = [], off = 1e12, lastSnap = null;
   let lobbySig = '', cardSig = '';
   const locals = new Map();              // screen: slot -> { id, mx, my, a }
@@ -37,7 +48,7 @@
       if (m.t === 's') onSnap(m);
       else if (m.t === 'L') { if (build && m.build !== build) { location.reload(); return; } build = m.build; L = m; onLobby(); }
       else if (m.t === 'note') toast(m.msg);
-      else if (m.t === 'kicked' || m.t === 'full') { if (!SCREEN) { joined = false; sessionStorage.removeItem('rp_in'); lobbySig = ''; onLobby(); } else if (m.p) for (const [slot, l] of locals) if (l.id === m.p) locals.delete(slot); }
+      else if (m.t === 'kicked' || m.t === 'full') { if (!SCREEN) { if (m.t === 'kicked') hub?.out(); joined = false; sessionStorage.removeItem('rp_in'); lobbySig = ''; onLobby(); } else if (m.p) for (const [slot, l] of locals) if (l.id === m.p) locals.delete(slot); }
     };
   }
   function onSnap(m) {
@@ -113,6 +124,7 @@
     me.pid = localRival ? c.solo.id : me.role === 'solo' || inTeam ? myId : c.team[0].id;
     const crew = [c.solo, ...c.team.filter(p => p.crew)];
     me.job = me.role === 'solo' && RP.GAMES[c.game].crew ? RP.GAMES[c.game].stations(crew.length)[crew.findIndex(p => p.id === me.pid)] : '';
+    me.out = !SCREEN && joined && me.role === 'team' && !inTeam;         // came in when every place was taken: this phone only watches
     me.foe = !SCREEN && c.team.some((p) => p.id === myId && p.foe);
     const humans = c.team.filter((p) => !p.bot);
     me.views = (humans.length ? humans : c.team).slice(0, 8).map((p) => p.id);
@@ -212,18 +224,36 @@
       }
     };
   }
+  // the way in for a phone: the same in the lobby and in the middle of a round
+  function joinForm() {
+    const n = L.players.length + ' of ' + L.max + ' players in the park';
+    if ($('#joinf')) { ui.querySelector('.fine').textContent = n; return; }     // somebody may be typing
+    ui.innerHTML = '<div class="join"><h1 class="logo">RIVAL<span>PARK</span></h1>' +
+      '<form id="joinf"><label for="nm">Your name</label><input id="nm" maxlength="12" autocomplete="off" autocapitalize="words" placeholder="Name" value="' + esc(myName) + '">' +
+      '<button class="big" type="submit">JOIN</button></form><p class="fine">' + n + '</p></div>';
+    $('#joinf').onsubmit = (e) => { e.preventDefault(); join($('#nm').value); };
+  }
+  // Phantom Manor's houses, each with its floor plan
+  function houses(G) {
+    return '<div class="houses"><span>House</span><div>' + [...G.FLOORS, { id: 'random', name: 'Random', about: 'A different house every round.' }].map((f) =>
+      '<button data-opt="map" data-val="' + f.id + '" aria-pressed="' + (L.opts.map === f.id) + '"><canvas class="plan" width="264" height="152" data-plan="' + f.id + '"></canvas><b>' + f.name + '</b><small>' + f.about + '</small></button>').join('') + '</div></div>';
+  }
+  function drawPlans() {
+    const G = RP.GAMES.manor, COL = { 0: '#120d09', 3: '#8a6a3c', 4: '#7fb0ae', 5: '#b81f27' };
+    for (const c of document.querySelectorAll('canvas.plan')) {
+      const x = c.getContext('2d'), u = c.width / G.W;
+      x.fillStyle = '#e8d8b2'; x.fillRect(0, 0, c.width, c.height);
+      if (c.dataset.plan === 'random') { x.fillStyle = '#120d09'; x.font = '700 110px Baskerville, Palatino, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', c.width / 2, c.height / 2); continue; }
+      const g = G.layout(c.dataset.plan).MAP;
+      for (let j = 0; j < g.h; j++) for (let i = 0; i < g.w; i++) if (g.solid(i, j)) { x.fillStyle = COL[g.tagAt(i, j)] || COL[0]; x.fillRect(i * u, j * u, u + 0.5, u + 0.5); }
+    }
+  }
   function renderLobby() {
     const G = RP.GAMES[L.game];
     const sig = JSON.stringify([L.players, L.game, L.opts, L.solo, L.partner, joined, L.url, [...locals.keys()]]);
     if (sig === lobbySig) return;
     lobbySig = sig; cardSig = '';
-    if (!SCREEN && !joined) {
-      ui.innerHTML = '<div class="join"><h1 class="logo">RIVAL<span>PARK</span></h1>' +
-        '<form id="joinf"><label for="nm">Your name</label><input id="nm" maxlength="12" autocomplete="off" autocapitalize="words" placeholder="Name" value="' + esc(myName) + '">' +
-        '<button class="big" type="submit">JOIN</button></form><p class="fine">' + L.players.length + ' of ' + L.max + ' players in the park</p></div>';
-      $('#joinf').onsubmit = (e) => { e.preventDefault(); join($('#nm').value); };
-      return;
-    }
+    if (!SCREEN && !joined) return joinForm();
     const phones = L.players.filter((p) => p.dev === 'phone');
     const mine = L.players.find((p) => p.id === myId);
     const games = Object.values(RP.GAMES).map((g) =>
@@ -233,7 +263,7 @@
     const robots = '<div class="opt robots"><span>' + (SCREEN ? 'Robots' : 'Robots on the team') + '</span>' + seg('bots', [['auto', 'Auto'], [0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7']]) + '</div>';
     const rotation = '<div class="opt rotation" title="Pass the Rival role each round"><span>' + (SCREEN ? 'Pass Rival' : 'Pass the Rival role each round') + '</span>' + seg('rotate', [[true, 'On'], [false, 'Off']]) + '</div>';
     const optsHtml = '<div class="opts">' + (SCREEN ? '' : robots) + rotation +
-      (G.id === 'manor' ? '<div class="opt"><span>Phantoms</span>' + seg('phantoms', [['auto', 'Auto · 2 at 6+'], [1, '1'], [2, '2']]) + '</div>' : '') +
+      (G.id === 'manor' ? '<div class="opt"><span>Phantoms</span>' + seg('phantoms', [['auto', 'Auto · 2 at 6+'], [1, '1'], [2, '2']]) + '</div>' + houses(G) : '') +
       (G.id === 'orchard' ? '<div class="opt"><span>Keepers</span>' + seg('keepers', [['auto', 'Auto · 3 at 6+'], [2, '2'], [3, '3']]) + '</div>' : '') +
       (G.duo ? '<div class="opt"><span>Two secret phones</span>' + seg('duo', [[true, 'On'], [false, 'Off']]) + '</div>' : '') +
       '<div class="opt"><span>Round length</span>' + seg('len', [[0.75, 'Short'], [1, 'Normal'], [1.5, 'Long']]) + '</div></div>';
@@ -263,8 +293,8 @@
     ui.innerHTML = '<div class="lobby"><header><h1 class="logo">RIVAL<span>PARK</span></h1></header><div class="games">' + games + '</div><div class="how' + (G.foeHow ? ' three' : '') + '"><div><h3>' + (G.crew ? 'On every phone: ' : 'On the phone: ') + G.solo + '</h3><ul>' + G.soloHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + soloCtl + '</p></div><div><h3>' + (G.phonesOnly ? 'On their own phones: ' : 'On the big screen: ') + G.team + '</h3><ul>' + G.teamHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + teamCtl(G.teamKeys[0]) + '</p></div>' + (G.foeHow ? '<div><h3>Also on the big screen: ' + G.foe + '</h3><ul>' + G.foeHow.map((l) => '<li>' + l + '</li>').join('') + '</ul><p class="keys">' + teamCtl(G.foeKeys[0]) + '</p></div>' : '') + '</div><aside class="side">' + side + '</aside></div>' +
       '<div class="corner"><button data-fs="1">Fullscreen</button><button data-mute="1">Music ' + musicMode + '</button>' +
       (SCREEN ? '<span id="snd" hidden>Click for sound</span>' : '') + '</div>';
-    if (SCREEN) tvLobby(G, old);
-    drawFaces();
+    if (SCREEN) tvLobby(G, old); else if (hub) $('header').append(pickGame);
+    drawFaces(); drawPlans();
   }
   function drawFaces() {
     for (const c of document.querySelectorAll('canvas.face')) {
@@ -291,14 +321,20 @@
   }
   function renderCard() {
     const c = L.cast, G = RP.GAMES[c.game];
-    const sig = L.phase + L.round + (L.result ? L.result.reason : '') + joined + me.role;
+    const sig = L.phase + L.round + (L.result ? L.result.reason : '') + joined + me.role + me.out + L.paused + (L.phase === 'play' && L.players.length < L.max);
     if (sig === cardSig) {                        // same card: only the countdown number changes, so the card does not re-animate
       const n = L.phase === 'intro' && ui.querySelector('.count'), v = String(Math.max(1, L.intro));
       if (n && n.textContent !== v) { n.textContent = v; SFX.play('count', 1, +v); }
       return;
     }
     cardSig = sig; lobbySig = ''; panel = 'preview';
-    if (L.phase === 'play') { ui.innerHTML = SCREEN ? '<div class="corner"><button data-quit="1">Quit round</button></div>' : ''; return; }
+    if (!SCREEN && !joined) return joinForm();
+    if (L.paused) {                               // the big screen uses the moment to let people in
+      ui.innerHTML = '<div class="card paused"><h1>Paused</h1>' + (SCREEN && L.players.length < L.max ? '<img src="' + BASE + '/qr.svg" alt="QR code to join"><p class="role">Anybody can still join: <b>' + esc(L.url) + '</b></p>' : '') +
+        '<div class="btns"><button class="big" data-pause="0">Keep going</button>' + (SCREEN ? '<button class="big alt" data-quit="1">Quit round</button>' : '') + '</div></div>';
+      return;
+    }
+    if (L.phase === 'play') { ui.innerHTML = SCREEN ? '<div class="corner">' + (L.players.length < L.max ? '<span class="late">Join any time: <b>' + esc(L.url) + '</b></span>' : '') + '<button data-pause="1">Pause</button><button data-quit="1">Quit round</button></div>' : '<button class="pz" data-pause="1" aria-label="Pause"><i></i><i></i></button>' + (me.out ? '<p class="late">You are watching. You play in the next round.</p>' : ''); return; }
     const solo = me.role === 'solo';
     if (L.phase === 'intro') {
       const foe = !!me.foe, foes = c.team.filter((p) => p.foe);
@@ -312,6 +348,7 @@
         : SCREEN && G.guide ? '<b style="color:#ffe14d">' + esc(c.solo.name) + (c.solo2 ? ' and ' + esc(c.solo2.name) : '') + '</b> on the phone: ' + G.solo + '. <b style="color:#ff6f91">' + foes.map((p) => esc(p.name)).join(' and ') + '</b>: ' + G.foe + '. Everyone else: <b>' + G.team + '</b>'
         : G.id === 'manor' && c.solo2 ? (SCREEN ? '<b>' + esc(c.solo.name) + ' &amp; ' + esc(c.solo2.name) + '</b> are the Phantoms' : solo ? 'You are a <b>Phantom</b> · Shared energy' : 'You are a <b>Seeker</b> · Hunt both Phantoms')
         : SCREEN ? '<b style="color:#ffe14d">' + esc(c.solo.name) + '</b> is ' + G.solo + '. Everyone else: <b>' + G.team + '</b>'
+        : me.out ? 'This round is full. You play in the next one'
         : foe ? 'You are one of the <b style="color:#ff6f91">' + G.foe + '</b>'
         : 'You are ' + (solo ? '<b style="color:#ffe14d">' + G.solo + '</b>' : 'one of the <b style="color:' + me.who(me.pid).col + '">' + G.team + '</b>');
       ui.innerHTML = '<div class="card intro"><h1>' + G.name + '</h1><p class="role">' + role + (c.keepers === 3 ? ' · Third Keeper controlled by a bot' : '') + '</p>' +
@@ -319,7 +356,7 @@
       SFX.play('count', 1, L.intro);
       return;
     }
-    const r = L.result, o = outcome(r), won = SCREEN ? null : G.guide ? (r.winner === 'foes') === !!me.foe : (r.winner === 'solo') === solo;
+    const r = L.result, o = outcome(r), won = SCREEN || me.out ? null : G.guide ? (r.winner === 'foes') === !!me.foe : (r.winner === 'solo') === solo;
     const next = L.opts.rotate && L.players.filter((p) => p.dev === 'phone').length > 1;
     ui.innerHTML = '<div class="card result ' + (r.winner === 'solo' || r.winner === 'foes' ? 'w-solo' : 'w-team') + '">' + (won === null ? '' : '<p class="you">' + (won ? 'YOU WIN' : 'YOU LOSE') + '</p>') +
       '<h1>' + o[0] + '</h1><p class="role">' + o[1] + '</p><div class="players row">' + chips(false) + '</div>' +
@@ -330,7 +367,7 @@
   }
   function onLobby() {
     const starting = L.phase === 'play' && document.body.dataset.phase === 'intro';
-    syncCast();
+    syncCast(); tellHub();
     document.body.dataset.phase = L.phase;
     if (L.cast && L.cast.game) RP.applyTheme(L.cast.game);
     syncAudio();
@@ -366,7 +403,7 @@
     else if (d.step) browse(+d.step);
     else if (d.kick) { e.stopPropagation(); const l = [...locals].find((x) => x[1].id === d.kick); if (l) { locals.delete(l[0]); send({ t: 'local', slot: l[0], on: false }); } else act('kick', d.kick); }
     else if (d.game) { if (!(L.games || ['chase', 'manor', 'orchard']).includes(d.game)) toast('The running server is older than this game. Restart it (npm start) to play.'); else act('game', d.game); }
-    else if (d.opt) act('opt', { k: d.opt, v: d.opt === 'len' ? +d.val : ['bots', 'phantoms', 'keepers'].includes(d.opt) ? (d.val === 'auto' ? 'auto' : +d.val) : d.val === 'true' });
+    else if (d.opt) act('opt', { k: d.opt, v: d.opt === 'map' ? d.val : d.opt === 'len' ? +d.val : ['bots', 'phantoms', 'keepers'].includes(d.opt) ? (d.val === 'auto' ? 'auto' : +d.val) : d.val === 'true' });
     else if (d.kb) { if (locals.has(d.kb)) { locals.delete(d.kb); send({ t: 'local', slot: d.kb, on: false }); } else joinKeyboard(d.kb); lobbySig = ''; }
     else if (d.start) act('start');
     else if (d.practice !== undefined) {
@@ -375,6 +412,7 @@
     }
     else if (d.solo) act('solo', d.solo);
     else if (d.again) act('again');
+    else if (d.pause) act('pause', d.pause === '1');
     else if (d.menu || d.quit) act('menu');
     else if (d.fs) fullscreen();
     else if (d.mute) {
@@ -457,6 +495,7 @@
         if (e.code === 'Enter' && L.players.length) { e.preventDefault(); act('start'); }
         const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8'].indexOf(e.code); if (n >= 0) act('game', Object.keys(RP.GAMES)[n]);
       } else if (L.phase === 'result') { if (e.code === 'Enter' || e.code === 'Space') act('again'); if (e.code === 'Escape') act('menu'); }
+      else if (e.code === 'KeyP') act('pause', !L.paused);
       else if (e.code === 'Escape') { const now = performance.now(); if (now - escAt < 2000) act('menu'); else { escAt = now; toast('Press Esc again to quit the round'); } }
       if (e.code === 'KeyF') fullscreen();
     }
@@ -576,12 +615,12 @@
       ctx.lineWidth = 6; ctx.strokeStyle = '#101333'; ctx.stroke();
       ctx.lineWidth = 3; ctx.strokeStyle = '#ffdd55'; ctx.stroke(); ctx.restore();
     }
-    if (!SCREEN && !s.replay && L.phase !== 'result' && joined && !input.tapMode()) drawControls(t, vh);
+    if (!SCREEN && !s.replay && L.phase !== 'result' && joined && !me.out && !input.tapMode()) drawControls(t, vh);
   }
 
   self.__rp = { get L() { return L; }, get snap() { return lastSnap; }, me, input, send, act, join };
   resize();
-  if (!SCREEN && (sessionStorage.getItem('rp_in') || qs.has('auto')) && myName) { joined = true; }
+  if (!SCREEN && (brought?.name || sessionStorage.getItem('rp_in') || qs.has('auto')) && myName) { joined = true; }
   connect();
   requestAnimationFrame(frame);
 })();

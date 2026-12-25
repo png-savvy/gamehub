@@ -36,6 +36,7 @@
     const T = { x: W / 2, y: H / 2, vx: 0, vy: 0, hp, max: hp, stomp: 0, scd: 2, sh: st.includes('shield') ? { a: Math.PI / 2, full: 0, cd: 3 } : null, hurt: 0 };
     const S = { g, K, T, crew, H: Hs, balls: [], bolts: [], lives: K.LIVES[nh] + K.LIVES_GUN * nh * Math.max(0, guns - 1), time: total, total, t: 0, ev: [], over: null, lastTick: 99, seq: 0 };
     const byId = new Map(crew.concat(Hs).map((e) => [e.id, e]));
+    S.swap = RP.swap(crew.concat(Hs), byId);
     S.setInput = (id, inp) => { const e = byId.get(id); if (!e || e.bot) return; e.inp.mx = +inp.mx || 0; e.inp.my = +inp.my || 0; e.inp.a = !!inp.a; };
     const emit = (k, o) => S.ev.push(Object.assign({ k }, o));
     const up = () => Hs.filter((h) => h.out <= 0);

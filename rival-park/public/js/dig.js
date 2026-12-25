@@ -41,6 +41,7 @@
     for (let i = 0; i < Math.round(K.CURSES[n] * (two ? 1.4 : 1)); i++) bury(S.curses);
 
     const byId = new Map(Rn.concat(Ms, guides).map((e) => [e.id, e]));
+    S.swap = RP.swap(Rn.concat(Ms), byId);
     S.setInput = (id, inp) => {
       const e = byId.get(id); if (!e || e.bot) return;
       if (e.pings !== undefined) {                 // a Lookout's phone sends taps

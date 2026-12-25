@@ -353,6 +353,7 @@
 <script src="/js/render.js"></script>
 <script src="/js/look-ember.js"></script>
 <script src="/js/ll-gl.js"></script>
+<script src="/js/ll-gore.js"></script>
 <script src="/js/look-lastlight.js"></script>
 <script src="/js/look-tide.js"></script>
 <script src="/js/look-whiteout.js"></script>
@@ -439,7 +440,7 @@
       else if (m.t === 'note') toast(m.msg, 'info', 3200);
       else if (m.t === 'term') ptermPrint(m.out || []);
       else if (m.t === 'kicked' && m.p === id) {       // someone removed us from the lobby: back to the join screen
-        joined = false; st = null;
+        joined = false; st = null; window.GameHub?.out();
         try { sessionStorage.removeItem('le_rejoin'); } catch (e) { /* private mode */ }
         $('play').classList.remove('show'); $('join').classList.add('show');
         document.body.classList.remove('playing');
@@ -550,10 +551,15 @@
     setMode(mode, true);
     hello();
     refresh();
+    // the hub in front of the games moves the whole party between them (hub/public/party.js)
+    if (window.GameHub) fetch((window.LE_BASE || '') + '/info').then((r) => r.json()).then((i) => i.room && window.GameHub.here({ room: i.room, name: n })).catch(() => { /* the next page tells it */ });
   }
+  const brought = window.GameHub?.arrive();
+  if (window.GameHub) { $('lobbyHead').after(window.GameHub.button()); $('gearClose').parentNode.before(window.GameHub.button()); }   // player one's phone can switch to another game
+  if (brought?.name) $('name').value = brought.name;
   $('joinBtn').addEventListener('click', join);
   try {
-    if (sessionStorage.getItem('le_rejoin') === '1' && $('name').value.trim()) setTimeout(join, 0);
+    if ((brought?.name || sessionStorage.getItem('le_rejoin') === '1') && $('name').value.trim()) setTimeout(join, 0);
   } catch (e) { /* private mode */ }
   $('name').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
   document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));

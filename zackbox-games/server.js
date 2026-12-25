@@ -119,11 +119,10 @@ wss.on('connection', (ws, req) => {
           const name = clean(m.name, 14);
           if (!name || p.people.some((a) => a.name.toLowerCase() === name.toLowerCase()))
             return error('Choose a unique name.');
-          if (p.stage !== 'lobby') return error('Wait for the next game to join.');
           if (p.people.length >= capacity) return error('This room is full.');
           id = token();
           target.ids.push(id);
-          p.people.push({ name, online: true, score: 0 });
+          p.join(name);
         } else return;
         room = target;
       }
@@ -143,7 +142,9 @@ wss.on('connection', (ws, req) => {
     } else {
       const p = room.party;
       if (room.links.get(id) !== ws || m.seq !== p.seq) return;
-      if (m.action === 'leave' && p.stage === 'lobby') {
+      if (m.action === 'pause') p.pause(m.value === 1);
+      else if (p.paused && m.action === 'submit') return error('Paused. Press Keep going first.');
+      else if (m.action === 'leave' && p.stage === 'lobby') {
         if (id === room.host) {
           rooms.delete(room.code);
           for (const client of room.links.values()) {
@@ -157,7 +158,7 @@ wss.on('connection', (ws, req) => {
         room.ids.splice(pos, 1);
         p.people.splice(pos, 1);
         room.links.delete(id);
-        send(ws, { reset: true });
+        send(ws, { reset: true, out: true });
         ws.close();
       } else if (id === room.host) {
         if (m.action === 'lobby') p.phase('lobby');
@@ -176,7 +177,7 @@ wss.on('connection', (ws, req) => {
           const client = room.links.get(removed);
           room.links.delete(removed);
           if (client) {
-            send(client, { reset: true, error: 'You left the room.' });
+            send(client, { reset: true, out: true, error: 'You left the room.' });
             client.close();
           }
         }

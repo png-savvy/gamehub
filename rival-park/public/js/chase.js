@@ -68,6 +68,7 @@
     const S = { g, K, R, C, ph: 'head', head: K.HEAD, time: total, total, t: 0, ev: [], over: null, item: null, seen: false, closest: 99, lastTick: 99, prints: [], pacc: 0, pid: 0 };
     const byId = new Map([[R.id, R]].concat(C.map((c) => [c.id, c])));
 
+    S.swap = RP.swap(C, byId);
     S.setInput = (id, inp) => { const e = byId.get(id); if (e && !e.bot) { e.inp.mx = +inp.mx || 0; e.inp.my = +inp.my || 0; e.inp.a = !!inp.a; } };
     const emit = (k, o) => S.ev.push(Object.assign({ k }, o));
 

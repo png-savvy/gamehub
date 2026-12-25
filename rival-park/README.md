@@ -9,7 +9,7 @@ characters are made for this project.
 | Game | The phone (Rival) | The big screen (team) |
 | --- | --- | --- |
 | **Dash Bandit** | The Bandit sees the whole hedge maze and where every Ranger is looking. Rangers run a little faster, so use DASH (4 s recharge in small games) and corners to shake them. Survive the clock. | Rangers get a close split screen each, fog beyond their line of sight, a distance meter and the Bandit's fresh paw prints to follow. Dive to tackle. |
-| **Phantom Manor** (phones only) | Sneak up on Seekers in the dark. Dashing makes you shimmer. If there are two Phantoms, they share one energy bar. | Every Seeker plays on a phone. Hold LIGHT to drain energy, break a grab and knock the Phantom back. It cannot grab for 2.5 seconds after the beam leaves it. Collect batteries to recharge. Your own phone buzzes harder the closer the Phantom is, and the TV pulses red rings around any Seeker it is near. Wake fainted friends with light. Last until dawn. |
+| **Phantom Manor** (phones only) | Sneak up on Seekers in the dark. Dashing makes you shimmer. If there are two Phantoms, they share one energy bar. | Every Seeker plays on a phone. Hold LIGHT to drain energy, break a grab and slow the Phantom down (it keeps its own steering). It cannot grab for 2.5 seconds after the beam leaves it. Collect batteries to recharge. Your own phone buzzes harder the closer the Phantom is, and the TV pulses red rings around any Seeker it is near. Wake fainted friends with light. Last until dawn. |
 | **Copycat Carnival** | The Copycat hides among 17 to 44 identical decoys, depending on the number of Guards. Only the Copycat’s phone shows which dancer they control. Stand by a gem and hold STEAL; take 4 to win. Away from gems the button whistles and nearby dancers bolt. | Guards watch the crowd. An alarm rings when a gem vanishes: who was standing there? Press A to unmask a dancer. The last guess gets a slow-motion replay. If the Guards pick a third innocent dancer, the spotlight reveals the real Copycat, who wins. The Guards win if time runs out. |
 | **Maze Warden** | The Warden has no body. Its phone shows the whole maze, every Golem and key. Tap a gate to shut it for a few seconds (3 charges, slowly refilling). Pen Runners in with a Golem. | Runners see only by torchlight. Find Sun Keys and carry them home to the shrine; Golems are slow but relentless, and a catch costs a shared life. Hold A to heave a slammed gate open. |
 | **Orchard Raid** | One phone runs two Keepers, one per thumb. A third Keeper is bot-controlled. The view zooms out as the Keepers split up. Three tags save the orchard. | Each Raider gets a close split-screen window on a big orchard, so Keepers appear suddenly. Stand on buttons to shake fruit loose. Fruit slows you down; drop it to escape. Hold the target between you to win. |
@@ -40,6 +40,8 @@ npm start
 - **Gamepad at the big screen**: press A to join; stick + A. Gamepads rumble in Phantom Manor.
 - Browse the TV carousel with the scroll wheel, the on-screen buttons, `Page Up` / `Page Down` or the gamepad bumpers. Press `1` through `8` to pick a game directly.
 - Toggle **How to play** with `H` or gamepad Y. Scroll long instructions with the wheel, `[` / `]` or the D-pad. **Settings** holds the round options.
+- **Join mid-round**: a new phone takes over a robot, or the character of somebody who left. If there is none, it watches until the next round.
+- **Pause**: the button on any phone, or `P` or **Pause** on the TV. The paused TV shows the QR code to join.
 - Press `Enter` or gamepad Start to begin, `F` for fullscreen and `Esc` twice to quit a round.
 
 Playing against bots? Use **Play as** on the main screen to choose either side. Choosing a role in an empty TV lobby joins you with WASD. A solo gamepad player can press B to switch sides. Use both sticks or WASD and arrows for the Keepers. For map actions, click or aim with movement and press your action button.
@@ -79,6 +81,15 @@ Up to eight people can join. The split-screen games show up to eight windows on 
 - **Comet Crash** keeps craters hot for 2.6 seconds against up to three Stargazers, 3.55 against four and 4.5 against five or more. Big comets last 40% longer.
 - **Sand Secrets** assigns two Mummies when six players remain after selecting the Lookout or Lookouts. Shared lives depend on both Diggers and Mummies.
 - **Titan Trouble** supports eight. In phone-only games, seven players split into five crew and two Heroes, and eight into six crew and two Heroes. Armour scales with the shield, number of Heroes and extra cannons.
+
+## Phantom Manor's houses
+
+Pick a house in **Settings** by its floor plan, or **Random** for a different one every round.
+
+- **The Manor**: eight rooms along two long halls.
+- **The Library**: rows of tall bookcases round a reading room. Many corners, short views.
+- **The Crypt**: the Phantom slips through cracked walls, which nobody else can. A beam does not pass a crack, but it burns a Phantom standing in one.
+- **The Conservatory**: glass walls stop feet and hands, but light shines straight through.
 
 ## Robots
 

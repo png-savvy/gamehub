@@ -2178,7 +2178,7 @@
             return false;
           }
           const sp = Math.hypot(b.vx, b.vy) || 1;
-          this.emit('hit', { x: z.x, y: z.y, ang: Math.atan2(b.vy, b.vx), ztype: z.type });
+          this.emit('hit', { x: z.x, y: z.y, ang: Math.atan2(b.vy, b.vx), ztype: z.type, wid: b.wid });
           // Deadeye: your own shots (not turrets') can crit for triple damage
           let dmg = b.dmg, didCrit = false;
           if (b.bossMul && (z.r >= 25 || z.champ)) dmg *= b.bossMul;   // Warden Rifle: +40% vs Bosses, Mini-Bosses & Champions

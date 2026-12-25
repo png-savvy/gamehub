@@ -1,6 +1,6 @@
 'use strict';
-// Chapters 3 to 6 and the endings, staged. Same shape as staging.js, with these additions:
-//   crew: 1   the picture lists everybody who might be here; whoever is dead, taken or gone is left out (present, below)
+// What Canopy's later chapters show, staged. Same shape as staging.js, with these additions:
+//   crew: 1   the picture lists everybody who might be here; whoever is not with the group any more is left out
 //   keep      people who are in the picture whatever has just happened to them: the person this scene is about
 //   '*'       in a camera: whoever is speaking
 //   temp      what the box reads
@@ -113,8 +113,8 @@ const PICTURES = {
   cleanBank: { set: 'river', env: { shore: 1, clean: 1, canoe: 1 }, on: pair },
 };
 
-const warm = (s) => (s.hours > 30 ? '' : 6),
-  end = (s) => (s.f.coolerLost === 'warm' ? 19 : s.f.tier === 'saved' ? '' : 9);
+const warm = (s) => s.deg,
+  end = (s) => (s.f.coolerLost === 'warm' ? 19 : s.deg);
 const SHOTS = {
   // ---------- 3: the green
   teo_morning: ['morning', 'med:TEO'],
@@ -148,9 +148,9 @@ const SHOTS = {
   ridge_view: ['view', 'wide', { pose: 'point' }],
   teo_ridge_sky: ['view', 'med:TEO'],
   ridge_trucks: ['view', 'wide', { env: { trucks: 1 } }],
-  sam_rescue: ['rescue', 'wide', { SAM: { stay: 1 } }],
-  sam_rescue_close: ['rescue', 'cu:SAM', { SAM: { stay: 1 } }],
-  teo_rescue: ['rescue', 'cu:TEO', { SAM: { stay: 1 } }],
+  sam_rescue: ['rescue', 'wide'],
+  sam_rescue_close: ['rescue', 'cu:SAM'],
+  teo_rescue: ['rescue', 'cu:TEO'],
   logging_road: ['road', 'wide', { env: { nohulk: 1 } }],
   burned_truck: ['road', 'wide'],
   teo_road: ['road', 'cu:TEO'],
@@ -344,26 +344,15 @@ const SHOTS = {
   bank_clean_rosa: ['cleanBank', 'med:ROSA'],
 };
 
-// Who is still with the group.
-function present(s, who) {
-  const f = s.f,
-    arriving = s.node === 'c6_open' && f[who.toLowerCase() + 'Died'];
-  if (arriving) return true;
-  if (who === 'ROSA') return !f.rosaDead;
-  if (who === 'TEO') return !f.teoDead;
-  if (who === 'SAM') return !!f.samWith && !f.samDead;
-  if (who === 'GRANT') return !f.handed && !f.grantDead && !f.grantFled;
-  return false;
-}
 // What the story so far changes in a picture.
 function adjust(s, p, env, on) {
   if (p.set === 'dark' && env.camp) env[s.f.fire ? 'fire' : 'rain'] = 1;
   if (p.set === 'river') {
     if (s.f.boat) env.boat = 1;
-    if (s.f.coolerLost) env.nobox = 1;
+    if (s.f.crowded && !env.shore && !env.empty) env.crowded = 1;
+    if (s.f.coolerLost && s.f.coolerLost !== 'warm') env.nobox = 1;
   }
-  if (on.GRANT && s.f.bound && !s.f.handed && !on.GRANT.nocase) on.GRANT.pose = 'bound';
   // after the wreck there is no silver case to hug
   if (on.GRANT) on.GRANT.nocase = 1;
 }
-module.exports = { PICTURES, SHOTS, present, adjust };
+module.exports = { PICTURES, SHOTS, adjust };

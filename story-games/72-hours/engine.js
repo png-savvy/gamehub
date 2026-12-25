@@ -2,7 +2,7 @@
 // Plays the story: walks the nodes, stages each line, counts votes. One TV (seat -1) and up to 12 phones.
 // Stages: lobby > title > scene > choose > override > result | action > actionDone > ... > end.
 // With no phone online the TV itself votes and plays the action moments. Ties go to whoever holds the compass,
-// which passes to the next player each chapter.
+// which passes to the next player at each chapter title. A road has from three to nine of them.
 const STORY = require('./story');
 const { at } = STORY;
 
@@ -29,7 +29,7 @@ class Party {
   // ---------- people ----------
   join(name) {
     if (this.people.length >= CAP) return -1;
-    this.people.push({ name, online: true, votes: 0, agree: 0 });
+    this.people.push({ name, online: true, votes: 0, agree: 0, late: !['lobby', 'end'].includes(this.stage) });
     return this.people.length - 1;
   }
   remove(seat) {
@@ -40,7 +40,13 @@ class Party {
       if (this.cur[k]) this.cur[k] = new Map([...this.cur[k]].filter(([i]) => i !== seat).map(([i, v]) => [shift(i), v]));
     }
     if (this.cur.skips) this.cur.skips = new Set([...this.cur.skips].filter((i) => i !== seat).map(shift));
+    if (this.cur.lantern >= 0) this.cur.lantern = this.cur.lantern === seat ? -1 : shift(this.cur.lantern);
     if (this.cur.voters) this.cur.voters = this.cur.voters.filter((i) => i !== seat).map(shift);
+  }
+  // Somebody who came in the middle is told what happened last, until the first vote they were part of.
+  missed(me) {
+    const p = this.people[me];
+    return p?.late && !p.votes ? this.log.map((l) => at(l.after, this.s)).filter(Boolean).slice(-5) : undefined;
   }
   online() {
     return this.people.map((p, i) => (p.online ? i : -1)).filter((i) => i >= 0);
@@ -82,16 +88,19 @@ class Party {
     this.overrides = new Overrides(this.settings.overrides);
     this.moods = {};
     this.scene = { ...STORY.stage.tableau('strip_dawn', null, null, this.s, {}), amb: 'airstrip' };
-    for (const p of this.people) Object.assign(p, { votes: 0, agree: 0 });
+    for (const p of this.people) Object.assign(p, { votes: 0, agree: 0, late: false });
     this.go(STORY.start);
   }
   go(id) {
     const node = STORY.nodes[id];
     if (!node) throw new Error('Missing story node: ' + id);
-    if (node.ch !== undefined && node.ch !== this.s.ch) {
-      this.s.ch = node.ch;
-      this.s.hours -= STORY.chapters[node.ch].cost;
-      return this.setStage('title', { ...STORY.chapters[node.ch], id }, this.ms(5600));
+    if (node.card && this.s.card !== node.card) {
+      this.s.ch++;
+      this.s.card = node.card;
+      this.s.hours -= node.card.cost;
+      this.moods = {};
+      this.scene = { ...STORY.cover(id, this.s), amb: at(node.amb, this.s) };
+      return this.setStage('title', { ...node.card, id, sets: [...STORY.setsFrom(id)] }, this.ms(5600));
     }
     this.enter(id);
   }
@@ -100,6 +109,7 @@ class Party {
       s = this.s;
     s.node = id;
     s.seen[id] = 1;
+    if (node.here !== undefined) s.here = node.here.split(' ').filter(Boolean);
     if (node.fx) node.fx(s);
     this.scene.amb = at(node.amb, s);
     this.after = () => this.afterRead(node);
@@ -192,7 +202,7 @@ class Party {
     const hours = s.hours;
     this.book.settle(o, byLantern >= 0 ? this.who(byLantern) : null);
     if (option.fx) option.fx(s);
-    this.log.push({ ch: s.ch, picked: c.labels[o], after: option.after });
+    this.log.push({ ch: s.ch, title: s.card.title, picked: c.labels[o], after: option.after });
     this.setStage(
       'result',
       { ask: c.ask, labels: c.labels, no: c.no, picked: o, tally, tie, byLantern, silent, forced, note: at(option.note, s), hours: s.hours - hours, votes: c.votes },
@@ -231,11 +241,12 @@ class Party {
   openAction(node) {
     const a = node.action;
     if (a.shot) this.compose(a.shot);
-    this.setStage('action', { node: node.id, kind: a.kind, label: a.label, ms: a.ms, results: new Map(), live: new Map(), voters: this.voters() }, a.ms + 1500);
+    this.setStage('action', { node: node.id, kind: a.kind, label: a.label, ms: a.ms, need: at(a.need, this.s), stakes: a.stakes, results: new Map(), live: new Map(), voters: this.voters() }, a.ms + 1500);
   }
   progress(seat, v) {
     if (this.stage !== 'action' || !(v >= 0 && v <= 1) || !this.cur.voters.includes(seat)) return false;
     this.cur.live.set(seat, v);
+    if (this.score() >= this.cur.need) this.deadline = Math.min(this.deadline, this.clock() + 250); // the bar is full: they did it
     return true;
   }
   act(seat, score) {
@@ -249,6 +260,10 @@ class Party {
   playing() {
     return this.cur.voters.filter((v) => v < 0 || this.people[v]?.online);
   }
+  score() {
+    const all = this.playing();
+    return all.length ? all.reduce((n, v) => n + (this.cur.live.get(v) || 0), 0) / all.length : 0;
+  }
   checkAction() {
     if (this.playing().every((v) => this.cur.results.has(v))) this.deadline = this.clock() + 250;
   }
@@ -259,18 +274,18 @@ class Party {
       hours = s.hours;
     const there = c.voters.filter((v) => c.results.has(v) || v < 0 || this.people[v]?.online);
     const scores = there.map((v) => c.results.get(v) ?? c.live.get(v) ?? 0);
-    this.book.hands(there.map((v, i) => [this.who(v), scores[i]]));
+    this.book.hands(there.map((v, i) => [this.who(v), Math.min(1, scores[i] / c.need)]));
     const score = scores.length ? scores.reduce((x, y) => x + y, 0) / scores.length : 0;
-    const ok = score >= at(a.need, s);
+    const ok = score >= c.need;
     (ok ? a.okFx : a.failFx)?.(s);
-    this.log.push({ ch: s.ch, picked: a.label, after: a.after });
+    this.log.push({ ch: s.ch, title: s.card.title, picked: a.label, after: a.after });
     this.setStage('actionDone', { ok, label: a.label, note: at(ok ? a.okNote : a.failNote, s), lost: s.hours - hours }, this.ms(ok ? 3000 : 4600));
     this.after = () => this.go(ok ? a.ok : a.fail);
   }
 
   finish(node) {
     const { n, title, kicker, text } = node.end;
-    this.setStage('end', { ending: { n, title, kicker, text: at(text, this.s) }, total: 30, fates: STORY.fates(this.s).map(([who, text]) => ({ name: STORY.cast[who].name, color: STORY.cast[who].color, text })), log: this.log.map((l) => ({ ch: l.ch, after: at(l.after, this.s) })), agree: this.people.map((p) => ({ name: p.name, agree: p.votes ? Math.round((100 * p.agree) / p.votes) : 0 })) });
+    this.setStage('end', { ending: { n, title, kicker, text: at(text, this.s) }, total: 30, fates: STORY.fates(node, this.s).map(([who, text]) => ({ name: STORY.cast[who].name, color: STORY.cast[who].color, text })), log: this.log.map((l) => ({ ch: l.ch, title: l.title, after: at(l.after, this.s) })), agree: this.people.map((p) => ({ name: p.name, agree: p.votes ? Math.round((100 * p.agree) / p.votes) : 0 })) });
     this.portraits();
   }
 
@@ -351,19 +366,20 @@ class Party {
       seq: this.seq,
       me,
       cap: CAP,
-      solo: this.solo(),
+      solo: this.stage === 'action' ? c.voters.includes(-1) : this.solo(), // a phone that joins now does not take the test out of the big screen's hands
       paused: !!this.paused,
       left: this.paused ? this.paused.left : this.deadline ? Math.max(0, this.deadline - this.clock()) : 0,
       settings: this.settings,
       people: this.people.map((p) => ({ name: p.name, online: p.online, overrides: this.overrides.left(p) })),
-      lantern: this.stage === 'lobby' ? -1 : this.lantern(),
+      lantern: this.stage === 'lobby' ? -1 : c.lantern ?? this.lantern(), // whoever it was when the question was asked
+      missed: this.missed(me),
       hours: s ? s.hours : 0,
-      goal: s && s.ch >= 0 ? STORY.chapters[s.ch].goal : '',
+      goal: s?.card?.goal || '',
       ch: s ? s.ch : -1,
     };
     if (tv && this.scene && this.stage !== 'lobby') v.scene = this.scene;
     const cast = (l) => ({ who: l.who, name: STORY.cast[l.who].name, color: STORY.cast[l.who].color, text: l.text, clip: l.clip });
-    if (this.stage === 'title') Object.assign(v, { title: c.title, where: c.where, when: c.when, goal: c.goal });
+    if (this.stage === 'title') Object.assign(v, { title: c.title, where: c.where, when: c.when, goal: c.goal, sets: tv ? c.sets : undefined });
     else if (this.stage === 'scene') {
       const l = c.lines[c.i];
       Object.assign(v, { line: { ...cast(l), role: l.role, fx: l.fx, radio: l.radio, thought: l.thought }, next: c.lines[c.i + 1]?.clip, skipped: c.skips.has(me), skips: c.skips.size });
@@ -376,7 +392,7 @@ class Party {
       Object.assign(v, { ask: c.ask, options: c.labels, no: c.no, picked: c.picked, tally: c.tally, tie: c.tie, byLantern: c.byLantern, silent: c.silent, forced: c.forced, note: c.note, hoursBy: c.hours, votes: [...c.votes].map(([seat, o]) => ({ seat, o })) });
     else if (this.stage === 'action') {
       const live = [...c.live.values()];
-      Object.assign(v, { kind: c.kind, label: c.label, ms: c.ms, mine: c.voters.includes(me), done: c.results.has(me), live: live.length ? live.reduce((a, b) => a + b, 0) / Math.max(1, this.playing().length) : 0 });
+      Object.assign(v, { kind: c.kind, label: c.label, ms: c.ms, need: c.need, stakes: c.stakes, mine: c.voters.includes(me), done: c.results.has(me), live: live.length ? live.reduce((a, b) => a + b, 0) / Math.max(1, this.playing().length) : 0 });
     } else if (this.stage === 'actionDone') Object.assign(v, c);
     else if (this.stage === 'end') Object.assign(v, c, { album: this.album?.see(tv ? null : this.people[me], this.people) });
     return v;

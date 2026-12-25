@@ -1,61 +1,89 @@
 # The Vesper: the whole story (spoilers)
 
-All six chapters and all 36 endings are built. This is what is behind them.
+**Varnia, 1953.** The border closes for good at six tomorrow morning, and tonight's last train is the only way out. The only thing
+on screen that is not said by a character is the card with those words.
 
-**The truth.** Eight years ago the Office took 31 babies from prisoners and gave them to loyal families. They travelled
-at night, in an extra carriage on the Vesper. Ada was the conductor. She was told they were orphans, half believed it, and
-kept the train on time. Pia was one of them. Dahl knows how she came to him. He loves her, and he has never told her.
-Ada kept the only list of names, sewn into the lining of her old logbook, and has never told anyone either.
+**The question of the night:** can Ada, the conductor, get Pia to her mother before six, while Inspector Dahl hunts them on the same train?
+Everything that happens is something the players chose to do about that. The goal stands in the corner of the TV all night.
 
-So nobody aboard is simply good or bad, and the question is not "who is the villain" but "who gets to decide for Pia".
+**The truth.** Eight years ago the secret police took 31 babies from prisoners and gave them to loyal families, on this train. Ada was the
+conductor, and sewed her own coat button onto one of them. That was Pia. Dahl brought her up. He loves her, and never told her.
+Ada kept a list of the names.
 
-| Chapter | What happens | The big decision |
-|---|---|---|
-| 1 The Last Train | Emil brings Pia. Dahl brings a photograph. | What to tell him |
-| 2 Compartment Seven | Two men say they are saving her. The button. | Where to hide her |
-| 3 The Extra Carriage | Ada finds the list. Emil learns what his sister did. | Show the list, hide it, or burn it |
-| 4 The Dining Car | Dahl invites Ada to supper and lays his cards down. Janek wavers. | Trust him, trade with him, or trap him |
-| 5 Snow on the Line | The Vesper stops in a drift short of the border. Somebody must go out. | Who goes, who drives, what is left behind |
-| 6 The Halm Bridge | Six o'clock. Marta on one side, Dahl on the other, Pia in the middle. | Who asks Pia what she wants, and whether you listen |
+## The shape
 
-## 36 endings: 12 outcomes, each in 3 versions
+There are no chapters. A night is four plans out of thirteen, and what each of them breaks.
 
-The **outcome** is where Pia ends up and who pays for it. The **version** is what became of the list of 31 names:
-*told* (it reaches the newspapers), *kept* (somebody still has it), *lost* (burned, seized, or under the snow).
+1. **The platform** (`boarding.js`). Emil brings Pia: take both, leave Emil, say no, or call the police over. Then Dahl shows her photograph.
+2. **The night** (`night.js`). "What is the plan?" Up to five plans are offered, in an order that depends on what has happened. Each one is
+   a scene of its own with its own action, can go very wrong, and changes who is still on the train.
+3. **In between** (`route.js` decides, `turns.js` and `talks.js` hold them). A quiet talk after a plan. The button, after the second:
+   tell Pia, lie, or give her the coat. Dahl at the door, when there has been too much noise (`heat` 3). If Dahl has Pia: get her back or let her go.
+   Then the train stops in a snowdrift.
+4. **The border** (`border.js`). Up to ten ways across. Most have to be earned by the plans.
 
-| # | Outcome | Told | Kept | Lost |
-|---|---|---|---|---|
-| 1 | Pia crosses to her mother, everyone lives | Thirty-One | Room at the Table | Only One |
-| 2 | Pia crosses, Emil is taken | The Good Name | Letters to a Cell | The Other Brandt |
-| 3 | Pia crosses, Emil dies in the snow | Halm, by Morning | An Empty Seat | Right Behind You |
-| 4 | Pia crosses, Ada gives herself up | The Conductor's Statement | Nine Buttons | Three Days |
-| 5 | Pia crosses, Bruno stays with the engine | Full Steam | Terrible Soup | The Last Fire |
-| 6 | Dahl lets her go | An Inspector Resigns | Toast in Triangles | Little Bird |
-| 7 | Dahl crosses with her, and has to face Marta | Both Their Names | Two Coats in the Hall | What He Never Said |
-| 8 | Pia chooses to go home with Dahl | She Reads the Paper | The Locked Study | A Quiet House |
-| 9 | Dahl takes her by force | He Cannot Look at Her | The Button in the Drawer | Dragged |
-| 10 | Pia stays with Ada, and neither side gets her | Compartment Seven | The Girl Who Counts | Off the Books |
-| 11 | Pia walks off alone, trusting nobody | Everybody Was Lying | Sixty-One Seconds | The Empty Trunk |
-| 12 | The Vesper never reaches the bridge | Found by the Snowploughs | Fourteen Doors | Five Past Six |
-
-## How the ending is worked out
-
-The outcome is worked out on the bridge, in `outcome()` in `story/ch6.js`; the version is `version()` beside it. Every vote before that
-either sets something those two read, or closes a way through.
-
-| Decision | What it does |
+| Plan | What it can leave behind |
 |---|---|
-| Odile's trunk (1) | Whether there is a trunk to hide Pia in, and later to roll across the bridge |
-| Logbook, blank, or refuse (1) | What Dahl can prove, and what Emil thinks he has to make up for |
-| Hold the train or go (1) | Minutes. They decide whether there is still time at the bridge |
-| What you tell Dahl and Pia (1, 2) | Whether each of them still believes you on the bridge |
-| Where she hides, and keeping still (2) | Whether Janek hears, and becomes the witness or the ally |
-| The list (3) | Told, kept or lost: the version of the ending |
-| What you say to Janek (4) | Whether he stands with you |
-| Supper with Dahl (4) | Whether he can ever let her go |
-| The drift (5) | Who goes out into the snow, and who does not come back |
-| What the trunk carries (5) | What the guards find |
-| The names, and who decides for Pia (6) | The last word |
+| Jump off, and walk | Stranded in the snow: river, bridge on foot, or a fire |
+| Play cards for Pia | Dahl keeps his word and is a friend, or Pia is his |
+| Ask the magician | Dahl vanishes into the trunk, or Pia does, or the wrong soup |
+| Unhook the back of the train | The police are left behind, or the wrong half is |
+| Over the roof | Bruno is won, Emil or Pia may fall |
+| Fetch the list | The 31 names, or nothing |
+| Take over the engine | Bruno drives for you, or the engine breaks |
+| Search the baggage car | Dynamite or a police uniform |
+| Tell the passengers | Forty friends |
+| Talk to the corporal | Janek is an ally, locked up, or drunk |
+| Throw Dahl off | He is gone (until the bridge), or you are |
+| Let Pia talk to her father | Dahl changes his mind, or takes her |
+| Do nothing and sleep | You sleep through the border |
 
-`npm test` holds it to this: all 36 endings are reachable, and for every decision and action there is a run in which changing
-only that one changes the ending.
+## The 32 endings
+
+A silly decision may end the night early and badly, but never quietly. Every ending is played as a `reel` of shots without words, then its
+title over the last picture, then a poster. Posters are kept on the TV and hang in the lobby; the ones not found yet show only their line.
+
+| # | Title | Line on the poster |
+|---|---|---|
+| 1 | Right on Time | She was never late. That was the problem. |
+| 2 | Employee of the Month | Somebody has to punch the tickets. |
+| 3 | Low Bridge | She stood up for herself. Once. |
+| 4 | Keep Away from Fire | The label was very clear. |
+| 5 | Next Stop: Nowhere | The border closed at six. She woke up at seven. |
+| 6 | The Big Red Lever | There was a sign. Nobody read the sign. |
+| 7 | The Wrong Soup | Two bowls. One mistake. |
+| 8 | Back Where We Started | All the way there. And all the way back. |
+| 9 | A Very Good Fire | You could see it for miles. That was the trouble. |
+| 10 | Straight Through | The border was closed. The train was not. |
+| 11 | Half a Bridge | They were almost across. The front half was. |
+| 12 | The Loudest Goodbye | She did not look back. She did not need to. |
+| 13 | Too Soon | One bridge. One match. One mother on the wrong side. |
+| 14 | The Vanishing Girl | For her last trick, she will need a volunteer. |
+| 15 | An Empty Box | They heard it sneeze. They opened it. It was empty. |
+| 16 | Corporal Emil | He had the hat. He had the walk. He did not have the trousers. |
+| 17 | Dancing Shoes | It was a perfect disguise. From the ankles up. |
+| 18 | The Gardener | He was told to stop her. He opened the gate. |
+| 19 | Three Coats | Two mothers’ worth of love, and one very sorry policeman. |
+| 20 | Toast in Triangles | He loves her. That was never the question. |
+| 21 | The Inspector Salutes | All he had to do was nothing. It was the hardest thing he ever did. |
+| 22 | One Child, Paid | Nobody left to stop them. Only a ticket to punch. |
+| 23 | Thirty-One Names | She had kept a list. Now everybody was listening. |
+| 24 | Pia Decides | Everybody wanted her. Nobody had asked her. |
+| 25 | She Counted the Lies | They let her choose. She remembered everything. |
+| 26 | Forty Steps | Forty steps. Nine rifles. One pair of shoes. |
+| 27 | Thirty-Nine Steps | So close that she could smell the bread. |
+| 28 | Ticket for One | One of them could cross. She punched the ticket herself. |
+| 29 | Thin Ice | The river did not make a sound. Neither did they. |
+| 30 | The Coat with Seven Buttons | She gave away the first button eight years ago. Tonight she gave the rest. |
+| 31 | The Train Came Back | The last train out of the country turned around. |
+| 32 | The Republic of the Vesper | Population: forty-one. National dish: soup. |
+
+## Rules
+
+- **A choice sticks.** Emil left on the platform stays there. Whoever is thrown off, cut loose or locked up is gone from every later scene.
+  `f` in `story/index.js` lists what can have happened; a new line that names somebody has to ask first whether they are here (`is.emil(s)`).
+- **Say it simply.** Short sentences about what is happening now. Say who a person is ("Inspector Dahl", "Pia's mother"), not only a name.
+- **Options say what you will do**, not how it will go. What comes of it is acted out.
+- **Failing an action changes the night**, and only ends it if the players were warned by the option itself ("Jump off the train").
+- `npm test` holds the story to this: every node and all 32 endings are reachable. `node tools/stats.js` shows how often each ending comes up,
+  how long a night is, and how many lines two nights share (about half; it was 72% when the story had chapters).

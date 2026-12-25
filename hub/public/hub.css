@@ -21,7 +21,7 @@ button:hover{background:#3a3171;border-color:#9387dc}
 button:active{transform:translateY(2px);box-shadow:0 2px #09072a}
 button:focus-visible,.game:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:5px}
 svg{width:1.35em;height:1.35em;flex:none}
-#fullscreen,#close{width:46px;padding:0}
+#fullscreen,button.close{width:46px;padding:0}
 .leave,:fullscreen .expand{display:none}
 :fullscreen .leave{display:block}
 main{width:min(88%,1430px);margin:clamp(26px,5vh,86px) auto 0}
@@ -63,7 +63,7 @@ footer span{color:var(--aqua)}
 dialog{width:min(90%,460px);color:inherit;background:#1c1845;padding:30px;border:3px solid #a49df4;box-shadow:0 6px #6254a8;border-radius:18px}
 dialog::backdrop{background:#0b072acc;backdrop-filter:blur(5px)}
 dialog h2{font-size:44px;margin-right:50px}
-#close{position:absolute;right:20px;top:20px}
+button.close{position:absolute;right:20px;top:20px}
 ol{padding:0;margin:26px 0 0;list-style:none;counter-reset:step;color:#cfcaea}
 li{counter-increment:step;position:relative;padding-left:48px;margin-top:18px}
 li::before{content:counter(step);position:absolute;left:0;top:4px;background:var(--aqua);font:30px/34px var(--display);width:34px;text-align:center;color:var(--ink);border-radius:7px}
@@ -93,16 +93,58 @@ li b{display:block;font-size:19px;color:white}
  header{padding:18px 5%}
  .brand{font-size:32px}
  nav{gap:7px}
- button,#fullscreen,#close{height:39px;border-radius:10px}
- #fullscreen,#close{width:39px}
- #help{padding:0 10px;font-size:14px;gap:6px}
+ nav button,button.close{height:39px;border-radius:10px}
+ #fullscreen,button.close{width:39px}
+ #help,#party{padding:0 10px;font-size:14px;gap:6px}
  main{margin-top:18px}
  .details{padding:16px}
  .details p{font-size:16px;margin:.4em 0 1em}
  h2{font-size:40px}
  dialog{padding:22px}
 }
-@media(max-width:370px){.brand{font-size:27px}#help svg{display:none}}
+@media(max-width:370px){.brand{font-size:27px}#help svg,#party svg{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(min-width:1100px){.games:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1099px){.games:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* the party: who is playing together, and the phone's own page */
+.people{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;justify-content:center}
+.people li{display:flex;align-items:center;gap:8px;margin:0;padding:5px 14px;border-radius:999px;background:#2d2763;border:2px solid #6b64ad;color:#fffaf0}
+.people li::before{content:none}
+.people .off{opacity:.45}
+.people .none{background:none;border-color:transparent;color:#cfcaea}
+.people li button{width:26px;height:26px;padding:0;border:0;border-radius:50%;box-shadow:none;margin-right:-8px;font-size:18px}
+#here{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:-1.2em 0 1.4em;font-size:clamp(17px,1.35vw,23px);text-align:center}
+#party[disabled]{opacity:.6}
+#invite{text-align:center}
+#invite h2{margin:0 50px 16px}
+#invite p{margin:14px 0 18px;color:#cfcaea}
+#invite b{color:#fff}
+#code:is(b){font:400 1.9em/1 var(--display);letter-spacing:.08em;color:var(--aqua);vertical-align:-.12em}
+#pass p{margin:14px 0;color:#cfcaea}
+#pass input{width:100%;height:50px;margin-bottom:16px;padding:0 14px;border-radius:12px;border:2px solid #6b64ad;background:#100d2e;color:#fff;font:inherit;font-size:20px}
+#pass form button{width:100%;background:var(--aqua);border-color:var(--aqua);color:var(--ink)}
+#qr{display:block;width:min(100%,38vh,300px);height:auto;margin:0 auto;background:#fff;border-radius:12px}
+#qr path{fill:#100d2e}
+#end{margin:20px auto 0;height:40px;font-size:15px;background:none}
+.tight .players{font-size:0}
+.tight .players svg{font-size:20px}
+.tight .players{white-space:normal;line-height:1.15}
+.tight .players::after{font-size:clamp(14px,1vw,18px);color:#ffdb59;content:var(--tight)}
+.going{pointer-events:none;opacity:.7}
+main.phone{max-width:440px;width:88%;margin:8vh auto 40px;text-align:center}
+.phone h1{display:block;font-size:clamp(44px,13vw,64px);margin-bottom:22px;overflow-wrap:anywhere}
+.phone p{color:#d0cde4;font-size:18px;margin-bottom:24px}
+.phone form{display:grid;gap:8px;text-align:left}
+.phone form h1{text-align:center}
+.phone input{width:100%;height:54px;margin-bottom:10px;padding:0 16px;border-radius:12px;border:2px solid #6b64ad;background:#1c1845;color:#fff;font:inherit;font-size:20px}
+.phone input#code{text-transform:uppercase;letter-spacing:.2em}
+.phone input:focus-visible{outline:3px solid var(--aqua);outline-offset:1px}
+.phone button{display:flex;width:100%;height:56px;font-size:19px;background:var(--aqua);border-color:var(--aqua);color:var(--ink);box-shadow:0 4px #178e93}
+.phone button.quiet{width:auto;height:42px;margin:34px auto 0;font-size:15px;background:none;border-color:#514d84;color:#cfcaea;box-shadow:none}
+.phone button+.people{margin-top:26px}
+.phone .me{border-color:var(--aqua)}
+.phone .oops{margin:6px 0 0;color:#ffb3a1;text-align:center;font-size:16px;min-height:1.4em}
+.phone .pick{margin:0 0 26px;text-align:left}
+.phone .late{font-size:16px;margin:0 0 14px}
+.phone .people li button{display:block;width:30px;height:30px;font-size:19px;background:#514d84;color:#fff;box-shadow:none}

@@ -78,9 +78,10 @@ const conns = new Set();
 const players = new Map();              // id -> { id, name, slot, dev, conn, wins, away }
 let soloId = null, practiceTeam = null;                      // A lone player can take either side, even on the TV.
 let gameId = 'chase';
-const opts = { bots: 'auto', rotate: false, len: 1, duo: false, phantoms: 'auto', keepers: 'auto' };     // bots: 'auto' (fill the team to three) or how many robots to add, 0-7
+const opts = { bots: 'auto', rotate: false, len: 1, duo: false, phantoms: 'auto', keepers: 'auto', map: 'manor' };     // bots: 'auto' (fill the team to three) or how many robots to add, 0-7
 let phase = 'lobby';                    // lobby | intro | play | result
-let sim = null, cast = null, result = null, introLeft = 0, resultAt = 0, round = 0, dirty = true, seq = 0;
+let lastMap = null;                      // the house Phantom Manor was last played in: Random never repeats it
+let sim = null, cast = null, result = null, introLeft = 0, resultAt = 0, round = 0, dirty = true, seq = 0, paused = false;
 
 const send = (c, obj) => { if (c.ws.readyState === 1) c.ws.send(typeof obj === 'string' ? obj : JSON.stringify(obj)); };
 const note = (c, msg) => send(c, { t: 'note', msg });
@@ -105,8 +106,24 @@ function addPlayer(c, id, name, dev) {
     players.set(id, p);
   }
   p.conn = c; p.away = false; p.name = name; c.pids.add(id);
-  fixSolo(); dirty = true;
+  fixSolo(); seat(p); dirty = true;
   return p;
+}
+// Coming in the middle of a round: take over a robot on the team, or the character of somebody who left. With neither, watch
+// until the next round. The Rival is never handed over: that is a secret screen, and a round's worth of plans.
+function seat(p) {
+  if (!sim || !cast || (phase !== 'intro' && phase !== 'play') || process.env.AUTOPLAY === '1') return;
+  if ([cast.solo, cast.solo2, ...cast.team].some((m) => m && m.id === p.id)) return;
+  const G = RP.GAMES[cast.game], phone = p.dev === 'phone', gone = (m) => !m.bot && players.get(m.id)?.away !== false;
+  // a phone belongs with the crew inside the Titan, and nobody becomes the enemy while there is a friend's place left
+  const open = G.phonesOnly && !phone ? [] : cast.team.filter((m) => (m.bot || gone(m)) && (phone || !m.crew));
+  const rank = (m) => (gone(m) ? 4 : 0) + (m.foe ? 2 : 0) + (G.crew && phone && !m.crew ? 1 : 0);
+  const m = open.sort((a, b) => rank(a) - rank(b))[0];
+  if (!m || !sim.swap(m.id, p)) return void (p.conn && note(p.conn, 'This round is full. You play in the next one'));
+  // the character keeps its colour, and the player takes that colour along when nobody else has it
+  if (m.slot < 8 && ![...players.values()].some((q) => q !== p && q.slot === m.slot)) p.slot = m.slot;
+  cast.team[cast.team.indexOf(m)] = { ...m, id: p.id, name: p.name, bot: false, dev: p.dev };
+  for (const c of conns) if (c.screen || c === p.conn) note(c, c === p.conn && !c.screen ? 'You take over from ' + m.name : p.name + ' takes over from ' + m.name);
 }
 function dropPlayer(id) {
   const p = players.get(id);
@@ -168,10 +185,14 @@ function startRound() {
   cast = { game: gameId, solo, team, size };
   if (gameId === 'orchard') cast.keepers = opts.keepers === 'auto' ? (size >= 6 ? 3 : 2) : opts.keepers;
   if (solo2) cast.solo2 = solo2;
+  if (gameId === 'manor') {
+    const others = G.FLOORS.map((f) => f.id).filter((id) => id !== lastMap);
+    cast.map = lastMap = opts.map === 'random' ? others[Math.floor(Math.random() * others.length)] : opts.map;
+  }
   const auto = process.env.AUTOPLAY === '1';             // test aid: robots drive every character, people only watch
   const sc = (p) => (auto ? Object.assign({}, p, { bot: true }) : p);
-  sim = G.create({ players: size, keepers: cast.keepers, seed: (Math.random() * 1e9) | 0, solo: sc(solo), solo2: solo2 ? sc(solo2) : null, team: team.map(sc), opts: { len: opts.len } });
-  result = null; phase = 'intro'; introLeft = INTRO; round++; dirty = true;
+  sim = G.create({ players: size, keepers: cast.keepers, map: cast.map, seed: (Math.random() * 1e9) | 0, solo: sc(solo), solo2: solo2 ? sc(solo2) : null, team: team.map(sc), opts: { len: opts.len } });
+  result = null; paused = false; phase = 'intro'; introLeft = INTRO; round++; dirty = true;
 }
 function toLobby() {
   if (opts.rotate && result) {                         // pass the pad: the next phone becomes the Rival
@@ -180,7 +201,7 @@ function toLobby() {
   }
   for (const p of [...players.values()]) if (p.away) players.delete(p.id);
   fixSolo();
-  phase = 'lobby'; sim = null; cast = null; result = null; dirty = true;
+  paused = false; phase = 'lobby'; sim = null; cast = null; result = null; dirty = true;
 }
 function finish() {
   const o = sim.over;
@@ -198,7 +219,7 @@ function finish() {
 
 function lobbyMsg() {
   return JSON.stringify({
-    t: 'L', phase, game: gameId, games: Object.keys(RP.GAMES), opts, build: BUILD, url: joinUrl().replace(/^https?:\/\//, ''), max: MAX_PLAYERS, solo: soloId, partner: phase === 'lobby' ? secondPhone() : cast?.solo2, round,
+    t: 'L', phase, paused, game: gameId, games: Object.keys(RP.GAMES), opts, build: BUILD, url: joinUrl().replace(/^https?:\/\//, ''), max: MAX_PLAYERS, solo: soloId, partner: phase === 'lobby' ? secondPhone() : cast?.solo2, round,
     players: [...players.values()].map((p) => ({ id: p.id, name: p.name, slot: p.slot, dev: p.dev, wins: p.wins, away: p.away })),
     hasScreen: [...conns].some(c => c.screen), cast, result, intro: Math.ceil(introLeft),
   });
@@ -212,6 +233,7 @@ function act(c, a, v) {
       if (v.k === 'rotate' || v.k === 'duo') opts[v.k] = !!v.v;
       if (v.k === 'bots') opts.bots = v.v === true || v.v === 'auto' ? 'auto' : v.v === false ? 0 : Number.isInteger(v.v) && v.v >= 0 && v.v <= 7 ? v.v : opts.bots;
       if (v.k === 'phantoms' && ['auto', 1, 2].includes(v.v)) opts.phantoms = v.v;
+      if (v.k === 'map' && (v.v === 'random' || RP.GAMES.manor.FLOORS.some((f) => f.id === v.v))) opts.map = v.v;
       if (v.k === 'keepers' && ['auto', 2, 3].includes(v.v)) opts.keepers = v.v;
       if (v.k === 'len' && [0.75, 1, 1.5].includes(v.v)) opts.len = v.v;
       dirty = true; break;
@@ -225,6 +247,7 @@ function act(c, a, v) {
       }
       break;
     case 'start': if (phase === 'lobby') startRound(); break;
+    case 'pause': if (phase === 'intro' || phase === 'play') { paused = v !== false; dirty = true; } break;       // anybody may
     case 'again': if (phase === 'result' && steady() - resultAt > 1500) { toLobby(); startRound(); } break;
     case 'menu': if (phase !== 'lobby' && (phase !== 'result' || steady() - resultAt > 1500)) toLobby(); break;
     case 'kick': if (phase === 'lobby' && players.has(v)) { const p = players.get(v); if (p.conn) send(p.conn, { t: 'kicked', p: v }); dropPlayer(v); } break;
@@ -261,7 +284,8 @@ setInterval(() => {
   let dt = Number(t - last) / 1e9;
   last = t;
   if (dt > 0.25) dt = 0.25;
-  if (phase === 'intro') { const b = Math.ceil(introLeft); introLeft -= dt; if (Math.ceil(introLeft) !== b) dirty = true; if (introLeft <= 0) { phase = 'play'; dirty = true; acc = 0; } }
+  if (paused) acc = 0;
+  else if (phase === 'intro') { const b = Math.ceil(introLeft); introLeft -= dt; if (Math.ceil(introLeft) !== b) dirty = true; if (introLeft <= 0) { phase = 'play'; dirty = true; acc = 0; } }
   else if (phase === 'play') {
     acc += dt;
     let n = 0;

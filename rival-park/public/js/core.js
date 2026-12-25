@@ -235,6 +235,14 @@
     return out;
   };
 
+  // Somebody who comes in the middle of a round takes over a character as it stands: a robot's, or that of a player who left.
+  // Every game offers this as swap(from, to) for its team; to is { id, name }.
+  RP.swap = (list, byId) => (from, to) => {
+    const e = list.find((o) => o.id === from); if (!e) return false;
+    Object.assign(e, { id: to.id, name: to.name, bot: null, inp: { mx: 0, my: 0, a: false } });
+    if (byId) { byId.delete(from); byId.set(to.id, e); }
+    return true;
+  };
   RP.PLAYER_COLORS = ['#3d9bff', '#ffc531', '#48d06a', '#ff6fae', '#b58cff', '#ff8a3d'];
   RP.BOT_NAMES = ['Bolt', 'Widget', 'Sprocket', 'Gizmo', 'Cog', 'Pixel', 'Rivet', 'Zap'];
   RP.round1 = (v) => Math.round(v * 100) / 100;

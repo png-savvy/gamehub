@@ -72,6 +72,7 @@ module.exports = {
       kind: 'tap',
       label: 'CATCH HIM',
       ms: 2600,
+      stakes: ['Teo gets hurt', 'You catch him'],
       need: 0.5,
       ok: 'c2_both_ok',
       okFx: (s) => (s.bond.teo += 2),

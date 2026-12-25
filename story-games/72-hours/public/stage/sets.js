@@ -2,6 +2,7 @@
 // World units are metres; actors stand on y = 0 around z = 0, and the camera looks down the -z axis.
 import { T, card, piece, poly, rect, disc, halo, INK, Steam, Snow, rnd, reseed } from './paper.js';
 import { MORE } from './props.js';
+import { folk } from './river.js';
 
 const put = (m, x, y, z) => (m.position.set(x, y, z), m);
 function key(root, color, power, from, to, o = {}) {
@@ -254,7 +255,7 @@ function palm(g, x, y, h, lean, r, c) {
 function strip() {
   reseed(41);
   const root = new T.Group();
-  const skies = { dawn: sky(60, 26, '#4aa3a8', '#ffc877', '#ff8a4c', [-520, 1010, 125]), dull: sky(60, 26, '#51707a', '#a9ab8c', '#e2b277'), wet: sky(60, 26, '#26333f', '#465c62', '#7a8f86') };
+  const skies = { dawn: sky(60, 26, '#4aa3a8', '#ffc877', '#ff8a4c', [-520, 1010, 125]), dull: sky(60, 26, '#51707a', '#a9ab8c', '#e2b277'), wet: sky(60, 26, '#26333f', '#465c62', '#7a8f86'), evening: sky(60, 26, '#2d4a78', '#c97f6a', '#ffb765', [560, 640, 120]) };
   for (const k in skies) root.add(put(skies[k], 0, -5, -26));
   root.add(put(ridge(36, 9, 44, '#6b8f8b', { base: 0.42, repeat: 1 }), 0, -1.2, -22), put(ridge(30, 6, 56, '#3f7d62', { base: 0.34, trees: 46, tall: 130, tree: '#3f7d62', repeat: 1 }), 0, -0.9, -16), put(ridge(24, 4, 70, '#215a45', { base: 0.3, trees: 44, tall: 120, tree: '#24604a', repeat: 1 }), 0, -0.5, -10));
   const front = put(card(26, 7, 60, (g) => {
@@ -321,6 +322,13 @@ function strip() {
     piece(g, rect(-196, -56, 392, 13, 3), '#57555e', { edge: 3 });
     for (const x of [-124, 126]) (piece(g, disc(x, -36, 37), '#1d1a1e', e), piece(g, disc(x, -36, 16), '#9b9a92', { edge: 3 }));
   }), -2.5, 0, -0.85);
+  // a spare wing, under a tarpaulin, with one brown shoe
+  const tarp = put(card(3, 1, 230, (g) => {
+    piece(g, 'M-128 0Q-120 -34 -84 -40Q-40 -62 6 -50Q52 -58 84 -34Q112 -28 124 0Z', '#5d7a62', { edge: 6, fade: [0, -60, 0, 0, 'rgba(230,255,220,.3)', 'rgba(5,15,20,.55)'] });
+    for (const d of ['M-96 -6Q-70 -26 -76 -38', 'M-30 -4Q-14 -30 -22 -52', 'M40 -4Q44 -28 36 -50', 'M92 -5Q80 -18 84 -32']) (g.strokeStyle = 'rgba(15,25,20,.75)'), (g.lineWidth = 2.2), g.stroke(new Path2D(d));
+    piece(g, 'M-126 0L-150 0Q-158 -2 -156 -10L-150 -26Q-146 -32 -138 -28L-124 -18Z', '#7a4a2c', { edge: 5 });
+  }), -0.55, 0, 0.62);
+  root.add(tarp);
   const beam = put(halo(0.6, '#ffe6a0', 0.7), 1.9, 0.83, 0.05);
   truck.add(beam);
   root.add(truck);
@@ -348,12 +356,13 @@ function strip() {
   return {
     root,
     wide: [0.15, 1.3, 6.4],
-    fog: (e) => (e.rain ? ['#667a78', 8, 40] : e.wind ? ['#b9ac84', 10, 52] : ['#f2bd84', 11, 60]),
+    fog: (e) => (e.rain ? ['#667a78', 8, 40] : e.evening ? ['#c98a70', 10, 50] : e.wind ? ['#b9ac84', 10, 52] : ['#f2bd84', 11, 60]),
     tick(dt, t, env) {
       const wet = !!env.rain,
         wind = !!env.wind;
-      swap(skies.wet, wet), swap(skies.dull, wind && !wet), swap(skies.dawn, !wind);
-      swap(front, wind), swap(rain, wet);
+      const eve = !!env.evening;
+      swap(skies.wet, wet), swap(skies.evening, eve), swap(skies.dull, wind && !wet && !eve), swap(skies.dawn, !wind && !eve);
+      swap(front, wind && !eve), swap(rain, wet), swap(tarp, !!env.tarp);
       if (wet) rain.tick(dt, -2.4);
       go = env.go ? go + dt : 0;
       const u = Math.max(0, go - 0.4);
@@ -363,12 +372,12 @@ function strip() {
       } else (put(plane, 1.0, 0, -1.55), (plane.rotation.z = 0));
       plane.scale.setScalar(env.go ? 0.8 : 0.88);
       swap(plane.prop, !!env.go), (plane.prop.scale.y = 0.94 + Math.random() * 0.1);
-      swap(cart, !env.go), swap(truck, !!env.truck);
+      swap(cart, !env.go && !env.nocart), swap(truck, !!env.truck);
       cone.rotation.z = (wind ? -0.08 : -0.85) + Math.sin(t * (wind ? 7 : 1.5)) * (wind ? 0.09 : 0.05);
       palms.forEach((m, i) => (m.rotation.z = Math.sin(t * (wind ? 2.4 : 0.8) + i) * (wind ? 0.035 : 0.01) - (wind ? 0.04 : 0)));
       h.intensity = wet ? 0.85 : wind ? 1.1 : 1.3;
-      h.color.set(wet ? '#a9c3cc' : '#ffe9c0');
-      sun.color.set(wet ? '#b4c8c8' : wind ? '#f2d3a4' : '#ffc98a');
+      h.color.set(wet ? '#a9c3cc' : eve ? '#dcb4b0' : '#ffe9c0');
+      sun.color.set(wet ? '#b4c8c8' : eve ? '#ff9a5c' : wind ? '#f2d3a4' : '#ffc98a');
       sun.intensity = wet ? 8 : wind ? 11 : 14;
     },
   };
@@ -381,7 +390,7 @@ const DAWN = ['#3f9db4', '#9fd0b8', '#ffdf9c'],
 function air() {
   reseed(91);
   const root = new T.Group();
-  const skies = { dawn: sky(70, 32, ...DAWN, [900, 1240, 130]), storm: sky(70, 32, ...STORM), gloom: sky(70, 32, ...GLOOM) };
+  const skies = { dawn: sky(70, 32, ...DAWN, [900, 1240, 130]), storm: sky(70, 32, ...STORM), gloom: sky(70, 32, ...GLOOM), night: sky(70, 32, '#0a1430', '#1d3060', '#4a4c80', [-900, 1300, 80]) };
   for (const k in skies) root.add(put(skies[k], 0, -6, -30));
   const clouds = (c, edge, seed) => (reseed(seed), card(26, 6, 50, (g) => {
     for (let i = 0; i < 7; i++) {
@@ -423,6 +432,37 @@ function air() {
     foul = put(bend(1), 0, -4.5, -9.2);
   strips.push([clean, 2.1], [foul, 1.6]);
   root.add(...strips.map((q) => q[0]));
+  // what there is to see down there: Puerto Lume, an island of stones, or two lines of lights at Itai
+  const below = put(card(11, 3.4, 90, (g) => {
+    piece(g, 'M-540 -90Q-300 -190 40 -176Q360 -168 540 -96Q300 -30 0 -36Q-340 -30 -540 -90Z', '#d98a4e', { edge: 7 });
+    for (let i = 0; i < 24; i++) (g.fillStyle = i % 3 ? '#b8683a' : '#f0b36c'), g.fill(disc(-440 + rnd() * 880, -76 - rnd() * 70, 30 + rnd() * 40, 2.4));
+    piece(g, 'M-330 -112L-330 -164L-262 -196L-194 -164L-194 -112Z', '#d9a35c', { edge: 5 }), piece(g, 'M-342 -160L-262 -200L-182 -160L-190 -174L-262 -214L-334 -174Z', '#b9472f', { edge: 4 });
+    for (let i = 0; i < 8; i++) crown(g, -500 + i * 144, -30 + (i % 2) * 14, 42, '#2f7054');
+  }), 0.2, -3.35, -6.0);
+  const chase = [1, 2, 3].map((k) => put(card(4, 1.4, 170, (g) => {
+    const man = (x, y, c, o = {}) => {
+      const l = o.run ? 9 : 3;
+      piece(g, `M${x - 4} ${y - 18}L${x - l - 3} ${y}L${x - l + 2} ${y}L${x} ${y - 14}L${x + l - 2} ${y}L${x + l + 3} ${y}L${x + 4} ${y - 18}Z`, c, { edge: 2.4 }), piece(g, `M${x - 6} ${y - 38}L${x + 6} ${y - 38}L${x + 6} ${y - 16}L${x - 6} ${y - 16}Z`, c, { edge: 2.4 }), piece(g, disc(x, y - 44, 6), o.head || '#eebd9e', { edge: 2.4 });
+      if (o.up) for (const s of [-1, 1]) piece(g, `M${x + s * 5} ${y - 37}L${x + s * 14} ${y - 54}L${x + s * 17} ${y - 51}L${x + s * 7} ${y - 30}Z`, c, { edge: 2 });
+    };
+    const x = k === 1 ? -132 : k === 2 ? -40 : 40;
+    piece(g, `M${x - 46} -8L${x - 46} -28L${x - 6} -28L${x + 2} -44L${x + 26} -44L${x + 36} -26L${x + 48} -23L${x + 48} -8Z`, '#2b2a33', { edge: 4 });
+    for (const q of [-28, 30]) piece(g, disc(x + q, -8, 9), '#17110f', { edge: 3 });
+    if (k === 1) (man(56, 0, '#f3e6c8'), piece(g, rect(66, -13, 18, 13, 1), '#c3ccd2', { edge: 2.4 }));
+    if (k === 2) man(92, 0, '#f3e6c8', { run: 1, up: 1 });
+    if (k === 3) (man(-46, 0, '#3a3b45', { head: '#c08a62' }), man(-28, 0, '#f3e6c8'), man(-10, 0, '#3a3b45', { head: '#a8714c' }));
+  }), 1.2, -2.35, -5.6));
+  const isle = put(card(9, 2, 90, (g) => {
+    piece(g, 'M-420 -60Q-200 -112 60 -100Q300 -104 420 -64Q200 -24 -40 -30Q-280 -24 -420 -60Z', '#b9ac8c', { edge: 7 });
+    for (let i = 0; i < 70; i++) piece(g, disc(-330 + rnd() * 660, -46 - rnd() * 34, 6 + rnd() * 9, 3 + rnd() * 4), ['#8d8676', '#d9cba6'][i % 2], { edge: 1.4 });
+  }), 0.6, -3.5, -5.8);
+  const fields = put(new T.Group(), 0.3, -3.6, -6.2);
+  fields.add(put(card(9, 3, 80, (g) => piece(g, 'M-300 0L-110 -200L130 -200L330 0Z', '#4a7a4c', { edge: 6 })), 0, 0, 0));
+  for (const s of [-1, 1]) for (let i = 0; i < 8; i++) {
+    const u = i / 7, q = 1.05 - u * 0.62;
+    fields.add(put(halo(0.75 * q, '#ff9a3c', 1.2), s * (2.35 - u * 1.62), 0.22 + u * 1.66, 0.1), put(halo(0.24 * q, '#fff0b0', 1.6), s * (2.35 - u * 1.62), 0.22 + u * 1.66, 0.12));
+  }
+  root.add(below, ...chase, isle, fields);
   const plane = gull(150);
   plane.scale.setScalar(0.46);
   root.add(plane);
@@ -444,26 +484,35 @@ function air() {
     root,
     wide: [0.1, 0.5, 9.6],
     flat: 1,
-    fog: (e) => (e.storm ? ['#4d6a70', 10, 44] : e.gloom ? ['#a4ae98', 14, 62] : ['#d9dfb4', 16, 74]),
+    fog: (e) => (e.storm ? ['#4d6a70', 10, 44] : e.night ? ['#26305c', 10, 46] : e.gloom ? ['#a4ae98', 14, 62] : ['#d9dfb4', 16, 74]),
     roll: (e, t) => (e.storm ? Math.sin(t * 0.9) * 0.05 : 0.012 * Math.sin(t * 0.4)),
     tick(dt, t, env) {
       const storm = !!env.storm,
         f = storm ? flash(t) : 0;
-      swap(skies.storm, storm), swap(skies.gloom, !storm && !!env.gloom), swap(skies.dawn, !storm && !env.gloom);
-      swap(dark, storm || !!env.gloom), swap(fair, !storm && !env.gloom);
-      swap(clean, !env.mine), swap(foul, !!env.mine), swap(burn, !!env.mine), swap(rain, storm), swap(smoke, !!env.dive);
+      const night = !!env.night && !storm;
+      swap(skies.storm, storm), swap(skies.night, night), swap(skies.gloom, !storm && !night && !!env.gloom), swap(skies.dawn, !storm && !night && !env.gloom);
+      swap(dark, storm || !!env.gloom), swap(fair, !storm && !night && !env.gloom);
+      swap(below, !!env.strip), chase.forEach((m, i) => swap(m, env.strip === i + 1)), swap(isle, !!env.bar), swap(fields, !!env.lines);
+      if (env.strip === 2) (chase[1].position.x = 1.0 + ((t * 0.16) % 1.2)), (chase[1].position.y = -2.35 + Math.abs(Math.sin(t * 9)) * 0.03);
+      swap(strips[5][0], !env.strip && !env.bar && !env.lines); // the nearest trees would roll across what there is to see
+      swap(clean, !env.mine && !env.strip), swap(foul, !!env.mine), swap(burn, !!env.mine), swap(rain, storm), swap(smoke, !!env.dive);
       swap(bolt, f > 0.7);
       for (const [m, v] of strips) if (m.visible) scroll(m, (v * (env.dive ? 1.9 : 1) * dt) / (m.geometry.parameters.width / (m.paper.map.repeat.x || 1)));
       const j = storm ? 1 : 0.2;
       if (env.dive) plane.position.set(-0.3 + Math.sin(t * 9) * 0.03, -1.15 + Math.sin(t * 7) * 0.05, -2.4);
       else put(plane, -0.05 + Math.sin(t * 0.23) * 0.3, 0.2 + Math.sin(t * 0.8) * (0.07 + j * 0.12) + Math.sin(t * 5.1) * 0.02 * j, -2.6);
-      plane.rotation.z = (env.dive ? -0.3 : 0.04) + Math.sin(t * 0.7) * 0.03 + Math.sin(t * 3.1) * 0.035 * j;
+      if (env.turn) plane.position.y += 0.35;
+      plane.scale.y = env.turn ? 0.34 : 0.46;
+      plane.scale.x = env.turn ? -0.46 : 0.46;
+      plane.rotation.z = (env.dive ? -0.3 : env.turn ? 0.22 : 0.04) + Math.sin(t * 0.7) * 0.03 + Math.sin(t * 3.1) * 0.035 * j;
       if (env.dive) (smoke.box.splice(0, 3, 1.0, -0.62, -2.5), smoke.tick(dt));
       plane.prop.scale.y = 0.94 + Math.random() * 0.1;
       if (storm) rain.tick(dt, -7);
       if (env.mine) burn.tick(dt);
-      h.intensity = (storm ? 0.75 : env.gloom ? 1 : 1.2) + f * 1.6;
-      sun.intensity = storm ? 5 : env.gloom ? 11 : 16;
+      h.intensity = (storm ? 0.75 : night ? 0.7 : env.gloom ? 1 : 1.2) + f * 1.6;
+      h.color.set(night ? '#93a4e4' : '#dff0e4');
+      sun.color.set(night ? '#b9caf6' : '#ffe0a6');
+      sun.intensity = storm ? 5 : night ? 7 : env.gloom ? 11 : 16;
       zap.intensity = f * 30;
     },
   };
@@ -475,8 +524,9 @@ function cabin() {
   const root = new T.Group();
   const day = sky(26, 12, ...DAWN),
     dull = sky(26, 12, ...GLOOM),
-    night = sky(26, 12, ...STORM);
-  for (const m of [day, dull, night]) root.add(put(m, 0, -4, -14));
+    night = sky(26, 12, ...STORM),
+    late = sky(26, 12, '#0a1430', '#1d3060', '#4a4c80', [420, 760, 46]);
+  for (const m of [day, dull, night, late]) root.add(put(m, 0, -4, -14));
   const strips = [
     [put(ridge(16, 6, 60, '#5b9486', { base: 0.44, repeat: 2, glow: 1 }), 0, -3.0, -11), 0.3],
     [put(ridge(12, 4, 90, '#2f7258', { base: 0.42, trees: 40, tall: 70, tree: '#3d8a66', repeat: 2, glow: 1 }), 0, -1.9, -7), 1],
@@ -485,6 +535,8 @@ function cabin() {
   const rain = new Rain(260, 8, 4, 1.4);
   put(rain, 0, -0.6, -2.2);
   root.add(rain);
+  const smoke = new Steam(30, [2.6, 1.3, -1.6, 0.4, 0.5, 0.2], { size: 0.8, rise: 0.12, drift: -2.0, life: 2.6, alpha: 0.6, color: '#2f2a2c' });
+  root.add(smoke);
   const WIN = [[-200, 27], [-98, 25], [-3, 25], [93, 25]];
   const hole = ([x, w]) => `M${x - w} -160L${x - w} -106Q${x - w} -94 ${x - w + 12} -94L${x + w - 12} -94Q${x + w} -94 ${x + w} -106L${x + w} -160Q${x + w} -172 ${x + w - 12} -172L${x - w + 12} -172Q${x - w} -172 ${x - w} -160Z`;
   const SHIELD = 'M140 -178L140 -92L226 -90L268 -104L236 -180Z',
@@ -588,31 +640,35 @@ function cabin() {
   return {
     root,
     wide: [0.02, 1.18, 5.0],
-    fog: (e) => (e.wreck ? ['#7fae72', 8, 30] : e.storm ? ['#3c5260', 8, 30] : ['#a9cdb8', 9, 40]),
+    fog: (e) => (e.wreck ? ['#7fae72', 8, 30] : e.storm ? ['#3c5260', 8, 30] : e.night ? ['#26305c', 8, 32] : ['#a9cdb8', 9, 40]),
     roll: (e, t) => (e.wreck ? -0.13 + Math.sin(t * 0.8) * 0.012 : e.storm ? Math.sin(t * 1.3) * 0.055 + Math.sin(t * 7) * 0.006 : Math.sin(t * 0.7) * 0.008),
     tick(dt, t, env) {
       const storm = !!env.storm,
         wreck = !!env.wreck,
         f = storm ? flash(t) : 0;
-      swap(night, storm), swap(dull, !storm && !!env.gloom), swap(day, !storm && !env.gloom);
+      const dim = !!env.night && !storm;
+      swap(night, storm), swap(late, dim), swap(dull, !storm && !dim && !!env.gloom && !env.dawn), swap(day, !storm && !dim && (!env.gloom || !!env.dawn));
+      swap(smoke, !!env.smoke), env.smoke && smoke.tick(dt);
+      for (const [m] of strips) m.material.color.setScalar(dim ? 0.34 : 1);
       swap(tree, wreck), swap(rain, storm);
       for (const [m, v] of strips) (swap(m, !wreck), scroll(m, (v * dt) / (m.geometry.parameters.width / m.paper.map.repeat.x)));
       if (storm) rain.tick(dt, -9);
       box.visible = !env.nobox;
       box.position.x = (env.box ?? 0.93) + (wreck && !env.box ? 0.05 + Math.sin(t * 0.8) * 0.04 : 0);
       box.rotation.z = wreck ? -0.12 + Math.sin(t * 0.8) * 0.04 : storm ? Math.sin(t * 6) * 0.02 : 0;
-      const a = storm ? Math.max(0, Math.sin(t * 6.5)) : 0;
+      const a = storm || env.smoke ? Math.max(0, Math.sin(t * 6.5)) : 0;
       red.visible = a > 0.05;
       red.material.opacity = a;
       alarm.intensity = a * 5;
       zap.intensity = f * 9;
-      h.intensity = storm ? 0.62 : wreck ? 0.95 : env.gloom ? 0.72 : 0.85;
-      h.color.set(storm ? '#8fb0c8' : wreck ? '#d3efb4' : '#e6e4cf');
-      top.color.set(storm ? '#a9c4d6' : wreck ? '#f4f0ae' : env.gloom ? '#f0dcb8' : '#ffdda2');
-      top.intensity = storm ? 8 : env.gloom ? 10 : 13;
+      h.intensity = storm ? 0.62 : dim ? 0.6 : wreck ? 0.95 : env.gloom ? 0.72 : 0.85;
+      h.color.set(storm ? '#8fb0c8' : dim ? '#8c9ce0' : wreck ? '#d3efb4' : '#e6e4cf');
+      top.color.set(storm ? '#a9c4d6' : dim ? '#f4c890' : wreck ? '#f4f0ae' : env.gloom ? '#f0dcb8' : '#ffdda2');
+      top.intensity = storm ? 8 : dim ? 6.5 : env.gloom ? 10 : 13;
     },
   };
 }
+const dials = new Set();
 function coolerCard(h, ppm, temp = 4) {
   // drawn about a metre wide, scaled to size
   const c = card(1.3, 1.05, ppm * h, (g) => {
@@ -631,6 +687,21 @@ function coolerCard(h, ppm, temp = 4) {
   });
   c.scale.setScalar(h);
   c.add(put(halo(0.7, '#4fd6ff', 0.4), 0.16, 0.34, 0.05));
+  // the same number on every box in the picture: whatever it read when they last looked
+  let now = temp, over = null;
+  if (h < 1 && temp === 4) dials.add((deg) => {
+    if (deg === now) return;
+    now = deg;
+    if (over) c.remove(over);
+    over = deg === temp ? null : put(card(0.34, 0.26, ppm * h, (g) => {
+      piece(g, rect(-12, -21, 24, 18, 2), '#0f3b56', { lift: 0 });
+      g.fillStyle = deg > 8 ? '#ff9a7a' : '#8df0ff';
+      g.font = `700 ${deg > 9 ? 9.5 : 11}px Cabin`;
+      g.textAlign = 'center';
+      g.fillText(deg + '°C', 0, -8);
+    }, { cast: false }), 0.16, 0.22, 0.008);
+    if (over) c.add(over);
+  });
   return c;
 }
 
@@ -768,6 +839,18 @@ function forest() {
   plane.scale.setScalar(0.42);
   const wreckSmoke = new Steam(26, [1.9, 0.9, -2.6, 0.6, 0.2, 0.2], { size: 1.0, rise: 0.55, drift: 0.12, life: 4.5, alpha: 0.4, color: '#57534c' });
   root.add(plane, nest, wreckSmoke);
+  // to lie behind; and forty people walking, seen from the front of the line
+  reseed(47);
+  const cover = put(card(8, 1.6, 150, (g) => {
+    for (let i = 0; i < 14; i++) fern(g, -370 + i * 57 + rnd() * 20, 0, 66 + rnd() * 28, 8, i % 2 ? ['#2f7a4a', '#4f9a4c'] : ['#1f5f48', '#3a8a4c'], { spread: 2.7 });
+  }), 0, -0.12, 0.72);
+  const column = put(new T.Group(), 0, 0, 0);
+  column.men = Array.from({ length: 13 }, (_, i) => {
+    const m = card(1.3, 2.1, 120, (g) => folk(g, 0, 0, 146 + ((i * 17) % 30), { top: ['#8a8a72', '#b08a5c', '#c0a070', '#6f7f7a', '#a07a5a'][i % 5], leg: ['#5a5a50', '#4a4a55'][i % 2], skin: ['#a8714c', '#8a5a3c', '#b87748'][i % 3], hat: i % 3 === 0 ? '#c9a45a' : 0 }));
+    column.add(m);
+    return m;
+  });
+  root.add(cover, column);
   let fell = null,
     drop = 1;
   const rays = put(shafts(11, 7, [[-320, 70, -120, 0.34], [-90, 44, -120, 0.26], [130, 90, -150, 0.32], [380, 50, -120, 0.24]]), 0.4, -0.2, -2.0),
@@ -782,9 +865,11 @@ function forest() {
   return {
     root,
     wide: [0.1, 1.22, 5.9],
-    fog: (e) => (e.dusk ? ['#3c4468', 6, 30] : ['#a5cb8c', 8, 36]),
+    fog: (e) => (e.dusk || e.night ? ['#3c4468', 6, 30] : ['#a5cb8c', 8, 36]),
     tick(dt, t, env) {
-      const night = !!env.dusk;
+      const night = !!env.dusk || !!env.night;
+      swap(cover, !!env.hide), swap(column, !!env.line), swap(plane, !env.line);
+      if (env.line) column.men.forEach((m, i) => put(m, ((((i * 0.92 + t * 0.34) % 12) + 12) % 12) - 6, Math.abs(Math.sin(t * 3.2 + i * 1.7)) * 0.03, -1.35 - (i % 2) * 0.5));
       swap(day, !night), swap(dusk, night), swap(rays, !night), swap(dust, !night);
       if (fell === null || (fell && !env.fell)) drop = env.fell ? 1 : 0;
       fell = !!env.fell;
@@ -792,8 +877,8 @@ function forest() {
       const q = drop * drop;
       put(plane, 0.95 + q * 0.35, 2.55 - q * 2.45 + (fell ? 0 : Math.sin(t * 1.3) * 0.02), -2.9);
       plane.rotation.z = -0.62 + q * 0.42 + (fell ? 0 : Math.sin(t * 1.1) * 0.03);
-      swap(wreckSmoke, fell), wreckSmoke.tick(dt);
-      swap(nest, true);
+      swap(wreckSmoke, fell && !env.line), wreckSmoke.tick(dt);
+      swap(nest, !env.line);
       swap(bed, !!env.stretcher), swap(log, !env.stretcher && !env.nolog), swap(box, !env.nobox), (box.position.x = env.box ?? -0.62);
       if (!night) dust.tick(dt * 0.3, t, 0);
       h.intensity = night ? 0.62 : 1;
@@ -991,7 +1076,7 @@ function detail() {
       g.lineWidth = 0.5;
       for (let y = -86; y < -30; y += 9) (g.beginPath(), g.moveTo(-56, y + 2), g.lineTo(-4, y + 2), g.moveTo(4, y + 2), g.lineTo(56, y + 2), g.stroke());
       g.fillStyle = '#26305a';
-      g.font = 'italic 6.4px Georgia';
+      g.font = 'italic 5.3px Georgia';
       const L = [['Judge Morán', '40,000'], ['Capt. Ruiz', '12,500'], ['Harbour', '8,000'], ['Judge Leal', '55,000'], ['Senator P.', '90,000'], ['Trucks, guns', '31,200']];
       L.forEach(([a, b], i) => {
         g.textAlign = 'left';
@@ -1034,5 +1119,5 @@ function detail() {
     },
   };
 }
-export { put, key, lamp, fill, sky, crown, ridge, scroll, leaf, fern, vine, Rain, flash, shafts, swap, bark, gull, palm, coolerCard, trunks, haze, GREENS, RED, CREAM };
+export { dials, put, key, lamp, fill, sky, crown, ridge, scroll, leaf, fern, vine, Rain, flash, shafts, swap, bark, gull, palm, coolerCard, trunks, haze, GREENS, RED, CREAM };
 export const SETS = { strip, sky: air, cabin, crown: treetop, forest, detail };

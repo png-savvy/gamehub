@@ -60,7 +60,7 @@ export function parties({ base = '', maxRooms = Number(process.env.MAX_ROOMS || 
   const HOST = {
     // what the phones should show; cards are for one person each
     show(r, m) { if (!m.state || typeof m.state !== 'object') return false; r.state = m.state; if (m.cards && typeof m.cards === 'object') r.cards = m.cards; for (const p of r.people) tellPhone(r, p); return true; },
-    remove(r, m) { const i = r.people.findIndex((p) => p.id === m.id); if (i < 0) return false; const [p] = r.people.splice(i, 1); send(p.link, { gone: true }); p.link?.end(); tellAll(r); return true; },
+    remove(r, m) { const i = r.people.findIndex((p) => p.id === m.id); if (i < 0) return false; const [p] = r.people.splice(i, 1); send(p.link, { gone: true, out: true }); p.link?.end(); tellAll(r); return true; },
     shut(r) { close(r); return true; },
   };
   const flood = (p) => { if (now() - p.from > 1000) (p.from = now(), p.n = 0); return ++p.n > 8; };
@@ -69,6 +69,8 @@ export function parties({ base = '', maxRooms = Number(process.env.MAX_ROOMS || 
     // forcing an answer on everybody, or letting somebody else's stand
     force(r, m, p) { if (!Number.isInteger(m.o) || m.o < 0 || m.o > 9 || !Number.isInteger(m.n) || flood(p)) return false; tellHost(r, { force: { id: p.id, n: m.n, o: m.o } }); return true; },
     fine(r, m, p) { if (!Number.isInteger(m.n) || flood(p)) return false; tellHost(r, { fine: { id: p.id, n: m.n } }); return true; },
+    // player one's phone presses a button of the big screen, which knows who player one is and what can be pressed
+    press(r, m, p) { if (typeof m.b !== 'string' || !/^[a-z]{1,12}$/.test(m.b) || (m.v !== undefined && !Number.isInteger(m.v)) || flood(p)) return false; tellHost(r, { press: { id: p.id, b: m.b, v: m.v } }); return true; },
     leave(r, m, p) { return HOST.remove(r, { id: p.id }); },
   };
   function post(what, m, req, who) {

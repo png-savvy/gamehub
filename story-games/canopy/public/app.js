@@ -35,6 +35,17 @@
   const params = new URLSearchParams(location.search);
   let saved = JSON.parse(localStorage.getItem('canopy:session') || 'null');
   if (params.get('room') && saved && saved.code !== params.get('room').toUpperCase()) saved = null;
+  // The hub in front of the games moves the whole party between them (hub/public/party.js). On its own, the game has no hub.
+  const hub = window.GameHub;
+  let brought = hub?.arrive(), locked = false;
+  if (hub) hub.changed = () => (me.host ? me.token && send({ action: 'first', name: hub.first }) : st && render()); // who player one is
+  if (hub) hub.left = 'calc(50vw - 68px)'; // its button: clear of the goal and the controls
+  if (brought?.host && saved?.code !== brought.room) saved = null;
+  const bring = () => {
+    const b = brought;
+    brought = null;
+    if (b && (!b.host || !locked || b.key)) ws.send(JSON.stringify(b.host ? { action: 'create', key: b.key } : { action: 'join', name: b.name, code: b.room }));
+  };
   let ws,
     st = null,
     me = { host: false, token: null, code: null },
@@ -55,27 +66,35 @@
     ws.onmessage = (e) => {
       const m = JSON.parse(e.data);
       if (m.error) toast(m.error);
+      if (m.hello) locked = m.locked;
       if (m.reset) {
+        if (m.out) hub?.out();
         localStorage.removeItem('canopy:session');
         saved = null;
         st = null;
+        SOUND.beat();
         me = { host: false };
+        bring();
         return render();
       }
       if (m.token) {
         me = { host: m.host, token: m.token, code: m.code };
         saved = { code: m.code, token: m.token };
+        brought = null;
         localStorage.setItem('canopy:session', JSON.stringify(saved));
         document.body.classList.toggle('tv', m.host);
         document.body.classList.toggle('phone', !m.host);
+        if (m.host && hub) ws.send(JSON.stringify({ action: 'first', name: hub.first }));
       }
       if (m.image || m.url) ((qr = m.image || qr), (joinUrl = m.url || joinUrl));
       if (m.state) {
         const prev = st;
         st = m.state;
+        if (hub) (hub.here({ room: me.code, host: me.host, name: st.people[st.me]?.name }), (hub.busy = st.paused || ['lobby', 'ending', 'end'].includes(st.stage) ? 0 : 1));
         onState(prev);
+        if (me.host && prev && st.stage !== 'lobby' && st.people.length > prev.people.length) toast(st.people.at(-1).name + ' joined.');
       }
-      if (m.hello && !saved) render();
+      if (m.hello && !saved) (bring(), render());
       if ((m.hello && !saved) || m.token || m.reset) {
         const later = queued.filter((q) => (me.token ? q.action !== 'create' : q.action === 'create' || q.action === 'join'));
         queued = [];
@@ -103,15 +122,25 @@
       console.warn('sound unavailable', e);
     }
   };
-  function toast(text) {
+  function toast(text, ms = 3200) {
     const o = $('output');
     o.textContent = text;
     o.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => (o.hidden = true), 3200);
+    toastTimer = setTimeout(() => (o.hidden = true), ms);
   }
 
   // ---------- state changes drive sound and picture on the TV ----------
+  // started from a phone, or opened again in the middle: the browser may want one click here before there is any sound
+  let asked = false;
+  async function wake() {
+    if (asked || !remote) return;
+    asked = true;
+    if (!(await remote.free())) return void (SOUND.ready || (toast('Click this screen once to turn the sound on.', 1e8), (asked = 'click')));
+    audio();
+    lastClip = lastStage = null;
+    if (st) onState(st);
+  }
   let lastClip = null,
     lastStage = null,
     endingPlayed = null;
@@ -119,6 +148,8 @@
     document.body.dataset.stage = st.stage;
     if (isTV()) {
       const s = st;
+      if (s.muted !== SOUND.muted) SOUND.mute(s.muted);
+      if (!SOUND.ready && s.stage !== 'lobby') wake();
       if (s.amb) (SOUND.ambience(s.amb), ART.weatherFor(s.amb));
       if (s.shot) ART.show(s.shot, { cut: s.stage === 'action', alt: s.alt });
       updateFeedbackContext();
@@ -141,12 +172,14 @@
         if (s.stage === 'lobby') (SOUND.ambience('village_dawn'), SOUND.music(null), ART.show('cover'));
       }
       if (s.stage === 'override' && prev?.stage === 'override' && prev.by !== s.by) SOUND.sting('pick');
+      SOUND.beat(['choose', 'override'].includes(s.stage) && !s.paused && s);
       if (s.paused) SOUND.stopVoice();
       speakFor(s);
     }
     // a page about somebody is written once; people coming and going does not write it again
-    if (st.stage === 'ending' && st.album?.page && prev?.stage === 'ending' && prev.seq === st.seq && !prev.album?.card === !st.album.card) return;
+    if ((isTV() || prev?.lead === st.lead) && prev?.muted === st.muted && st.stage === 'ending' && st.album?.page && prev?.stage === 'ending' && prev.seq === st.seq && !prev.album?.card === !st.album.card) return;
     if (st.stage !== lastStage || st.stage === 'lobby' || st.stage === 'ending' || !prev || prev.seq !== st.seq) render();
+    else if (st.stage !== 'action' && (prev.paused !== st.paused || prev.muted !== st.muted || (!isTV() && prev.lead !== st.lead))) render();
     else if (['choose', 'override'].includes(st.stage)) (render(), main.classList.add('same')); // somebody answered: only the marks change
     lastStage = st.stage;
   }
@@ -154,7 +187,19 @@
   // ---------- who everybody was: the pages after the ending ----------
   let sheet = null,
     quoted = null;
-  import('./who.js').then((m) => ((sheet = m), st?.album?.page && render()));
+  // player one's phone runs the story, like the big screen
+  let remote = null,
+    REMOTE = null;
+  let late = null;
+  let marks = null; // the line on the bar
+  import('./marks.js').then((m) => (marks = m));
+  import('./late.js').then((m) => ((late = m), st && st.stage !== 'action' && render()));
+  const entry = (s) => ({ img: qr ? `<img src="${qr}" alt="QR code to join">` : '', url: joinUrl, code: s.people.length < s.cap && me.code });
+  const missed = (s) => late?.missed(s.missed) || '';
+  import('./remote.js').then((m) => ((remote = m), (REMOTE = m.remote({ go: 'big', link: 'quiet', act: 'act' })), st && (isTV() ? !SOUND.ready && st.stage !== 'lobby' && wake() : render())));
+  const boss = () => !!REMOTE && !me.host && st.lead === st.me;
+  const first = () => st.people[st.lead]?.name || '';
+  import('./who.js').then((m) => ((sheet = m), st?.stage === 'ending' && render()));
   const LAMPS = ['#f2b25a', '#7cc6fe', '#e5625e', '#7fd28f', '#c7a6ff', '#f7e08a', '#f7b2c4', '#6fd6d0', '#e8935a', '#a9c46c', '#9aa7ff', '#d9d3c4'];
   const WHO = {
     t: { was: 'Field report', moment: 'The choice that gave you away', like: 'Most like', room: 'The expedition' },
@@ -188,7 +233,7 @@
     const view = isTV() ? TV[st.stage] : PHONE[st.stage];
     if (drawn !== st.stage + st.seq) ((drawn = st.stage + st.seq), (since = performance.now()));
     main.className = (isTV() ? 'tv-' : 'ph-') + st.stage + (st.paused ? ' paused' : '');
-    main.innerHTML = (view ? view(st) : '') + (isTV() && st.stage !== 'lobby' ? chrome(st) : '') + (st.paused && isTV() ? pausedPanel() : '');
+    main.innerHTML = (!isTV() && REMOTE ? REMOTE.bar(st, boss()) : '') + (!isTV() && REMOTE && st.paused ? REMOTE.paused(boss() && 'Back to the lobby') : view ? view(st) : '') + (isTV() && st.stage !== 'lobby' ? chrome(st) : '') + (st.paused && isTV() ? pausedPanel() : '');
     if (st.stage === 'action' && (isTV() ? st.mine : st.mine && !st.done)) startAction();
     if (st.stage === 'ending') afterEnding();
     bind();
@@ -244,10 +289,11 @@
         <button data-act="mute" title="Sound (M)" class="${SOUND.muted ? 'off' : ''}">${ICON.sound}</button>
         <button data-act="full" title="Full screen (F)">${ICON.full}</button>
       </nav>
-      ${s.solo || s.stage === 'lobby' ? '' : `<p class="room">Join: <b>${esc(me.code)}</b></p>`}`;
+      ${late && !s.solo && ['title', 'choose'].includes(s.stage) ? late.way(entry(s)) : ''}
+      ${s.people.length >= s.cap ? '' : `<p class="room">Join: <b>${esc(me.code)}</b></p>`}`;
   }
   function pausedPanel() {
-    return `<div class="pause"><h2>Paused</h2><button data-act="pause">Resume</button><button data-act="lobby" class="quiet">Back to the lobby</button></div>`;
+    return `<div class="pause"><h2>Paused</h2><button data-act="pause">Resume</button><button data-act="lobby" class="quiet">Back to the lobby</button>${late?.still(entry(st)) || ''}</div>`;
   }
   const speaker = (l) => `<b class="who" style="color:${CAST[l.who][1]}">${CAST[l.who][0]}${l.radio ? ' <i>(radio)</i>' : ''}</b>`;
   const timer = (s) => (s.left && s.limit ? `<div class="timer" style="--t:${s.left}ms;--w:${(100 * s.left) / s.limit}%"></div>` : '');
@@ -263,6 +309,14 @@
   const spare = (s) => (s.people[s.me].overrides === 1 ? 'This is your last one.' : `You have ${s.people[s.me].overrides}.`);
   const force = (s) => (s.can ? `<button class="force" ${s.mine < 0 ? 'disabled' : `data-force="${s.mine}"`}>Override the vote<small>${s.mine < 0 ? 'Pick an answer first.' : `Locks in your answer. ${spare(s)}`}</small></button>` : '');
 
+  const settings = (s) => `<div class="settings">
+            <label>Time to choose
+              ${['20s', '30s', 'Wait for all'].map((t, i) => `<button data-set="timer" data-v="${i}" class="${s.settings.timer === i ? 'on' : ''}">${t}</button>`).join('')}</label>
+            <label>Speech pace
+              ${['Slower', 'Normal', 'Faster'].map((t, i) => `<button data-set="pace" data-v="${i}" class="${s.settings.pace === i ? 'on' : ''}">${t}</button>`).join('')}</label>
+            <label>Overrides each
+              ${['None', '1', '2', '3'].map((t, i) => `<button data-set="overrides" data-v="${i}" class="${s.settings.overrides === i ? 'on' : ''}">${t}</button>`).join('')}</label>
+          </div>`;
   const TV = {
     lobby: (s) => `
       <section class="lobby">
@@ -274,15 +328,9 @@
             <li>Watch the cold box. When it runs out, the vaccine is useless.</li>
             <li>Some moments need quick hands. They will not warn you.</li>
           </ol>
-          <div class="settings">
-            <label>Time to choose
-              ${['20s', '30s', 'Wait for all'].map((t, i) => `<button data-set="timer" data-v="${i}" class="${s.settings.timer === i ? 'on' : ''}">${t}</button>`).join('')}</label>
-            <label>Speech pace
-              ${['Slower', 'Normal', 'Faster'].map((t, i) => `<button data-set="pace" data-v="${i}" class="${s.settings.pace === i ? 'on' : ''}">${t}</button>`).join('')}</label>
-            <label>Overrides each
-              ${['None', '1', '2', '3'].map((t, i) => `<button data-set="overrides" data-v="${i}" class="${s.settings.overrides === i ? 'on' : ''}">${t}</button>`).join('')}</label>
-          </div>
+          ${settings(s)}
           <button class="big" data-act="start">${s.people.length ? 'Start the story' : 'Play on this screen'}</button>
+          ${first() ? `<p class="hint">Or ${esc(first())} starts it, on their phone.</p>` : ''}
           <p class="hint">${s.people.length ? 'Ties go to the captain, a role that changes every chapter.' : 'No phones? Play with the keyboard: Space to continue, 1–4 to choose.'}</p>
         </div>
         <div class="right">
@@ -400,36 +448,23 @@
       return [];
     }
   }
+  const all = (s) => sheet?.did([['Because you…', s.because]], 'quiet', isTV() ? '<h3>Endings</h3><div class="grid" id="grid"></div>' : '') || '';
   function endingView(s, tv) {
     if (tv && s.album?.page) return pages(s);
     if (!tv && s.album?.card && sheet) return `<section class="after">${sheet.page(s.album.card, WHO)}</section>`;
     if (!tv)
       return `<section class="ph-end"><p class="kicker">Ending</p><h1>${esc(s.title)}</h1><p>${esc(s.outcome)}. ${esc(s.tierText)}.</p>
-        ${s.people.filter((p, i) => i === s.me).map((p) => `<p class="small">You agreed with the group ${p.agree}% of the time.</p>`).join('')}
         <p class="hint">Look at the big screen. There is a report on everybody, and yours is in it.</p></section>`;
     const got = new Set(found());
     got.add(s.id);
     return `
       <section class="ending" tabindex="0">
-        <header>
-          <p class="kicker">${got.size} of ${s.endingCount} endings found</p>
-          <h1>${esc(s.title)}</h1>
-          <p class="verdict">${esc(s.outcome)} · ${esc(s.tierText)}</p>
-          <div class="epilogue"></div>
-          <p class="again"><button class="big" data-turn="1">Who were you in all this?</button></p>
-        </header>
-        <div class="cols">
-          <div>
-            <h3>What became of them</h3>
-            <ul class="fates">${s.fates.map(([who, t]) => `<li><b style="color:${CAST[who][1]}">${CAST[who][0]}</b><span>${esc(t)}</span></li>`).join('')}</ul>
-          </div>
-          <div>
-            <h3>Because you…</h3>
-            <ol class="because">${s.because.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
-          </div>
-        </div>
-        <div class="found"><h3>Endings</h3><div class="grid" id="grid"></div><p class="small">Each row is a different fate for the jungle story. Left to right: Itai saved, help came late, the vaccine lost.</p></div>
-        <p class="again"><button class="quiet" data-act="start">Play again</button> <button class="quiet" data-act="lobby">Lobby</button></p>
+        <p class="kicker">${got.size} of ${s.endingCount} endings found</p>
+        <h1>${esc(s.title)}</h1>
+        <p class="verdict">${esc(s.outcome)} · ${esc(s.tierText)}</p>
+        <div class="epilogue"></div>
+        <ul class="fates">${s.fates.filter(([who]) => who !== 'ITAI').map(([who, t]) => `<li><b style="color:${CAST[who][1]}">${CAST[who][0]}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+        <p class="again"><button class="big" data-turn="1">Who were you in all this?</button> <button class="quiet" data-act="start">Play again</button> <button class="quiet" data-act="lobby">Lobby</button> ${all(s)}</p>
       </section>`;
   }
   let ENDINGS = null;
@@ -468,16 +503,20 @@
 
   // ---------- phones ----------
   const PHONE = {
-    lobby: (s) => `<section class="ph-wait"><h1 class="logo small">CANOPY</h1><p>You're in, <b>${esc(s.people[s.me]?.name)}</b>.</p><p class="hint">Watch the big screen. The story starts soon.${s.settings.overrides ? ` You can override the vote ${['', 'once', 'twice', 'three times'][s.settings.overrides]} in this story.` : ''}</p><button class="quiet" data-act="leave">Leave</button></section>`,
-    title: (s) => `<section class="ph-wait"><p class="kicker">Chapter ${s.ch + 1}</p><h1>${esc(s.title)}</h1><p>${esc(s.goal)}</p></section>`,
+    lobby: (s) => boss() ? `<section class="desk ph-wait"><h2>You are player one.</h2><p>Start when everybody is in.</p>
+      <button class="big" data-act="start">Start the story</button>
+      ${s.people.length > 1 ? `<div class="guests">${s.people.map((p, i) => (i === s.me ? '' : `<button class="out" data-act="remove" data-seat="${i}" aria-label="Remove ${esc(p.name)}">${esc(p.name)}<b>×</b></button>`)).join('')}</div>` : ''}
+      ${settings(s)}<button class="quiet" data-act="leave">Leave</button></section>` : `<section class="ph-wait"><h1 class="logo small">CANOPY</h1><p>You're in, <b>${esc(s.people[s.me]?.name)}</b>.</p><p class="hint">Watch the big screen. ${esc(first()) || 'The host'} starts the story.${s.settings.overrides ? ` You can override the vote ${['', 'once', 'twice', 'three times'][s.settings.overrides]} in this story.` : ''}</p><button class="quiet" data-act="leave">Leave</button></section>`,
+    title: (s) => `<section class="ph-wait"><p class="kicker">Chapter ${s.ch + 1}</p><h1>${esc(s.title)}</h1><p>${esc(s.goal)}</p>${missed(s)}</section>`,
     scene: (s) => `<section class="ph-scene">${speaker(s.line)}<p>${esc(s.line.text)}</p>
-      <button class="quiet" data-act="skip" ${s.skipped ? 'disabled' : ''}>${s.skipped ? 'Waiting for the others…' : 'Skip line'}</button></section>`,
+      ${boss() ? '' : `<button class="quiet" data-act="skip" ${s.skipped ? 'disabled' : ''}>${s.skipped ? 'Waiting for the others…' : 'Skip line'}</button>`}${missed(s)}${late && s.people.length < s.cap ? late.bring(me.code) : ''}</section>`,
     choose: (s) => `<section class="ph-choose">
       ${s.captain === s.me ? `<p class="captain">${ICON.crown} You are the captain. Ties go your way.</p>` : ''}
       <h2>${esc(s.ask)}</h2>
       <ol>${s.options.map((o, i) => `<li><button data-vote="${i}" class="${s.mine === i ? 'mine' : ''}">${esc(o)}</button></li>`).join('')}</ol>
       ${timer(s)}
       ${force(s)}
+      ${missed(s)}
     </section>`,
     override: (s) => {
       const picked = esc(s.options[s.picked]), wait = (p) => `<section class="ph-wait"><h2>${picked}</h2><p>${p}</p></section>`;
@@ -487,9 +526,9 @@
         <p>Or override it. ${spare(s)}</p><ol>${s.options.map((o, i) => (i === s.picked ? '' : `<li><button data-force="${i}">${esc(o)}</button></li>`)).join('')}</ol>${timer(s)}</section>`;
     },
     result: (s) => `<section class="ph-wait"><p class="kicker">${esc(s.ask)}</p><h2>${esc(s.options[s.picked])}</h2>${s.forced ? `<p><b>${esc(s.forced)}</b></p>` : ''}${s.note ? `<p>${esc(s.note)}</p>` : ''}</section>`,
-    action: (s) => (s.mine && !s.done ? `<section class="action k-${s.kind}"><div id="pad"></div></section>` : `<section class="ph-wait"><h2>${s.done ? 'Done!' : 'Hold on…'}</h2></section>`),
+    action: (s) => (s.mine && !s.done ? `<section class="action k-${s.kind}"><div id="pad"></div></section>` : `<section class="ph-wait"><h2>${s.done ? 'Done!' : 'Hold on…'}</h2>${s.mine ? '' : '<p>You came in just now. Next time you do this too.</p>'}</section>`),
     actionDone: (s) => `<section class="ph-wait ${s.ok ? 'ok' : 'bad'}"><h2>${s.ok ? 'Made it' : 'Too slow'}</h2><p>${esc(s.note || '')}</p></section>`,
-    ending: (s) => endingView(s, false),
+    ending: (s) => endingView(s, false) + (boss() ? REMOTE.leaf(s.album, { first: 'Who were you in all this?', again: 'Play again', lobby: 'Lobby' }) : '') + (s.album?.card ? '' : all(s)),
   };
 
   // ---------- action moments ----------
@@ -518,19 +557,23 @@
     const seq = kind === 'swipe' ? Array.from({ length: 5 }, () => Math.floor(rnd() * 4)) : [];
     let step = 0,
       wrong = 0;
-    const words = { mash: 'TAP TAP TAP', hold: 'HOLD', tap: 'TAP WHEN THE RINGS MEET', swipe: isTV() ? 'PRESS THE ARROWS' : 'SWIPE', still: 'DON\'T TOUCH ANYTHING' };
-    pad.innerHTML = `<h1 class="label">${esc(s.label)}</h1><p class="how">${words[kind]}</p>
+    const words = { mash: isTV() ? 'Tap the <kbd>space bar</kbd> fast!' : 'Tap fast!', hold: isTV() ? 'Hold the <kbd>space bar</kbd> down!' : 'Hold your finger down!', tap: 'Tap once, when the rings meet!', swipe: isTV() ? 'Press the arrows in order!' : 'Swipe the arrows in order!', still: 'Do not touch anything!' };
+    pad.innerHTML = `<h1 class="label">${esc(s.label)}</h1>${marks ? marks.todo(words[kind], ms) : `<p class="how">${words[kind]}</p>`}
       <div class="stage-pad">${kind === 'tap' ? '<i class="ring target"></i><i class="ring move"></i>' : ''}${kind === 'swipe' ? `<ol class="arrows">${seq.map((a) => `<li>${arrows[a]}</li>`).join('')}</ol>` : ''}<button class="hit" aria-label="${esc(s.label)}"></button></div>
-      <div class="meter"><b></b></div><div class="clock"><b></b></div>`;
-    const bar = $('.meter b', pad),
+      <div class="meter" ${marks?.mark(s.need) || ''}><b></b>${marks?.goal || ''}</div>${marks?.stakes(s.stakes) || ''}<div class="clock"><b></b></div>`;
+    const meter = $('.meter', pad),
       clock = $('.clock b', pad),
       hit = $('.hit', pad),
       move = $('.ring.move', pad);
+    // Keeping still fills the bar with the seconds you last, until you touch something.
+    const calm = () => (score < s.need ? 0.999 : (sent ? 1 : Math.min(0.999, (performance.now() - t0) / ms))) * s.need;
+    const show = () => (meter.dataset.need ? marks.fill(meter, kind === 'still' ? calm() : score, kind === 'still' && score < s.need) : (meter.firstElementChild.style.width = Math.min(100, score * 100) + '%'));
     const target = kind === 'mash' ? Math.max(8, Math.round((ms / 1000) * 6.5)) : 1;
     const finish = () => {
       if (sent) return;
       sent = true;
       cancelAnimationFrame(raf);
+      show(); // a single tap only has a score now
       done(Math.max(0, Math.min(1, score)));
       pad.classList.add('sent');
     };
@@ -611,9 +654,9 @@
       }
       if (kind === 'tap' && move) move.style.transform = `scale(${Math.max(0.2, 3 - (2.6 * t) / (ms * 0.72))})`;
       lastT = now;
-      bar.style.width = Math.min(100, score * 100) + '%';
+      show();
       clock.style.width = Math.max(0, 100 - (100 * t) / ms) + '%';
-      if (t >= ms) return finish();
+      if (t >= ms || (s.solo && ['mash', 'hold', 'swipe'].includes(kind) && score >= s.need)) return finish(); // full: with friends the rest may still need you
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -650,22 +693,25 @@
     if (!st || st.stage !== 'choose' || !st.voting) return;
     send({ action: 'vote', o, seq: st.seq });
   }
-  const turn = (d) => (audio(), send({ action: 'turn', d, seq: st.seq }));
+  const turn = (d) => (isTV() && audio(), send({ action: 'turn', d, seq: st.seq }));
+  if (hub) hub.leaving = () => me.host && st && !st.paused && send({ action: 'pause' }); // the story waits, in case they come back
   function command(act, el) {
-    audio();
+    if (isTV() || act === 'create') audio();
     if (act === 'create') {
       saved = null;
       localStorage.removeItem('canopy:session');
       return send({ action: 'create' });
     }
     if (act === 'start') return send({ action: 'start' });
-    if (act === 'pause') return send({ action: 'pause' });
+    if (act === 'pause') return send({ action: 'pause', on: !st.paused });
     if (act === 'lobby') return send({ action: 'lobby' });
     if (act === 'skip') return send({ action: 'skip', seq: st.seq });
     if (act === 'fine') return send({ action: 'fine', seq: st.seq });
     if (act === 'leave') return send({ action: 'leave' });
-    if (act === 'remove') return send({ action: 'remove', seat: Number(el.dataset.seat) });
-    if (act === 'mute') return (SOUND.mute(!SOUND.muted), render());
+    if (act === 'next') return send({ action: 'next', seq: st.seq });
+    if (act === 'games') return hub?.games();
+    if (act === 'remove') return (isTV() || confirm(`Remove ${st.people[el.dataset.seat]?.name}?`)) && send({ action: 'remove', seat: Number(el.dataset.seat) });
+    if (act === 'mute') return send({ action: 'mute' });
     if (act === 'full') return document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
   }
   addEventListener('keydown', (e) => {
@@ -696,7 +742,11 @@
     }
   });
   // the first touch anywhere unlocks audio
-  addEventListener('pointerdown', () => isTV() && audio(), { once: false });
+  addEventListener('pointerdown', () => {
+    if (!isTV()) return;
+    audio();
+    if (asked === 'click') ((asked = true), ($('output').hidden = true));
+  });
 
   // ---------- context-linked in-game feedback chat box ----------
   const fbRoot = $('#fb-root');

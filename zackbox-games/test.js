@@ -186,3 +186,78 @@ test('every mode can time out with no submissions without stalling or revealing 
     assert.equal(p.stage, 'write');
   }
 });
+test('somebody can join at any moment of every game, and the game still ends', () => {
+  const value = (p, i) =>
+    p.game === 1 || p.game === 5
+      ? [[i, 0, 0]]
+      : p.game === 3
+        ? i % 2
+        : p.game === 6
+          ? i % 4
+          : p.game === 9
+            ? [i % 11, 10 - (i % 11), 0]
+            : 'Reply ' + i;
+  const views = (p) => {
+    for (let i = -1; i < p.people.length; i++) assert(!/undefined|NaN/.test(JSON.stringify(p.view(i))));
+  };
+  for (let game = 0; game < 10; game++)
+    for (const when of ['write', 'caption', 'vote', 'reveal', 'final']) {
+      const p = create(game);
+      let late = -1;
+      for (let k = 0; k < 40 && !(p.stage === 'final' && (late >= 0 || when === 'caption')); k++) {
+        if (p.stage === when && late < 0) {
+          p.people.forEach((o, i) => (o.score = 100 * (i + 1)));
+          late = p.people.length;
+          p.join('Late');
+          assert.equal(p.people[late].score, 100, 'level with whoever is last');
+          views(p);
+        }
+        const before = p.seq;
+        for (let i = 0; i < p.people.length && p.seq === before; i++) {
+          if (['write', 'caption'].includes(p.stage)) p.submit(i, value(p, i));
+          else if (p.stage === 'vote' && p.options(i).length) p.submit(i, p.options(i)[0]);
+        }
+        views(p);
+        if (p.seq === before) {
+          assert(['reveal', 'final'].includes(p.stage), `game ${game}, joined in ${when}: nobody is left waiting in ${p.stage}`);
+          p.advance();
+        }
+      }
+      assert.equal(p.stage, 'final');
+    }
+});
+test('a late player answers at once while answers are open, and only votes when they are not', () => {
+  const p = create(0);
+  p.submit(0, 'a');
+  p.join('Late');
+  p.submit(1, 'b');
+  p.submit(2, 'c');
+  assert.equal(p.stage, 'write', 'the round waits for the newcomer');
+  p.submit(3, 'd');
+  assert.equal(p.stage, 'vote');
+  p.join('Later');
+  assert.equal(p.view(4).options.length, 4);
+  const pair = create(7);
+  sendAll(pair, (i) => 'memory ' + i);
+  pair.join('Late');
+  assert.deepEqual(pair.view(3).options, [], 'this round has nobody left to pair them with');
+  assert.equal(pair.view(3).item, undefined);
+});
+test('anybody can stop the clock, and it goes on where it was', () => {
+  const p = create(0),
+    seq = p.seq;
+  p.deadline = Date.now() + 9000;
+  p.pause(true);
+  p.pause(true);
+  assert.equal(p.deadline, 0);
+  assert(p.view(1).paused && p.view(1).left > 8000);
+  assert.equal(p.seq, seq, 'what people were writing is still theirs');
+  p.pause(false);
+  assert(p.deadline > Date.now() + 8000 && !p.view(-1).paused);
+  p.pause(true);
+  p.advance();
+  assert(!p.view(-1).paused, 'the host can move on, and that ends the pause');
+  p.phase('reveal');
+  p.pause(true);
+  assert(!p.view(-1).paused, 'there is no clock to stop');
+});

@@ -67,7 +67,7 @@ const server = http.createServer((req, res) => {
     'Content-Length': end - start + 1,
     ...(range ? { 'Content-Range': 'bytes ' + start + '-' + end + '/' + size } : {}),
     'Content-Type': types[file.split('.').pop()] || 'application/octet-stream',
-    'Cache-Control': /^\/(voice\/.*mp3|vendor|fonts)/.test(file) ? 'public, max-age=3600' : 'no-store',
+    'Cache-Control': /^\/((voice|sound)\/.*mp3|vendor|fonts)/.test(file) ? 'public, max-age=3600' : 'no-store',
     'Content-Security-Policy':
       "default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
   });
@@ -81,11 +81,18 @@ const wss = new WebSocketServer({ server, path: base + '/ws', maxPayload: 16384 
 function send(ws, data) {
   if (ws.readyState === 1 && ws.bufferedAmount < 256000) ws.send(JSON.stringify(data));
 }
+// Player one: the first phone that is still here, unless the hub in front says it is somebody else. That phone can do everything
+// the big screen can, except close the room.
+function lead(room) {
+  const p = room.party.people,
+    i = p.findIndex((a) => a.online && a.name.toLowerCase() === room.first);
+  return i >= 0 ? i : p.findIndex((a) => a.online);
+}
 function update(room) {
   if (!room.links.size) room.empty ||= Date.now();
   else room.empty = 0;
   for (const [id, ws] of room.links)
-    send(ws, { state: room.party.view(id === room.host ? -1 : room.ids.indexOf(id)), code: room.code });
+    send(ws, { state: { ...room.party.view(id === room.host ? -1 : room.ids.indexOf(id)), lead: lead(room), muted: !!room.muted }, code: room.code });
 }
 const token = () => randomBytes(20).toString('hex');
 function code() {
@@ -182,26 +189,26 @@ wss.on('connection', (ws, req) => {
     if (room.links.get(id) !== ws) return;
     let ok = false;
     const a = m.action;
-    if (['vote', 'force', 'fine', 'skip', 'act', 'progress', 'look', 'ready'].includes(a) && m.seq !== p.seq) return;
+    if (['vote', 'force', 'fine', 'skip', 'act', 'progress'].includes(a) && m.seq !== p.seq) return;
     if (a === 'vote') ok = p.vote(seat, m.o);
     else if (a === 'force') ok = p.force(seat, m.o);
     else if (a === 'fine') ok = p.fine(seat);
     else if (a === 'act') ok = p.act(seat, Number(m.score));
     else if (a === 'progress') ok = p.progress(seat, Number(m.score));
-    else if (a === 'look') ok = p.look(seat, m.i);
-    else if (a === 'ready') ok = p.ready(seat);
     else if (a === 'skip' && !host) ok = p.skip(seat);
+    else if (a === 'pause') ok = (typeof m.on !== 'boolean' || m.on === !p.paused) && p.pause(); // anybody's phone
     else if (a === 'leave' && !host && p.stage === 'lobby') {
       room.ids.splice(seat, 1);
       p.remove(seat);
       room.links.delete(id);
-      send(ws, { reset: true });
+      send(ws, { reset: true, out: true });
       ws.close();
       ok = true;
-    } else if (host) {
+    } else if (host || seat === lead(room)) {
       if (a === 'next' && m.seq === p.seq) ok = p.advance();
       else if (a === 'turn' && m.seq === p.seq) ok = p.turn(m.d);
-      else if (a === 'pause') ok = p.pause();
+      else if (a === 'mute') ((room.muted = !room.muted), (ok = true));
+      else if (a === 'first' && host) ((room.first = clean(m.name, 14).toLowerCase()), (ok = true));
       else if (a === 'start' && (p.stage === 'lobby' || p.stage === 'end')) (p.start(), (ok = true));
       else if (a === 'lobby' && (p.stage === 'end' || p.paused)) (p.setStage('lobby', {}, 0), (ok = true));
       else if (a === 'settings' && p.stage === 'lobby' && m.settings && typeof m.settings === 'object') {
@@ -215,6 +222,7 @@ wss.on('connection', (ws, req) => {
         a === 'remove' &&
         Number.isInteger(m.seat) &&
         room.ids[m.seat] &&
+        m.seat !== seat &&
         (p.stage === 'lobby' || !p.people[m.seat].online)
       ) {
         const [gone] = room.ids.splice(m.seat, 1);
@@ -222,11 +230,11 @@ wss.on('connection', (ws, req) => {
         const client = room.links.get(gone);
         room.links.delete(gone);
         if (client) {
-          send(client, { reset: true, error: 'You were removed from the story.' });
+          send(client, { reset: true, out: true, error: 'You were removed from the story.' });
           client.close();
         }
         ok = true;
-      } else if (a === 'close') {
+      } else if (a === 'close' && host) {
         rooms.delete(room.code);
         for (const client of room.links.values()) {
           send(client, { reset: true, error: 'The story has ended.' });

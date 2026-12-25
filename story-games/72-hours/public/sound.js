@@ -1,7 +1,8 @@
 // The mixer. Every sound is a recording in audio/ (rendered by tools/audio); this decides what plays, where and how loud.
 // Four buses: voices, places, music, effects. Whoever is speaking always wins: the rest steps back until they finish.
-const LEVEL = { voice: 1.45, amb: 0.62, music: 0.36, fx: 0.9 };
-const DUCK = { amb: 0.62, music: 0.55 }; // while somebody speaks
+import { heart } from './heart.js';
+const LEVEL = { voice: 1.45, amb: 0.34, music: 0.19, fx: 0.9 };
+const DUCK = { amb: 0.5, music: 0.5 }; // while somebody speaks
 
 // A place is its echo, its beds [file, level], and single calls [names, how many, seconds between, level, how far apart].
 const PLACES = {
@@ -14,7 +15,7 @@ const PLACES = {
   canopy: { room: 'forest', wet: 0.16, beds: [['wind_soft', 0.9], ['leaves', 0.8], ['insects', 0.35]], calls: [['creak', 5, 7, 1, 0.5], ['toucan', 6, 19, 0.5, 0.9], ['bird', 6, 13, 0.6, 0.9]] },
   jungle_day: { room: 'forest', wet: 0.22, beds: [['insects', 0.85], ['wind_soft', 0.4], ['leaves', 0.3]], calls: [['toucan', 6, 15, 0.7, 0.9], ['bird', 6, 6, 0.9, 1], ['rustle', 5, 12, 0.7, 0.9]] },
   night_jungle: { room: 'night', wet: 0.28, beds: [['night', 0.75], ['frogs', 0.45]], calls: [['frog', 6, 3.5, 0.9, 0.9], ['rustle', 5, 14, 0.8, 0.9], ['roar', 3, 34, 0.5, 0.8]] },
-  // chapters 3 to 6
+  // along the roads
   creek: { room: 'forest', wet: 0.2, beds: [['brook', 0.8], ['insects', 0.45], ['leaves', 0.25]], calls: [['plop', 5, 9, 0.8, 0.8], ['bird', 6, 9, 0.8, 1], ['toucan', 6, 21, 0.5, 0.9]] },
   wind_high: { room: 'valley', wet: 0.12, beds: [['wind_hard', 0.8], ['wind_soft', 0.7], ['insects', 0.25]], calls: [['bird', 6, 13, 0.5, 1], ['roar', 3, 40, 0.35, 0.9]] },
   stream: { room: 'forest', wet: 0.24, beds: [['brook', 0.5], ['insects', 0.6], ['wind_soft', 0.3]], calls: [['drip', 4, 6, 0.8, 0.8], ['bird', 6, 11, 0.7, 1], ['frog', 6, 16, 0.5, 0.9]] },
@@ -54,7 +55,7 @@ const RESTS = { warm: 1, calm: 1, sad: 1 }, PLAY = 40, REST = 34;
 const LEAD = { thunder: 480, engine_cough: 320, fall_crash: 120, plane_crash: 250, car_door: 420, radio: 170, static: 200, alarm: 200, metal: 200, grab: 120, latch: -650, camera: -500, chop: 200, creak_big: 350, engine_start: -900, howlers: -1100, wrench: 200, shot: 350, shots: 420, explosion: 750, crash_wood: 500, splash: 250, dive_in: 450, wave: 500, growl: -500, dogs: 500, flare: 300, chains_drop: -600, dolphin: 300 };
 const BIG = { thunder: 3, plane_crash: 5, fall_crash: 2.6, creak_big: 2, engine_cough: 1.5, howlers: 4, truck: 3, engine_start: 3, explosion: 4.5, crash_wood: 3, shots: 2.2, shot: 2, growl: 2, wave: 2, dive_in: 1.5 };
 
-let ac, root, master, bus, duck, meter, info, readyInfo, place, mood, chain, voice, hiss, playing = [];
+let pulse, ac, root, master, bus, duck, meter, info, readyInfo, place, mood, chain, voice, hiss, playing = [];
 const bytes = new Map(), buffers = new Map();
 export const S = { muted: false };
 const now = () => ac.currentTime;
@@ -92,8 +93,11 @@ export function init(base) {
   chain.thought = filter('lowshelf', 220, 0.7, 2.5);
   link(chain.thought, filter('lowpass', 6500), glue(), gain(0.31, bus.voice));
   readyInfo = fetch(root + 'audio/audio.json').then((r) => r.json()).then((j) => ((info = j), fetchAll())).catch(() => (info ||= { files: {}, loops: { story: 40.32, dread: 23.04 }, voices: {} }));
+  pulse = heart(ac, bus.fx);
   setInterval(tick, 250);
 }
+// while they choose: st is the question, or nothing
+export const beat = (st) => (st ? pulse?.start(st.left, st.limit) : pulse?.stop());
 export const ready = () => !!ac && ac.state === 'running';
 let held = false;
 const volume = (tc) => to(master.gain, S.muted ? 0 : held ? 0.35 : 1, tc); // paused: still there, further off

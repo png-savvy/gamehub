@@ -124,6 +124,7 @@
     { const t = performance.now(), gap = t - lastWorld; if (lastWorld && gap > 250 && !document.hidden) { (R.netLog || (R.netLog = [])).push([Math.round(t / 1000), Math.round(gap)]); if (R.netLog.length > 12) R.netLog.shift(); } }
     if (m.meta && m.meta.stalls) R.srvStalls = m.meta.stalls;
     lastWorld = performance.now();
+    if (window.GameHub) window.GameHub.busy = m.ph === 'lobby' || m.ph === 'over' ? 0 : 2;
     if (m.meta) {
       syncClock(m.meta.now);
       // the server restarted with newer code: reload this page so it runs the same scripts.
@@ -1053,9 +1054,13 @@
 
   window.addEventListener('resize', () => R.resize());
   fetch((window.LE_BASE || '') + '/info').then((r) => r.json()).then((info) => {
+    if (window.GameHub && info.room) {              // the hub in front of the games moves the whole party between them (hub/public/party.js)
+      window.GameHub.leaving = () => gact('pause', true);
+      window.GameHub.here({ room: info.room, host: true });
+    }
     const short = info.joinUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
     $('url').textContent = short;
-    R.joinText = short;
+    R.joinText = $('pauseUrl').textContent = short;
   }).catch(() => { $('url').textContent = location.host; });
 
   // the browser only allows sound after a click or key press

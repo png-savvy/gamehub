@@ -68,7 +68,7 @@ module.exports = {
     place: 'in', amb: 'dark',
     lines: [['NELL', 'Shut the door! Shut it, shut it!', { shot: 'taken', mood: 'afraid', fx: 'burst' }]],
     action: {
-      kind: 'pull', label: 'Get the door shut!', ms: 6500, need: 0.55, shot: 'taken',
+      kind: 'pull', label: 'Get the door shut!', ms: 6500, stakes: ['It gets in', 'You shut it out'], need: 0.55, shot: 'taken',
       okFx: (s) => ((s.f.was = s.taken), kill(s, s.taken)), failFx: (s) => (s.f.was = s.taken),
       okNote: 'The door closes on four fingers. They keep moving for a while.', failNote: 'It is much stronger than the person it is wearing.',
       after: 'You saw what was wearing your friend.', ok: 'c3_safe', fail: 'e_company',
@@ -83,7 +83,7 @@ module.exports = {
       ['NELL', 'It is asleep. It is keeping warm. Back away. Slowly.', { shot: 'nest', mood: 'afraid', fx: 'growl' }],
     ],
     action: {
-      kind: 'still', label: 'Back away without a sound.', ms: 8000, need: 0.72, shot: 'nest',
+      kind: 'still', label: 'Back away without a sound.', ms: 8000, stakes: ['It hears you', 'You get away'], need: 0.72, shot: 'nest',
       okFx: (s) => (s.f.sawNest = true), failFx: (s) => ((s.f.sawNest = true), kill(s, other(s))),
       okNote: 'Five steps. Ten steps. The snow has never sounded so loud.', failNote: 'An arm comes out of the dark. It is much too long.',
       after: 'You saw it sleeping, wrapped around the hot engine.', ok: 'c3_out', fail: 'c3_grab',

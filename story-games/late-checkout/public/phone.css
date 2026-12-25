@@ -9,3 +9,7 @@ html,body{height:auto;min-height:100%;overflow:hidden auto}body{font-size:17px;b
 #phone .out{margin:auto auto 0;padding:1rem;text-decoration:underline;color:#d8c48f}
 #oops{position:fixed;left:1rem;right:1rem;bottom:1.4rem;padding:.9rem 1rem;background:#a31f1d;color:#fff2d2;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}#oops.on{opacity:1}
 #phone .force{margin-top:auto;padding:.9rem 1rem .7rem;border:.15rem solid #a31f1d;background:#0005;text-align:center;font-size:1.25rem;opacity:.6}#phone .force small{display:block;font-size:1rem}#phone .force:not(:disabled){background:#a31f1d;color:#fff2d2;opacity:1}#phone .or{margin-top:1rem}
+
+/* player one's phone also carries the buttons of the big screen */
+.first #phone{min-height:0}.first #phone.wait h2{margin-top:1.2rem}#hand{max-width:30rem;margin:auto;padding:0 1.2rem max(1.2rem,env(safe-area-inset-bottom));display:grid;gap:.9rem}#hand .tag{width:100%;font-size:1.2rem;min-height:3.9rem;padding:.7rem 1rem .6rem 4.7rem}
+#hand .plain{padding:.5rem;text-align:center;text-decoration:underline;color:#d8c48f}#hand .boss{margin:0}#hand .seg button,#hand .out{border:.1rem solid #d8c48f80;background:#0005}#hand .seg .on{background:#a31f1d;border-color:#a31f1d;color:#fff2d2}

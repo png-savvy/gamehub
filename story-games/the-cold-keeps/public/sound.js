@@ -1,7 +1,8 @@
 // The mixer. Every sound is a recording in audio/ (rendered by tools/audio); this decides what plays, where and how loud.
 // Four buses: voices, places, music, effects. Whoever is speaking always wins: the rest steps back until they finish.
-const LEVEL = { voice: 1.45, amb: 0.62, music: 0.36, fx: 0.9 };
-const DUCK = { amb: 0.62, music: 0.55 }; // while somebody speaks
+import { heart } from './heart.js';
+const LEVEL = { voice: 1.45, amb: 0.34, music: 0.19, fx: 0.9 };
+const DUCK = { amb: 0.5, music: 0.5 }; // while somebody speaks
 
 // A place is its echo, its beds [file, level], and single calls [names, how many, seconds between, level, how far apart].
 const PLACES = {
@@ -20,7 +21,7 @@ const GROUPS = { cold: ['low', 'glass', 'strings', 'pulse', 'tune'] };
 const MOODS = {
   lobby: { low: 0.8, glass: 0.8, tune: 0.9 },
   quiet: { low: 0.6, glass: 0.5 },
-  choose: { low: 0.8, pulse: 0.8, glass: 0.4 },
+  choose: { low: 0.8, glass: 0.4 },
   look: { glass: 0.8, low: 0.4 },
   fear: { low: 0.9, strings: 0.8, glass: 0.3 },
   tense: { low: 1, strings: 1.1, pulse: 1.2 },
@@ -33,7 +34,7 @@ const RESTS = { quiet: 1, fear: 1 }, PLAY = 26, REST = 40;
 const LEAD = { burst: 900, horn: 700, tin: 1500, powerdown: 900, click: 400, static: 250, crunch: 500, growl: 500, door: 350, ice: 300 };
 const BIG = { burst: 4, horn: 3, powerdown: 3 };
 
-let ac, root, master, bus, duck, meter, info, readyInfo, place, mood, chain, voice, hiss, playing = [];
+let pulse, ac, root, master, bus, duck, meter, info, readyInfo, place, mood, chain, voice, hiss, playing = [];
 const bytes = new Map(), buffers = new Map();
 export const S = { muted: false };
 const now = () => ac.currentTime;
@@ -71,8 +72,11 @@ export function init(base) {
   chain.thought = filter('lowshelf', 220, 0.7, 2.5);
   link(chain.thought, filter('lowpass', 6500), glue(), gain(0.31, bus.voice));
   readyInfo = fetch(root + 'audio/audio.json').then((r) => r.json()).then((j) => ((info = j), fetchAll())).catch(() => (info ||= { files: {}, loops: { cold: 48 }, voices: {} }));
+  pulse = heart(ac, bus.fx);
   setInterval(tick, 250);
 }
+// while they choose: st is the question, or nothing
+export const beat = (st) => (st ? pulse?.start(st.left, st.limit) : pulse?.stop());
 export const ready = () => !!ac && ac.state === 'running';
 let held = false;
 const volume = (tc) => to(master.gain, S.muted ? 0 : held ? 0.35 : 1, tc); // paused: still there, further off
@@ -204,6 +208,7 @@ function tickPlace(p) {
   for (const c of p.calls) {
     if (t < c.next) continue;
     c.next = t + c.every * (0.45 + Math.random() * 1.1);
+    if (c.set === 'heart' && pulse.on) continue; // one heart at a time
     if (voice && Math.random() < 0.5) continue; // the forest leaves gaps for people, mostly
     let k = pick(c.n);
     if (k === c.last) k = 1 + (k % c.n);

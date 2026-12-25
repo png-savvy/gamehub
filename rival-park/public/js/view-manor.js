@@ -3,7 +3,7 @@
 // laid over it, and lantern light lifts the wash to show the drawing underneath.
 (function () {
   'use strict';
-  const TAU = Math.PI * 2, G = RP.GAMES.manor, g = G.MAP, K = G.K;
+  const TAU = Math.PI * 2, G = RP.GAMES.manor, K = G.K;
   const LIFT = 0.34;
   const INK = '#120d09', SEPIA = '#3b2a1a', PAPER = '#e8d8b2', PAPER_HI = '#f5ebd0', PAPER_LO = '#c9b386', WALL = '#8a7350',
     AMBER = '#ffb23e', AMBER_HI = '#ffe2a0', BLOOD = '#b81f27', BLOOD_HI = '#e8362f', GHOST = '#dfe9e3', WASH = '#464e5e', NIGHT = '#09080a';
@@ -103,6 +103,33 @@
       c.fillRect(0.475 * s, -0.12 * s, 0.05 * s, 0.26 * s);
       c.fillStyle = PAPER_HI; c.fillRect(0.465 * s, -0.3 * s, 0.07 * s, 0.2 * s); c.strokeRect(0.465 * s, -0.3 * s, 0.07 * s, 0.2 * s);
       c.beginPath(); c.moveTo(0.5 * s, -0.3 * s); c.lineTo(0.5 * s, -0.37 * s); c.stroke();
+    } else if (kind === 4) {                           // a stone tomb with a cross cut in the lid
+      box(0.05, 0.42, 0.9, 0.46, '#8b8168'); vhatch(0.05, 0.42, 0.9, 0.46, 14, 0.45);
+      box(0.0, -0.16, 1.0, 0.6, '#d3c8a6');
+      c.save(); c.lineWidth = Math.max(1, s * 0.025); c.strokeRect(0.08 * s, -0.09 * s, 0.84 * s, 0.46 * s); c.restore();
+      c.fillStyle = '#6f664f'; c.fillRect(0.2 * s, 0.1 * s, 0.6 * s, 0.09 * s); c.fillRect(0.58 * s, -0.04 * s, 0.09 * s, 0.37 * s);
+    } else if (kind === 5) {                           // a palm in a tub
+      c.fillStyle = '#a48556'; c.beginPath(); c.moveTo(0.18 * s, 0.36 * s); c.lineTo(0.82 * s, 0.36 * s); c.lineTo(0.72 * s, 0.88 * s); c.lineTo(0.28 * s, 0.88 * s); c.closePath(); c.fill(); c.stroke();
+      vhatch(0.52, 0.38, 0.24, 0.48, 6, 0.45);
+      c.fillStyle = '#5e4930'; c.beginPath(); c.ellipse(0.5 * s, 0.36 * s, 0.32 * s, 0.09 * s, 0, 0, TAU); c.fill(); c.stroke();
+      for (let k = 0; k < 9; k++) {
+        const a = -Math.PI * (0.04 + k * 0.115) + (rnd() - 0.5) * 0.12, len = s * (0.55 + rnd() * 0.16), ex = 0.5 * s + Math.cos(a) * len, ey = 0.3 * s + Math.sin(a) * len * 0.85 + Math.abs(Math.cos(a)) * s * 0.18;
+        const mx = 0.5 * s + Math.cos(a) * len * 0.5, my = 0.3 * s + Math.sin(a) * len * 0.95, w = s * 0.1;
+        c.fillStyle = k % 2 ? '#7d8a5a' : '#a3aa74';
+        c.beginPath(); c.moveTo(0.5 * s, 0.32 * s); c.quadraticCurveTo(mx - Math.sin(a) * w, my + Math.cos(a) * w, ex, ey); c.quadraticCurveTo(mx + Math.sin(a) * w, my - Math.cos(a) * w, 0.5 * s, 0.32 * s); c.fill(); c.stroke();
+      }
+    } else if (kind === 6) {                           // a three-tile fountain
+      const el = (y, a, b, fill) => { c.fillStyle = fill; c.beginPath(); c.ellipse(1.5 * s, y * s, a * s, b * s, 0, 0, TAU); c.fill(); c.stroke(); };
+      box(0.02, 0.02, 2.96, 2.86, '#cdbd90');
+      c.save(); c.lineWidth = Math.max(1, s * 0.025); c.strokeRect(0.14 * s, 0.14 * s, 2.72 * s, 2.62 * s); c.restore();
+      el(1.55, 1.3, 1.16, '#8b8168'); el(1.48, 1.2, 1.06, '#8fa9a4');
+      c.save(); c.strokeStyle = 'rgba(18,13,9,0.45)'; c.lineWidth = Math.max(1, s * 0.025); c.setLineDash([s * 0.3, s * 0.12]);
+      for (const k of [0.55, 0.75, 0.92]) { c.beginPath(); c.ellipse(1.5 * s, 1.48 * s, 1.2 * k * s, 1.06 * k * s, 0, 0, TAU); c.stroke(); }
+      c.restore();
+      c.fillStyle = '#d3c8a6'; c.beginPath(); c.moveTo(1.36 * s, 0.7 * s); c.lineTo(1.64 * s, 0.7 * s); c.lineTo(1.74 * s, 1.6 * s); c.lineTo(1.26 * s, 1.6 * s); c.closePath(); c.fill(); c.stroke();
+      vhatch(1.5, 0.75, 0.18, 0.8, 5, 0.5);
+      el(0.72, 0.56, 0.2, '#e6d9b4'); el(0.68, 0.44, 0.13, '#8fa9a4');
+      c.fillStyle = '#e6d9b4'; c.beginPath(); c.arc(1.5 * s, 0.46 * s, 0.15 * s, 0, TAU); c.fill(); c.stroke();
     } else {                                           // a cabinet of books
       box(0.07, -0.26, 0.86, 0.24, '#dcc592');
       box(0.07, -0.02, 0.86, 0.87, '#8f7248');
@@ -120,12 +147,19 @@
     }
     c.restore();
   }
-  function bake(ts) {
-    const W = g.w * ts, H = g.h * ts, L = ts * LIFT, rnd = RP.rng(11);
+  // the outline of a cracked wall: a jagged rift through one wall tile, from one side of the wall to the other
+  function rift(c, g, x, y, ts) {
+    const X = x * ts, Y = (y - LIFT) * ts, across = g.solid(x - 1, y) && g.solid(x + 1, y), n = 7, len = across ? ts * (1 + LIFT) : ts;
+    const at = (k, side) => { const f = k / n, w = ts * (0.13 + 0.09 * D.hash(x + k, y * 3 + side)), mid = ts * (0.5 + (k % 2 ? 0.08 : -0.08)); return across ? [X + mid + side * w, Y + f * len] : [X + f * len, Y + mid + side * w]; };
+    c.beginPath(); for (let k = 0; k <= n; k++) c.lineTo(...at(k, -1)); for (let k = n; k >= 0; k--) c.lineTo(...at(k, 1)); c.closePath();
+    return { at, across, n };
+  }
+  function bake(ts, plan) {
+    const g = plan.MAP, W = g.w * ts, H = g.h * ts, L = ts * LIFT, rnd = RP.rng(11);
     const lit = document.createElement('canvas'); lit.width = W; lit.height = H;
     const c = lit.getContext('2d');
     const tagAt = (x, y) => (x < 0 || y < 0 || x >= g.w || y >= g.h) ? 0 : g.tag[y * g.w + x];
-    const wall = (x, y) => (x < 0 || y < 0 || x >= g.w || y >= g.h) ? true : (g.solid(x, y) && tagAt(x, y) !== 3);
+    const wall = (x, y) => (x < 0 || y < 0 || x >= g.w || y >= g.h) ? true : (g.solid(x, y) && tagAt(x, y) !== 3 && tagAt(x, y) !== 4);
     const lw = (k) => Math.max(1, ts * k);
     const ink = (a) => 'rgba(18,13,9,' + a + ')', sep = (a) => 'rgba(59,42,26,' + a + ')';
     // paper
@@ -141,6 +175,22 @@
       if (wall(x, y)) continue;
       const X = x * ts, Y = y * ts, tag = tagAt(x, y);
       if (tag === 2) { c.fillStyle = 'rgba(140,84,52,0.3)'; c.fillRect(X, Y, ts, ts); continue; }
+      if (plan.floor === 'slab') {                     // worn flagstones, one course shifted against the next
+        const off = (y % 2) * 0.5, h = D.hash(Math.floor(x + off), y * 5);
+        c.fillStyle = 'rgba(92,82,62,' + (0.12 + h * 0.2) + ')'; c.fillRect(X, Y, ts, ts);
+        c.strokeStyle = ink(0.6); c.lineWidth = lw(0.035); c.beginPath(); c.moveTo(X, Y + 0.5); c.lineTo(X + ts, Y + 0.5);
+        const jx = X + (off ? 0.5 : 0) * ts; c.moveTo(jx, Y); c.lineTo(jx, Y + ts); c.stroke();
+        c.strokeStyle = sep(0.5); c.lineWidth = 1; c.beginPath();
+        for (let k = 0; k < 4; k++) { const gx = X + D.hash(x * 9 + k, y * 11) * ts * 0.85, gy = Y + D.hash(x * 5, y * 7 + k) * ts * 0.9; c.moveTo(gx, gy); c.lineTo(gx + ts * 0.09, gy + ts * 0.04 * (k - 1)); }
+        if (h > 0.6) { c.moveTo(X + ts * 0.2, Y + ts); c.lineTo(X + ts * 0.42, Y + ts * 0.55); c.lineTo(X + ts * 0.36, Y + ts * 0.3); c.lineTo(X + ts * 0.6, Y); }
+        c.stroke(); continue;
+      }
+      if (plan.floor === 'tile') {                     // a chequered garden floor laid corner to corner
+        c.fillStyle = 'rgba(96,110,84,0.16)'; c.fillRect(X, Y, ts, ts);
+        c.fillStyle = 'rgba(72,84,64,0.4)'; c.beginPath(); c.moveTo(X + ts / 2, Y); c.lineTo(X + ts, Y + ts / 2); c.lineTo(X + ts / 2, Y + ts); c.lineTo(X, Y + ts / 2); c.fill();
+        c.strokeStyle = ink(0.5); c.lineWidth = lw(0.025); c.stroke();
+        continue;
+      }
       for (let i = 0; i < 3; i++) {                    // floorboards
         const h = D.hash(x * 3 + i, y * 5 + i), py = Y + i * ts / 3;
         c.fillStyle = 'rgba(112,80,40,' + (0.04 + h * 0.17) + ')'; c.fillRect(X, py, ts, ts / 3);
@@ -177,8 +227,8 @@
       if (!t2(x - 1, y)) { c.fillRect(X + ts * 0.1, Y, lw(0.05), ts); c.fillRect(X + ts * 0.2, Y, lw(0.02), ts); }
       if (!t2(x + 1, y)) { c.fillRect(X + ts * 0.86, Y, lw(0.05), ts); c.fillRect(X + ts * 0.79, Y, lw(0.02), ts); }
     }
-    // a rug in each of the eight rooms, no two rooms furnished alike
-    [[4.2, 3.7, 0], [12.6, 2.9, 1], [20.4, 3.9, 2], [28.4, 2.8, 0], [4.6, 15.1, 1], [12.4, 15.9, 2], [20.6, 15.2, 0], [28.2, 16.0, 1]].forEach((q, n) => {
+    // rugs, no two rooms furnished alike
+    plan.RUGS.forEach((q, n) => {
       const X = q[0] * ts, Y = q[1] * ts, kind = q[2], a = ts * (1.5 + (n % 3) * 0.2), b = ts * (kind === 2 ? 0.95 : 0.8 + (n % 2) * 0.15);
       const shape = (k) => { c.beginPath(); if (kind === 1) c.rect(X - a * k, Y - b * k, a * 2 * k, b * 2 * k); else if (kind === 2) c.ellipse(X, Y, b * 1.25 * k, b * k, 0, 0, TAU); else c.ellipse(X, Y, a * k, b * k, 0, 0, TAU); };
       c.fillStyle = 'rgba(140,84,52,0.24)'; shape(1); c.fill();
@@ -229,7 +279,30 @@
       if (open) { c.fillRect(X, Y + ts - L - e / 2, ts, e); c.fillRect(X, Y + ts - e * 0.8, ts, e * 0.8); if (!wall(x - 1, y) || wall(x - 1, y + 1)) c.fillRect(X, Y + ts - L, e, L); if (!wall(x + 1, y) || wall(x + 1, y + 1)) c.fillRect(X + ts - e, Y + ts - L, e, L); }
     }
     // furniture
-    G.CRATES.forEach((p, i) => furniture(c, (i + (i >= 4 ? 2 : 0)) % 4, p[0] * ts, p[1] * ts, ts, rnd));
+    for (const p of plan.CRATES.slice().sort((a, b) => a[1] - b[1])) furniture(c, p[2], p[0] * ts, p[1] * ts, ts, rnd);
+    // glass: iron frames with the floor showing through
+    const glass = (x, y) => tagAt(x, y) === 4;
+    for (const [x, y] of plan.GLASS) {
+      const X = x * ts, Y = y * ts, open = !glass(x, y + 1), y0 = Y - L;
+      c.fillStyle = 'rgba(178,214,208,0.5)'; c.fillRect(X, y0, ts, ts + (open ? 0 : L));
+      if (open) { c.fillStyle = 'rgba(214,236,228,0.72)'; c.fillRect(X, Y + ts - L, ts, L); }
+      c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = lw(0.05); c.beginPath();
+      c.moveTo(X + ts * 0.2, y0 + ts * 0.62); c.lineTo(X + ts * 0.56, y0 + ts * 0.26); c.moveTo(X + ts * 0.44, y0 + ts * 0.7); c.lineTo(X + ts * 0.74, y0 + ts * 0.4); c.stroke();
+      c.fillStyle = INK;
+      if (!glass(x, y - 1)) c.fillRect(X, y0, ts, lw(0.07));
+      if (!glass(x - 1, y)) c.fillRect(X, y0, lw(0.07), ts + (open ? L : 0));
+      if (!glass(x + 1, y)) c.fillRect(X + ts - lw(0.07), y0, lw(0.07), ts + (open ? L : 0));
+      if (open) { c.fillRect(X, Y + ts - L, ts, lw(0.05)); c.fillRect(X, Y + ts - lw(0.07), ts, lw(0.07)); c.fillRect(X + ts * 0.5, Y + ts - L, lw(0.04), L); }
+      else c.fillRect(X, Y + ts - L, ts, lw(0.04));
+    }
+    // cracked walls: a black rift from one side to the other
+    for (const [x, y] of plan.CRACKS) {
+      const { at, across, n } = rift(c, g, x, y, ts);
+      c.fillStyle = INK; c.fill(); c.strokeStyle = PAPER_HI; c.lineWidth = lw(0.05); c.stroke();
+      c.strokeStyle = INK; c.lineWidth = lw(0.035); c.beginPath();
+      for (const k of [2, 4, 5]) for (const side of [-1, 1]) { const [px, py] = at(k, side), o = ts * 0.2 * side; c.moveTo(px, py); if (across) c.lineTo(px + o, py + ts * 0.1); else c.lineTo(px + ts * 0.1, py + o); }
+      c.stroke();
+    }
     // foxing
     for (let i = 0; i < 260; i++) { c.fillStyle = sep(0.1 + rnd() * 0.2); c.beginPath(); c.arc(rnd() * W, rnd() * H, ts * (0.01 + rnd() * 0.035), 0, TAU); c.fill(); }
 
@@ -458,7 +531,8 @@
     c.globalAlpha = 1;
   };
 
-  function create() {
+  function create(cast) {
+    const plan = G.layout(cast?.map), g = plan.MAP;
     let maps = null, lc = null, lctx = null, pats = null;
     const parts = new Parts();
     let shake = 0, flash = 0, lastBeat = 0;
@@ -512,14 +586,17 @@
       const feel = (o) => (!solo && !o.dn && (me.screen || o.id === me.pid) ? o.rum : 0);
       const f = D.fit(W, H, g.w, g.h), ts = f.ts;
       const bts = Math.max(12, Math.min(72, Math.round(ts)));
-      if (!maps || maps.ts !== bts) maps = bake(bts);
+      if (!maps || maps.ts !== bts) maps = bake(bts, plan);
       const mw = Math.max(8, Math.round(g.w * ts)), mh = Math.max(8, Math.round(g.h * ts));
-      s.H.forEach((o, i) => { if (o.on) fans[i] = RP.fan(g, o.x, o.y, o.a - K.HALF, o.a + K.HALF, K.RANGE, 22, fans[i] || []); });
+      s.H.forEach((o, i) => { if (o.on) fans[i] = RP.fan(plan.LIGHT, o.x, o.y, o.a - K.HALF, o.a + K.HALF, K.RANGE, 22, fans[i] || []); });
       c.fillStyle = NIGHT; c.fillRect(0, 0, W, H);
       c.save();
       c.translate(f.ox + (Math.random() - 0.5) * shake * ts, f.oy + (Math.random() - 0.5) * shake * ts);
       c.drawImage(maps.dark, 0, 0, g.w * ts, g.h * ts);
       c.drawImage(light(s, ts, mw, mh, solo), 0, 0, g.w * ts, g.h * ts);
+      // the ways only a Phantom can go, marked for both sides
+      c.lineJoin = 'round'; c.fillStyle = NIGHT; c.lineWidth = Math.max(1.5, ts * 0.055); c.strokeStyle = 'rgba(223,233,227,' + (0.6 + 0.2 * Math.sin(t * 2)) + ')';
+      for (const [x, y] of plan.CRACKS) { rift(c, g, x, y, ts); c.fill(); c.stroke(); }
       // engraved rays in the beams
       c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,214,140,0.16)'; c.lineWidth = Math.max(1, ts * 0.025); c.beginPath();
       s.H.forEach((o, i) => {
@@ -613,7 +690,7 @@
       plate(c, bx - ts * 2.75, hy - php / 2, bw + ts * 3.0, php, PAPER, INK);
       T(c, s.duo ? 'SHARED' : 'PHANTOM', bx - ts * 0.25, hy + ts * 0.02, ts * 0.4, INK, { align: 'right' });
       gauge(c, bx, hy - ts * 0.19, bw, ts * 0.38, s.hp / K.HP, s.hp < 30 ? BLOOD_HI : GHOST, SEPIA, 20);
-      const hint = solo ? 'Survive the light. Grab them all.' : me.screen ? 'Red rings: it is close. Shout!' : 'Buzzing or red glow: it is close!';
+      const hint = plan.hint ? plan.hint[solo ? 'solo' : 'team'] : solo ? 'Survive the light. Grab them all.' : me.screen ? 'Red rings: it is close. Shout!' : 'Buzzing or red glow: it is close!';
       c.font = 'italic 600 ' + Math.max(6, Math.round(ts * 0.38)) + 'px ' + SERIF;
       plate(c, W / 2 + ts * 2.2, hy - php / 2, c.measureText(hint).width + ts * 0.9, php, PAPER, INK);
       T(c, hint, W / 2 + ts * 2.65, hy + ts * 0.02, ts * 0.38, INK, { align: 'left', it: true, w: 600 });

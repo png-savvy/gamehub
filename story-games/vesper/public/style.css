@@ -69,9 +69,8 @@ body:not(.tv):not(.phone){background:radial-gradient(120% 70% at 70% 0,#3a3f78,#
 .pause h2{font-size:3em}
 
 .chapter{position:absolute;left:4em;bottom:3.4em;animation:up 1.4s .5s both}
-.chapter small{font-size:1.4em;color:var(--gold)}
 .chapter h2{font-size:5em;text-shadow:0 .05em .3em #000a}
-.chapter p{font-size:1.5em}
+.chapter p{font-size:1.7em;max-width:27em;margin-top:.3em;animation:up 1.4s 1.8s both}
 .lobby+.ctl{opacity:.8}
 .tv.idle:not([data-stage=lobby]){cursor:none}
 .tv.idle:not([data-stage=lobby]) .ctl{opacity:0}
@@ -103,31 +102,46 @@ body:not(.tv):not(.phone){background:radial-gradient(120% 70% at 70% 0,#3a3f78,#
 .goal b{font-weight:400;opacity:.9}
 .goal span{font:400 1.35em/1 Limelight;color:var(--gold)}
 .goal em{font-style:normal;font-weight:600;color:#ff9a86}
-.spots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1em;max-width:80em;margin:auto}
-.spot{background:#141b42e6;border:.13em solid #f3e6c866;border-radius:.6em;padding:.95em 1em;text-align:left;font-weight:600;font-size:1.15em;min-height:5.4em;color:var(--paper);display:flex;flex-direction:column;gap:.4em}
-.spot:not(:disabled):hover{border-color:var(--gold);background:#202a60}
-.spot p{font-weight:400}
-.tv .spot.taken{border-color:var(--gold)}
-
-.act{position:absolute;inset:auto 0 0;padding:6em 2em 4em;background:linear-gradient(#0000,#070a1acc);display:grid;justify-items:center;gap:.8em;text-align:center;animation:slam .22s both}
-.act h2{font-size:4.4em;text-shadow:0 .05em .4em #000}
-.act.done h2{font-size:2.8em;max-width:22em}
-.act p{font-size:1.35em}
+.act{position:absolute;inset:auto 0 0;padding:4em 2em 1.6em;background:linear-gradient(#0000,#070a1acc);display:grid;justify-items:center;gap:.45em;text-align:center;animation:slam .22s both}
+.act h2{font-size:3em;text-shadow:0 .05em .4em #000}
+.act.done{animation:up .6s 2.4s both}
+.act.done h2{font-size:2.1em;max-width:30em}
+.act p{font-size:1.15em}
 .rope{width:min(34em,80vw);height:1.1em;background:#070a1acc;border-radius:9em;overflow:hidden;border:.16em solid var(--paper)}
 .rope i{display:block;height:100%;width:0;background:var(--gold);transition:width .18s}
-.still .rope i{background:#8fb7ff}
+.by-still .rope i{background:#8fb7ff}
 .pad{background:var(--gold);color:var(--ink);font:400 1.6em Limelight;padding:.7em 2em;border-radius:.4em;user-select:none;-webkit-user-select:none;touch-action:none}
 .pad.down{background:#fff0c4;scale:.96}
 
-.end{position:absolute;inset:0;overflow:auto;padding:3em 4em;background:#0a0e24dd;display:flex;flex-direction:column;align-items:flex-start;gap:.8em;justify-content:safe center;animation:up .8s both}
-.end small{color:var(--gold);font-size:1.2em}
-.end .chip small{font-size:.9em;color:inherit}
-.end h2{font-size:3.6em}
-.end .epi{font-size:1.45em;max-width:34em;line-height:1.42}
-.end h3{font:400 1.25em Limelight;color:var(--gold);margin:.5em 0 .4em}
-.end ul{padding-left:1.1em;display:grid;gap:.22em}
-.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4em;max-width:78em}
-.cols .hint{margin-top:.8em}
+/* an ending: its title over the last picture, like the end of a film, and then its poster */
+.slam{position:absolute;inset:0;display:grid;align-content:end;justify-items:center;text-align:center;padding:0 3em 3.6em;background:linear-gradient(#0000 45%,#070a1ae8 85%);animation:away .9s 8.5s both}
+.slam small{font-size:1.3em;color:var(--gold);animation:up 1s 2.4s both}
+.slam h2{font-size:5.8em;max-width:16em;text-shadow:0 .03em 0 #7a2632,0 .08em .35em #000c;animation:rise 1.7s .7s cubic-bezier(.2,.8,.2,1) both}
+.slam p{font-size:2em;margin-top:.5em;max-width:28em;text-wrap:balance;animation:up 1.2s 2.6s both}
+.end{position:absolute;inset:0;font-size:min(1em,2.2vh);padding:1.4em 3.4em 1.2em;background:#0a0e24ee;display:flex;flex-direction:column;justify-content:center;gap:1.2em;animation:up 1s 8.9s both}
+.end h3{font:400 1.3em Limelight;color:var(--gold);margin-bottom:.5em}
+.end .again{display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1.2em;margin-top:1.1em}
+.again button{white-space:nowrap}
+.top{display:grid;grid-template-columns:17em minmax(0,1fr);gap:2.6em;align-items:center}
+.top .sheet.now{width:17em}
+.tale h2{font-size:3.1em;line-height:1.05}
+.tale .go{font-size:1.2em}
+.epi{font-size:1.55em;line-height:1.35;margin:.45em 0 .5em;max-width:38em;text-wrap:pretty}
+.fates{list-style:none;padding:0;display:grid;gap:.3em;font-size:1.4em;line-height:1.25}
+.row{display:flex;gap:1em}
+.sheet{position:relative;margin:0;width:9.6em;aspect-ratio:19/25;background:#1a2050;border:.28em solid var(--paper);box-shadow:0 .3em 1em #0009;overflow:hidden;flex:none}
+.sheet img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet figcaption{position:absolute;inset:auto 0 0;padding:2.2em .5em .5em;text-align:center;font:400 1.15em/1.05 Limelight,serif;background:linear-gradient(#0000,#070a1af2 55%);text-wrap:balance}
+.sheet blockquote{margin:0;height:100%;display:grid;place-content:center;text-align:center;padding:.6em;font:400 .95em/1.22 Limelight,serif;text-wrap:balance;background:radial-gradient(circle at 50% 20%,#3a4280,#141a3e)}
+.sheet.now{width:100%;rotate:-1.5deg}
+.sheet.now figcaption{font-size:1.7em}
+.next .sheet{border-color:#f3e6c877;aspect-ratio:auto;width:auto;flex:1 1 0;height:6.6em}
+.wall{display:flex;gap:.6em}
+.lobby .left:has(.wall){gap:.7em}
+.wall .sheet{width:4.6em;border-width:.18em}
+.wall figcaption{font-size:.52em}
+@keyframes rise{from{opacity:0;scale:1.35;letter-spacing:.12em;filter:blur(.12em)}}
+@keyframes away{to{opacity:0;visibility:hidden}}
 
 /* phones */
 .phone{background:linear-gradient(#1b2350,#0c1024) fixed}
@@ -143,9 +157,6 @@ body:not(.tv):not(.phone){background:radial-gradient(120% 70% at 70% 0,#3a3f78,#
 .phone .tickets .ticket{font-size:1.12rem;min-height:4.4rem;padding:.9rem 1.4rem;width:100%}
 .phone .tickets em,.phone .holes{display:none}
 .phone .mine{background-color:var(--gold)}
-.phone .spot{font-size:1.08rem;min-height:3.4rem;justify-content:center}
-.phone .spot.taken{opacity:.45}
-.clue{background:var(--paper);color:var(--ink);padding:1rem 1.1rem;border-radius:.5rem;font-size:1.15rem}
 .phone .hands{align-items:stretch;user-select:none;-webkit-user-select:none}
 .phone .hands h2{text-align:center;font-size:2rem;margin-top:1rem}
 .phone .pad{flex:1;font-size:2.6rem;border-radius:1rem;min-height:45vh}

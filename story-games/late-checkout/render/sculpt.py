@@ -20,6 +20,17 @@ def lumps(P, amp, freq=22, seed=0):
     g = np.random.default_rng(seed); d = np.zeros(P.shape[:-1], np.float32)
     for _ in range(9): w = g.normal(size=3); d += np.sin(P @ (w / np.linalg.norm(w) * freq * g.uniform(.6, 1.7)).astype(np.float32) + g.uniform(0, 6.3))
     return d * amp / 3
+crease = lambda t, p=4: (1 - np.abs(np.sin(t))) ** p
+def folds(P, w, z, seed=1, k=1.):
+    """How much a jacket is pressed in by its own creases: buckled at the waist, pulled from the armpits and from the button. Cloth only gives inwards, so whatever is pinned on top still sits on it."""
+    g = np.random.default_rng(seed); p = g.uniform(0, 6.3, 12); x, y, h = P[..., 0], P[..., 1], P[..., 2]; T = z(1.); a = np.arctan2(x, -y); q = h / T; d = .0075 * crease(q * 46 + 1.5 * np.sin(a * 2 + p[0]) + .8 * np.sin(a * 5 + p[1])) * np.exp(-((q - .785) / .060) ** 2) * (.55 + .45 * np.sin(a * 3 + p[2]))
+    for i, sx in enumerate((-1, 1)): dx, dz = x * sx - .148 * w, h - z(.995); r = np.hypot(dx, dz); d = d + .0070 * crease(np.arctan2(dz, dx) * 5.5 + p[3 + i] + r * 9, 5) * np.exp(-(r / .150) ** 2) * np.clip(r / .045, 0, 1) * np.clip(np.abs(y) / .05, 0, 1)
+    r = np.hypot(x, h - z(.835)); d = d + .0055 * crease(np.arctan2(h - z(.835), x) * 5 + p[6] + r * 12, 5) * np.exp(-(r / .10) ** 2) * np.clip(r / .035, 0, 1) * np.clip(-y / .05, 0, 1)
+    return d * k * np.clip((h - z(.62)) / .05, 0, 1)
+def sleevefolds(P, L, seed, elbow, k=1.):
+    """Rings and half-rings where an arm or a leg bends (at the foot of the piece, or at its head) and where it meets a cuff."""
+    g = np.random.default_rng(seed); p = g.uniform(0, 6.3, 6); z = P[..., 2]; a = np.arctan2(P[..., 0], -P[..., 1]); t = z * 92 + 1.7 * np.sin(a + p[0]) + .7 * np.sin(a * 3 + p[1]); m = .62 + .38 * np.sin(a * 2 + p[2]); up, dn = np.exp(-(z / .075) ** 2), np.exp(-((z + L) / .080) ** 2)
+    return k * crease(t, 3) * m * (.0068 * (dn if elbow == 'foot' else up) + .0050 * (up if elbow == 'foot' else dn) + .0014)
 def seg2(x, z, a, b):
     ax, az = a; bx, bz = b[0] - ax, b[1] - az; t = np.clip(((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz + 1e-9), 0, 1); return np.hypot(x - ax - t * bx, z - az - t * bz)
 def poly2(x, z, pts):

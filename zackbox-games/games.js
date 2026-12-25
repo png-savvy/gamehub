@@ -122,10 +122,28 @@ class Party {
     this.seq = 0;
     this.phase('lobby');
   }
+  // Anybody can come in at any moment. In the middle of a game they start level with whoever is last, answer if answers are
+  // still open, and otherwise vote where the round has a vote for them.
+  join(name) {
+    const playing = this.stage !== 'lobby' && this.people.length;
+    this.people.push({ name, online: true, delta: 0, score: playing ? Math.min(...this.people.map((p) => p.score)) : 0 });
+  }
   phase(name, seconds) {
     this.stage = name;
     this.seq++;
     this.deadline = seconds ? Date.now() + seconds * 1000 : 0;
+    this.paused = 0;
+  }
+  // Anybody can stop the clock. Drafts stay on the phones; nothing is sent until the clock runs again.
+  pause(on) {
+    if (on === !!this.paused || (on && !this.deadline)) return;
+    if (on) {
+      this.paused = Math.max(1000, this.deadline - Date.now());
+      this.deadline = 0;
+    } else {
+      this.deadline = Date.now() + this.paused;
+      this.paused = 0;
+    }
   }
   start() {
     if (this.people.length < 3 || this.people.some((p) => !p.online)) return;
@@ -314,7 +332,8 @@ class Party {
       selected: this.selected,
       capacity,
       people: this.people,
-      left: Math.max(0, this.deadline - Date.now()),
+      left: this.paused || Math.max(0, this.deadline - Date.now()),
+      paused: !!this.paused,
       me: i,
     };
     if (this.stage === 'lobby') return state;

@@ -28,6 +28,7 @@ services:
       - "${HUB_BIND:-127.0.0.1:8080}:8080"    # 127.0.0.1: only a tunnel / proxy on this machine can reach it. "8080" opens it to your network.
     environment:
       HUB_NAME: "${HUB_NAME:-GameHub}"
+      PUBLIC_URL: "${PUBLIC_URL:-}"           # the address in the party's QR code
       TRUST_PROXY: "${TRUST_PROXY:-}"         # 1 ONLY when a Cloudflare Tunnel / reverse proxy is the sole way in
     mem_limit: 128m
     cpus: "1.0"

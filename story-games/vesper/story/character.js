@@ -1,23 +1,8 @@
 'use strict';
 // Who the players were: read by story/profile.mjs, which explains the four scales and how all of this is used.
-// tags: one entry per answer, in the order the answers are written. '' says nothing about anybody.
-const tags = {
-  c1_trunk: ['steel careful', 'heart trust'],
-  c1_board: ['sly', 'heart bold', 'steel', 'wary'],
-  c1_shoes: ['sly', 'heart bold', 'steel'],
-  c1_whistle: ['careful', 'bold!'],
-  c1_dahl: ['sly bold', 'honest trust', 'sly careful'],
-  c2_room: ['honest', 'sly', 'heart'],
-  c2_knock: ['trust', 'careful', 'sly bold'],
-  c3_list: ['trust', 'wary', 'heart careful'],
-  c3_asks: ['honest', 'steel', 'sly'],
-  c4_open: ['trust bold', 'careful', 'honest'],
-  c4_supper: ['trust!', 'steel sly', 'wary bold', 'heart'],
-  c5_open: ['careful', 'bold!', 'steel', 'trust'],
-  c5_trunk: ['heart careful', 'steel sly', 'honest bold'],
-  c6_names: ['honest! bold', 'careful sly', 'wary'],
-  c6_last: ['heart trust', 'bold!', 'sly!', 'honest! bold', 'trust'],
-};
+// tags: one entry per answer, in the order the answers are written. Here each answer carries its own, as `tag`.
+const tags = {};
+for (const f of ['boarding', 'night', 'talks', 'turns', 'border']) for (const [id, n] of Object.entries(require('./' + f))) if (n.choice) tags[id] = n.choice.options.map((o) => o.tag);
 // On the train everybody ends up as a file at the Office, and the Office has opinions.
 const cards = {
   'heart bold': ['The Smuggler', 'Subject will break any law that stands between a child and a warm coat. Do not leave unattended near a border.'],

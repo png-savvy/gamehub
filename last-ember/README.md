@@ -120,6 +120,7 @@ The terminal prints the address, e.g. `http://192.168.1.194:4500`. Open it on an
 - **Laptops / PCs** open the shared big screen (`/screen`): whole map, QR code for friends, and local players on
   keyboard + mouse or any number of gamepads.
 - Phones can switch to "Controller only" (watch a big screen instead) from MENU.
+- Anybody can join in the middle of a run (with catch-up cash) and any phone can pause. The paused big screen shows the QR code.
 - **Waiting room:** everyone lands in the waiting room first. The first person to join is the **host** (★): only
   the host's phone or a big screen can change difficulty / dev mode, load saves, remove players and press START.
   Everyone else taps READY; the START button shows how many are ready. The host can hand the ★ to someone else, and
@@ -218,11 +219,14 @@ Each device has its own settings: **Graphics** button on the big screen (waiting
 - **Ember & Iron** places the camp in a dark forest with painted survivors and defenses.
 - **Last Light** is the default. It draws the camp in real 3D on the graphics card: every zombie is a sculpted, jointed body
   with its own painted skin (rot, veins, torn flesh, ripped cloth, rust) that loses limbs. The Abomination is a furnace of sewn-together
-  corpses that burns hotter as it is cut down and rears up inside a red ring before it slams the ground. The fire,
+  corpses that burns hotter as it is cut down and rears up inside a red ring before it slams the ground. The dead fall as loose
+  bodies thrown by the shot that killed them: they drape over walls and turrets, get kicked about by heavy zombies, lose limbs, heads and guts
+  depending on the gun, char in fire and shatter when frozen. Blood runs downhill, pools, dries, splashes walls and leaves footprints
+  until dawn. The fire,
   torches and muzzle flashes are the only lights and throw real shadows. It needs WebGL 2 and a
   real graphics card or phone chip; a device without one gets Ember & Iron's picture. A slow device draws a smaller 3D picture first, and one that
-  still stays under 20 frames a second is moved to Ember & Iron, unless its player picked Last Light. A device downloads about
-  14 MB the first time (10 MB on a phone) and keeps it. It brings its own recorded sound (see below).
+  still stays under 20 frames a second is moved to Ember & Iron, unless its player picked Last Light. A strong card draws finer than the screen on its own. A device downloads about
+  19 MB the first time (10 MB on a phone) and keeps it. It brings its own recorded sound (see below).
 - **Whiteout** takes the fight to a frozen offshore rig. Select it in Graphics. Full gore adds dismemberment,
   drag marks and spreading pools. Reduced keeps lighter blood effects. Off disables combat gore.
 - **Classic**: the painted look.

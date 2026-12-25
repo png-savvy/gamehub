@@ -1,4 +1,4 @@
-// The sets of chapters 3 to 6 and the endings: creek, ridge, road, night forest, landing, river, underwater, village, tower.
+// The sets beyond the airstrip: creek, ridge, road, night forest, landing, river, underwater, village, tower.
 // Same rules as sets.js. Water is rows of cut paper waves, one behind the other, that slide past each other.
 import { T, card, piece, poly, rect, disc, halo, INK, Steam, Snow, rnd, reseed } from './paper.js';
 import { put, key, lamp, fill, sky, ridge, scroll, leaf, fern, vine, Rain, shafts, swap, bark, gull, palm, coolerCard, trunks, haze, GREENS, RED, CREAM } from './sets.js';
@@ -316,8 +316,9 @@ function dark() {
   reseed(503);
   const root = new T.Group();
   const night = put(haze(['#0c1830', '#1a2c50', '#33456e', '#5b5a80']), 0, -8, -22),
-    burnt = put(haze(['#2a1420', '#6a2a28', '#c8562c', '#f0a040']), 0, -8, -22.1);
-  root.add(night, burnt);
+    burnt = put(haze(['#2a1420', '#6a2a28', '#c8562c', '#f0a040']), 0, -8, -22.1),
+    early = put(haze(['#4a6a8c', '#a99aa4', '#eebf98', '#ffd9a0']), 0, -8, -22.2);
+  root.add(night, burnt, early);
   const wood = (w, h, ppm, n, c, r, y, z, v) => [put(card(w, h, ppm, (g) => {
     for (let i = 0; i < n; i++) {
       const x = -w * 50 + ((i + 0.5) / n) * w * 100 + (rnd() - 0.5) * 30, q = r * (0.7 + rnd() * 0.6), k = (rnd() - 0.5) * 40;
@@ -371,7 +372,8 @@ function dark() {
     for (const [d, c] of [['M-400 -200Q-300 -100 -200 -70Q-60 -40 60 -64Q220 -96 400 -60L400 20L-400 20Z', '#3a3040'], ['M-400 -120Q-220 -60 -90 -30Q80 0 400 -20L400 20L-400 20Z', '#54443c']]) piece(g, d, c, { edge: 7 });
     for (let i = 0; i < 12; i++) fern(g, -360 + i * 64, 0, 40 + rnd() * 30, 6, ['#2f6450', '#24504a']);
   }), 0, -0.12, 0.6);
-  root.add(roots, frame(['#10282e', '#16363a', '#0c2028']));
+  const pack = put(coolerCard(0.46, 700), 0.72, 0, 0.3);
+  root.add(pack, roots, frame(['#10282e', '#16363a', '#0c2028']));
   const h = new T.HemisphereLight('#7f92d8', '#3e5a4c', 0.66);
   root.add(h);
   const moon = key(root, '#a9c0f0', 6, [3.4, 7, 6.4], [0, 0.6, -0.8], { angle: 0.7 });
@@ -379,10 +381,10 @@ function dark() {
   return {
     root,
     wide: [0.1, 1.18, 5.8],
-    fog: (e) => (e.burn ? ['#7a3a34', 7, 34] : ['#2c3a62', 6, 30]),
+    fog: (e) => (e.burn ? ['#7a3a34', 7, 34] : e.dawn ? ['#a9968c', 7, 34] : ['#2c3a62', 6, 30]),
     roll: (e, t) => (e.run ? Math.sin(t * 5.4) * 0.018 : 0),
     tick(dt, t, env) {
-      swap(night, !env.burn), swap(burnt, !!env.burn), swap(roof, !!env.shelter), swap(fire, !!env.fire), swap(sparks, !!env.fire), swap(rain, !!env.rain);
+      swap(night, !env.burn && !env.dawn), swap(early, !!env.dawn), swap(burnt, !!env.burn), swap(pack, !!env.box), swap(roof, !!env.shelter), swap(fire, !!env.fire), swap(sparks, !!env.fire), swap(rain, !!env.rain);
       swap(men, !!env.torches), swap(blaze, !!env.burn), swap(smoke, !!env.burn), swap(roots, !!env.hide);
       if (env.run) for (const [m, v] of strips) slide(m, v, dt);
       if (env.rain) rain.tick(dt, -1.6);
@@ -394,8 +396,10 @@ function dark() {
       glow.intensity = env.fire ? 5.5 * q : 0;
       blast.intensity = env.burn ? 24 * q : 0;
       cold.intensity = env.fire || env.burn ? 1.6 : 4.4;
-      moon.intensity = env.fire || env.burn ? 4 : 9;
-      h.intensity = env.burn ? 1.15 : 0.66;
+      moon.color.set(env.dawn ? '#ffd6b0' : '#a9c0f0');
+      moon.intensity = env.fire || env.burn ? 4 : env.dawn ? 12 : 9;
+      h.color.set(env.dawn ? '#e8d4cc' : '#7f92d8');
+      h.intensity = env.burn ? 1.15 : env.dawn ? 0.95 : 0.66;
     },
   };
 }
@@ -404,7 +408,8 @@ function dark() {
 function landing() {
   reseed(607);
   const root = new T.Group();
-  root.add(put(sky(60, 26, '#4c7480', '#c7c79c', '#f2b870'), 0, -6, -26));
+  const dayS = put(sky(60, 26, '#4c7480', '#c7c79c', '#f2b870'), 0, -6, -26), nightS = put(sky(60, 26, '#0c1732', '#20346a', '#55528a', [-560, 1140, 70]), 0, -6, -26), fireS = put(sky(60, 26, '#3a3444', '#b5603c', '#ffb45c'), 0, -6, -26);
+  root.add(dayS, nightS, fireS);
   root.add(put(ridge(30, 6, 50, '#5f9484', { base: 0.4, trees: 46, tall: 120, tree: '#5f9484', repeat: 1 }), 0, -1.2, -19), put(ridge(24, 4.4, 60, '#2f6a56', { base: 0.4, trees: 40, tall: 130, tree: '#326f59', repeat: 1 }), 0, -1.2, -12));
   const rows = [[-9, -0.9, 0.5], [-6, -0.95, -0.7], [-3.4, -1.0, 0.9]].map(([z, y, v]) => [put(swell(14, 1.1, 60, '#b5773f', { n: 9, amp: 11 }), 0, y, z), v]);
   root.add(...rows.map((r) => r[0]));
@@ -449,14 +454,32 @@ function landing() {
   const crates = put(card(2.6, 1.3, 170, (g) => {
     for (const [x, y, w, h] of [[-110, -62, 80, 62], [-26, -54, 70, 54], [-90, -112, 70, 50]]) (piece(g, rect(x, y, w, h), '#b98a4e', { edge: 5 }), piece(g, `M${x + 4} ${y + 4}L${x + w - 4} ${y + h - 4}M${x + w - 4} ${y + 4}L${x + 4} ${y + h - 4}`, '#0000', { edge: 5 }));
   }), 2.55, -0.3, 1.0);
-  root.add(gang, ...flee, guards, post, crates);
-  fill(root, '#e6e2c0', '#6a5a48', 0.95);
-  key(root, '#ffd69a', 13, [-5, 7, 7], [0, 0.6, -0.8], { angle: 0.75 });
+  // the last few feet on the chain, and the last of all: he is about thirteen
+  const few = put(card(3.4, 2.1, 160, (g) => { [[-120, 160], [-54, 168], [10, 152]].forEach(([x, h], i) => folk(g, x, 0, h, { chain: 1, top: ['#8a8a72', '#b08a5c', '#6f7f7a'][i], leg: '#5a5a50', skin: ['#a8714c', '#8a5a3c', '#b87748'][i], hat: i === 1 ? '#c9a45a' : 0 })); }), 0.2, 0, -1.3);
+  const boy = put(card(1, 1.6, 200, (g) => folk(g, 0, 0, 128, { chain: 1, top: '#c0a070', leg: '#5a5a50', skin: '#a8714c' })), 0.12, 0, -0.12);
+  // the shed goes up
+  const blaze = put(new T.Group(), 2.8, 0.4, -2.7);
+  blaze.fires = [[-1.2, 0, 1.6], [0, 0.5, 2.3], [1.3, 0, 1.8], [0.5, 1.3, 1.7], [-0.6, 1.2, 1.4]].map(([x, y, h], i) => put(flame(h, 90), x, y, i * 0.04));
+  blaze.add(...blaze.fires, put(halo(7, '#ff7a2c', 0.5), 0, 1.6, -0.1));
+  const soot = new Steam(26, [2.8, 3.0, -3.0, 2, 0.5, 0.3], { size: 2.0, rise: 1.0, drift: -0.4, life: 4, alpha: 0.6, color: '#2a2226' });
+  root.add(gang, ...flee, guards, post, crates, few, boy, blaze, soot);
+  const hemi = new T.HemisphereLight('#e6e2c0', '#6a5a48', 0.95);
+  root.add(hemi);
+  const sun = key(root, '#ffd69a', 13, [-5, 7, 7], [0, 0.6, -0.8], { angle: 0.75 }), hot = lamp(root, '#ff7a2c', 0, 2.2, 2.2, -0.8, 14), bulb = lamp(root, '#ffd890', 0, 1.2, 2.1, -1.2, 9);
   return {
     root,
     wide: [0.1, 1.2, 6.2],
-    fog: () => ['#c9bd90', 9, 44],
+    fog: (e) => (e.night ? ['#26345e', 8, 38] : e.burn ? ['#a8583c', 8, 40] : ['#c9bd90', 9, 44]),
     tick(dt, t, env) {
+      const night = !!env.night, burn = !!env.burn, q = 0.85 + ((Math.floor(t * 11) * 7) % 5) * 0.07;
+      swap(nightS, night), swap(fireS, burn && !night), swap(dayS, !night && !burn), swap(few, !!env.few), swap(boy, !!env.boy), swap(blaze, burn), swap(soot, burn);
+      if (burn) (blaze.fires.forEach((f, i) => flicker(f, t * 0.8, i)), soot.tick(dt));
+      hot.intensity = burn ? 22 * q : 0;
+      bulb.intensity = night ? 6 : 0;
+      hemi.intensity = night ? 0.72 : 0.95;
+      hemi.color.set(night ? '#93a4e8' : burn ? '#f0c0a0' : '#e6e2c0');
+      sun.color.set(night ? '#b9caf6' : '#ffd69a');
+      sun.intensity = night ? 7 : burn ? 9 : 13;
       for (const [m, v] of rows) slide(m, v, dt);
       slide(front, -0.8, dt);
       swap(gang, !!env.gang), swap(guards, !!env.guards), swap(post, !!env.post), swap(crates, !!env.crates);
@@ -476,7 +499,7 @@ const rockCard = (w, h, c) =>
 function river() {
   reseed(701);
   const root = new T.Group();
-  const skies = { flood: sky(60, 26, '#5f8f94', '#d3cd9a', '#f4b468', [-560, 1040, 110]), calm: sky(60, 26, '#3f9db4', '#b9dfb8', '#ffe6a0', [600, 1100, 120]), wild: sky(60, 26, '#34505e', '#8a9c84', '#dba25e') };
+  const skies = { flood: sky(60, 26, '#5f8f94', '#d3cd9a', '#f4b468', [-560, 1040, 110]), calm: sky(60, 26, '#3f9db4', '#b9dfb8', '#ffe6a0', [600, 1100, 120]), wild: sky(60, 26, '#34505e', '#8a9c84', '#dba25e'), night: sky(60, 26, '#0c1732', '#20346a', '#55528a', [560, 1100, 84]) };
   for (const k in skies) root.add(put(skies[k], 0, -6, -26));
   const banks = [
     [put(ridge(30, 7, 44, '#6fa597', { base: 0.42, trees: 40, tall: 120, tree: '#6fa597', repeat: 2 }), 0, -1.4, -21), 0.25],
@@ -505,6 +528,39 @@ function river() {
     for (let i = 0; i < 8; i++) piece(g, `M0 0Q${20 + i * 8} ${-60 + i * 6} ${50 + i * 9} ${-96 + i * 11}Q${40 + i * 9} ${-40 + i * 4} 14 0Z`, i % 2 ? '#fbf3dc' : '#e2c79a', { edge: 3 });
   }), 1.7, 0, 0.1));
   root.add(chase);
+  // the Gull in the river: on her belly, then only her tail
+  const swim = put(new T.Group(), 0, 0, 0), swimmer = gull(170), foam = [0, 1, 2].map((i) => put(card(2.4, 0.8, 120, (g) => {
+    for (let k = 0; k < 9; k++) piece(g, `M${-100 + k * 22} 4Q${-96 + k * 22} ${-30 - (k % 3) * 14} ${-74 + k * 22} ${-22 - (k % 2) * 16}Q${-78 + k * 22} -6 ${-70 + k * 22} 4Z`, '#fbf3dc', { edge: 3 });
+  }), -2.2 + i * 2.2, -0.55, -1.32));
+  swim.add(swimmer, ...foam);
+  root.add(swim);
+  // everybody who will fit: seven people from the chain, between us and behind us
+  const extra = put(card(4.6, 1.7, 170, (g) => {
+    const L = [[-176, 128, '#8a8a72', 1], [-118, 118, '#b08a5c', 0], [-52, 130, '#6f7f7a', 0], [6, 112, '#c0a070', 1], [66, 126, '#a07a5a', 0], [122, 118, '#8f8468', 1], [172, 124, '#7a6a5c', 0]];
+    L.forEach(([x, h, top, hat], i) => folk(g, x, 40, h + 32, { top, skin: ['#a8714c', '#8a5a3c', '#b87748'][i % 3], hat: hat ? '#c9a45a' : 0, f: i % 2 ? 1 : -1 }));
+  }), 0, -0.36, -0.3);
+  root.add(extra);
+  // the rope ferry: six boards, and a rope from one bank to the other
+  const ferry = put(new T.Group(), 0, 0, 0);
+  ferry.add(put(card(4.8, 1.1, 170, (g) => {
+    piece(g, 'M-226 -62L226 -62L214 -36L-214 -36Z', '#a9794c', { edge: 6 });
+    for (let x = -220; x < 220; x += 40) piece(g, rect(x, -61, 36, 23), ['#b98a58', '#9a6a40', '#c79a64'][Math.abs(x / 20) % 3], { edge: 3 });
+    for (const x of [-170, -60, 60, 168]) piece(g, disc(x, -24, 30, 17), '#4f7a86', { edge: 5 });
+  }), 0, -0.6, 0.45), put(card(4.8, 0.5, 120, (g) => piece(g, 'M-226 -30L226 -30L226 0L-226 0Z', '#8a5c36', { edge: 5 }), { cast: false }), 0, -0.28, -0.5));
+  const cable = put(card(16, 1, 90, (g) => {
+    for (const [c, w] of [[INK, 9], ['#d9b878', 5]]) (g.strokeStyle = c), (g.lineWidth = w), g.stroke(new Path2D('M-800 -54Q-300 -20 0 -24Q300 -20 800 -60'));
+  }, { cast: false }), 0, 1.0, 0.34);
+  ferry.add(cable);
+  root.add(ferry);
+  // a light suit in a canoe, a long way off; and torches on a far bank
+  const away = put(card(3, 1.6, 170, (g) => {
+    folk(g, -8, -26, 118, { top: '#e8dcc0', leg: '#e0d2b2', hair: '#7a4a2c', skin: '#eebd9e', sleeve: '#e8dcc0' });
+    piece(g, 'M-124 -52Q-96 -10 -70 0L74 0Q104 -12 128 -56Q70 -34 0 -34Q-70 -34 -124 -52Z', '#a4683d', { edge: 5 });
+    piece(g, 'M20 -96L92 14L86 18L12 -92Z', '#6b4a35', { edge: 4 });
+  }), 1.6, -0.2, -5.4);
+  const shoreMen = put(new T.Group(), 0, -0.1, -8.6);
+  for (const [x, f] of [[-3.4, 1], [-1.2, 1], [1.6, -1], [3.8, -1]]) shoreMen.add(put(card(1.6, 2, 110, (g) => folk(g, 0, 0, 176, { torch: 1, f, top: '#3a3b45', leg: '#26242c', hat: '#26242c' })), x, 0, 0), put(halo(1.3, '#fff0b8', 1.1), x + f * 0.45, 1.12, 0.1), put(halo(3.0, '#ffd890', 0.25), x + f * 1.0, 1.0, 0.1));
+  root.add(away, shoreMen);
   // flooded trees
   reseed(12);
   const grove = new T.Group();
@@ -565,11 +621,12 @@ function river() {
   return {
     root,
     wide: [0.1, 0.98, 5.7],
-    fog: (e) => (e.trees ? ['#4f8a6c', 7, 34] : e.rapids || e.chase ? ['#b39c74', 9, 44] : e.calm ? ['#dfe0ae', 12, 60] : ['#d3c08c', 10, 50]),
+    fog: (e) => (e.night ? ['#26345e', 8, 40] : e.trees ? ['#4f8a6c', 7, 34] : e.rapids || e.chase ? ['#b39c74', 9, 44] : e.calm ? ['#dfe0ae', 12, 60] : ['#d3c08c', 10, 50]),
     roll: (e, t) => (e.shore ? 0 : e.rapids ? Math.sin(t * 2.3) * 0.075 + Math.sin(t * 5) * 0.02 : Math.sin(t * 0.9) * (e.chase ? 0.03 : 0.014)),
     tick(dt, t, env) {
       const sea = env.clean ? 'clean' : env.rapids ? 'rapids' : env.calm || env.trees ? 'calm' : 'flood', wild = env.rapids || env.chase || env.his;
-      swap(skies.wild, !!wild), swap(skies.calm, !wild && sea !== 'flood'), swap(skies.flood, !wild && sea === 'flood');
+      const night = !!env.night;
+      swap(skies.night, night), swap(skies.wild, !night && !!wild), swap(skies.calm, !night && !wild && sea !== 'flood'), swap(skies.flood, !night && !wild && sea === 'flood');
       const speed = env.shore ? 0.35 : env.rapids ? 2 : wild ? 1.7 : env.trees ? 0.15 : env.calm ? 0.35 : 0.9;
       for (const [m, v] of banks) slide(m, env.shore ? 0 : v * speed, dt);
       for (const k in seas)
@@ -578,6 +635,16 @@ function river() {
           if (m.visible) (slide(m, v * speed, dt), (m.position.y += Math.cos(t * 1.7 + z * 2) * (env.rapids ? 0.0032 : 0.0007)));
         }
       const mine = !env.shore && !env.his && !env.empty;
+      swap(swim, !!env.gull), swap(ferry, !!env.raft), swap(away, !!env.away), swap(shoreMen, !!env.men), swap(extra, mine && !!env.crowded);
+      if (env.gull) {
+        const skim = env.gull === 'skim';
+        put(swimmer, skim ? -0.3 + Math.sin(t * 0.6) * 0.3 : 0.2, skim ? -0.5 + Math.abs(Math.sin(t * 5)) * 0.09 : env.gull === 2 ? -1.9 : -1.22 + Math.sin(t * 1.3) * 0.03, env.gull === 2 ? -3.4 : -1.7);
+        swimmer.rotation.z = env.gull === 2 ? -0.62 : skim ? 0.03 + Math.sin(t * 5) * 0.012 : -0.05 + Math.sin(t * 1.1) * 0.02;
+        swimmer.scale.setScalar(0.84), (swimmer.prop.scale.y = skim ? 0.95 : 0.02);
+        foam.forEach((f, i) => (swap(f, skim), f.scale.setScalar(0.8 + Math.abs(Math.sin(t * 7 + i * 2)) * 0.5)));
+      }
+      if (env.raft) (ferry.position.y = Math.sin(t * 1.7) * 0.02), (cable.position.y = 1.0 + Math.sin(t * 5) * 0.012);
+      if (env.away) put(away, 1.2 + ((t * 0.05) % 1.4), -0.2 + Math.sin(t * 1.4) * 0.03, -5.4);
       dug.forEach((m) => swap(m, mine && !env.boat)), launch.forEach((m) => swap(m, mine && !!env.boat)), his.forEach((m) => swap(m, !!env.his));
       const bob = Math.sin(t * 1.6) * 0.018;
       for (const pair of [dug, launch, his]) (pair[0].position.y = -0.02 + bob), (pair[1].position.y = -0.14 + bob);
@@ -597,9 +664,10 @@ function river() {
       }
       swap(wreck, !!env.smash), (wreck.rotation.z = Math.sin(t * 1.3) * 0.04);
       swap(shore, !!env.shore), swap(moored, !!env.canoe), swap(leaves, !!env.shore || !!env.trees);
-      h.intensity = env.trees ? 0.75 : 1.05;
-      h.color.set(env.trees ? '#cfeab8' : '#f0e8c8');
-      sun.intensity = env.trees ? 9 : wild ? 11 : 15;
+      h.intensity = night ? 0.78 : env.trees ? 0.75 : 1.05;
+      h.color.set(night ? '#93a4e8' : env.trees ? '#cfeab8' : '#f0e8c8');
+      sun.color.set(night ? '#b9caf6' : '#ffdca0');
+      sun.intensity = night ? 8 : env.trees ? 9 : wild ? 11 : 15;
     },
   };
 }
@@ -714,6 +782,18 @@ function village() {
     piece(g, 'M-134 -138Q-70 -52 0 -50Q70 -52 132 -138Q70 -76 0 -78Q-70 -76 -134 -138Z', '#c8402f', { edge: 6 });
     for (let i = -4; i <= 4; i++) piece(g, `M${i * 22 - 4} ${-54 - i * i * 1.9}L${i * 22 + 4} ${-54 - i * i * 1.9}L${i * 22 + 4} ${-76 - i * i * 1.6}L${i * 22 - 4} ${-76 - i * i * 1.6}Z`, '#f2c25a', { edge: 2 });
   }), 0, 0, -0.2);
+  // the blue one, close to: a door, a lamp and one step
+  const home = put(card(4.6, 3.6, 170, (g) => {
+    piece(g, rect(-190, -236, 380, 214), '#4a8fae', { edge: 6, fade: [190, 0, -190, 0, 'rgba(235,250,255,.3)', 'rgba(10,10,40,.45)'] });
+    for (let y = -214; y < -30; y += 21) (g.strokeStyle = 'rgba(10,20,45,.4)'), (g.lineWidth = 2), g.beginPath(), g.moveTo(-190, y), g.lineTo(190, y), g.stroke();
+    piece(g, 'M-226 -226L-150 -318L160 -322L228 -230Z', '#c9a45a', { edge: 6 });
+    for (let i = 0; i < 26; i++) leaf(g, -196 + i * 15.6, -300 + (i % 3) * 14, 70, 10, 1.35 + rnd() * 0.45, ['#c9a45a', '#b0863f', '#dfbf74'][i % 3], { edge: 3 });
+    piece(g, rect(-36, -186, 84, 164), '#2a211d', { edge: 6 });
+    piece(g, rect(-164, -170, 84, 66), '#ffd873', { edge: 6 }), piece(g, rect(-124, -170, 5, 66), '#7a4f32', { edge: 2 });
+    piece(g, rect(92, -166, 70, 60), '#ffd873', { edge: 6 });
+    piece(g, rect(-62, -24, 136, 14, 2), '#a4703f', { edge: 5 }), piece(g, rect(-74, -12, 160, 16, 2), '#8a5a34', { edge: 5 });
+  }), 0.4, 0, -1.3);
+  root.add(home);
   // our boat on the beach, and the police launch that comes later
   const boat = put(canoe(3.4, '#8a5a34', { band: '#c79a5c' }), -1.6, -0.12, 1.05);
   boat.rotation.z = 0.05;
@@ -735,11 +815,13 @@ function village() {
       for (const q in skies) swap(skies[q], q === k);
       lit.forEach((m) => swap(m, dark)), unlit.forEach((m) => swap(m, !dark));
       for (const [m, v] of foul) slide(m, v, dt);
-      swap(line, !!env.line), swap(table, !!env.line), swap(crowd, !!env.crowd), swap(fire, !!env.fire), swap(hammock, !!env.hammock), swap(boat, !!env.beach), put(boat, env.beach === 2 ? 2.1 : -1.6, env.beach === 2 ? -0.05 : -0.12, env.beach === 2 ? -1.5 : 1.05), swap(law, !!env.police), swap(flies, k === 'night'), swap(jars, !env.hammock);
+      swap(home, !!env.home), swap(line, !!env.line), swap(table, !!env.line), swap(crowd, !!env.crowd), swap(fire, !!env.fire), swap(hammock, !!env.hammock), swap(boat, !!env.beach), put(boat, env.beach === 2 ? 2.1 : -1.6, env.beach === 2 ? -0.05 : -0.12, env.beach === 2 ? -1.5 : 1.05), swap(law, !!env.police), swap(flies, k === 'night'), swap(jars, !env.hammock);
       flames.forEach((f, i) => flicker(f, t, i));
       if (k === 'night') flies.tick(dt * 0.25, t, 0);
       const q = 0.85 + ((Math.floor(t * 11) * 7) % 5) * 0.07;
       glow.intensity = env.fire ? 5.5 * q : 0;
+      if (env.home) (glow.intensity = dark ? 3.4 : 1.6), glow.position.set(0.4, 1.4, 0.2);
+      else glow.position.set(0.1, 0.9, 1.7);
       blue.intensity = env.police ? (Math.sin(t * 7) > 0 ? 9 : 2) : 0;
       h.intensity = k === 'night' ? 0.85 : k === 'day' ? 1.2 : 0.95;
       h.color.set(k === 'night' ? '#a4b0e4' : k === 'dawn' ? '#f0d8d0' : '#ffe9c0');
@@ -754,6 +836,8 @@ function tower() {
   reseed(1009);
   const root = new T.Group();
   const fair = put(sky(30, 14, '#4aa3a8', '#ffd48a', '#ff9a5a', [-300, 640, 60]), 0, -3, -12), wet = put(sky(30, 14, '#26333f', '#465c62', '#7a8f86'), 0, -3, -12);
+  const late = put(sky(30, 14, '#0c1732', '#20346a', '#55528a', [-260, 640, 34]), 0, -3, -12);
+  root.add(late);
   root.add(fair, wet, put(ridge(20, 4, 60, '#3f7d62', { base: 0.3, trees: 36, tall: 100, tree: '#3f7d62', repeat: 1 }), 0, -1, -9));
   root.add(put(card(18, 1.6, 60, (g) => (piece(g, 'M-900 10L-900 -110L900 -110L900 10Z', '#d98a4e', { edge: 4 }), piece(g, 'M-900 -70L900 -60L900 -50L-900 -58Z', '#a5573a', { lift: 0 }))), 0, -0.6, -7));
   const rain = put(new Rain(420, 9, 5, 2), 0, -0.4, -3);
@@ -799,17 +883,17 @@ function tower() {
   return {
     root,
     wide: [0.05, 1.18, 4.9],
-    fog: (e) => (e.rain ? ['#667a78', 8, 34] : ['#f2bd84', 9, 40]),
+    fog: (e) => (e.night ? ['#26345e', 8, 34] : e.rain ? ['#667a78', 8, 34] : ['#f2bd84', 9, 40]),
     tick(dt, t, env) {
-      swap(fair, !env.rain), swap(wet, !!env.rain), swap(rain, !!env.rain);
+      swap(late, !!env.night), swap(fair, !env.rain && !env.night), swap(wet, !!env.rain), swap(rain, !!env.rain);
       if (env.rain) rain.tick(dt, -1.2);
       fan.rotation.z = t * 6;
       tell.material.opacity = Math.sin(t * 3) > 0 ? 1 : 0.15;
-      sun.color.set(env.rain ? '#b4c8c8' : '#ffd59a');
-      sun.intensity = env.rain ? 8 : 13;
-      desk.intensity = env.rain ? 6 : 3;
+      sun.color.set(env.night ? '#b9caf6' : env.rain ? '#b4c8c8' : '#ffd59a');
+      sun.intensity = env.night ? 5 : env.rain ? 8 : 13;
+      desk.intensity = env.night ? 9 : env.rain ? 6 : 3;
     },
   };
 }
 export const SETS = { creek, high, road, dark, landing, river, under, village, tower };
-export { folk };
+export { folk, swell, canoe, inside, flat, dirt, slide, flame, flicker, frame, pickup, hut, rockCard, DARK };

@@ -393,6 +393,7 @@ module.exports = {
       kind: 'hold',
       label: 'PULL UP',
       ms: 4200,
+      stakes: ['Hard crash', 'Softer landing'],
       need: (s) => (s.f.rushed ? 0.8 : 0.55),
       ok: 'c2_wake',
       okFx: (s) => (s.f.softLanding = true),

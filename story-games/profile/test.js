@@ -33,6 +33,8 @@ function night(Party, names, seed) {
     now.t = Math.max(now.t + 1, p.deadline);
     p.tick();
   }
+  // a night that was over after two questions says nothing about anybody, and gets no pages (The Vesper leaves on time)
+  if (over() && !p.album && p.book.asks().length < 3) return night(Party, names, seed + 1000);
   return { p, now };
 }
 

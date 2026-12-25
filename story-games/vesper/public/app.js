@@ -1,6 +1,9 @@
 // The page. On the TV it runs the paper theatre, the sound and the tickets; on a phone it is a small controller.
 import * as SND from './sound.js';
-import { page, room } from './who.js';
+import { page, room, did } from './who.js';
+import { remote, free } from './remote.js';
+import { way, still, missed, bring as share } from './late.js';
+import { mark, goal, todo, stakes, share as part, fill } from './marks.js';
 
 const base = location.pathname.replace(/[^/]*$/, '');
 const $ = (s, el = document) => el.querySelector(s);
@@ -16,6 +19,17 @@ try {
 } catch {}
 const invited = (params.get('room') || '').toUpperCase();
 if (invited && saved && saved.code !== invited) saved = null;
+// The hub in front of the games moves the whole party between them (hub/public/party.js). On its own, the game has no hub.
+const hub = window.GameHub;
+let brought = hub?.arrive();
+if (hub) hub.changed = () => (me.host ? act('first', { name: hub.first }) : st && render()); // who player one is
+if (hub) hub.left = 'calc(50vw - 68px)'; // its button: clear of the goal and the controls
+if (brought?.host && saved?.code !== brought.room) saved = null;
+const bring = () => {
+  const b = brought;
+  brought = null;
+  if (b && (!b.host || !locked || b.key)) ws.send(JSON.stringify(b.host ? { action: 'create', key: b.key } : { action: 'join', name: b.name, code: b.room }));
+};
 let ws,
   st = null,
   me = {},
@@ -35,30 +49,37 @@ function connect() {
     if (m.hello) {
       locked = m.locked;
       if (saved) ws.send(JSON.stringify({ action: 'resume', code: saved.code, token: saved.token }));
-      else (queue.splice(0).forEach((q) => ws.send(JSON.stringify(q))), render());
+      else (bring(), queue.splice(0).forEach((q) => ws.send(JSON.stringify(q))), render());
     }
     if (m.error) toast(m.error);
     if (m.reset) {
+      if (m.out) hub?.out();
       localStorage.removeItem(KEY);
       saved = st = null;
       me = {};
       document.body.className = '';
       SND.hush();
+      SND.beat();
+      bring();
       return render();
     }
     if (m.token) {
       me = m;
       saved = { code: m.code, token: m.token };
+      brought = null;
       localStorage.setItem(KEY, JSON.stringify(saved));
       document.body.className = m.host ? 'tv' : 'phone';
-      if (m.host) raise();
+      if (m.host) (raise(), hub && act('first', { name: hub.first }));
     }
     if (m.url) ((url = m.url), (qr = m.image || ''), st && render());
     if (m.state) {
       const was = st;
       st = m.state;
       got = performance.now();
+      if (hub) (hub.here({ room: me.code, host: me.host, name: st.people[st.me]?.name }), (hub.busy = st.paused || ['lobby', 'end'].includes(st.stage) ? 0 : 1));
+      if (me.host && st.muted !== SND.S.muted) SND.mute();
       if (me.host) perform(was);
+      if (me.host && was && st.stage !== 'lobby' && st.people.length > was.people.length) toast(st.people.at(-1).name + ' joined.');
       render(was);
     }
   };
@@ -70,12 +91,12 @@ const send = (o) => {
 };
 const act = (action, o = {}) => send({ action, seq: st?.seq, ...o });
 let toastT;
-function toast(text) {
+function toast(text, ms = 3400) {
   const o = $('#toast');
   o.textContent = text;
   o.hidden = false;
   clearTimeout(toastT);
-  toastT = setTimeout(() => (o.hidden = true), 3400);
+  toastT = setTimeout(() => (o.hidden = true), ms);
 }
 
 // ---------- the theatre (TV only) ----------
@@ -93,8 +114,11 @@ async function raise() {
     return toast('This browser could not open the stage. Try Chrome, Edge or Safari with 3D graphics turned on.');
   }
   stage.talk.level = SND.level;
+  stage.sound = SND.sfx;
   let last = performance.now();
   const loop = (now) => {
+    // the puppets answer every tap: alone, straight from this keyboard; with phones, from what the phones report
+    if (st?.stage === 'action') stage.effort = $('[data-pad]') && playing ? part(worth(playing), st.need) : part(st.live, st.need);
     stage.tick((now - last) / 1000);
     last = now;
     requestAnimationFrame(loop);
@@ -102,14 +126,14 @@ async function raise() {
   curtain();
   requestAnimationFrame(loop);
   // paint the sets ahead of time, one at a time, so no scene change has to wait
-  for (const s of ['platform', 'corridor', 'compartment', 'detail', 'hide', 'van', 'dining', 'snow', 'bridge', 'room']) await new Promise((r) => setTimeout(() => (stage.build(s), r()), 500));
+  for (const s of ['platform', 'corridor', 'compartment', 'detail', 'hide', 'van', 'dining', 'snow', 'bridge', 'side', 'coupling', 'roof', 'cab', 'river', 'room']) await new Promise((r) => setTimeout(() => (stage.build(s), r()), 500));
   window.vesper = stage;
 }
 // Where each of them is found when the journey is over.
 const HOME = { ADA: 'platform', EMIL: 'platform', PIA: 'corridor', DAHL: 'corridor', JANEK: 'corridor', BRUNO: 'platform', MARTA: 'platform', ODILE: 'corridor' };
 function curtain() {
   if (!stage || !st) return;
-  const cover = ['lobby', 'title', 'end'].includes(st.stage);
+  const cover = ['lobby', 'title'].includes(st.stage) || (st.stage === 'end' && st.album?.page); // the end keeps its last picture up behind the title
   const like = st.stage === 'end' && st.album?.card?.like;
   stage.aside = like ? 0.11 : 0;
   if (like) {
@@ -118,23 +142,34 @@ function curtain() {
     stage.talk.who = like.who;
     return stage.show({ set: HOME[like.who], env: HOME[like.who] === 'corridor' ? { roll: 1 } : {}, on: { [like.who]: { x: 0, f: -1, mood: 'calm', pose: 'rest' } }, cam: 'cu:' + like.who });
   }
-  const asking = ['choose', 'look', 'override', 'result'].includes(st.stage),
+  const asking = ['choose', 'override', 'result'].includes(st.stage),
     on = Object.keys(st.scene?.on || {});
   stage.show(cover ? COVER : asking ? { ...st.scene, cam: on.length === 2 ? 'two:' + on : 'wide' } : st.scene);
-  stage.raised = asking;
-  stage.dim = asking || st.stage === 'end' ? 1 : 0;
+  stage.raised = asking || st.stage === 'action' || (st.stage === 'end' && !st.album?.page);
+  stage.still = st.paused;
+  stage.dim = asking ? 1 : 0;
   stage.hot = st.stage === 'action' ? 1 : 0;
   stage.talk.who = st.stage === 'scene' && !st.paused ? st.line.who : null;
 }
-const MOOD = { platform: 'calm', corridor: 'tense', compartment: 'warm', hide: null, van: 'sad', dining: 'tense', snow: 'tense', bridge: 'tense', room: 'sad' };
-let clip = null;
+const MOOD = { platform: 'calm', corridor: 'tense', compartment: 'warm', hide: null, van: 'sad', dining: 'calm', snow: 'tense', bridge: 'tense', room: 'sad', roof: 'tense', side: 'tense', coupling: 'tense', cab: 'warm', river: 'sad' };
+let clip = null,
+  asked = false;
+// started from a phone, or opened again in the middle: the browser may want one click here before there is any sound
+async function sound() {
+  if (asked) return;
+  asked = true;
+  if (!(await free())) return void (SND.ready() || (toast('Click this screen once to turn the sound on.', 1e8), (asked = 'click')));
+  SND.init();
+  clip = null;
+  if (st) perform(st);
+}
 function perform(was) {
   curtain();
-  if (!was && !SND.ready() && st.stage !== 'lobby') toast('Click anywhere to turn the sound back on.');
+  if (!SND.ready() && st.stage !== 'lobby') sound();
   const s = st,
     now = s.stage,
     fresh = !was || was.stage !== now || was.seq !== s.seq;
-  SND.ambience(now === 'lobby' || now === 'title' || now === 'end' ? 'pass' : s.scene?.amb);
+  SND.ambience(now === 'lobby' || now === 'title' || (now === 'end' && s.album?.page) ? 'pass' : s.scene?.amb);
   if (now === 'scene') {
     if (s.paused) (SND.hush(), (clip = null));
     else if (s.line.clip !== clip) {
@@ -151,12 +186,15 @@ function perform(was) {
   } else {
     if (clip) SND.hush();
     clip = null;
-    SND.score({ lobby: 'lobby', title: null, choose: 'choose', override: 'choose', look: 'choose', result: 'calm', action: 'tense', actionDone: 'calm', end: 'sad' }[now]);
+    SND.score({ lobby: 'lobby', title: null, choose: 'choose', override: 'choose', beat: s.reel ? 'sad' : 'tense', result: 'calm', action: 'tense', actionDone: 'calm', end: 'warm' }[now]);
   }
   if (fresh && (!was || was.stage !== now)) {
-    SND.sfx({ choose: 'choose', look: 'look', override: 'punch', result: was?.stage === 'override' ? null : 'punch', action: 'action', title: 'title', actionDone: s.ok ? 'ok' : 'fail' }[now]);
+    SND.sfx({ choose: 'choose', override: 'punch', result: was?.stage === 'override' ? null : 'punch', action: 'action', title: 'title', actionDone: s.ok ? 'ok' : 'fail' }[now]);
     if (now === 'action' && stage) stage.shake = 0.7;
+    if (now === 'end') (SND.sfx('title'), poster());
   }
+  if (fresh && now === 'beat') SND.sfx(s.fx);
+  SND.beat(['choose', 'override'].includes(now) && !s.paused && s);
   if (now === 'override' && was?.stage === 'override' && was.by !== s.by) SND.sfx('punch');
   if (now === 'choose' && was?.stage === 'choose' && was.votes.length < s.votes.length) SND.sfx('vote');
 }
@@ -175,7 +213,8 @@ function render() {
   document.body.dataset.stage = st.stage;
   document.body.classList.toggle('paused', st.paused);
   const f = (me.host ? TV : PHONE)[st.stage];
-  paint(`${st.stage}:${['action', 'choose', 'look', 'override'].includes(st.stage) ? st.seq : st.album ? `${st.album.page}${!!st.album.card}` : ''}`, f ? f() : '');
+  const mine = boss();
+  paint(`${mine}${!me.host && st.paused}${st.stage}:${['action', 'choose', 'override'].includes(st.stage) ? st.seq : st.album ? `${st.album.page}${!!st.album.card}` : ''}`, me.host ? (f ? f() : '') : REMOTE.bar(st, mine) + (st.paused ? REMOTE.paused(mine && 'Leave this story') : f ? f() : ''));
   subtitles();
   clock();
   if (st.stage === 'action') playAction();
@@ -226,19 +265,43 @@ const bar = () => (st.limit && st.left ? `<div class="fuse"><i style="animation-
 // the goal and the time stay in the corner: everything that costs minutes shows there
 const hour = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
 const late = () => (st.clock === null ? '' : `<div class="goal"><b>${esc(st.goal)}</b><span>${hour(st.clock)}</span>${st.late > 0 ? `<em>${st.late} min late</em>` : ''}</div>`);
-const FOUND = 'vesper:endings';
-const found = () => { try { return new Set(JSON.parse(localStorage.getItem(FOUND)) || []); } catch { return new Set(); } };
-const controls = () => `<nav class="ctl"><button data-do="pause" title="Pause (P)">${st.paused ? 'Resume' : 'Pause'}</button><button data-do="mute" title="Mute (M)">${SND.S.muted ? 'Sound on' : 'Mute'}</button><button data-do="full" title="Fullscreen (F)">Fullscreen</button></nav>`;
+// ---------- the posters: every ending found on this screen, with the picture it ended on ----------
+const FOUND = 'vesper:posters';
+const found = () => { try { return JSON.parse(localStorage.getItem(FOUND)) || {}; } catch { return {}; } };
+const keep = (n, pic) => { try { localStorage.setItem(FOUND, JSON.stringify({ ...found(), [n]: pic })); } catch {} };
+function poster() {
+  const n = st.n;
+  if (!(n in found())) keep(n, '');
+  setTimeout(() => {
+    if (!stage || st?.stage !== 'end' || st.n !== n || st.album?.page) return;
+    stage.photo = (c) => {
+      const p = document.createElement('canvas'), h = c.height, w = Math.min(c.width, h * 0.76);
+      [p.width, p.height] = [190, 250];
+      p.getContext('2d').drawImage(c, (c.width - w) / 2, 0, w, h, 0, 0, 190, 250);
+      keep(n, p.toDataURL('image/jpeg', 0.8));
+      const img = $('.sheet.now img');
+      if (img) (img.src = found()[n]);
+    };
+  }, 1500);
+}
+const sheet = (p, pic, cls = '') => `<figure class="sheet ${cls}">${pic !== undefined ? `<img src="${pic || BLANK}" alt=""><figcaption>${esc(p.title)}</figcaption>` : `<blockquote>${esc(p.tag)}</blockquote>`}</figure>`;
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+// four they have not seen, the same four until the next run
+const teasers = (list, seen) => { const left = list.filter((p) => !(p.n in seen)), from = (Object.keys(seen).length * 7) % Math.max(1, left.length); return [...left.slice(from), ...left.slice(0, from)]; };
+const controls = () => `<nav class="ctl"><button data-do="pause" title="Pause (P)">${st.paused ? 'Resume' : 'Pause'}</button><button data-do="mute" title="Mute (M)">${SND.S.muted ? 'Sound on' : 'Mute'}</button><button data-do="full" title="Fullscreen (F)">Fullscreen</button></nav>${['title', 'scene', 'choose'].includes(st.stage) ? way({ ...entry(), shy: st.solo || st.stage === 'scene' }) : ''}`;
+// anybody can still come in, until every seat is taken
+const entry = () => ({ img: qr ? `<img src="${qr}" alt="QR code to join">` : '', url, code: st.people.length < st.cap && me.code });
 const paused = () =>
-  st.paused ? `<section class="pause"><h2>Paused</h2><button class="ticket go" data-do="pause">Keep going</button><button class="link" data-do="lobby">Leave this story</button></section>` : '';
+  st.paused ? `<section class="pause"><h2>Paused</h2><button class="ticket go" data-do="pause">Keep going</button><button class="link" data-do="lobby">Leave this story</button>${still(entry())}</section>` : '';
 
+const segs = () => `${seg('Time to choose', ['45 s', '25 s', 'No limit'], st.settings.timer)}${seg('Pace', ['Slower', 'Normal', 'Faster'], st.settings.pace)}${seg('Overrides each', ['None', '1', '2', '3'], st.settings.overrides)}`;
 const TV = {
-  lobby: () => `<section class="lobby"><div class="left">${logo}<p class="tag">The last night train out of the country.<br>Everyone on the couch decides who gets off it.</p>
+  lobby: () => `<section class="lobby"><div class="left">${logo}<p class="tag">The last night train out of the country.<br>Everyone on the couch decides who gets off it.</p>${posters()}
       <div class="people">${st.people.length ? st.people.map((p, i) => `<button class="bare" data-kick="${i}" title="Remove ${esc(p.name)}">${chip(p, i)}</button>`).join('') : '<span class="hint">No phones yet. You can also play alone, right here.</span>'}</div>
-      <button class="ticket go" data-do="start">${st.people.length ? `Depart with ${st.people.length}` : 'Depart alone'}</button>
-      ${seg('Time to choose', ['45 s', '25 s', 'No limit'], st.settings.timer)}${seg('Pace', ['Slower', 'Normal', 'Faster'], st.settings.pace)}${seg('Overrides each', ['None', '1', '2', '3'], st.settings.overrides)}</div>
+      <button class="ticket go" data-do="start">${st.people.length ? `Depart with ${st.people.length}` : 'Depart alone'}</button>${first() ? `<p class="hint">Or ${esc(first())} starts it, on their phone.</p>` : ''}
+      ${segs()}</div>
     <div class="ticket pass">${qr ? `<img src="${qr}" alt="QR code to join">` : ''}<b>${esc(me.code)}</b><span>Scan to board</span><small>${esc(url.replace(/^https?:\/\//, ''))}</small></div></section>${controls()}`,
-  title: () => `<section class="chapter"><small>Chapter ${st.ch + 1}</small><h2>${esc(st.title)}</h2><p>${esc(st.where)}. ${esc(st.when)}.</p></section>${controls()}${paused()}`,
+  title: () => `<section class="chapter"><h2>${esc(st.place)}</h2><p>${esc(st.words)}</p></section>${controls()}${paused()}`,
   scene: () => late() + controls() + (st.paused ? paused() : ''),
   choose: () => `<section class="ask"><h2>${esc(st.ask)}</h2>${tickets({ live: st.solo })}
       <div class="foot">${st.solo ? '<span>Click a ticket, or press its number.</span>' : `<span class="people">${st.people.map((p, i) => (st.votes.some((v) => v.seat === i) ? '' : p.online ? chip(p, i) : '')).join('') || 'All in.'}</span>${holder() ? `<span>In a tie, ${esc(holder())} decides. They hold the lantern.</span>` : ''}`}</div>${bar()}</section>${late()}${controls()}${paused()}`,
@@ -248,26 +311,29 @@ const TV = {
       <div class="foot"><span class="people">${st.able.map((i) => chip(st.people[i], i)).join('')}</span></div>${bar()}</section>${controls()}${paused()}`,
   result: () => `<section class="ask done"><h2>${esc(st.ask)}</h2>${tickets({ picked: st.picked })}
       <p class="note">${st.forced ? `<b>${esc(st.forced)}</b> ` : ''}${st.byLantern >= 0 ? `<b>A tie. ${esc(st.people[st.byLantern]?.name)} raised the lantern.</b> ` : st.silent ? '<b>Nobody spoke up, so the night decided.</b> ' : ''}${esc(st.note)}${st.lateBy ? ` <b class="red">+${st.lateBy} min</b>` : ''}</p></section>`,
-  look: () => {
-    const all = !st.solo && st.people.filter((p) => p.online).length;
-    return `<section class="ask"><h2>${esc(st.ask)}</h2><p class="how">${st.solo ? `You have time to look at ${st.looks} things.` : `Pick ${st.looks > 1 ? `${st.looks} places` : 'one place'} on your phone. Only you will see what is there. Then tell the others.`}</p>
-      <div class="spots">${st.spots.map((s, i) => `<button class="spot ${s.by.length ? 'taken' : ''}" ${st.solo && !s.by.length && st.mine.length < st.looks ? `data-look="${i}"` : 'disabled'}><span>${esc(s.t)}</span>${s.clue ? `<p>${esc(s.clue)}</p>` : `<div class="holes">${s.by.map((b) => `<i style="--c:${lampOf(b)}">${esc(st.people[b]?.name[0] || '')}</i>`).join('')}</div>`}</button>`).join('')}</div>
-      <div class="foot">${st.solo ? (st.mine.length >= st.looks ? '<button class="ticket go small" data-do="ready">That is enough</button>' : '') : `<span>${st.ready.length} of ${all} have finished talking</span>`}</div></section>${controls()}${paused()}`;
-  },
-  action: () => `<section class="act ${st.kind}"><h2>${esc(st.label)}</h2><div class="rope"><i id="live"></i></div><p>${st.solo ? (st.kind === 'pull' ? 'Tap the space bar, fast' : 'Hold the space bar, and do not let go') : 'On your phones'}</p>${st.solo ? '<button class="pad" data-pad>' + (st.kind === 'pull' ? 'Pull' : 'Hold') + '</button>' : ''}</section>`,
+  beat: () => controls() + paused(),
+  action: () => `<section class="act by-${st.kind}"><h2>${esc(st.label)}</h2>${how(st.solo ? 0 : 1)}<div class="rope" ${mark(st.need)}><i id="live"></i>${goal}</div>${stakes(st.stakes)}${st.solo ? `<button class="pad" data-pad>${st.kind === 'pull' ? 'Tap' : 'Hold'}</button>` : ''}</section>`,
+  // the stage shows what came of it first, and then this says it
   actionDone: () => `<section class="act done"><h2>${esc(st.note)}</h2></section>`,
   end: () => {
     if (st.album?.page) return pages();
-    const seen = found().add(st.n);
-    localStorage.setItem(FOUND, JSON.stringify([...seen]));
-    return `<section class="end"><small>Ending ${st.n} of ${st.of}</small><h2>${esc(st.title)}</h2><p class="epi">${esc(st.text)}</p>
-      <div class="again"><button class="ticket go" data-turn="1">What the Office wrote about you</button><button class="link" data-do="start">Ride again</button><button class="link" data-do="lobby">Back to the platform</button></div>
-      <div class="cols"><div><h3>What you decided</h3><ul>${st.log.map((l) => `<li>${esc(l.after)}</li>`).join('')}</ul></div>
-      <div><h3>And the others</h3><ul>${st.fates.map((f) => `<li><b style="color:${f.color}">${esc(f.name)}</b> ${esc(f.text)}</li>`).join('')}</ul>
-      ${st.agree.length > 1 ? `<p class="people">${st.agree.map((p, i) => chip({ name: p.name, online: true }, i, ` <small>got their way ${p.agree}%</small>`)).join('')}</p>` : ''}
-      <p class="hint">Endings found on this screen: ${seen.size} of ${st.of}</p></div></div></section>${controls()}`;
+    const seen = found();
+    return `<section class="slam"><small>Ending ${st.n} of ${st.of}</small><h2>${esc(st.title)}</h2><p>${esc(st.tag)}</p></section>
+      <section class="end"><div class="top">${sheet(st, seen[st.n], 'now')}
+        <div class="tale"><h2>${esc(st.title)}</h2><p class="epi">${esc(st.text)}</p>
+          <ul class="fates">${st.fates.map((f) => `<li><b style="color:${f.color}">${esc(f.name)}</b> ${esc(f.text)}</li>`).join('')}</ul>
+          <div class="again">${st.album ? '<button class="ticket go" data-turn="1">Read your secret file</button><button class="link" data-do="start">Ride again</button>' : '<button class="ticket go" data-do="start">Ride again</button>'}<button class="link" data-do="lobby">Back to the platform</button>${all()}</div>
+        </div>
+      </div>
+      <div class="next"><h3>${Object.keys(seen).length < st.of ? `You have found ${Object.keys(seen).length} of ${st.of} endings. Still out there:` : 'You have found every ending there is.'}</h3>
+        <div class="row">${teasers(st.posters, seen).slice(0, 3).map((p) => sheet(p)).join('')}</div></div></section>${controls()}`;
   },
 };
+const posters = () => {
+  const seen = found(), mine = st.posters.filter((p) => p.n in seen);
+  return mine.length ? `<div class="wall">${mine.slice(-6).map((p) => sheet(p, seen[p.n])).join('')}</div><p class="hint">${mine.length} of ${st.posters.length} endings found.${teasers(st.posters, seen)[0] ? ` Still out there: “${esc(teasers(st.posters, seen)[0].tag)}”` : ''}</p>` : '';
+};
+const all = () => did([['How you got here', st.log.map((l) => l.after)]], 'link');
 // ---------- who everybody was: the pages after the ending ----------
 const WHO = { t: { was: 'The Office has you down as', moment: 'Overheard on the train', like: 'Most like', room: 'The whole carriage' }, pic: (who) => `cast/${who}.webp`, color: lampOf };
 const pages = () => {
@@ -275,14 +341,23 @@ const pages = () => {
   return `<section class="after">${a.card ? page(a.card, WHO) : room(a.all, WHO)}<div class="foot"><button class="link" data-turn="-1">Back</button>${end ? '<button class="ticket go small" data-do="start">Ride again</button><button class="link" data-do="lobby">Back to the platform</button>' : `<button class="ticket go small" data-turn="1">${a.page < a.count ? 'Next' : 'Everybody together'}</button>`}${a.last > 1 ? `<span class="hint">${a.page} of ${a.last}</span>` : ''}</div></section>${controls()}`;
 };
 const mine = (over) => (st.album?.card ? `<section class="after">${page(st.album.card, WHO)}</section>` : over());
-const wait = (t, s = '') => `<section class="wait">${head()}<h2>${t}</h2><p>${s}</p></section>`;
+const wait = (t, s = '') => `<section class="wait">${head()}<h2>${t}</h2><p>${s}</p>${missed(st.missed)}</section>`;
 const head = () => `<header>${chip(st.people[st.me], st.me)}${st.lantern === st.me && st.people.length > 1 ? '<span class="lan">You hold the lantern. Ties are yours.</span>' : ''}</header>`;
 const allowed = () => { const n = st.settings.overrides; return n ? ` You can override the vote ${['', 'once', 'twice', 'three times'][n]} in this story.` : ''; };
+// ---------- player one's phone runs the story, like the big screen ----------
+const REMOTE = remote({ go: 'ticket go', link: 'link' });
+const boss = () => !me.host && st.lead === st.me;
+const first = () => st.people[st.lead]?.name || '';
+const desk = () => `<section class="desk">${head()}<h2>You are player one.</h2><p>Start when everybody is in.${allowed()}</p>
+  <button class="ticket go" data-do="start">${st.people.length ? `Depart with ${st.people.length}` : 'Depart alone'}</button>
+  ${st.people.length > 1 ? `<div class="guests">${st.people.map((p, i) => (i === st.me ? '' : `<button class="out chip ${p.online ? '' : 'off'}" style="--c:${lampOf(i)}" data-kick="${i}" aria-label="Remove ${esc(p.name)}"><i></i>${esc(p.name)}<b>×</b></button>`)).join('')}</div>` : ''}
+  ${segs()}</section><button class="link foot" data-do="leave">Leave</button>`;
 const PHONE = {
-  lobby: () => wait('You are aboard.', 'Watch the big screen. The host starts the train.' + allowed()) + '<button class="link foot" data-do="leave">Leave</button>',
-  title: () => wait(`Chapter ${st.ch + 1}`, esc(st.title)),
-  scene: () => `<section class="wait">${head()}<p class="eyes">Watch the big screen.</p><button class="link foot" data-do="skip" ${st.skipped ? 'disabled' : ''}>${st.skipped ? `Waiting for the others (${st.skips})` : 'Skip this line'}</button></section>`,
-  choose: () => `<section class="vote">${head()}<h2>${esc(st.ask)}</h2>${tickets({ live: true })}${bar()}${force()}</section>`,
+  lobby: () => boss() ? desk() : wait('You are aboard.', `Watch the big screen. ${esc(first()) || 'The host'} starts the train.` + allowed()) + '<button class="link foot" data-do="leave">Leave</button>',
+  beat: () => `<section class="wait">${head()}<p class="eyes">Watch the big screen.</p></section>`,
+  title: () => wait(esc(st.place), esc(st.words)),
+  scene: () => `<section class="wait">${head()}<p class="eyes">Watch the big screen.</p>${missed(st.missed)}${st.people.length < st.cap ? share(me.code) : ''}${boss() ? '' : `<button class="link foot" data-do="skip" ${st.skipped ? 'disabled' : ''}>${st.skipped ? `Waiting for the others (${st.skips})` : 'Skip this line'}</button>`}</section>`,
+  choose: () => `<section class="vote">${head()}<h2>${esc(st.ask)}</h2>${tickets({ live: true })}${bar()}${force()}${missed(st.missed)}</section>`,
   override: () => {
     const picked = esc(st.options[st.picked]);
     if (st.by === st.me) return wait(picked, 'You overrode it. Somebody can still override you.');
@@ -291,15 +366,9 @@ const PHONE = {
       <p class="or">Or override it. ${spare()}</p><div class="tickets">${st.options.map((t, i) => (i === st.picked || st.no[i] ? '' : `<button class="ticket" data-force="${i}"><span>${esc(t)}</span></button>`)).join('')}</div>${bar()}</section>`;
   },
   result: () => wait(esc(st.options[st.picked]), `${st.forced ? `<b>${esc(st.forced)}</b> ` : ''}${esc(st.note)}`),
-  look: () => {
-    const left = st.looks - st.mine.length;
-    const clues = st.mine.map((i) => `<div class="clue"><b>${esc(st.spots[i].t)}</b><p>${esc(st.spots[i].clue)}</p></div>`).join('');
-    const free = st.spots.map((s, i) => (st.mine.includes(i) ? '' : `<button class="spot ${s.by.length && !st.open ? 'taken' : ''}" ${s.by.length && !st.open ? 'disabled' : `data-look="${i}"`}><span>${esc(s.t)}</span>${s.by.length ? `<small>${s.by.map((b) => esc(st.people[b]?.name)).join(', ')}</small>` : ''}</button>`)).join('');
-    return `<section class="vote">${head()}<h2>${left ? esc(st.ask) : 'Only you saw this. Tell the others.'}</h2>${clues}${left ? free : `<button class="ticket go" data-do="ready" ${st.ready.includes(st.me) ? 'disabled' : ''}>${st.ready.includes(st.me) ? 'Waiting for the others' : 'We have talked'}</button>`}</section>`;
-  },
-  action: () => (st.mine ? `<section class="hands ${st.kind}"><h2>${esc(st.label)}</h2><button class="pad" data-pad>${st.kind === 'pull' ? 'Tap!' : 'Hold here'}</button><div class="rope"><i id="live"></i></div></section>` : wait(esc(st.label))),
+  action: () => (st.mine ? `<section class="hands by-${st.kind}"><h2>${esc(st.label)}</h2>${how(2)}<button class="pad" data-pad>${st.kind === 'pull' ? 'Tap!' : 'Hold here'}</button><div class="rope" ${mark(st.need)}><i id="live"></i>${goal}</div></section>` : wait(esc(st.label), 'You came in just now. Next time you do this too.')),
   actionDone: () => wait(esc(st.note)),
-  end: () => mine(() => wait(esc(st.title), `Ending ${st.n} of ${st.of}. The Office has kept a file on you, and it is about to be read out.`)),
+  end: () => mine(() => wait(esc(st.title), `${esc(st.tag)}<br><br>Ending ${st.n} of ${st.of}.${st.album ? ' The Office has kept a file on you, and it is about to be read out.' : ''}`)) + (boss() ? REMOTE.leaf(st.album, { first: 'Read your secret file', again: 'Ride again', lobby: 'Back to the platform' }) : '') + (st.album?.card ? '' : all()),
 };
 let ticker;
 function clock() {
@@ -309,6 +378,11 @@ function clock() {
 }
 
 // ---------- action moments ----------
+const HOW = {
+  pull: ['Tap the <kbd>space bar</kbd> fast!', 'Everybody, tap your phone fast!', 'Tap fast!'],
+  still: ['Hold the <kbd>space bar</kbd> down!', 'Everybody, hold your phone!', 'Hold your finger down!'],
+};
+const how = (who) => todo(HOW[st.kind][who], st.ms);
 let playing = null;
 function playAction() {
   const live = $('#live');
@@ -316,7 +390,7 @@ function playAction() {
     playing = { seq: st.seq, kind: st.kind, ms: st.ms, t0: performance.now(), taps: 0, held: 0, down: false, last: performance.now(), sent: 0, over: st.done };
     requestAnimationFrame(strain);
   }
-  if (live && !$('[data-pad]')) live.style.width = `${st.live * 100}%`;
+  if (live && !$('[data-pad]')) fill(live.parentElement, st.live);
 }
 const worth = (p) => (p.kind === 'pull' ? Math.min(1, p.taps / 27) : Math.min(1, p.held / (p.ms - 1500)));
 function strain(now) {
@@ -326,9 +400,11 @@ function strain(now) {
   p.last = now;
   const v = worth(p),
     live = $('#live');
-  if (live) live.style.width = `${v * 100}%`;
+  if (live) fill(live.parentElement, v);
   $('.pad')?.classList.toggle('down', p.down);
-  if (now - p.sent > 260 && !p.over) ((p.sent = now), act('progress', { score: v }));
+  const full = v >= st.need && !p.full;
+  if (full) p.full = true;
+  if ((full || now - p.sent > 260) && !p.over) ((p.sent = now), act('progress', { score: v }));
   if (!p.over && (now - p.t0 > p.ms || (p.kind === 'pull' && v >= 1))) ((p.over = true), act('act', { score: v }));
   if (!p.over) requestAnimationFrame(strain);
 }
@@ -344,25 +420,29 @@ addEventListener('pointerdown', (e) => e.target.closest('[data-pad]') && (e.prev
 for (const k of ['pointerup', 'pointercancel', 'blur']) addEventListener(k, release);
 addEventListener('contextmenu', (e) => e.target.closest('[data-pad]') && e.preventDefault());
 
+if (hub) hub.leaving = () => me.host && st && !st.paused && act('pause'); // the story waits, in case they come back
+
 // ---------- input ----------
 const DO = {
-  create: () => send({ action: 'create', key: $('#key')?.value }),
+  create: () => (hub && (hub.key = $('#key')?.value), send({ action: 'create', key: $('#key')?.value })),
   phone: () => ((front.join = true), render()),
   back: () => ((front.join = false), render()),
   start: () => act('start'),
   lobby: () => act('lobby'),
-  pause: () => act('pause'),
-  ready: () => act('ready'),
+  pause: () => act('pause', { on: !st.paused }), // so that two people who press it together do not undo each other
   skip: () => act('skip'),
   leave: () => act('leave'),
-  mute: () => (SND.mute(), render()),
+  mute: () => act('mute'),
+  next: () => act('next'),
+  games: () => hub?.games(),
   full: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()),
 };
 addEventListener('click', (e) => {
   if (me.host || e.target.closest('[data-do=create]')) SND.init(), st && me.host && perform(st);
+  if (asked === 'click') ((asked = true), ($('#toast').hidden = true));
   const b = e.target.closest('button');
   if (!b || b.disabled) {
-    if (me.host && st && ['scene', 'title', 'result', 'actionDone'].includes(st.stage) && !st.paused && e.target.closest('#stage,#ui,#sub')) act('next');
+    if (me.host && st && ['scene', 'title', 'beat', 'result', 'actionDone'].includes(st.stage) && !st.paused && e.target.closest('#stage,#ui,#sub')) act('next');
     return;
   }
   const d = b.dataset;
@@ -372,7 +452,6 @@ addEventListener('click', (e) => {
   if (d.force && (st.stage === 'choose' || performance.now() - since > 700)) (act('force', { o: +d.force }), navigator.vibrate?.([30, 40, 60]));
   if ('fine' in d) act('fine');
   if (d.vote) (act('vote', { o: +d.vote }), navigator.vibrate?.(12));
-  if (d.look) act('look', { i: +d.look });
   if (d.set) send({ action: 'settings', settings: { [{ Pace: 'pace', 'Overrides each': 'overrides' }[d.set] || 'timer']: +d.i } });
   if (d.kick && confirm(`Remove ${st.people[d.kick]?.name}?`)) act('remove', { seat: +d.kick });
   b.blur();
@@ -392,12 +471,11 @@ addEventListener('keydown', (e) => {
   if (k === 'm') return DO.mute();
   if (k === 'f') return DO.full();
   if (st.stage === 'end' && (k === 'arrowleft' || k === 'arrowright')) return act('turn', { d: k === 'arrowleft' ? -1 : 1 });
-  if (k >= '1' && k <= '9' && st.solo) return act(st.stage === 'look' ? 'look' : 'vote', st.stage === 'look' ? { i: k - 1 } : { o: k - 1 });
+  if (k >= '1' && k <= '9' && st.solo) return act('vote', { o: k - 1 });
   if (k === ' ' || k === 'enter') {
     e.preventDefault();
     SND.init();
     if (st.stage === 'lobby') return;
-    if (st.stage === 'look') return DO.ready();
     if (st.stage !== 'choose') act('next');
   }
 });

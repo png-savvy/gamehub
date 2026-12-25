@@ -46,7 +46,8 @@ class Party {
   // ---------- people ----------
   join(name) {
     if (this.people.length >= CAP) return -1;
-    this.people.push({ name, online: true, votes: 0, agree: 0 });
+    this.people.push({ name, online: true, votes: 0, agree: 0, late: !['lobby', 'ending'].includes(this.stage) });
+    if (this.stage === 'choose') this.cur.voters.push(this.people.length - 1);
     return this.people.length - 1;
   }
   remove(seat) {
@@ -59,7 +60,13 @@ class Party {
       for (const [i, v] of this.cur[k]) if (i !== seat) next.set(shift(i), v);
       this.cur[k] = next;
     }
+    if (this.cur.captain >= 0) this.cur.captain = this.cur.captain === seat ? -1 : shift(this.cur.captain);
     if (this.cur.voters) this.cur.voters = this.cur.voters.filter((i) => i !== seat).map(shift);
+  }
+  // Somebody who came in the middle is told what happened last, until the first vote they were part of.
+  missed(me) {
+    const p = this.people[me];
+    return p?.late && !p.votes ? this.log.map((l) => at(l.after, this.s)).filter(Boolean).slice(-5) : undefined;
   }
   online() {
     return this.people.map((p, i) => (p.online ? i : -1)).filter((i) => i >= 0);
@@ -96,7 +103,7 @@ class Party {
     this.book = new Book();
     this.album = null;
     this.overrides = new Overrides(this.settings.overrides);
-    for (const p of this.people) Object.assign(p, { votes: 0, agree: 0 });
+    for (const p of this.people) Object.assign(p, { votes: 0, agree: 0, late: false });
     this.go(STORY.start);
   }
   go(id) {
@@ -331,6 +338,7 @@ class Party {
         label: a.label,
         ms: a.ms,
         need: at(a.need, this.s),
+        stakes: a.stakes,
         results: new Map(),
         voters: this.voters(),
         shot: this.lastShot,
@@ -355,7 +363,7 @@ class Party {
       a = STORY.nodes[c.node].action;
     const there = c.voters.filter((v) => v < 0 || this.people[v]?.online || c.results.has(v));
     const scores = there.map((v) => c.results.get(v) ?? (c.kind === 'still' ? 1 : 0));
-    this.book.hands(there.map((v, i) => [this.who(v), scores[i]]));
+    this.book.hands(there.map((v, i) => [this.who(v), Math.min(1, scores[i] / c.need)]));
     const score = scores.length ? scores.reduce((x, y) => x + y, 0) / scores.length : 0;
     const ok = score >= c.need;
     const before = meters(s);
@@ -470,7 +478,8 @@ class Party {
       left: this.paused ? this.paused.left : this.deadline ? Math.max(0, this.deadline - this.clock()) : 0,
       settings: this.settings,
       people: this.people.map((p) => ({ name: p.name, online: p.online, overrides: this.overrides.left(p) })),
-      captain: this.stage === 'lobby' ? -1 : this.captain(),
+      captain: this.stage === 'lobby' ? -1 : c.captain ?? this.captain(), // whoever it was when the question was asked
+      missed: this.missed(me),
       hud: this.stage === 'lobby' ? null : this.hud(),
       endingCount: STORY.endings.length,
       chapters: STORY.chapters.map((x) => x.title),
@@ -517,7 +526,7 @@ class Party {
     } else if (this.stage === 'result')
       d = { ask: c.ask, options: c.labels, picked: c.picked, tally: c.tally, tie: c.tie, forced: c.forced, note: c.note, delta: c.delta, silent: c.silent, search: c.search, shot: c.shot, alt: c.alt, amb: c.amb };
     else if (this.stage === 'action')
-      d = { kind: c.kind, label: c.label, ms: c.ms, seed: c.seed, mine: c.voters.includes(me), done: c.results.has(me), count: c.results.size, of: c.voters.length, shot: c.shot, alt: c.alt, amb: c.amb };
+      d = { kind: c.kind, label: c.label, ms: c.ms, need: c.need, stakes: c.stakes, seed: c.seed, mine: c.voters.includes(me), done: c.results.has(me), count: c.results.size, of: c.voters.length, shot: c.shot, alt: c.alt, amb: c.amb };
     else if (this.stage === 'actionDone') d = { ok: c.ok, label: c.label, note: c.note, delta: c.delta, shot: c.shot, alt: c.alt, amb: c.amb };
     else if (this.stage === 'ending') d = { ...c, album: this.album?.see(me < 0 ? null : this.people[me], this.people) };
     return Object.assign(base, d);

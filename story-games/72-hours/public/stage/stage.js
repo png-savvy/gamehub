@@ -2,11 +2,12 @@
 // story's directions (wide / med / cu / two / detail). show(scene) is given the whole tableau each time.
 import { T } from './paper.js';
 import { EffectComposer, ShaderPass, TexturePass, OutputPass } from '../vendor/three.js';
-import { SETS as FIRST } from './sets.js';
+import { SETS as FIRST, dials } from './sets.js';
 import { SETS as RIVER } from './river.js';
+import { SETS as ROADS } from './roads.js';
 import { Puppet } from './puppets.js';
 
-const SETS = { ...FIRST, ...RIVER };
+const SETS = { ...FIRST, ...RIVER, ...ROADS };
 const FOV = 28,
   TAN = Math.tan((FOV * Math.PI) / 360);
 // The press. The lit picture is pulled apart into a few flat inks; where light turns to shadow the line between two inks
@@ -146,6 +147,7 @@ export class Stage {
     if (prop) set.show(prop);
     this.set = set;
     this.env = sc.env || {};
+    dials.forEach((read) => read(this.env.deg || 4));
     this.scene.fog = new T.Fog(...set.fog(this.env));
     for (const who in cast) {
       const a = this.actor(who),

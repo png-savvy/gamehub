@@ -14,10 +14,9 @@ function playthrough(seed) {
   for (let i = 0; i < 2000 && p.stage !== 'end'; i++) {
     if (p.stage === 'scene') {
       const l = p.cur.lines[p.cur.i];
-      lines.push({ who: l.who, text: l.text, clip: l.clip, node: p.s.node, cam: p.scene.cam, on: { ...p.scene.on } });
+      lines.push({ who: l.who, text: l.text, clip: l.clip, node: p.s.node, cam: p.scene.cam, on: { ...p.scene.on }, f: { ...p.s.f } });
     }
     if (p.stage === 'choose') { for (let k = 0; k < 9 && !p.cur.votes.size; k++) p.vote(-1, Math.floor(r() * p.cur.options.length)); now.t += 12000; }
-    if (p.stage === 'look') { for (let k = 0; k < 40; k++) p.look(-1, Math.floor(r() * p.cur.spots.length)); now.t += 20000; p.ready(-1); continue; }
     if (p.stage === 'action') { p.act(-1, r()); now.t += p.cur.ms; }
     now.t = Math.max(now.t, p.deadline);
     p.tick();

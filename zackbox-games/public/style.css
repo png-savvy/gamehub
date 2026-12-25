@@ -663,3 +663,37 @@ body.phone main {
     max-height: 12.5vh;
   }
 }
+/* coming in late, and the pause that lets people */
+.way {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.way img {
+  width: 4.6em;
+  border-radius: 0.3em;
+}
+.way b {
+  color: var(--sun);
+  letter-spacing: 0.08em;
+  font-size: 1.3em;
+}
+#paused {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.4em;
+  padding: 1.5em;
+  text-align: center;
+  background: #211436f2;
+}
+#paused[hidden] {
+  display: none;
+}
+#paused h1 {
+  font: 3em Chunk;
+  color: var(--sun);
+}

@@ -4,6 +4,8 @@ One shared screen and 3–12 phones. Run `npm ci` and `npm start`, then open htt
 
 Use **1–5** and **6–10** to browse the two shelves. Choose a game for three rounds, or play **Grand Tour** for all ten games in a shuffled order. Hosts can close submissions or voting early. Missing answers can cause a round to be skipped. Scores accumulate until the final standings. For nine or more players the host can switch between the reveal and **Scoreboard**.
 
+Phones can join in the middle of a game, and start level with the lowest score. Anybody can pause while a clock is running; the paused TV shows the QR code to join.
+
 | Game | Objective |
 | --- | --- |
 | Bad Briefs | Write a punchline and win 100 points per vote. |

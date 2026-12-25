@@ -122,6 +122,43 @@ const req = (port, p, o) => new Promise((res) => {
     assert((await req(HUB, '/rival-park/screen', { cookie: a.cookie, headers: { 'cf-connecting-ip': '9.9.9.9' } })).s === 200, 'a forged visitor address is dropped when the hub is not behind a tunnel');
     const e = await req(HUB, '/last-ember/new', { method: 'POST', body: 'mode=screen', headers: { origin: 'http://games.test' } });
     assert(e.s === 303 && e.loc === '/last-ember/screen' && (await req(HUB, '/last-ember/screen', { cookie: e.cookie })).s === 200, 'a Last Ember session starts through the hub');
+    // ---- the party: everybody moves from game to game without joining again
+    const say = async (what, m) => { const r = await req(HUB, '/party/' + what, { method: 'POST', body: JSON.stringify(m || {}) }); return { s: r.s, ...JSON.parse(r.b || '{}') }; };
+    const listen = (token) => new Promise((res) => { const l = { said: [] }; l.req = http.get({ host: '127.0.0.1', port: HUB, path: '/party/live?token=' + token }, (q) => { let b = ''; q.on('data', (d) => { b += d; for (let i; (i = b.indexOf('\n\n')) >= 0; b = b.slice(i + 2)) if (b.startsWith('data: ')) l.said.push(JSON.parse(b.slice(6, i))); }); setTimeout(() => res(l), 150); }); });
+    assert((await req(HUB, '/join')).b.includes('/join.js') && (await req(HUB, '/join.js')).s === 200 && (await req(HUB, '/party.js')).s === 200 && (await req(HUB, '/qr.js')).s === 200, 'the phone page and its scripts load');
+    for (const g of ['vesper', 'canopy', '72-hours', 'the-cold-keeps', 'late-checkout', 'zackbox-games']) { const h = (await req(HUB, '/' + g + '/')).b; assert(h.indexOf('<script src="/party.js"></script>') > 0 && h.indexOf('/party.js') < h.indexOf('app.js'), g + ' gets the party script before its own'); }
+    assert(page.b.indexOf('/party.js') > 0 && page.b.indexOf('/party.js') < page.b.indexOf('/js/core.js') && !rp.b.includes('/party.js'), 'so do the pages behind a session gateway, but not its door');
+    assert(!(await req(STORY.vesper, '/vesper/')).b.includes('party.js'), 'a game on its own knows nothing of it');
+    const tv = await say('start'), ana = await say('join', { code: tv.code.toLowerCase(), name: 'Ana' });
+    assert(tv.tv && /^[A-Z2-9]{5}$/.test(tv.code) && ana.s === 200 && !ana.tv && ana.people.length === 1, 'a phone joins the party on the hub');
+    const line = await listen(ana.token), last = () => line.said.at(-1);
+    assert((await say('join', { code: tv.code, name: 'ana' })).s === 409 && (await say('join', { code: 'QQQQQ', name: 'Bo' })).s === 404, 'a taken name and a wrong code are refused');
+    await say('here', { token: tv.token, game: 'vesper', room: 'ABCDE', host: true }); await sleep(100);
+    assert(last().at.path === '/vesper/?room=ABCDE' && last().at.name === 'The Vesper', 'the phone is told where the big screen went');
+    await say('here', { token: tv.token, game: 'rival-park', room: 'FGHJK', host: true }); await sleep(100);
+    assert(last().at.path === '/rival-park/j/FGHJK/pad', 'and where it went next, by that game’s own way in');
+    const bo = await say('here', { game: 'rival-park', room: 'FGHJK', name: 'Bo' });
+    assert(bo.code === tv.code && bo.people.length === 2, 'a phone that joined in the game is in the party too');
+    assert((await say('home', { token: ana.token })).s === 403 && (await say('remove', { token: bo.token, id: ana.me })).s === 403, 'only the big screen says where it is, and only player one removes people');
+    // ---- player one picks the game on the phone
+    assert(last().first === ana.me && bo.first === ana.me, 'player one is the first phone that joined');
+    assert((await say('ask', { token: ana.token, go: 'vesper' })).s === 409, 'nothing is asked of a big screen that is not listening');
+    const big = await listen(tv.token);
+    assert((await say('ask', { token: bo.token, go: 'vesper' })).s === 403 && (await say('ask', { go: 'vesper' })).s === 403 && (await say('ask', { token: ana.token, go: 'nothing' })).s === 400, 'only player one asks, and only for real games');
+    assert((await say('ask', { token: ana.token, go: 'vesper' })).s === 200 && (await sleep(100), big.said.at(-1).go === 'vesper' && big.said.at(-1).page === '/story-games/'), 'the big screen is told what player one picked, and on which page it is');
+    const list = JSON.parse((await req(HUB, '/party/games')).b);
+    assert(list.length === 7 && list.every((g) => g.name && g.img) && !list.some((g) => g.id === 'canopy') && list.find((g) => g.id === 'vesper').shelf === 'Bad Decisions', 'and the phone has a list to pick from');
+    big.req.destroy();
+    assert((await say('here', { token: bo.token, game: 'rival-park', room: 'FGHJK', host: true })).none, 'nobody else can take over as the big screen');
+    const back2 = await say('home', { token: tv.token }); await sleep(100);
+    assert(back2.at === null && last().at === null && back2.rooms.vesper === 'ABCDE', 'back at the hub, everybody, and the rooms are remembered');
+    assert(!JSON.stringify(last()).includes(tv.token) && !JSON.stringify(last()).includes(bo.token), 'nobody is shown anybody else’s seat');
+    assert((await say('here', { token: tv.token, game: 'nothing', room: 'ABCDE', host: true })).s === 400 && (await say('here', { token: tv.token, game: 'vesper', room: '../..', host: true })).s === 400 && (await say('toString')).s === 404, 'only real games and real codes');
+    const own = await say('here', { game: '72-hours', room: 'MNPQR', host: true }), cy = await say('here', { game: '72-hours', room: 'MNPQR', name: 'Cy' });
+    assert(own.tv && own.code !== tv.code && cy.code === own.code, 'a game that opens a room makes a party by itself');
+    await say('leave', { token: tv.token }); await sleep(100);
+    assert(last().gone && !(await say('here', { game: 'vesper', room: 'ABCDE', name: 'Late' })).code, 'the big screen ends the party for everybody');
+    line.req.destroy();
     kids[0].kill('SIGTERM'); await sleep(400);
     const down = await req(HUB, '/rival-park/');
     assert(down.s === 502 && /offline right now/.test(down.b), 'a stopped game shows an offline page, the hub stays up');

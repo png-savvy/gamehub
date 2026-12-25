@@ -35,12 +35,19 @@ asymmetric play: do not add Nintendo names, characters, art, music or level layo
 - Phantom Manor: phones only (`phonesOnly` on the game; others sit out). The "Phantom is near" signal is vibration on each
   Seeker's own phone (scaled by distance) plus red rings on the TV, kept because iPhones cannot vibrate. Flashlight batteries drain only while lit
   and refill only from pickups. Light damage scales with team size (`K.SCALE`).
+- Phantom Manor: light must never move or steer the Phantom (an earlier knock-back was removed at the owner's request). It burns,
+  slows, breaks a grab and blocks new ones; the stick is always the player's.
+- Phantom Manor's houses are `FLOORS` in manor.js (lobby option `map`, `'random'` resolved in server.js, id in `cast.map`, sent to
+  `create` and the view through `G.layout(id)`). Each has three grids: `MAP` (feet and grabs), `PHASE` (the Phantom's feet: cracked walls open),
+  `LIGHT` (beams and looks: glass open). Light must reach a Phantom inside a crack, or it camps there and robots win 97%.
 - Dash Bandit: it has to be a chase, not hide and seek. Rangers are slightly faster than the Bandit (`K.SPEED` > `K.RSPEED`),
   the Bandit has a dash, and paw prints (only those a Ranger can see are sent) keep a pursuit going. Speeds were lowered
   a little because phones were hard to steer.
 
 - Intro card: only the game name, who you are and a 3-2-1 (`INTRO` defaults to 3). Rules and controls are taught on the menu
   (the how-to panels, which phones show too). No tagline under the logo.
+- Joining mid-round: `seat(p)` in `server.js` gives a late phone a robot's place through each game's `S.swap`. A new game needs a `swap` that
+  renames the player in all of its state (`RP.swap`), and its score bar must leave the gap at 78% where the phones' pause button sits.
 - Keyboard players join from buttons in the big-screen lobby (pressing W A S D or an arrow key still works).
 - Orchard Raid: the Keeper phone shows no arrows to Raiders outside its picture.
 - Phantom Manor: flashlights were made smaller (`RANGE`, `HALF`) and the robots weaker (`PBOT`, Seeker aim) at the owner's request.

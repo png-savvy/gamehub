@@ -1,6 +1,6 @@
 """The Belvedere Grand, built at doll's-house scale."""
 import math, random, bpy
-import craft as K, stage as G
+import craft as K, stage as G, weather as W_
 from stage import box, cyl, tube, prop, lathe, ball, light, word, splat
 wood = lambda t=(.55, .34, .22): K.cloth('wood_table', t, 1.1, .4, .32, 0)
 def damask(t=(.16, .30, .24), gold=(.50, .36, .13), s=.46):
@@ -40,7 +40,7 @@ def pigeonholes(x, y, z, w, h, nx, nz):
             if g.random() < .62: tube([[(x + .145, Y, Zz + .055), (x + .150, Y + g.uniform(-.006, .006), Zz + .02), (x + .150, Y + g.uniform(-.01, .01), Zz - .02)]], .006, br); box((x + .150, Y, Zz - .035), (.010, .034, .050), K.paint(g.choice([(.45, .03, .03), (.42, .26, .08), (.08, .16, .12)]), .3), (g.uniform(-12, 12), 0, 0), .004)
             if g.random() < .35: box((x + .07, Y, Zz - .03), (.10, .085, .004), K.paint((.75, .68, .52), .8, 0), (g.uniform(-25, 25), 0, 0), 0)
 def glassdoor(x, y, w, h, storm=1.0):
-    d, br = wood((.36, .20, .12)), K.brass(.35); gl = K.G('pane'); n = gl.noise(34, 2); gl.set(Base_Color=(.85, .95, 1), Transmission_Weight=1., Roughness=gl.ramp(gl.noise(5, 4), (.4, .02), (.62, .10)), IOR=1.12); gl.bump(gl.ramp(n, (.56, 0.), (.66, 1.)), .5, .006)
+    d, br = wood((.36, .20, .12)), K.brass(.35); gl = K.G('pane'); n = gl.noise(34, 2); gl.set(Base_Color=(.85, .95, 1), Transmission_Weight=1., Roughness=gl.ramp(gl.noise(5, 4), (.4, .02), (.62, .10)), IOR=1.12); gl.bump(gl.math('MAXIMUM', W_.wet(gl), gl.math('MULTIPLY', gl.ramp(n, (.56, 0.), (.66, 1.)), .4)), .6, .006)
     box((x, y, h + .06), (w * 2 + .30, .16, .12), d); [box((x + s * (w + .09), y, h / 2), (.16, .16, h), d) for s in (-1, 1)]
     for s in (-1, 1):
         cx = x + s * w / 2
@@ -80,7 +80,7 @@ def lobby(lightning=0, chand=1.0, doors=True):
     wall((X0, -1.6), (X0, Y1), H, pap, facing=-1); wall((X1, -1.6), (X1, Y1), H, pap, facing=1); wall((X0, Y1), (-.98, Y1), H, pap, facing=-1); wall((1.48, Y1), (X1, Y1), H, pap, facing=-1); box((.25, Y1 + .05, 3.2), (2.6, .1, 1.1), pap, bevel=0); box((0, Y1 / 2 - .8, H + .05), (X1 - X0, Y1 + 2, .1), K.paint((.30, .26, .20), .8, 0), bevel=0)
     for i in range(1, 5): box((0, i * 1.45 - .6, H - .08), (X1 - X0, .20, .18), wood((.30, .18, .12)))
     if doors:
-        glassdoor(.25, Y1 - .02, 1.02, 2.45); word('THE BELVEDERE GRAND', (.25, Y1 - .10, 2.86), .20, K.brass(.2), 0, extrude=.012); light('AREA', (.25, Y1 + 1.6, 2.2), (.25, 3.0, .2), 110 + 1500 * lightning, (.32, .52, 1), 2.0); light('AREA', (.9, Y1 + 2.6, 3.2), (.2, 2.4, .0), 80 + 900 * lightning, (.42, .62, 1), .8); box((.25, Y1 + 4.0, 1.5), (9, .05, 6), K.glow((.05, .11, .22), .62 + 9 * lightning), bevel=0); box((.25, Y1 + 1.8, -.06), (6, 3.6, .1), checker(wet=1), bevel=0)
+        glassdoor(.25, Y1 - .02, 1.02, 2.45); word('THE BELVEDERE GRAND', (.25, Y1 - .10, 2.86), .20, K.brass(.2), 0, extrude=.012); light('AREA', (.25, Y1 + 1.6, 2.2), (.25, 3.0, .2), 110 + 1500 * lightning, (.32, .52, 1), 2.0); light('AREA', (.9, Y1 + 2.6, 3.2), (.2, 2.4, .0), 80 + 900 * lightning, (.42, .62, 1), .8); box((.25, Y1 + 4.0, 1.5), (9, .05, 6), W_.night('X', -1.4, 3.6, .8 + 9 * lightning, .60, 4.6, lift=1.5), bevel=0); box((.25, Y1 + 1.8, -.06), (6, 3.6, .1), checker(wet=1), bevel=0)
         for s in (-1, 1): sconce((.25 + s * 1.52, Y1, 1.95), (0, -1), .55)
     # reception, along the left
     d, dk, br = wood((.50, .30, .19)), wood((.30, .17, .11)), K.brass(.3); yc = 3.0; box((-2.02, yc, .50), (.50, 2.7, 1.0), d); box((-1.98, yc, 1.02), (.66, 2.86, .06), dk, bevel=.016); box((-1.74, yc, .06), (.05, 2.74, .12), br); 

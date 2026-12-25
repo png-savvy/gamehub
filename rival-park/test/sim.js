@@ -4,7 +4,7 @@ const RP = require('../public/js/core.js');
 for (const f of ['chase', 'manor', 'orchard', 'parade', 'maze', 'comet', 'dig', 'titan']) require('../public/js/' + f + '.js');
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log('  ok  ' + name); };
-const mk = (id, size, soloBot = true, teamBot = true, seed = 7) => RP.GAMES[id].create({ seed, solo: { id: 's', name: 'S', bot: soloBot }, team: Array.from({ length: size }, (_, i) => ({ id: 't' + i, name: 'T' + i, bot: teamBot })) });
+const mk = (id, size, soloBot = true, teamBot = true, seed = 7, map) => RP.GAMES[id].create({ seed, map, solo: { id: 's', name: 'S', bot: soloBot }, team: Array.from({ length: size }, (_, i) => ({ id: 't' + i, name: 'T' + i, bot: teamBot })) });
 const run = (g, secs) => { for (let i = 0; i < secs * 60 && !g.over; i++) g.step(1 / 60); };
 
 for (const id of ['chase', 'manor', 'orchard', 'parade', 'maze', 'comet', 'dig', 'titan']) {
@@ -32,6 +32,23 @@ for (const id of ['chase', 'manor', 'orchard', 'parade', 'maze', 'comet', 'dig',
   });
 }
 
+for (const id of ['chase', 'manor', 'orchard', 'parade', 'maze', 'comet', 'dig', 'titan']) ok(id + ': somebody can take over any robot on the team in the middle of a round', () => {
+  for (const at of [0, 5, 20]) for (let i = 0; i < 4; i++) {
+    const team = Array.from({ length: 4 }, (_, k) => ({ id: 't' + k, name: 'T' + k, bot: true, foe: id === 'dig' && k === 3, crew: id === 'titan' && k < 2 }));
+    const g = RP.GAMES[id].create({ seed: 5, solo: { id: 's', name: 'S', bot: true }, team, opts: { len: 1 } });
+    run(g, at);
+    if (g.over) continue;
+    assert(!g.swap('nobody', { id: 'late', name: 'Late' }));
+    assert(g.swap('t' + i, { id: 'late', name: 'Late' }));
+    const list = g.R && g.R.length ? g.R : g.C || g.H || (id === 'parade' ? g.G : []);
+    const me = [...list, ...(g.H || []), ...(g.M || []), ...(g.crew || [])].find((e) => e.id === 'late');
+    assert(me && !me.bot, 'the character is there, and is no robot');
+    g.setInput('late', { mx: 1, my: 0, a: false }); assert.strictEqual(me.inp.mx, 1);
+    for (let n = 0; n < 60 * 400 && !g.over; n++) { if (n % 20 === 0) g.setInput('late', { mx: Math.sin(n), my: Math.cos(n * 0.7), a: n % 40 === 0 }); g.step(1 / 60); if (n % 60 === 0) { g.snap('team'); g.snap('solo'); } }
+    assert(g.over, 'the round still ends');
+  }
+});
+
 ok('dynamic parks have connected floors, clear spawns and reachable objectives at every size', () => {
   for (const id of ['chase', 'orchard']) {
     let area = 0;
@@ -58,7 +75,7 @@ ok('orchard: a third Keeper assists independently, with a smaller fruit goal', (
   run(g, 2);
   assert(g.G[0].mx === 1 && g.G[1].mx === -1 && g.G[2].bot.tgt);
 });
-ok('manor: light wins on the last grab frame, knocks back, and blocks re-grabs after the beam stops', () => {
+ok('manor: light wins on the last grab frame, leaves the Phantom its controls, and blocks re-grabs after the beam stops', () => {
   const g = mk('manor', 2, false, false), [h, ally] = g.H;
   Object.assign(h, { x: 4, y: 3.5 });
   Object.assign(ally, { x: 2, y: 3.5, a: 0 });
@@ -67,7 +84,13 @@ ok('manor: light wins on the last grab frame, knocks back, and blocks re-grabs a
   assert(h.held);
   g.setInput(ally.id, { a: true });
   g.step(1 / 60);
-  assert(!h.held && !h.down && g.P.hp < 100 && g.P.vx > 0);
+  assert(!h.held && !h.down && g.P.hp < 100);
+  const at = { x: g.P.x, y: g.P.y };
+  run(g, 0.5);
+  assert(g.P.lit && g.P.x === at.x && g.P.y === at.y, 'light does not move a Phantom whose stick is still');
+  g.setInput('s', { mx: -1 }); run(g, 0.2);
+  assert(g.P.lit && g.P.vx < -2, 'and it can walk towards the lamp');
+  g.setInput('s', {});
   g.setInput(ally.id, {});
   run(g, 2.2);
   Object.assign(g.P, { x: 4.6, y: 3.5 });
@@ -85,7 +108,45 @@ ok('manor: a dash into the edge of a beam cannot grab on that tick', () => {
   g.step(1 / 60);
   assert(g.P.lit && !g.P.grab && g.P.repel > 2);
   g.step(1 / 60);
-  assert(g.P.vx > 0);
+  assert(g.P.vy < -3 && Math.abs(g.P.vx) < 1e-9, 'the dash goes on where the stick points');
+});
+for (const F of RP.GAMES.manor.FLOORS) ok('manor, ' + F.name + ': sound floor, clear starts, no strays in walls, rounds finish', () => {
+  const field = RP.field(F.MAP, [[F.SPOTS[0][0], F.SPOTS[0][1]]]);
+  F.MAP.c.forEach((c, i) => assert(c || field[i] >= 0, 'cut-off tile at ' + (i % F.W) + ',' + Math.floor(i / F.W)));
+  assert(F.SPOTS.length === 8 && F.ROOMS.length > 8);
+  for (const [x, y] of [...F.SPOTS, ...F.ROOMS]) for (const dx of [-0.36, 0.36]) for (const dy of [-0.36, 0.36]) assert(!F.MAP.solid(Math.floor(x + dx), Math.floor(y + dy)), 'blocked place ' + x + ',' + y);
+  for (let i = 0; i < 8; i++) {
+    for (const [x, y] of F.SPOTS) assert(Math.hypot(F.ROOMS[i][0] - x, F.ROOMS[i][1] - y) > 3, 'a Phantom starts on a Seeker');
+    assert(Math.hypot(F.ROOMS[i][0] - F.ROOMS[7 - i][0], F.ROOMS[i][1] - F.ROOMS[7 - i][1]) > 6, 'two Phantoms start together');
+  }
+  for (const size of [1, 3, 8]) for (const duo of [false, true]) {
+    const g = RP.GAMES.manor.create({ map: F.id, seed: size, solo: { id: 's', bot: true }, solo2: duo ? { id: 'q', bot: true } : null, team: Array.from({ length: size }, (_, i) => ({ id: 't' + i, bot: true })) });
+    for (let i = 0; i < 60 * 300 && !g.over; i++) {
+      g.step(1 / 60);
+      for (const h of g.H) assert(!F.MAP.solid(Math.floor(h.x), Math.floor(h.y)), 'a Seeker in a wall');
+      for (const p of g.Ps) assert(!F.PHASE.solid(Math.floor(p.x), Math.floor(p.y)), 'a Phantom in a wall');
+    }
+    assert(g.over);
+  }
+});
+ok('manor: only a Phantom goes through a cracked wall; light finds it inside, but not beyond', () => {
+  const g = mk('manor', 1, false, false, 7, 'crypt'), h = g.H[0];
+  Object.assign(g.P, { x: 8.5, y: 7.5 }); Object.assign(h, { x: 8.5, y: 7.5, imm: 99 });
+  g.setInput('s', { mx: 1 }); g.setInput('t0', { mx: 1 }); run(g, 1.2);
+  assert(g.P.x > 12 && h.x < 11, 'Phantom through, Seeker not');
+  Object.assign(g.P, { x: 11.5, y: 7.5 }); Object.assign(h, { x: 10.75, y: 7.5, a: 0, imm: 0 });
+  g.setInput('s', {}); g.setInput('t0', { a: true }); run(g, 0.5);
+  assert(g.P.hp < 100 && !g.P.grab);
+  const { hp } = g.P; Object.assign(g.P, { x: 12.6, y: 7.5 }); run(g, 0.5);
+  assert.strictEqual(g.P.hp, hp, 'the far side of the wall is dark');
+});
+ok('manor: light goes through glass; grabs and feet do not', () => {
+  const g = mk('manor', 1, false, false, 7, 'conservatory'), h = g.H[0];
+  Object.assign(h, { x: 2.6, y: 4.5, a: 0 }); Object.assign(g.P, { x: 4.4, y: 4.5 });
+  g.setInput('s', { mx: -1 }); run(g, 0.5);
+  assert(g.P.x > 4.3 && !g.P.grab);
+  g.setInput('t0', { a: true }); run(g, 0.5);
+  assert(g.P.lit && g.P.hp < 100 && g.snap('team').P);
 });
 ok('manor: independent views, shared energy, and no hidden partner leak', () => {
   const g = RP.GAMES.manor.create({ solo: { id: 'p' }, solo2: { id: 'q' }, team: [{ id: 'h' }] });

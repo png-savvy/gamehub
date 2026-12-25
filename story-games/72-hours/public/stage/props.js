@@ -1,4 +1,4 @@
-// Things held up to the audience in chapters 3 to 6 and the endings. Each is cut when it is first shown (sets.js, detail).
+// Things held up to the audience along the roads and in the endings. Each is cut when it is first shown (sets.js, detail).
 import { card, piece, poly, rect, disc, INK, rnd } from './paper.js';
 import { leaf, fern, GREENS, RED, CREAM } from './sets.js';
 import { folk } from './river.js';
@@ -41,9 +41,71 @@ const smallCooler = (g, x, y, k) => {
   g.restore();
 };
 
+// A clean hole, and the lines that run out from it.
+const holed = (box) => {
+  box.add(((m) => (m.position.set(0, 0, 0.012), m))(card(1.3, 1.05, 900, (g) => {
+    piece(g, disc(-8, -73, 6.4, 5.6), INK, { edge: 2 });
+    g.strokeStyle = INK;
+    g.lineWidth = 1.8;
+    g.stroke(new Path2D('M-14 -76L-27 -82M-13 -69L-24 -60L-21 -52M-3 -68L4 -58M-2 -76L11 -83L20 -80'));
+    for (let i = 0; i < 5; i++) piece(g, `M${-15 + i * 4} -60Q${-18 + i * 4} -52 ${-15 + i * 4} -50Q${-12 + i * 4} -52 ${-15 + i * 4} -60Z`, '#8df0ff', { edge: 1.4 });
+  })));
+  return box;
+};
 export const MORE = {
   cooler6: (k) => k.coolerCard(1, 900, 6),
   cooler9: (k) => k.coolerCard(1, 900, 9),
+  cooler7: (k) => k.coolerCard(1, 900, 7),
+  cracked7: (k) => k.crackedCard(7),
+  shot4: (k) => holed(k.coolerCard(1, 900, 4)),
+  shot6: (k) => holed(k.coolerCard(1, 900, 6)),
+  // the radio in the Gull: a dial, a speaker and a red light
+  panel: () =>
+    card(2.4, 1.5, 700, (g) => {
+      piece(g, rect(-96, -116, 192, 104, 8), '#3f4a48', { edge: 6, fade: [0, -116, 0, -12, 'rgba(255,240,200,.3)', 'rgba(0,0,10,.6)'] });
+      for (const [x, y] of [[-86, -106], [86, -106], [-86, -22], [86, -22]]) piece(g, disc(x, y, 3.4), '#9b9a92', { edge: 2 });
+      piece(g, rect(-74, -96, 74, 66, 4), '#23282b', { edge: 4 });
+      for (let i = 0; i < 7; i++) piece(g, rect(-67, -90 + i * 8.4, 60, 3.6, 1), '#6b756f', { edge: 0 });
+      piece(g, rect(12, -98, 70, 30, 3), '#f3e6c0', { edge: 4 });
+      for (let i = 0; i < 9; i++) piece(g, rect(17 + i * 7.2, -94, 1.6, i % 4 ? 7 : 12), INK, { edge: 0 });
+      piece(g, rect(53, -96, 2.4, 25), '#c8402f', { edge: 0 });
+      words(g, 'LUME', 20, -73, "6px 'Alfa Slab One'", '#5a4a3a');
+      for (const [x, r] of [[27, 12], [60, 12]]) (piece(g, disc(x, -44, r), '#1c2628', { edge: 4 }), piece(g, disc(x, -44, r * 0.6), '#5b6a62', { edge: 2 }), piece(g, rect(x - 1, -44 - r, 2, r * 0.7), CREAM, { edge: 0 }));
+      piece(g, disc(79, -58, 4.4), '#ff5a3a', { edge: 3 });
+      piece(g, 'M-10 -12Q-20 14 -50 8Q-76 2 -88 -6L-86 -2Q-70 12 -48 14Q-14 16 -5 -12Z', '#17110f', { edge: 2 });
+    }),
+  // Vargas's coffee: four very clean cups, on a very clean cloth
+  cups: () =>
+    card(2.6, 1.5, 700, (g) => {
+      g.translate(0, -10), g.scale(0.8, 0.8);
+      piece(g, 'M-118 -34L118 -34L126 -8L-126 -8Z', '#f5ecd0', { edge: 5, fade: [0, -34, 0, -8, 'rgba(255,255,255,.4)', 'rgba(80,60,90,.35)'] });
+      for (let i = 0; i < 12; i++) piece(g, poly([-121 + i * 20.4, -14], [-111 + i * 20.4, -14], [-116 + i * 20.4, -8]), '#c8402f', { edge: 0 });
+      piece(g, 'M26 -104Q54 -100 52 -78Q50 -62 24 -56L23 -63Q42 -68 43 -80Q43 -94 25 -96Z', '#e9e4d6', { edge: 4 });
+      piece(g, 'M-28 -98L-58 -112L-64 -106L-36 -72Z', '#f8f4e8', { edge: 4 });
+      piece(g, 'M-30 -112Q0 -122 30 -112L36 -30Q0 -20 -36 -30Z', '#f8f4e8', { edge: 5, fade: [-36, 0, 36, 0, 'rgba(255,255,255,.4)', 'rgba(50,40,90,.4)'] });
+      piece(g, 'M-32 -112Q0 -130 32 -112Q0 -106 -32 -112Z', '#e9e4d6', { edge: 4 }), piece(g, disc(0, -126, 5), '#c8402f', { edge: 3 });
+      piece(g, 'M-33 -66Q0 -58 33 -66L34 -58Q0 -50 -34 -58Z', '#2f8f96', { edge: 2 });
+      for (const x of [-92, -58, 62, 96]) {
+        piece(g, disc(x, -22, 19, 5), '#e9e4d6', { edge: 3 });
+        piece(g, `M${x + 11} -44Q${x + 23} -46 ${x + 20} -36Q${x + 17} -30 ${x + 9} -31Z`, '#e9e4d6', { edge: 3 });
+        piece(g, `M${x - 14} -50L${x + 14} -50Q${x + 13} -26 ${x + 5} -23L${x - 5} -23Q${x - 13} -26 ${x - 14} -50Z`, '#f8f4e8', { edge: 4, fade: [x - 14, 0, x + 14, 0, 'rgba(255,255,255,.4)', 'rgba(50,40,90,.4)'] });
+        piece(g, disc(x, -50, 14, 3.6), '#4a2a1c', { edge: 3 });
+        piece(g, `M${x - 13} -40Q${x} -36 ${x + 13} -40L${x + 12.5} -36Q${x} -32 ${x - 12.5} -36Z`, '#2f8f96', { edge: 1.5 });
+      }
+    }),
+  // the bolt cutters from beside the door
+  cutters: () =>
+    card(2.4, 1.4, 700, (g) => {
+      g.translate(0, -64);
+      g.rotate(-0.24);
+      for (const s of [-1, 1]) {
+        piece(g, `M-6 ${s * 3}Q-40 ${s * 8} -102 ${s * 27}L-104 ${s * 34}Q-44 ${s * 17} -2 ${s * 11}Z`, '#5b6a62', { edge: 5 });
+        piece(g, `M-64 ${s * 14}L-112 ${s * 28}Q-120 ${s * 34} -112 ${s * 40}L-60 ${s * 24}Z`, '#c8402f', { edge: 5 });
+        piece(g, `M-8 ${s * 2}L34 ${s * 13}Q62 ${s * 15} 74 ${s * 2.4}Q56 ${s * 4} 44 ${s * 1.4}L-4 ${s * 0.6}Z`, '#9aa5ac', { edge: 5, fade: [0, s * 14, 0, 0, 'rgba(255,255,255,.5)', 'rgba(0,0,20,.5)'] });
+      }
+      for (const x of [2, 24]) piece(g, disc(x, 0, 4.6), '#3a3b45', { edge: 3 });
+      piece(g, rect(4, -7, 18, 14, 2), '#6f7b80', { edge: 3 });
+    }),
   cooler19: (k) => k.coolerCard(1, 900, 19),
   cracked6: (k) => k.crackedCard(6),
   cracked9: (k) => k.crackedCard(9),
@@ -196,7 +258,7 @@ export const MORE = {
       g.save();
       g.rotate(0.06);
       piece(g, 'M-6 -106L78 -110L82 -34L-4 -30Z', '#f5ecd0', { edge: 5 });
-      ['Sorry about', 'the canoe.', '      G.'].forEach((t, i) => words(g, t, 4, -84 + i * 18, 'italic 14px Georgia', '#26305a'));
+      ['Sorry about', 'the canoe.', '      G.'].forEach((t, i) => words(g, t, 4, -84 + i * 18, 'italic 12px Georgia', '#26305a'));
       g.restore();
     }),
   wine: () =>

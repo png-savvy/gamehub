@@ -5,6 +5,10 @@ their own phone once the TV has shown it), then one page with everybody. Late Ch
 
 - `profile.mjs` keeps the book of every answer (`Book`), reads it (`read`) and turns the pages (`Album`).
 - `who.js` and `who.css` are the markup and layout. Each game's own `style.css` ("who you were") decides what the page is printed on.
+- **The ending is one screen, and nobody scrolls it.** On the TV: the title, a short text, what became of people, the buttons. `did()` in
+  `who.js` is the button "Everything you did", which opens the whole list of answers for whoever wants it. A page shows three facts
+  about a player on the TV and none on the phone. An ending's text stays under about 270 letters and six fates; the longest ones fit
+  from 1024×768 up, and the phones from 360×640.
 - `copy.js` puts all three in every game, because each game ships as its own container. **Edit them here, then run `node story-games/profile/copy.js`.**
 - `node --test story-games/profile/test.js` plays whole rooms through all five games.
 

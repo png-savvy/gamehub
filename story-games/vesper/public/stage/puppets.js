@@ -589,6 +589,14 @@ export class Puppet extends T.Group {
     this.props.sheet.visible = o.pose === 'show' && ['DAHL', 'EMIL'].includes(this.who);
     if (now) this.angles = [...this.target];
   }
+  // the same, a little at a time, for the moves: only what is given changes
+  act(o) {
+    if (o.f) this.f = o.f;
+    if (o.pose) ((this.target = POSE[o.pose]), (this.poseName = o.pose), (this.props.sheet.visible = false));
+    if (o.mood) ((this.face.to = MOODS[o.mood]), (this.mood = o.mood));
+    if ('run' in o) this.run = o.run;
+    if (this.props.case) this.props.case.visible = !!(o.carry ?? this.run);
+  }
   setFacing(f, now) {
     this.f = f;
     if (now) this.turn = f;
@@ -675,7 +683,7 @@ function lantern() {
   return l;
 }
 import { halo as halo2 } from './paper.js';
-function suitcase() {
+export function suitcase() {
   return card(0.6, 0.44, 600, (g) => {
     piece(g, 'M-6 4Q-6 0 0 0Q6 0 6 4L4 4Q4 2 0 2Q-4 2 -4 4Z', '#3a2015');
     piece(g, rect(-25, 4, 50, 34, 3), '#7a4527', { fade: [-25, 4, 25, 38, 'rgba(255,200,140,.2)', 'rgba(20,0,0,.4)'] });

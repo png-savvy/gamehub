@@ -129,22 +129,16 @@ body:not(.tv):not(.phone){background:repeating-linear-gradient(172deg,#0000 0 7p
 .sides .pad:last-child i{rotate:180deg}
 .sides .pad:active{background:#fff0c4}
 
-.end{position:absolute;inset:0;overflow:auto;padding:2.2em 4em;background:linear-gradient(90deg,#17110fee 40%,#17110f99);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3.5em;align-items:safe center;animation:up .9s both}
-.fin{display:flex;flex-direction:column;align-items:flex-start;gap:.6em}
-.end .fin>small{color:var(--gold);font-size:1.3em;font-weight:600}
-.end .chip small{font-size:.9em;color:inherit}
-.end h2{font-size:3.5em}
-.last{font-size:1.32em;line-height:1.38;max-width:32em;text-wrap:pretty}
-.end dl{display:grid;gap:.28em;font-size:1.12em;margin-top:.3em}
-.end dl div{display:grid;grid-template-columns:7.2em 1fr;gap:.9em;align-items:baseline}
-.end dt{font-weight:600;color:var(--c)}
+/* the ending: one screen, a few words, and never anything to scroll */
+.end{position:absolute;inset:0;font-size:min(1em,2.2vh);padding:2em 4em;background:linear-gradient(90deg,#17110ff2 45%,#17110f66);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.8em;animation:up .9s both}
+.end>small{color:var(--gold);font-size:1.6em;font-weight:600}
+.end h2{font-size:5em;line-height:1}
+.last{font-size:1.75em;line-height:1.35;max-width:32em;text-wrap:pretty}
+.end dl{display:grid;gap:.4em;font-size:1.55em;margin:.5em 0}
+.end dl div{display:grid;grid-template-columns:5.5em 1fr;gap:.8em;align-items:baseline}
+.end dt{font-weight:700;color:var(--c)}
 .end dd{margin:0}
-.count{opacity:.85}
-.end .foot{margin:0;gap:.6em;flex-wrap:wrap;justify-content:flex-start}
-.end aside{font-weight:400;padding:1.2em 1.6em 1.4em;max-height:82vh;overflow:auto;line-height:1.32}
-.end aside h3{font-family:Cabin;font-size:1em;font-weight:600;color:#a32a19;margin:.75em 0 .15em}
-.end aside h3:first-child{font:400 1.5em 'Alfa Slab One';color:var(--ink);margin:0}
-.end ul{padding-left:1.05em;display:grid;gap:.18em}
+.end .foot{margin:0;gap:.6em;flex-wrap:wrap;justify-content:flex-start;align-items:center}
 
 /* phones */
 .phone{background:repeating-linear-gradient(172deg,#0000 0 7px,#ffffff0a 7px 8px) fixed,linear-gradient(#1f5a45,#17110f) fixed}

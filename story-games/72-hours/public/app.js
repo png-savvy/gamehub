@@ -1,6 +1,9 @@
 // The page. On the TV it runs the press room, the sound and the votes; on a phone it is a small controller.
 import * as SND from './sound.js';
-import { page, room } from './who.js';
+import { page, room, did } from './who.js';
+import { remote, free } from './remote.js';
+import { way, still, missed, bring as share } from './late.js';
+import { mark, goal, todo, stakes, share as part, fill } from './marks.js';
 
 const base = location.pathname.replace(/[^/]*$/, '');
 const $ = (s, el = document) => el.querySelector(s);
@@ -16,6 +19,17 @@ try {
 } catch {}
 const invited = (params.get('room') || '').toUpperCase();
 if (invited && saved && saved.code !== invited) saved = null;
+// The hub in front of the games moves the whole party between them (hub/public/party.js). On its own, the game has no hub.
+const hub = window.GameHub;
+let brought = hub?.arrive();
+if (hub) hub.changed = () => (me.host ? act('first', { name: hub.first }) : st && render()); // who player one is
+if (hub) hub.left = 'calc(50vw - 68px)'; // its button: clear of the goal and the controls
+if (brought?.host && saved?.code !== brought.room) saved = null;
+const bring = () => {
+  const b = brought;
+  brought = null;
+  if (b && (!b.host || !locked || b.key)) ws.send(JSON.stringify(b.host ? { action: 'create', key: b.key } : { action: 'join', name: b.name, code: b.room }));
+};
 let ws,
   st = null,
   me = {},
@@ -35,30 +49,37 @@ function connect() {
     if (m.hello) {
       locked = m.locked;
       if (saved) ws.send(JSON.stringify({ action: 'resume', code: saved.code, token: saved.token }));
-      else (queue.splice(0).forEach((q) => ws.send(JSON.stringify(q))), render());
+      else (bring(), queue.splice(0).forEach((q) => ws.send(JSON.stringify(q))), render());
     }
     if (m.error) toast(m.error);
     if (m.reset) {
+      if (m.out) hub?.out();
       localStorage.removeItem(KEY);
       saved = st = null;
       me = {};
       document.body.className = '';
       SND.hush();
+      SND.beat();
+      bring();
       return render();
     }
     if (m.token) {
       me = m;
       saved = { code: m.code, token: m.token };
+      brought = null;
       localStorage.setItem(KEY, JSON.stringify(saved));
       document.body.className = m.host ? 'tv' : 'phone';
-      if (m.host) raise();
+      if (m.host) (raise(), hub && act('first', { name: hub.first }));
     }
     if (m.url) ((url = m.url), (qr = m.image || ''), st && render());
     if (m.state) {
       const was = st;
       st = m.state;
       got = performance.now();
+      if (hub) (hub.here({ room: me.code, host: me.host, name: st.people[st.me]?.name }), (hub.busy = st.paused || ['lobby', 'end'].includes(st.stage) ? 0 : 1));
+      if (me.host && st.muted !== SND.S.muted) SND.mute();
       if (me.host) perform(was);
+      if (me.host && was && st.stage !== 'lobby' && st.people.length > was.people.length) toast(st.people.at(-1).name + ' joined.');
       render(was);
     }
   };
@@ -70,20 +91,19 @@ const send = (o) => {
 };
 const act = (action, o = {}) => send({ action, seq: st?.seq, ...o });
 let toastT;
-function toast(text) {
+function toast(text, ms = 3400) {
   const o = $('#toast');
   o.textContent = text;
   o.hidden = false;
   clearTimeout(toastT);
-  toastT = setTimeout(() => (o.hidden = true), 3400);
+  toastT = setTimeout(() => (o.hidden = true), ms);
 }
 
 // ---------- the theatre (TV only) ----------
-const COVERS = ['sky', 'crown', 'forest', 'dark', 'river', 'village'].map((set) => ({ set, env: {}, on: {}, cam: 'wide' })); // one per chapter title
-const NEEDS = [['strip', 'detail', 'cabin', 'crown'], ['crown', 'forest', 'creek'], ['creek', 'high', 'road', 'forest'], ['dark', 'landing', 'river'], ['river', 'landing', 'under', 'village'], ['village', 'tower']];
-// paint a chapter's sets ahead of time, one at a time, so no scene change has to wait
+const COVER = { set: 'sky', env: {}, on: {}, cam: 'wide' }; // behind the first screen. A chapter title has its own place, sent with it.
+// paint the sets of the next stretch of road ahead of time, one at a time, so no scene change has to wait
 let painting = Promise.resolve();
-const prepare = (ch) => NEEDS[Math.max(0, ch)].forEach((set) => (painting = painting.then(() => new Promise((r) => setTimeout(() => (stage.build(set), r()), 500)))));
+const prepare = (sets) => ['detail', ...sets].forEach((set) => (painting = painting.then(() => new Promise((r) => setTimeout(() => (stage?.build(set), r()), 500)))));
 async function raise() {
   if (stage || raise.busy) return;
   raise.busy = true;
@@ -106,7 +126,7 @@ async function raise() {
   curtain();
   requestAnimationFrame(loop);
   window.theatre = stage;
-  prepare(st?.ch ?? 0);
+  prepare(st?.sets || (st?.scene ? [st.scene.set] : ['strip', 'cabin']));
 }
 // Where each of them is found when the story is over.
 const HOME = { ROSA: ['strip', {}], TEO: ['strip', {}], SAM: ['village', { day: 1 }], GRANT: ['forest', {}], LUZ: ['tower', {}], BRITO: ['strip', { wind: 1, truck: 1 }], VARGAS: ['landing', {}], ANA: ['village', { day: 1 }], RUIZ: ['village', { day: 1 }] };
@@ -124,27 +144,37 @@ function curtain() {
   }
   const asking = ['choose', 'override', 'result'].includes(st.stage),
     on = Object.keys(st.scene?.on || {});
-  stage.show(cover ? COVERS[st.stage === 'lobby' ? 0 : Math.max(0, st.ch)] : asking && !st.scene.cam.startsWith('detail') ? { ...st.scene, cam: on.length === 2 ? 'two:' + on : 'wide' } : st.scene);
+  stage.show(cover ? (st.stage === 'title' && st.scene) || COVER : asking && !st.scene.cam.startsWith('detail') ? { ...st.scene, cam: on.length === 2 ? 'two:' + on : 'wide' } : st.scene);
   stage.raised = asking;
   stage.dim = asking || st.stage === 'end' ? 1 : 0;
   stage.hot = st.stage === 'action' ? 1 : 0;
   stage.talk.who = st.stage === 'scene' && !st.paused ? st.line.who : null;
 }
 // The band follows the place, unless the scene itself says otherwise.
-const MOOD = { strip: 'warm', sky: 'tense', cabin: 'calm', crown: 'sad', forest: 'calm', creek: 'calm', high: 'calm', road: 'dread', dark: 'sad', landing: 'dread', river: 'calm', under: 'tense', village: 'sad', tower: 'sad' };
+const MOOD = { strip: 'warm', sky: 'tense', cabin: 'calm', crown: 'sad', forest: 'calm', creek: 'calm', high: 'calm', road: 'dread', dark: 'sad', landing: 'dread', river: 'calm', under: 'tense', village: 'sad', tower: 'sad', bar: 'calm', field: 'dread', mine: 'dread', room: 'dread', pass: 'tense' };
 const HEAT = { campfire: 'warm', night_quiet: 'dread', night_chase: 'tense', fire_big: 'tense', rapids: 'tense', underwater: 'tense', boat_chase: 'tense', flooded_trees: 'dread', river_calm: 'warm', village_day: 'warm' };
 const mood = ({ scene: { env: e, cam, set, amb }, line }) =>
   e.storm || line.fx === 'plane_crash' ? 'tense' : e.mine || e.truck || e.trucks || line.fx === 'growl' ? 'dread' : /memory|mother|letter|photos/.test(cam) || e.dusk ? 'sad' : HEAT[amb] || MOOD[set];
 const JOLT = ['thunder', 'fall_crash', 'plane_crash', 'creak_big', 'metal', 'explosion', 'crash_wood', 'shot', 'shots', 'wave'];
-let clip = null;
+let clip = null,
+  asked = false;
+// started from a phone, or opened again in the middle: the browser may want one click here before there is any sound
+async function sound() {
+  if (asked) return;
+  asked = true;
+  if (!(await free())) return void (SND.ready() || (toast('Click this screen once to turn the sound on.', 1e8), (asked = 'click')));
+  SND.init(base);
+  clip = null;
+  if (st) perform(st);
+}
 function perform(was) {
   curtain();
-  if (!was && !SND.ready() && st.stage !== 'lobby') toast('Click anywhere to turn the sound back on.');
+  if (!SND.ready() && st.stage !== 'lobby') sound();
   const s = st,
     now = s.stage,
     fresh = !was || was.stage !== now || was.seq !== s.seq;
   const falling = s.scene?.amb === 'storm' && now === 'actionDone'; // the trees, then nothing
-  SND.ambience(falling ? null : now === 'lobby' ? 'airstrip' : now === 'title' ? ['airstrip', 'after', 'jungle_day', 'night_rain', 'river_flood', 'village_evening'][Math.max(0, s.ch)] : s.scene?.amb);
+  SND.ambience(falling ? null : now === 'lobby' ? 'airstrip' : s.scene?.amb);
   SND.hold(s.paused);
   if (now === 'scene') {
     if (s.paused) (SND.hush(), (clip = null));
@@ -166,10 +196,11 @@ function perform(was) {
     SND.score({ lobby: 'lobby', title: null, choose: 'choose', override: 'choose', result: 'choose', action: 'tense', actionDone: falling ? null : 'calm', end: 'end' }[now]);
   }
   if (fresh && (!was || was.stage !== now)) {
-    if (now === 'title') prepare(s.ch);
+    if (now === 'title' && stage) prepare(s.sets);
     SND.sfx({ choose: 'choose', override: 'punch', result: was?.stage === 'override' ? null : 'punch', action: s.scene?.amb === 'storm' ? 'dive' : 'action', title: s.ch > 0 ? 'title_after' : 'title', actionDone: falling ? (s.ok ? 'crash_soft' : 'crash_hard') : s.ok ? 'ok' : 'fail' }[now]);
     if ((now === 'action' || falling) && stage) stage.shake = falling ? 1 : 0.7;
   }
+  SND.beat(['choose', 'override'].includes(now) && !s.paused && s);
   if (now === 'override' && was?.stage === 'override' && was.by !== s.by) SND.sfx('punch');
   if (now === 'choose' && was?.stage === 'choose' && was.votes.length < s.votes.length) SND.sfx('vote');
 }
@@ -188,7 +219,8 @@ function render() {
   document.body.dataset.stage = st.stage;
   document.body.classList.toggle('paused', st.paused);
   const f = (me.host ? TV : PHONE)[st.stage];
-  paint(`${st.stage}:${['action', 'choose', 'override'].includes(st.stage) ? st.seq : st.album ? `${st.album.page}${!!st.album.card}` : ''}`, f ? f() : '');
+  const mine = boss();
+  paint(`${mine}${!me.host && st.paused}${st.stage}:${['action', 'choose', 'override'].includes(st.stage) ? st.seq : st.album ? `${st.album.page}${!!st.album.card}` : ''}`, me.host ? (f ? f() : '') : REMOTE.bar(st, mine) + (st.paused ? REMOTE.paused(mine && 'Leave this story') : f ? f() : ''));
   subtitles();
   clock();
   if (me.host && st.stage === 'end') found(st.ending.n);
@@ -252,16 +284,19 @@ const force = () => (st.can ? `<button class="force" ${st.mine < 0 ? 'disabled' 
 const bar = () => (st.limit && st.left ? `<div class="fuse"><i style="animation-duration:${st.limit}ms;animation-delay:${st.left - st.limit}ms"></i></div>` : '');
 const hud = (less) => (st.goal ? `<div class="hud ${less ? 'less' : ''}"><b>${st.hours}h</b><span>${esc(st.goal)}<small>${st.hours} hours until the vaccine spoils</small></span></div>` : '');
 const cost = (h) => (h ? ` <b class="${h < 0 ? 'red' : ''}">${h > 0 ? '+' : '−'}${Math.abs(h)} hours</b>` : '');
-const controls = () => `<nav class="ctl"><button data-do="pause" title="Pause (P)">${st.paused ? 'Resume' : 'Pause'}</button><button data-do="mute" title="Mute (M)">${SND.S.muted ? 'Sound on' : 'Mute'}</button><button data-do="full" title="Fullscreen (F)">Fullscreen</button></nav>`;
+const controls = () => `<nav class="ctl"><button data-do="pause" title="Pause (P)">${st.paused ? 'Resume' : 'Pause'}</button><button data-do="mute" title="Mute (M)">${SND.S.muted ? 'Sound on' : 'Mute'}</button><button data-do="full" title="Fullscreen (F)">Fullscreen</button></nav>${['title', 'scene', 'choose'].includes(st.stage) || (st.stage === 'look' && !st.solo) ? way({ ...entry(), shy: st.solo || st.stage === 'scene' }) : ''}`;
+// anybody can still come in, until every seat is taken
+const entry = () => ({ img: qr ? `<img src="${qr}" alt="QR code to join">` : '', url, code: st.people.length < st.cap && me.code });
 const paused = () =>
-  st.paused ? `<section class="pause"><h2>Paused</h2><button class="ticket go" data-do="pause">Keep going</button><button class="link" data-do="lobby">Leave this story</button></section>` : '';
+  st.paused ? `<section class="pause"><h2>Paused</h2><button class="ticket go" data-do="pause">Keep going</button><button class="link" data-do="lobby">Leave this story</button>${still(entry())}</section>` : '';
 
 const SIDES = `<div class="cue" id="cue"></div><div class="sides"><button class="pad" data-pad="-1" aria-label="Left"><i></i></button><button class="pad" data-pad="1" aria-label="Right"><i></i></button></div>`;
+const segs = () => `${seg('Time to choose', ['45 s', '25 s', 'No limit'], st.settings.timer)}${seg('Pace', ['Slower', 'Normal', 'Faster'], st.settings.pace)}${seg('Overrides each', ['None', '1', '2', '3'], st.settings.overrides)}`;
 const TV = {
   lobby: () => `<section class="lobby"><div class="left">${logo}<p class="tag">One old plane. One box of vaccine that has to stay cold.<br>Everyone on the couch decides what happens to them.${ends.length ? `<br>This screen has seen ${ends.length} of 30 endings.` : ''}</p>
       <div class="people">${st.people.length ? st.people.map((p, i) => `<button class="bare" data-kick="${i}" title="Remove ${esc(p.name)}">${chip(p, i)}</button>`).join('') : '<span class="hint">No phones yet. You can also play alone, right here.</span>'}</div>
-      <button class="ticket go" data-do="start">${st.people.length ? `Take off with ${st.people.length}` : 'Fly alone'}</button>
-      ${seg('Time to choose', ['45 s', '25 s', 'No limit'], st.settings.timer)}${seg('Pace', ['Slower', 'Normal', 'Faster'], st.settings.pace)}${seg('Overrides each', ['None', '1', '2', '3'], st.settings.overrides)}</div>
+      <button class="ticket go" data-do="start">${st.people.length ? `Take off with ${st.people.length}` : 'Fly alone'}</button>${first() ? `<p class="hint">Or ${esc(first())} starts it, on their phone.</p>` : ''}
+      ${segs()}</div>
     <div class="ticket pass">${qr ? `<img src="${qr}" alt="QR code to join">` : ''}<b>${esc(me.code)}</b><span>Scan to join</span><small>${esc(url.replace(/^https?:\/\//, ''))}</small></div></section>${controls()}`,
   title: () => `<section class="chapter"><small>Chapter ${st.ch + 1}</small><h2>${esc(st.title)}</h2><p>${esc(st.where)}. ${esc(st.when)}.</p><p class="goal">${esc(st.goal)}. ${st.hours} hours until it spoils.</p></section>${controls()}${paused()}`,
   scene: () => hud() + controls() + (st.paused ? paused() : ''),
@@ -273,20 +308,17 @@ const TV = {
       <div class="foot"><span class="people">${st.able.map((i) => chip(st.people[i], i)).join('')}</span></div>${bar()}</section>${controls()}${paused()}`,
   result: () => `<section class="ask done"><h2>${esc(st.ask)}</h2>${tickets({ picked: st.picked })}
       <p class="note">${st.forced ? `<b>${esc(st.forced)}</b> ` : ''}${st.byLantern >= 0 ? `<b>A tie. ${esc(st.people[st.byLantern]?.name)} holds the compass.</b> ` : st.silent ? '<b>Nobody spoke up, so the jungle decided.</b> ' : ''}${esc(st.note)}${cost(st.hoursBy)}</p></section>${hud(st.hoursBy < 0)}`,
-  action: () => `<section class="act ${st.kind}"><h2>${esc(st.label)}</h2><div class="rope"><i id="live"></i></div><p>${st.solo ? { pull: 'Tap the space bar, fast', still: 'Hold the space bar, and do not let go', dodge: 'Press the arrow key it shows you' }[st.kind] : 'On your phones'}</p>${st.solo ? (st.kind === 'dodge' ? SIDES : `<button class="pad" data-pad>${st.kind === 'pull' ? 'Tap' : 'Hold'}</button>`) : ''}</section>`,
+  action: () => `<section class="act ${st.kind}"><h2>${esc(st.label)}</h2>${how(st.solo ? 0 : 1)}<div class="rope" ${mark(st.need)}><i id="live"></i>${goal}</div>${stakes(st.stakes)}${st.solo ? (st.kind === 'dodge' ? SIDES : `<button class="pad" data-pad>${st.kind === 'pull' ? 'Tap' : 'Hold'}</button>`) : ''}</section>`,
   actionDone: () => `<section class="act done"><h2>${esc(st.note)}</h2></section>${hud(st.lost < 0)}`,
   end: () => {
     if (st.album?.page) return pages();
     const { n, title, kicker, text } = st.ending;
-    const part = (ch) => { const l = st.log.filter((x) => x.ch === ch); return l.length ? `<h3>Chapter ${ch + 1}</h3><ul>${l.map((x) => `<li>${esc(x.after)}</li>`).join('')}</ul>` : ''; };
-    return `<section class="end"><div class="fin"><small>${esc(kicker)}</small><h2>${esc(title)}</h2><p class="last">${esc(text)}</p>
+    return `<section class="end"><small>${esc(kicker)}</small><h2>${esc(title)}</h2><p class="last">${esc(text)}</p>
       <dl>${st.fates.map((f) => `<div style="--c:${f.color}"><dt>${esc(f.name)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}</dl>
-      ${st.agree.length > 1 ? `<p class="people">${st.agree.map((p, i) => chip({ name: p.name, online: true }, i, ` <small>got their way ${p.agree}%</small>`)).join('')}</p>` : ''}
-      <p class="count">Ending ${n} of ${st.total}${found.fresh === n ? ', and it is new to you' : ''}. This screen has seen ${ends.length}.</p>
-      <div class="foot"><button class="ticket go" data-turn="1">Who were you in all this?</button><button class="link" data-do="start">Fly it again</button><button class="link" data-do="lobby">Back to the start</button><a class="link" href="audio/credits.txt" target="_blank">Sound credits</a></div></div>
-      <aside class="ticket"><h3>What you did</h3>${[0, 1, 2, 3, 4, 5].map(part).join('')}</aside></section>${controls()}`;
+      <div class="foot"><button class="ticket go" data-turn="1">Who were you in all this?</button><button class="link" data-do="start">Fly it again</button>${all()}<button class="link" data-do="lobby">Back to the start</button><span class="hint">Ending ${n} of ${st.total}${found.fresh === n ? ', new to you' : ''}</span></div></section>${controls()}`;
   },
 };
+const all = () => did([...new Set(st.log.map((x) => x.ch))].map((ch) => { const l = st.log.filter((x) => x.ch === ch); return [l[0].title || `Chapter ${ch + 1}`, l.map((x) => x.after)]; }), 'link', me.host ? '<a class="link" href="audio/credits.txt" target="_blank">Sound credits</a>' : '');
 // ---------- who everybody was: the pages after the ending ----------
 const WHO = { t: { was: 'You are', moment: 'The answer that gave you away', like: 'Most like', room: 'Together you are' }, pic: (who) => `cast/${who}.webp`, color: lampOf };
 const pages = () => {
@@ -294,14 +326,22 @@ const pages = () => {
   return `<section class="after">${a.card ? page(a.card, WHO) : room(a.all, WHO)}<div class="foot"><button class="link" data-turn="-1">Back</button>${end ? '<button class="ticket go small" data-do="start">Fly it again</button><button class="link" data-do="lobby">Back to the start</button>' : `<button class="ticket go small" data-turn="1">${a.page < a.count ? 'Next' : 'Everybody together'}</button>`}${a.last > 1 ? `<span class="hint">${a.page} of ${a.last}</span>` : ''}</div></section>${controls()}`;
 };
 const mine = (over) => (st.album?.card ? `<section class="after">${page(st.album.card, WHO)}</section>` : over());
-const wait = (t, s = '') => `<section class="wait">${head()}<h2>${t}</h2><p>${s}</p></section>`;
+const wait = (t, s = '') => `<section class="wait">${head()}<h2>${t}</h2><p>${s}</p>${missed(st.missed)}</section>`;
 const head = () => `<header>${chip(st.people[st.me], st.me)}${st.lantern === st.me && st.people.length > 1 ? '<span class="lan">You hold the compass. Ties are yours.</span>' : ''}</header>`;
 const allowed = () => { const n = st.settings.overrides; return n ? ` You can override the vote ${['', 'once', 'twice', 'three times'][n]} in this story.` : ''; };
+// ---------- player one's phone runs the story, like the big screen ----------
+const REMOTE = remote({ go: 'ticket go', link: 'link' });
+const boss = () => !me.host && st.lead === st.me;
+const first = () => st.people[st.lead]?.name || '';
+const desk = () => `<section class="desk">${head()}<h2>You are player one.</h2><p>Start when everybody is in.${allowed()}</p>
+  <button class="ticket go" data-do="start">${st.people.length ? `Take off with ${st.people.length}` : 'Fly alone'}</button>
+  ${st.people.length > 1 ? `<div class="guests">${st.people.map((p, i) => (i === st.me ? '' : `<button class="out chip ${p.online ? '' : 'off'}" style="--c:${lampOf(i)}" data-kick="${i}" aria-label="Remove ${esc(p.name)}"><i></i>${esc(p.name)}<b>×</b></button>`)).join('')}</div>` : ''}
+  ${segs()}</section><button class="link foot" data-do="leave">Leave</button>`;
 const PHONE = {
-  lobby: () => wait('You are in.', 'Watch the big screen. The game starts there.' + allowed()) + '<button class="link foot" data-do="leave">Leave</button>',
+  lobby: () => boss() ? desk() : wait('You are in.', `Watch the big screen. ${esc(first()) || 'The host'} starts the story.` + allowed()) + '<button class="link foot" data-do="leave">Leave</button>',
   title: () => wait(`Chapter ${st.ch + 1}`, esc(st.title)),
-  scene: () => `<section class="wait">${head()}<p class="eyes">Watch the big screen.</p><button class="link foot" data-do="skip" ${st.skipped ? 'disabled' : ''}>${st.skipped ? `Waiting for the others (${st.skips})` : 'Skip this line'}</button></section>`,
-  choose: () => `<section class="vote">${head()}<h2>${esc(st.ask)}</h2>${tickets({ live: true })}${bar()}${force()}</section>`,
+  scene: () => `<section class="wait">${head()}<p class="eyes">Watch the big screen.</p>${missed(st.missed)}${st.people.length < st.cap ? share(me.code) : ''}${boss() ? '' : `<button class="link foot" data-do="skip" ${st.skipped ? 'disabled' : ''}>${st.skipped ? `Waiting for the others (${st.skips})` : 'Skip this line'}</button>`}</section>`,
+  choose: () => `<section class="vote">${head()}<h2>${esc(st.ask)}</h2>${tickets({ live: true })}${bar()}${force()}${missed(st.missed)}</section>`,
   override: () => {
     const picked = esc(st.options[st.picked]);
     if (st.by === st.me) return wait(picked, 'You overrode it. Somebody can still override you.');
@@ -310,9 +350,9 @@ const PHONE = {
       <p class="or">Or override it. ${spare()}</p><div class="tickets">${st.options.map((t, i) => (i === st.picked || st.no[i] ? '' : `<button class="ticket" data-force="${i}"><span>${esc(t)}</span></button>`)).join('')}</div>${bar()}</section>`;
   },
   result: () => wait(esc(st.options[st.picked]), `${st.forced ? `<b>${esc(st.forced)}</b> ` : ''}${esc(st.note)}`),
-  action: () => (st.mine ? `<section class="hands ${st.kind}"><h2>${esc(st.label)}</h2>${st.kind === 'dodge' ? SIDES : `<button class="pad" data-pad>${st.kind === 'pull' ? 'Tap!' : 'Hold here'}</button>`}<div class="rope"><i id="live"></i></div></section>` : wait(esc(st.label))),
+  action: () => (st.mine ? `<section class="hands ${st.kind}"><h2>${esc(st.label)}</h2>${how(2)}${st.kind === 'dodge' ? SIDES : `<button class="pad" data-pad>${st.kind === 'pull' ? 'Tap!' : 'Hold here'}</button>`}<div class="rope" ${mark(st.need)}><i id="live"></i>${goal}</div></section>` : wait(esc(st.label), 'You came in just now. Next time you do this too.')),
   actionDone: () => wait(esc(st.note)),
-  end: () => mine(() => wait(esc(st.ending.title), 'Now watch the big screen. Somebody there has been paying attention to you.')),
+  end: () => mine(() => wait(esc(st.ending.title), 'Now watch the big screen. Somebody there has been paying attention to you.')) + (boss() ? REMOTE.leaf(st.album, { first: 'Who were you in all this?', again: 'Fly it again', lobby: 'Back to the start' }) : '') + (st.album?.card ? '' : all()),
 };
 let ticker;
 function clock() {
@@ -322,6 +362,12 @@ function clock() {
 }
 
 // ---------- action moments ----------
+const HOW = {
+  pull: ['Tap the <kbd>space bar</kbd> fast!', 'Everybody, tap your phone fast!', 'Tap fast!'],
+  still: ['Hold the <kbd>space bar</kbd> down!', 'Everybody, hold your phone!', 'Hold your finger down!'],
+  dodge: ['Press the arrow you see!', 'Everybody, press the arrow you see!', 'Press the arrow you see!'],
+};
+const how = (who) => todo(HOW[st.kind][who], st.ms);
 let playing = null;
 function playAction() {
   const live = $('#live');
@@ -329,7 +375,7 @@ function playAction() {
     playing = { seq: st.seq, kind: st.kind, ms: st.ms, t0: performance.now(), taps: 0, held: 0, down: false, cue: -1, side: 0, hits: 0, last: performance.now(), sent: 0, over: st.done };
     requestAnimationFrame(strain);
   }
-  if (live && !$('[data-pad]')) live.style.width = `${st.live * 100}%`;
+  if (live && !$('[data-pad]')) fill(live.parentElement, st.live);
 }
 const CUES = 5, FIRST = 600;
 const worth = (p) => (p.kind === 'pull' ? Math.min(1, p.taps / 27) : p.kind === 'dodge' ? p.hits / CUES : Math.min(1, p.held / (p.ms - 1500)));
@@ -353,9 +399,11 @@ function strain(now) {
   p.last = now;
   const v = worth(p),
     live = $('#live');
-  if (live) live.style.width = `${v * 100}%`;
+  if (live) fill(live.parentElement, v);
   if (p.kind !== 'dodge') $('.pad')?.classList.toggle('down', p.down);
-  if (now - p.sent > 260 && !p.over) ((p.sent = now), act('progress', { score: v }));
+  const full = v >= st.need && !p.full;
+  if (full) p.full = true;
+  if ((full || now - p.sent > 260) && !p.over) ((p.sent = now), act('progress', { score: v }));
   if (!p.over && (now - p.t0 > p.ms || (p.kind === 'pull' && v >= 1) || (p.kind === 'dodge' && p.cue >= CUES))) ((p.over = true), act('act', { score: v }));
   if (!p.over) requestAnimationFrame(strain);
 }
@@ -386,21 +434,26 @@ addEventListener('pointerdown', (e) => {
 for (const k of ['pointerup', 'pointercancel', 'blur']) addEventListener(k, release);
 addEventListener('contextmenu', (e) => e.target.closest('[data-pad]') && e.preventDefault());
 
+if (hub) hub.leaving = () => me.host && st && !st.paused && act('pause'); // the story waits, in case they come back
+
 // ---------- input ----------
 const DO = {
-  create: () => send({ action: 'create', key: $('#key')?.value }),
+  create: () => (hub && (hub.key = $('#key')?.value), send({ action: 'create', key: $('#key')?.value })),
   phone: () => ((front.join = true), render()),
   back: () => ((front.join = false), render()),
   start: () => act('start'),
   lobby: () => act('lobby'),
-  pause: () => act('pause'),
+  pause: () => act('pause', { on: !st.paused }), // so that two people who press it together do not undo each other
   skip: () => act('skip'),
   leave: () => act('leave'),
-  mute: () => (SND.mute(), render()),
+  mute: () => act('mute'),
+  next: () => act('next'),
+  games: () => hub?.games(),
   full: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()),
 };
 addEventListener('click', (e) => {
   if (me.host || e.target.closest('[data-do=create]')) SND.init(base), st && me.host && perform(st);
+  if (asked === 'click') ((asked = true), ($('#toast').hidden = true));
   const b = e.target.closest('button');
   if (!b || b.disabled) {
     if (me.host && st && ['scene', 'title', 'result', 'actionDone'].includes(st.stage) && !st.paused && e.target.closest('#stage,#ui,#sub')) act('next');

@@ -1,7 +1,7 @@
 # Late Checkout
 
 Stop-motion horror for one player, or for a room with up to 12 phones. The Belvedere Grand is flooded, its new spa has infected two hundred guests, and the
-staff are still trying to do their jobs. Eleven to fourteen questions a night, 34 endings, about ten minutes.
+staff are still trying to do their jobs. Up to fifteen questions a night, 13 endings with a last scene each, about thirteen minutes.
 
     node server.js        # http://localhost:4880   (no packages to install; Node 20 or later)
     npm test
@@ -17,6 +17,12 @@ question has twenty answers.
 film, two video elements take turns so there is no gap, a third idles behind each question, and a loop of the room's own sound plays underneath.
 `public/film/film.json` says which film plays where, and holds the subtitles.
 
+## What decides the night
+
+`docs/STORY.md` has the rules of the night (spoilers), and `docs/read-through.html` plays all of it without the film. Nothing is counted in secret. A yes costs
+something you need later, a no brings that person back once for one of you, and `have` in `story/story.json` lists what the players hold and who is coming back. Before a scene in another part of the hotel, a lantern travels there on Mr. Vane's model (`map_*` shots, routes in `WAY` in `render/places.py`)
+and the players are seen getting there.
+
 ## How it is made
 
 Everything is sculpted, lit and filmed ahead of time, so any phone can play it. After changing a line, in this order:
@@ -24,16 +30,22 @@ Everything is sculpted, lit and filmed ahead of time, so any phone can play it. 
 1. `python story/script.py`
 2. `SCRIPT=script_full.json tools/act.py <takes> <id>`: voices (Qwen3-TTS, one designed voice per character). `tools/listen.py` checks every take against the script and
    the character's own voice, keeps the best, and writes the mouth shapes to `audio/cut_full.json`. Weak lines are listed; record more takes and run it again.
-3. `tools/sound.py`: the sound of every shot and of every room, made from scratch in code.
-4. `render/farm.sh <workers> <threads>`: films every shot that has no `render/out/shots/<beat>/order.json` yet. Remove that folder to film a shot again.
+3. `tools/sound.py` (with `sound3.py`): the sound of every shot and of every room. Weather, doors, feet, water and the van are recordings (`tools/real.py`, listed in
+   `tools/SOURCES.md`); the music and the uncanny are made in code. If only the sound changed, `tools/reel.py --sound` then lays it under the films in
+   two minutes without touching the pictures.
+4. `render/farm.sh <workers> <threads>`: films every shot that has no `render/out/takes/<beat>/order.json` yet. Remove that folder to film a shot again.
    `render/farm_gpu.sh 3` does the same on a Radeon through the portable Windows Blender, about five times faster; it expects that Blender and a
-   copy of `render/`, `story/` and `audio/*.json` in `%LOCALAPPDATA%\late-checkout-render` (or `LATE_CHECKOUT_WIN`), with `render/gpu_film.py` beside them.
+   copy of `render/`, `story/` and `audio/*.json` in `%LOCALAPPDATA%\late-checkout-render` (or `LATE_CHECKOUT_WIN`), with `render/gpu_film.py` and
+   `render/gpu_clip.py` beside them. All of it takes about twelve hours. Four at once run out of memory. The seven oldest shots are filmed by
+   `gpu_clip.py` into `render/out/clip/`.
 5. `tools/reel.py`: puts pictures and sound together into `public/film/`. It also sets the pace: panicky lines cut in on each other, dry and menacing
    ones get a held look afterwards.
 
-In `render/`: `puppets.py` and `troupe.py` are the cast, `places.py` the sets, `perform.py` how a body moves, `direct.py` how a line is staged,
-`moments.py` every shot that is more than somebody talking. `proof.py` takes a quick still of any shot. `lineup.py` takes a cast photograph. Bodies move six times a second and
-mouths twelve, as in real stop motion. Blender 4.2 and the voice models are only needed to make the film, not to play it.
+In `render/`: `puppets.py` and `troupe.py` are the cast (`sculpt.py` and `craft.py` give them folds, cloth and skin), `places.py` the sets, `weather.py` the
+skies and the rain on the glass, `finish.py` the air, the light and the camera of each room, `perform.py` how a body moves, `direct.py` how a line is staged,
+`moments.py`, `moments2.py` and `moments3.py` every shot that is more than somebody talking. `present.json` says who is surely still there in each shot. `proof.py` takes a quick still of any shot. `lineup.py` takes a cast photograph. Bodies move six times a second and
+mouths twelve, as in real stop motion. Pictures are 1920×1080. Where the camera and the light stay put, `film.py` photographs the room once and then only the
+part where somebody moves. Blender 4.2 and the voice models are only needed to make the film, not to play it.
 
 The earlier ink-style demo (`demo/`) and the voice takes are kept on the machine they were made on, not in git.
 

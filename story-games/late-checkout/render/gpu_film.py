@@ -13,7 +13,7 @@ def gpu():
     if hasattr(p, 'use_hiprt'): p.use_hiprt = os.environ.get('HIPRT') == '1'
 import stage as G
 _reset = G.reset
-def reset(*a, **k): r = _reset(*a, **k); gpu(); bpy.context.scene.cycles.device = 'GPU'; bpy.context.scene.cycles.denoising_use_gpu = False; bpy.context.scene.cycles.denoising_prefilter = 'FAST'; return r
+def reset(*a, **k): r = _reset(*a, **k); gpu(); bpy.context.scene.cycles.device = 'GPU'; bpy.context.scene.cycles.denoising_use_gpu = False; bpy.context.scene.render.use_persistent_data = True; bpy.context.scene.cycles.denoising_prefilter = 'FAST'; return r
 G.reset = reset
 import direct as X
 _stage = X.stage

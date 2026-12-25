@@ -5,6 +5,8 @@
     "blurb": "One Rival takes on the whole couch in eight fast-paced party games.",
     "players": "2-8 players",
     "needs": "A big screen + phones",
+    "open": "new",
+    "join": "j/*/pad",
     "upstream": "http://rival-park:4600"
   },
   {
@@ -13,6 +15,8 @@
     "blurb": "Team up, build defenses and survive the zombie horde until sunrise.",
     "players": "1-8 players",
     "needs": "A big screen + phones",
+    "open": "new",
+    "join": "j/*/pad",
     "upstream": "http://last-ember:4500"
   },
   {
@@ -36,12 +40,13 @@
         "blurb": "A flooded hotel, two hundred infected guests, and a bellhop who still wants to carry your bags. Stop-motion horror, 34 endings.",
         "players": "1-12 players",
         "needs": "Solo or big screen + phones",
+        "join": "phone.html?room=*",
         "upstream": "http://late-checkout:4880"
       },
       {
         "id": "vesper",
         "name": "The Vesper",
-        "blurb": "The last night train out of the country, a hidden child, and the man who says he is her father. 36 endings.",
+        "blurb": "1953. The last night train out of the country, a hidden child, and the man who says he is her father. 32 endings.",
         "players": "1-12 players",
         "needs": "Solo or big screen + phones",
         "upstream": "http://vesper:4800"
@@ -49,7 +54,7 @@
       {
         "id": "72-hours",
         "name": "72 Hours",
-        "blurb": "Seventy-two hours to get a vaccine out of the jungle: a wreck in the trees, a flooded river, and a box that has to stay cold. A living woodcut, 30 endings.",
+        "blurb": "Seventy-two hours to get a vaccine out of the jungle: one box that has to stay cold, and 30 roads that never meet again. A living woodcut, 30 endings.",
         "players": "1-12 players",
         "needs": "Solo or big screen + phones",
         "upstream": "http://72-hours:4850"

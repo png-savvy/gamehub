@@ -38,6 +38,7 @@
       bot: p.bot ? { sus: new Map(), tx: gs[i % 4][0], ty: gs[i % 4][1], wait: 1 + rnd() * 2, think: 0 } : null }));
     const S = { g, K, M, G, T, time: total, total, t: 0, ev: [], over: null, gems: PEDS.map(() => 1), stolen: 0, wrong: 0, prog: 0, at: -1, wcd: 3, lastTick: 99 };
     const byId = new Map(G.map((c) => [c.id, c])); byId.set(cfg.solo.id, T);
+    S.swap = RP.swap(G, byId);
     S.setInput = (id, inp) => { const e = byId.get(id); if (e && !e.bot) { e.inp.mx = +inp.mx || 0; e.inp.my = +inp.my || 0; e.inp.a = !!inp.a; } };
     const emit = (k, o) => S.ev.push(Object.assign({ k }, o));
     const pc = (i) => ({ x: PEDS[i][0] + 0.5, y: PEDS[i][1] + 0.5 });

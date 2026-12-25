@@ -1,8 +1,27 @@
-// All sound but the voices is made here: the train, the weather, the effects, and a small score built on one lullaby.
-let ac, out, bus, noiseBuf, amb, ambName, voice, meter, music, mood, timer;
+// All sound but the voices. The train, the doors and the weather are recordings (tools/audio); the rest is played live, with a small score built on one lullaby.
+import { heart } from './heart.js';
+let pulse, ac, out, bus, noiseBuf, amb, ambName, voice, meter, music, mood, timer;
 const f0 = (n) => 440 * 2 ** ((n - 69) / 12);
 const clips = new Map();
 export const S = { muted: false };
+
+// ---------- recordings ----------
+const REC = ['train_in', 'train', 'rolling', 'station', 'whistle', 'thud', 'paper1', 'paper2', 'paper3', 'door', 'knock', 'boom'], rec = {}, LAP = 0.5;
+const gather = () => Promise.all(REC.map((n) => fetch(new URL(`sound/${n}.mp3`, import.meta.url)).then((r) => r.arrayBuffer()).then((b) => ac.decodeAudioData(b)).then((b) => (rec[n] = b), () => {})));
+let gathered;
+export const loaded = () => gathered;
+async function play(name, wet, level = 1) {
+  const asked = ac.currentTime;
+  if (!rec[name]) await gathered;
+  if (!rec[name] || ac.currentTime > asked + 0.6) return; // too late to belong to the line
+  const n = ac.createBufferSource();
+  n.buffer = rec[name];
+  const v = ac.createGain();
+  v.gain.value = level;
+  n.connect(v).connect(bus.sfx);
+  if (wet) v.connect(bus.hall);
+  n.start();
+}
 
 export function init() {
   if (ac) return void ac.resume();
@@ -11,7 +30,7 @@ export function init() {
   const lim = ac.createDynamicsCompressor();
   out.connect(lim).connect(ac.destination);
   bus = {};
-  for (const [k, v] of [['voice', 1.25], ['amb', 0.5], ['music', 0.34], ['sfx', 0.6]]) ((bus[k] = ac.createGain()), (bus[k].gain.value = v), bus[k].connect(out));
+  for (const [k, v] of [['voice', 1.25], ['amb', 0.28], ['music', 0.18], ['sfx', 0.6]]) ((bus[k] = ac.createGain()), (bus[k].gain.value = v), bus[k].connect(out));
   // a room: exponentially dying noise
   const ir = ac.createBuffer(2, ac.sampleRate * 2.4, ac.sampleRate);
   for (let c = 0; c < 2; c++) for (let d = ir.getChannelData(c), i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
@@ -28,7 +47,11 @@ export function init() {
   bus.voice.connect(meter);
   if (S.muted) out.gain.value = 0;
   timer = setInterval(compose, 200);
+  gathered = gather();
+  pulse = heart(ac, bus.sfx, 1.4);
 }
+// while they choose: st is the question, or nothing
+export const beat = (st) => (st ? pulse?.start(st.left, st.limit) : pulse?.stop());
 export const ready = () => !!ac && ac.state === 'running';
 export function mute() {
   S.muted = !S.muted;
@@ -57,9 +80,9 @@ export async function say(base, clip) {
   voice.connect(bus.voice);
   if (ambName !== 'hush') voice.connect(roomSend());
   voice.start();
-  for (const k of ['music', 'amb']) bus[k].gain.setTargetAtTime(k === 'music' ? 0.2 : 0.36, ac.currentTime, 0.15);
+  for (const k of ['music', 'amb']) bus[k].gain.setTargetAtTime(k === 'music' ? 0.09 : 0.14, ac.currentTime, 0.15);
   voice.onended = () => {
-    for (const k of ['music', 'amb']) bus[k].gain.setTargetAtTime(k === 'music' ? 0.34 : 0.5, ac.currentTime, 0.6);
+    for (const k of ['music', 'amb']) bus[k].gain.setTargetAtTime(k === 'music' ? 0.18 : 0.28, ac.currentTime, 0.6);
   };
 }
 let sendGain;
@@ -141,36 +164,28 @@ export function ambience(name) {
   g.gain.setTargetAtTime(1, t, 0.8);
   g.connect(bus.amb);
   const A = (amb = { g, nodes: [], beat: 0 });
-  const wind = (v, f) => {
-    const n = noise(g, 'bandpass', f, 0.8, v, true),
-      l = ac.createOscillator(),
-      lg = ac.createGain();
-    l.frequency.value = 0.11;
-    lg.gain.value = f * 0.35;
-    l.connect(lg).connect(n.f.frequency);
-    l.start();
-    A.nodes.push(n, { n: l });
-  };
-  const clack = (every, v, lp) => {
-    const go = () => {
-      const now = ac.currentTime + 0.05;
-      for (const [d, k] of [[0, 1], [0.13, 0.8], [0.52, 0.55], [0.64, 0.45]]) (burst(g, now + d, 'lowpass', lp, 1.4, v * k, 0.09), tone(g, now + d, 74, 'sine', v * k * 0.8, 0.1, { to: 46 }));
-    };
-    go();
-    A.beat = setInterval(go, every);
-  };
-  if (name === 'station') (wind(0.32, 420), A.nodes.push(noise(g, 'highpass', 5200, 0.4, 0.014, true)), (A.beat = setInterval(() => burst(g, ac.currentTime, 'bandpass', 900, 0.6, 0.12, 1.1, 0.3), 2700)));
-  if (name === 'rolling') {
-    wind(0.4, 520);
-    A.beat = setInterval(() => (burst(g, ac.currentTime, 'bandpass', 620, 0.8, 0.8, 0.26, 0.02), burst(g, ac.currentTime + 0.02, 'lowpass', 150, 1, 0.9, 0.24)), 330);
-  }
-  if (name === 'train') (A.nodes.push(noise(g, 'lowpass', 130, 0.6, 1.0, true)), wind(0.1, 700), clack(1350, 0.42, 1500));
-  if (name === 'train_in') (A.nodes.push(noise(g, 'lowpass', 105, 0.6, 0.85, true)), clack(1350, 0.27, 700));
+  const bed = name === 'pass' ? 'train' : name; // the lobby and the end hear it pass from a way off
+  gathered.then(() => {
+    if (amb !== A || !rec[bed]) return;
+    const n = ac.createBufferSource();
+    n.buffer = rec[bed];
+    n.loop = true;
+    n.loopStart = LAP;
+    n.loopEnd = n.buffer.duration - LAP;
+    if (name === 'pass') {
+      const far = ac.createBiquadFilter();
+      far.type = 'lowpass';
+      far.frequency.value = 900;
+      n.connect(far).connect(g);
+    } else n.connect(g);
+    n.start(0, LAP + Math.random() * (n.buffer.duration - 2 * LAP));
+    A.nodes.push({ n });
+  });
+  if (name === 'station') (A.nodes.push(noise(g, 'highpass', 5200, 0.4, 0.014, true)), (A.beat = setInterval(() => burst(g, ac.currentTime, 'bandpass', 900, 0.6, 0.12, 1.1, 0.3), 2700)));
   if (name === 'hush') {
     A.nodes.push(noise(g, 'lowpass', 90, 0.6, 0.7, true));
-    A.beat = setInterval(() => { for (const d of [0, 0.24]) tone(g, ac.currentTime + d, 58, 'sine', d ? 0.55 : 0.85, 0.2, { to: 38 }); }, 1050);
+    A.beat = setInterval(() => { if (!pulse.on) for (const d of [0, 0.24]) tone(g, ac.currentTime + d, 58, 'sine', d ? 0.55 : 0.85, 0.2, { to: 38 }); }, 1050);
   }
-  if (name === 'pass') (A.nodes.push(noise(g, 'lowpass', 160, 0.6, 0.6, true)), wind(0.26, 480), clack(1350, 0.2, 900));
 }
 
 // ---------- effects ----------
@@ -186,21 +201,19 @@ export function sfx(name) {
   const t = ac.currentTime + 0.02,
     d = bus.sfx;
   const F = {
-    whistle() {
-      for (const [n, g] of [[74, 0.12], [77, 0.1], [81, 0.09], [86, 0.05]]) for (const [a, l] of [[0, 0.5], [0.62, 1.7]]) tone(d, t + a, f0(n) * 0.97, 'triangle', g, l + 0.4, { to: f0(n), glide: 0.12, attack: 0.06, hold: l, wet: 1 });
-      burst(d, t, 'bandpass', 2400, 0.7, 0.12, 0.6, 0.05);
-      burst(d, t + 0.62, 'bandpass', 2400, 0.7, 0.14, 2, 0.05);
-    },
+    whistle: () => play('whistle', 1),
     steam: () => (burst(d, t, 'highpass', 2600, 0.5, 0.35, 2.2, 0.12), burst(d, t, 'bandpass', 700, 0.5, 0.25, 1.6, 0.1)),
-    thud: () => (tone(d, t, 110, 'sine', 0.9, 0.4, { to: 42 }), burst(d, t, 'lowpass', 500, 1, 0.6, 0.2)),
-    paper: () => [0, 0.07, 0.17].forEach((k) => burst(d, t + k, 'highpass', 3000 + k * 6000, 0.7, 0.16, 0.12, 0.02)),
-    door: () => (burst(d, t, 'bandpass', 420, 1, 0.5, 0.4, 0.12), tone(d, t + 0.36, 130, 'sine', 0.8, 0.3, { to: 50 }), burst(d, t + 0.36, 'lowpass', 900, 1, 0.6, 0.12)),
-    knock: () => [0, 0.19, 0.38].forEach((k) => (tone(d, t + k, 190, 'sine', 0.8, 0.13, { to: 90 }), burst(d, t + k, 'lowpass', 1300, 1, 0.5, 0.06))),
+    thud: () => play('thud'),
+    paper: () => play('paper' + (1 + Math.floor(Math.random() * 3))),
+    door: () => play('door'),
+    knock: () => play('knock'),
+    step: () => play('thud', 0, 0.32),
+    squeak: () => [1500, 1780].forEach((n, i) => tone(d, t + i * 0.16, n, 'triangle', 0.035, 0.17, { to: n * 1.15, attack: 0.04, wet: 1 })),
     brake() {
       for (const n of [2100, 2790, 3330]) tone(d, t, n, 'sawtooth', 0.028, 2, { to: n * 0.72, attack: 0.2, hold: 1.3, lp: 4200, wet: 1 });
       burst(d, t, 'highpass', 1800, 0.6, 0.22, 2.2, 0.2);
     },
-    boom: () => (tone(d, t, 90, 'sine', 1, 2.6, { to: 30, wet: 1 }), burst(d, t, 'lowpass', 240, 0.8, 0.7, 1.2)),
+    boom: () => play('boom', 1),
     lullaby: () => lullaby(box, 0.4, 8),
     choose: () => [64, 71, 76].forEach((n, i) => tone(d, t + i * 0.07, f0(n), 'triangle', 0.11, 1.5, { wet: 1 })),
     punch: () => (burst(d, t, 'bandpass', 2700, 2, 0.55, 0.045), tone(d, t + 0.03, 260, 'square', 0.13, 0.06, { to: 120 }), burst(d, t + 0.07, 'highpass', 3600, 1, 0.2, 0.05)),

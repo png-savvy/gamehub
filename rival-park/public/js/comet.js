@@ -30,6 +30,7 @@
     const S = { g, K, R: Rn, M: [], C: [], shards: [], need: K.NEED[n], got: 0, lives: K.LIVES[n], energy: 2, big: 0, gap: 0, time: total, total, t: 0, ev: [], over: null, lastTick: 99, seq: 0,
       W: { inp: {}, bot: cfg.solo.bot ? { at: 1.5 } : null } };
     const byId = new Map(Rn.map((r) => [r.id, r])); byId.set(cfg.solo.id, S.W);
+    S.swap = RP.swap(Rn, byId);
     S.setInput = (id, inp) => {
       const e = byId.get(id); if (!e || e.bot) return;
       if (e === S.W) {                             // the Caller's phone sends taps: a point on the map and a counter that goes up with each new tap

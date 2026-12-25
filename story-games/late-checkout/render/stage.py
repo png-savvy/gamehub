@@ -30,7 +30,8 @@ def shoot(path, w=1600, h=900, spp=96, exposure=0):
 rad = lambda r: [math.radians(a) for a in r]
 def box(at, size, mat, rot=(0, 0, 0), bevel=.006):
     bpy.ops.mesh.primitive_cube_add(size=1, location=at, rotation=rad(rot)); o = bpy.context.object; o.scale = size; o.data.materials.append(mat); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    if bevel: b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 2; b.limit_method = 'ANGLE'
+    if bevel: b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 2 if bevel < .02 else 6; b.limit_method = 'ANGLE'
+    if bevel >= .02: o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); b.harden_normals = True # upholstery is round, not chamfered
     return o
 def cyl(at, r, h, mat, rot=(0, 0, 0), r2=None, seg=40): bpy.ops.mesh.primitive_cone_add(vertices=seg, radius1=r, radius2=r if r2 is None else r2, depth=h, location=at, rotation=rad(rot)); o = bpy.context.object; o.data.materials.append(mat); bpy.ops.object.shade_smooth_by_angle(angle=.6); return o
 def ball(at, r, mat, scale=(1, 1, 1)): bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=r, location=at); o = bpy.context.object; o.scale = scale; bpy.ops.object.shade_smooth(); o.data.materials.append(mat); return o

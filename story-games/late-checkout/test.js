@@ -1,20 +1,45 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { fresh, enter, answers, onward } from './story/engine.js';
+import { fresh, enter, answers, onward, fates } from './story/engine.js';
 const story = JSON.parse(fs.readFileSync(new URL('./story/story.json', import.meta.url)));
 test('every route ends, and every place, line, answer and ending can happen', () => {
-  const seen = new Set(), said = new Set(), ends = {}, picked = new Set(), len = []; let routes = 0; const memo = new Set();
-  const walk = (name, s, n, words) => {
-    const e = enter(story, name, s); seen.add(name); e.beats.forEach((b) => said.add(b.id)); assert.ok(n < 60, 'goes round in circles'); words += e.beats.length;
-    // nobody speaks who is not there
-    const st = e.state, not = { dennis: () => !st.dennis && !['hall', 'run', 'arm', 'walter'].includes(name), dennisw: () => !st.dennis, toby: () => !st.toby && !['e_left', 'e_lost', 'leave'].includes(name), marcus: () => s.soup === 2 && name !== 'dry', halloran: () => !st.hal && !['open', 'in', 'sleeve', 'dark'].includes(name), halloranx: () => st.hal, kid: () => !st.kid && !['kid', 'leavekid', 'e_free'].includes(name), groom: () => !st.groom && !['wed', 'song', 'object', 'suite'].includes(name), mom: () => !st.kid && name !== 'kid', dad: () => !st.kid && name !== 'kid', momw: () => !st.kid };
-    for (const b of e.beats) assert.ok(!not[b.who]?.(), `${b.who} in ${b.id}`);
-    if (e.node.end) { ends[e.node.end] = (ends[e.node.end] || 0) + 1; routes++; len.push(words); return; }
-    if (e.node.ask) { const a = answers(e.node, e.state); assert.ok(a.length >= 2 && a.length <= 6, `${name}: ${a.length} answers`); for (const x of a) { picked.add(name + '>' + x.to); const k = x.to + JSON.stringify(e.state); if (memo.has(k)) continue; memo.add(k); walk(x.to, e.state, n + 1, words); } return; }
-    const to = onward(e.node, e.state); assert.ok(to, 'dead end: ' + name); walk(to, e.state, n + 1, words);
-  };
-  walk(story.start, fresh(), 0, 0);
-  assert.deepEqual(Object.keys(story.nodes).filter((n) => !seen.has(n)), [], 'unreachable places'); assert.deepEqual(Object.values(story.nodes).flatMap((n) => n.beats.map((b) => b.id)).filter((b) => !said.has(b)), [], 'unreachable lines'); assert.deepEqual(Object.keys(story.ends).filter((e) => !ends[e]), [], 'unreachable endings');
-  console.log(routes, 'distinct finishes; shots in a run', len.reduce((a, b) => Math.min(a, b)), 'to', len.reduce((a, b) => Math.max(a, b)), ends);
+  const seen = new Set(), said = new Set(), ends = {}, picked = new Set(), told = new Set(), NIGHTS = 40000;
+  let r = 7; const any = (a) => a[(r = Math.imul(r ^ (r >>> 15), 0x2c1b3c6d) + 0x6d2b79f5 | 0, (r >>> 8) % a.length)]; // the same nights every time: there are too many states to walk them all
+  const here = { // nobody speaks who is not there: where somebody may be heard after they are lost, or before they are met
+    toby: ['p_toby', 'st_t', 'blame_t', 'w_toby', 'last', 'cure', 'dry', 'fin_cure'], marcus: ['d_marcus', 'blame_m', 'w_marcus', 'last', 'cure', 'dry', 'fin_cure'], kid: ['kid', 'leavekid', 'last', 'fin_cure'], mom: ['kid', 'leavekid'], dad: ['kid'], momw: ['dry'], halloran: ['open', 'hands', 'dark', 'fin_cure', 'monday2'], rosalind: ['c_fed'], vane: ['open', 'hall', 'drinks', 'grab'] };
+  const alive = { toby: (s) => s.toby, marcus: (s) => s.marcus, halloran: (s) => s.hal === 1 || s.hal === 4, halloranx: (s) => s.hal === 2 || s.hal === 3, kid: (s) => s.kid, mom: (s) => s.kid, dad: (s) => s.kid, momw: (s) => s.kid, vane: (s) => s.vane, rosalind: (s) => s.ros !== 3 || s.world === 1, rosalindx: (s) => s.ros === 3 || !s.ros };
+  for (let i = 0; i < NIGHTS; i++) for (let name = story.start, s = fresh(), steps = 0; ; steps++) {
+    assert.ok(steps < 80, 'going round in circles at ' + name); const e = enter(story, name, s); s = e.state; seen.add(name); e.beats.forEach((b) => said.add(b.id));
+    for (const b of e.beats) if (b.who && alive[b.who]) assert.ok(alive[b.who](s) || here[b.who]?.includes(name), `${b.who} in ${b.id}`);
+    if (e.node.end) { ends[e.node.end] = (ends[e.node.end] || 0) + 1; for (const f of fates(story, s)) told.add(f.t); break; }
+    if (e.node.ask) { const a = answers(e.node, s); assert.ok(a.length >= 2 && a.length <= 6, `${name}: ${a.length} answers`); assert.equal(new Set(a.map((x) => x.to)).size, a.length); const x = any(a); picked.add(name + '>' + x.to); name = x.to; continue; }
+    const to = onward(e.node, s); assert.ok(to, 'dead end: ' + name); name = to;
+  }
+  assert.deepEqual(Object.keys(story.nodes).filter((n) => !seen.has(n)), [], 'unreachable places'); assert.deepEqual(Object.values(story.nodes).flatMap((n) => n.beats.map((b) => b.id)).filter((b) => !said.has(b)), [], 'unreachable lines');
+  assert.deepEqual(Object.keys(story.ends).filter((e) => !ends[e]), [], 'unreachable endings'); assert.deepEqual(Object.entries(story.nodes).flatMap(([n, d]) => (d.ask?.a || []).map((a) => n + '>' + a.to)).filter((a) => !picked.has(a)), [], 'answers nobody can give');
+  assert.deepEqual(story.fates.flatMap((f) => f.of.map((o) => o.t)).filter((t) => !told.has(t)), [], 'fates that never happen');
+  for (const [n, d] of Object.entries(story.nodes)) for (const b of d.beats) assert.ok(!b.who || /^[a-z]+2?$/.test(b.who), `a name read wrongly in ${b.id}`);
+  console.log(ends);
+});
+// Plays a night by a list of rules: { place: answer }. Anything not named takes the first answer.
+const night = (o) => { let name = story.start, s = fresh(), shots = 0, asks = 0; const way = []; for (let i = 0; i < 80; i++) { const e = enter(story, name, s); s = e.state; way.push(name); shots += e.beats.length; if (e.node.end) return { end: e.node.end, s, shots, asks, way }; if (e.node.ask) { asks++; const a = answers(e.node, s), x = o[name] ? a.find((q) => q.to === o[name]) : a[0]; assert.ok(x, `no ${o[name]} in ${name}`); name = x.to; } else name = onward(e.node, s); } assert.fail('a night without an end'); };
+const cure = { open: 'in', hall: 'keep', room: 'page', knock: 'later', kid: 'club', dinner: 'eat_m', spa: 'grab', st_d: 'd_bag', st_p: 'p_toby', who: 'reveal', six: 'bye', last: 'go' };
+test('the same night ends differently for every answer that matters', () => {
+  const end = (o) => night({ ...cure, ...o }).end, w = night(cure); assert.equal(w.end, 'cure'); assert.ok(fates(story, w.s).every((f) => f.ok), 'the best night loses nobody'); console.log(`a night is ${w.asks} questions and ${w.shots} shots`);
+  for (const [o, e] of [
+    [{ who: 'none' }, 'drive'], [{ spa: 'walk', who: 'blame_t', st_p: 'p_give' }, 'gate'], [{ knock: 'hand' }, 'open'], [{ room: 'kit' }, 'open'], [{ st_p: 'p_give' }, 'open'], [{ spa: 'walk', st_p: 'p_toby', dinner: 'eat_r' }, 'burn'], // the report, page two, and who is sick
+    [{ open: 'hands', last: 'stay', st_d: 'd_marcus' }, 'dry'], [{ open: 'hands', last: 'stay' }, 'thirst'], [{ open: 'hands', last: 'stay', hall: 'give' }, 'thirst'], // the water
+    [{ open: 'dark', dinner: 'eat_r', spa: 'walk', st_d: 'd_bag', st_p: 'p_give' }, 'open'], [{ open: 'dark', spa: 'walk', dinner: 'eat_t', who: 'none', hall: 'give', st_p: 'p_toby', locked: 'push' }, 'home'], // Mr. Halloran
+    [{ kid: 'leavekid', spa: 'walk', st_d: 'd_marcus', st_p: 'p_toby' }, 'alone'], [{ six: 'refuse' }, 'late'], [{ last: 'desk' }, 'cities'], [{ knock: 'hand', spa: 'job' }, 'promo'], [{ dinner: 'eat_d', spa: 'walk', last: 'send', st_p: 'p_give' }, 'keeper']]) assert.equal(end(o), e, JSON.stringify(o));
+  assert.equal(night({ ...cure, open: 'hands', who: 'none' }).way.includes('caught'), true, 'you made him show his hands, so he asks to see yours');
+});
+test('what you hand over is gone, and whoever you refuse comes back once', () => {
+  let r = 11; const any = (a) => a[(r = Math.imul(r ^ (r >>> 15), 0x2c1b3c6d) + 0x6d2b79f5 | 0, (r >>> 8) % a.length)];
+  for (let i = 0; i < 8000; i++) { const o = {}, seen = {}; for (const [n, d] of Object.entries(story.nodes)) if (d.ask) o[n] = d.ask.a; let name = story.start, s = fresh(); for (let k = 0; k < 80; k++) { const e = enter(story, name, s); s = e.state; seen[name] = (seen[name] || 0) + 1; assert.ok(seen[name] === 1 || ['test', 'save'].includes(name), 'twice in ' + name); if (e.node.end) break; name = e.node.ask ? any(answers(e.node, s)).to : onward(e.node, s); }
+    if (seen.miami) continue; assert.equal(!!seen.st_d, !!seen.keep); assert.equal(!!(seen.st_p || seen.st_t), !!seen.later); assert.equal(!!seen.six, !!(seen.club || seen.snatch));
+    if (seen.give || seen.d_bag) assert.equal(s.bag, 0); if (seen.hand || seen.trade || seen.p_give) assert.ok(!s.page && !s.kit); if (seen.dry) assert.ok(s.know && s.bag); if (seen.cure) assert.ok(s.know && s.page); }
+});
+test('no single habit wins: always yes, always no', () => {
+  const run = (o) => night(o).end; assert.equal(run({ hall: 'give', knock: 'hand', kid: 'leavekid', dinner: 'eat_r', spa: 'job' }), 'promo'); assert.equal(run({ open: 'dark', hall: 'keep', knock: 'later', kid: 'snatch', dinner: 'eat_r', spa: 'walk', six: 'refuse', st_d: 'd_marcus', st_p: 'p_toby' }), 'late');
 });
 test('the film has every shot, in order, with every line under it', { skip: !fs.existsSync(new URL('./public/film/film.json', import.meta.url)) }, () => {
   const film = JSON.parse(fs.readFileSync(new URL('./public/film/film.json', import.meta.url))), there = (f) => assert.ok(fs.statSync(new URL('./public/film/' + f, import.meta.url)).size > 10000, f);
@@ -33,7 +58,7 @@ test('the server hands out films in pieces, counts answers, and refuses nonsense
     const part = await fetch(at + '/late-checkout/sound/pick.m4a', { headers: { range: 'bytes=10-19' } }); assert.equal(part.status, 206); assert.equal((await part.arrayBuffer()).byteLength, 10); assert.equal((await fetch(at + '/late-checkout/sound/pick.m4a', { headers: { range: 'bytes=99999999-' } })).status, 416);
     for (const f of ['engine.js', 'profile.mjs', 'override.mjs', 'character.js', 'who.js', 'appraisal.js', 'party.js', 'look.js', 'qr.js', 'phone.js', 'app.js']) assert.match((await fetch(at + '/late-checkout/' + f)).headers.get('content-type'), /javascript/, f);
     for (const bad of ['/late-checkout/../server.js', '/late-checkout/server.js', '/late-checkout/%2e%2e/package.json', '/elsewhere']) assert.equal((await fetch(at + bad)).status, 404, bad);
-    const pick = (k) => fetch(at + '/late-checkout/api/pick', { method: 'POST', body: JSON.stringify({ k }) }); assert.equal((await (await pick('open>in')).json()).in, 1); assert.deepEqual(await (await pick('open>in')).json(), { in: 2, sleeve: 0, dark: 0 }); assert.equal((await pick('open>nowhere')).status, 400); assert.equal((await pick('__proto__')).status, 400);
+    const pick = (k) => fetch(at + '/late-checkout/api/pick', { method: 'POST', body: JSON.stringify({ k }) }); assert.equal((await (await pick('open>in')).json()).in, 1); assert.deepEqual(await (await pick('open>in')).json(), { in: 2, hands: 0, dark: 0 }); assert.equal((await pick('open>nowhere')).status, 400); assert.equal((await pick('__proto__')).status, 400);
   } finally { server.closeAllConnections(); server.close(); }
 });
 // ------------------------------------------------------------ playing with friends

@@ -93,8 +93,10 @@ function client(port, id) {
     assert(partner && !scr.s.P && !scr.s.P2);
     assert.deepStrictEqual(partner.s.P, p1.s.P2);
     await menu();
-    act('opt', { k: 'phantoms', v: 1 });
-    assert(!(await start('manor')).solo2);
+    act('opt', { k: 'phantoms', v: 1 }); act('opt', { k: 'map', v: 'crypt' }); act('opt', { k: 'map', v: 'toString' });
+    const crypt = await start('manor'); assert(!crypt.solo2); assert.strictEqual(crypt.map, 'crypt');
+    await menu(); act('opt', { k: 'map', v: 'random' });
+    assert.notStrictEqual((await start('manor')).map, 'crypt');
     await menu();
     assert.strictEqual((await start('orchard')).keepers, 3);
     await menu();
@@ -104,6 +106,46 @@ function client(port, id) {
     assert.strictEqual((await start('dig')).team.filter(p => p.foe).length, 2);
     await menu();
     ok('role thresholds and lobby overrides work across successive rounds');
+    // anybody can pause, and nothing moves until somebody goes on
+    await start('parade');
+    p2.send({ t: 'act', a: 'pause', v: true });
+    await until(() => scr.L.paused, 2000, 'a phone pauses');
+    await wait(100); const still = JSON.stringify(scr.s); await wait(300);
+    assert.strictEqual(JSON.stringify(scr.s), still);
+    p1.send({ t: 'act', a: 'pause', v: false });
+    await until(() => !scr.L.paused && JSON.stringify(scr.s) !== still, 2000, 'and another goes on');
+    await menu(); p1.send({ t: 'act', a: 'pause', v: true }); await wait(100); assert(!scr.L.paused);
+    ok('any phone can pause the round');
+    // coming in the middle of a round
+    for (const e of extra) e.send({ t: 'bye' });
+    p2.send({ t: 'bye' }); scr.send({ t: 'local', slot: 'kb1', on: false });
+    await until(() => scr.L.players.length === 1, 2000, 'one phone left');
+    const chase = await start('chase'), robots = chase.team.length;
+    assert(chase.team.every((p) => p.bot));
+    p2.send({ t: 'hello', name: 'Bo' });
+    await until(() => scr.L.cast.team.some((p) => p.id === 'phone-aaaa2' && !p.bot), 2000, 'a late phone takes over a robot');
+    assert.strictEqual(scr.L.cast.team.length, robots); assert(p2.notes.at(-1).startsWith('You take over from'));
+    await until(() => scr.s.ph !== 'head', 15000, 'the head start is over');
+    const was = scr.s.C.find((c) => c.id === 'phone-aaaa2'); assert(was);
+    for (let i = 0; i < 20; i++) { p2.send({ t: 'in', mx: 1, my: 0 }); await wait(30); }
+    const is = scr.s.C.find((c) => c.id === 'phone-aaaa2'); assert(Math.hypot(is.x - was.x, is.y - was.y) > 0.5, 'and steers it');
+    for (let i = 0; i < 2; i++) extra[i].send({ t: 'hello', name: 'X' + i });
+    await until(() => scr.L.cast.team.every((p) => !p.bot), 2000, 'every robot is replaced');
+    extra[2].send({ t: 'hello', name: 'X2' });
+    await until(() => extra[2].notes.at(-1)?.startsWith('This round is full'), 2000, 'with no robot left you watch');
+    p2.send({ t: 'bye' }); await until(() => scr.L.players.find((p) => p.id === 'phone-aaaa2')?.away, 2000, 'somebody leaves');
+    extra[3].send({ t: 'hello', name: 'X3' });
+    await until(() => scr.L.cast.team.some((p) => p.id === 'phone-extra3'), 2000, 'their place is free');
+    assert.strictEqual(new Set(scr.L.cast.team.map((p) => p.slot)).size, robots, 'colours stay apart');
+    await menu();
+    act('opt', { k: 'bots', v: 'auto' });
+    for (const e of extra) e.send({ t: 'bye' });
+    await until(() => scr.L.players.length === 1, 2000, 'one phone again');
+    await start('titan');
+    extra[0].send({ t: 'hello', name: 'X0' });
+    await until(() => scr.L.cast.team.find((p) => p.id === 'phone-extra0')?.crew, 2000, 'a late phone joins the crew inside the Titan');
+    await menu();
+    ok('a late player takes over a robot, or waits when there is none');
     for (const c of [scr, p1, p2, ...extra]) c.ws.close();
     ok('a round can be abandoned');
   } finally { srv.kill(); }

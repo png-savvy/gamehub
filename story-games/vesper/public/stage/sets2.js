@@ -1,6 +1,6 @@
-// The sets of chapters 3 to 6: the extra carriage, the dining car, the drift, the bridge, and a kitchen in Halm.
+// More sets: the extra carriage, the dining car, the drift, the bridge, and a kitchen in Halm.
 import { T, card, piece, poly, rect, disc, halo, Steam, Snow, rnd, reseed } from './paper.js';
-import { put, key, lamp, fill, sky, ridge, scroll, wood, ride, loco, carriage } from './sets.js';
+import { put, key, lamp, fill, sky, ridge, scroll, wood, ride, loco, carriage, magicTrunk } from './sets.js';
 
 const flat = (m, z) => ((m.rotation.x = -Math.PI / 2), (m.position.z = z), m);
 
@@ -93,7 +93,8 @@ function dining() {
     piece(g, rect(-1.4, -98, 2.8, 20), '#d9a94e');
     piece(g, 'M-10 -98L10 -98L6 -113L-6 -113Z', '#ffdc9c', { lift: 0 });
   }), 0, 0, 0.16);
-  sway.add(table, put(halo(0.75, '#ffb05a', 0.55), 0, 1.05, 0.24));
+  const glow = put(halo(0.75, '#ffb05a', 0.55), 0, 1.05, 0.24);
+  sway.add(table, glow);
   for (const x of [-1.25, 1.25]) sway.add(put(card(0.9, 1.35, 300, (g) => {
     piece(g, 'M-32 0L-32 -112Q-28 -130 0 -130Q28 -130 32 -112L32 0Z', '#7a2b38', { edge: 3, fade: [0, -130, 0, 0, 'rgba(255,180,150,.2)', 'rgba(30,0,10,.5)'] });
     for (let y = -108; y < -30; y += 24) for (const k of [-15, 0, 15]) piece(g, disc(k, y, 1.8), '#d9a94e', { lift: 0.4 });
@@ -108,8 +109,12 @@ function dining() {
   const candle = lamp(root, '#ffa650', 3.4, 0, 1.2, 0.5, 4);
   const moon = lamp(root, '#6f92ff', 0, 0, 1.8, 2.4, 7);
   const tick = ride(sway, moon);
-  return { root, wide: [0, 1.18, 5.3], fog: ['#2a2d5c', 8, 30], tick(dt, t, env) {
+  const trunk = put(magicTrunk(), 0, 0, 0.5);
+  sway.add(trunk);
+  return { root, parts: { trunk }, wide: [0, 1.18, 5.3], fog: ['#2a2d5c', 8, 30], tick(dt, t, env) {
     tick(dt, t, env);
+    trunk.visible = !!env.trunk;
+    table.visible = glow.visible = !env.trunk;
     candle.intensity = 3.4 + Math.sin(t * 9) * 0.16;
     for (const [m, v] of strips) scroll(m, (v * (env.roll || 0) * dt) / (m.paper.c.width / 100));
     snow.tick(dt, t, -5 * (env.roll || 0));
@@ -135,23 +140,44 @@ function snowline() {
   train.add(...loco(200), put(car, -10, 0, 0), put(halo(2.4, '#ffd890', 1), 3.15, 1.7, 0.1), put(halo(6, '#ffb45a', 0.22), 4.2, 1.6, 0.1));
   put(train, -1.7, 0.02, -1.7);
   root.add(train);
-  root.add(put(drift(7, 4.2, '#cdd6f2', 3), 5.0, -0.1, -1.4), put(drift(6, 2.7, '#dde4fa', 8), 4.4, -0.1, -0.9), put(drift(16, 0.8, '#c3cdee', 5), 0, -0.24, -0.7));
+  const drifts = [put(drift(7, 4.2, '#cdd6f2', 3), 5.0, -0.1, -1.4), put(drift(6, 2.7, '#dde4fa', 8), 4.4, -0.1, -0.9)];
+  root.add(...drifts, put(drift(16, 0.8, '#c3cdee', 5), 0, -0.24, -0.7));
   // the broken snow fence
-  root.add(put(card(3.2, 1.6, 160, (g) => { for (let i = 0; i < 9; i++) wood(g, -150 + i * 34, -120 + (i > 5 ? 50 + i * 4 : 0), 14, 130, '#4a3a42', { edge: 3 }); piece(g, 'M-155 -92L60 -96L60 -88L-155 -84Z', '#4a3a42', { edge: 3 }); }), 4.4, 2.9, -1.5));
+  const fence = put(card(3.2, 1.6, 160, (g) => { for (let i = 0; i < 9; i++) wood(g, -150 + i * 34, -120 + (i > 5 ? 50 + i * 4 : 0), 14, 130, '#4a3a42', { edge: 3 }); piece(g, 'M-155 -92L60 -96L60 -88L-155 -84Z', '#4a3a42', { edge: 3 }); }), 4.4, 2.9, -1.5);
+  root.add(fence);
   root.add(flat(card(24, 8, 60, (g) => { piece(g, rect(-1200, -800, 2400, 800), '#c5cff0', { lift: 0 }); for (let i = 0; i < 70; i++) piece(g, disc((rnd() - 0.5) * 2300, -rnd() * 780, 60 + rnd() * 160, 10 + rnd() * 22), i % 2 ? '#d6def8' : '#b3bfe6', { lift: 0.6, edge: 2 }); }, { cast: false, puff: 0.6 }), 6.2));
   root.add(put(drift(7, 0.7, '#8d9acb', 21), -2.6, -0.34, 2.2), put(drift(7, 0.6, '#8d9acb', 25), 3.2, -0.36, 2.3));
+  // a fire of their own in the forest, and the flag of a very small country
+  const camp = new T.Group();
+  camp.add(put(card(0.9, 0.7, 320, (g) => { for (const a of [-0.5, 0.5]) (g.save(), g.translate(0, -10), g.rotate(a), wood(g, -34, -5, 68, 10, '#5a3a2a', { edge: 2 }), g.restore()); }), 0.25, 0, 0.5), put(card(0.8, 0.9, 320, (g) => { piece(g, 'M-24 -8Q-30 -40 -12 -48Q-10 -76 6 -84Q8 -56 20 -46Q30 -26 22 -8Z', '#ff9a3c', { lift: 0 }); piece(g, 'M-12 -8Q-14 -32 0 -46Q14 -30 11 -8Z', '#fff0b4', { lift: 0 }); }, { glow: 1.5 }), 0.25, 0.04, 0.52), put(halo(3.4, '#ff8a3c', 0.6), 0.25, 0.5, 0.55));
+  const flag = put(card(1.6, 1.6, 200, (g) => { piece(g, rect(-4, -160, 7, 160), '#4a3a42', { edge: 3 }); piece(g, 'M3 -156Q36 -168 74 -152L74 -92Q36 -108 3 -96Z', '#e9b75c', { edge: 3 }); piece(g, disc(38, -128, 12), '#b5382f', { lift: 0.4 }); piece(g, rect(24, -132, 30, 5), '#f3e6c8', { lift: 0.4 }); }, { ax: 0.05 }), 0, 3.2, -1.65);
+  const pines = new T.Group();
+  for (const [x, z, s] of [[-4.4, -1.2, 1.3], [-3.1, -2.4, 1.05], [-1.7, -3.4, 0.9], [0.7, -3.8, 0.95], [2.1, -2.5, 1.1], [3.5, -1.4, 1.35], [4.9, -2.1, 1.1]]) {
+    const p = put(card(2.6, 4.6, 110, (g) => { piece(g, rect(-9, -60, 18, 60), '#2c2338', { edge: 3 }); for (let k = 0; k < 6; k++) { const y = -46 - k * 62, w = 118 - k * 18; piece(g, poly([0, y - 104], [w, y], [w * 0.45, y - 12], [0, y + 6], [-w * 0.45, y - 12], [-w, y]), ['#22305f', '#283868'][k % 2], { edge: 5, edgeColor: 'rgba(235,242,255,.85)' }); } }), x, -0.1, z);
+    p.scale.setScalar(s);
+    pines.add(p);
+  }
+  root.add(camp, flag, pines);
   const steam = new Steam(50, [-0.8, 1.2, -1.5, 5, 0.5, 0.3], { size: 1.5, rise: 0.5, drift: 0.3, alpha: 0.22, color: '#c6cfee' });
   const snow = new Snow(1500, 16, 6, 11, 0.06);
   root.add(steam, snow);
   fill(root, '#8fa2ea', '#6a70a8', 1.05);
   key(root, '#ffcb94', 11, [-3.4, 5, 6.4], [0.2, 0.9, -0.5], { angle: 0.6 });
   const head = lamp(root, '#ffbe6a', 8, 2.0, 1.7, -0.6, 7), fire = lamp(root, '#ff6a2c', 0, -1.2, 1.2, 0.9, 5);
-  return { root, wide: [0.25, 1.36, 6.9], fog: ['#4b5790', 10, 44], tick(dt, t, env) {
+  return { root, parts: { train, drifts, fence }, wide: [0.25, 1.36, 6.9], fog: ['#4b5790', 10, 44], tick(dt, t, env) {
     const v = env.roll || 0;
     day.visible = !!env.dawn;
+    train.visible = fence.visible = !env.alone;
+    for (const d of drifts) d.visible = !env.alone && !env.flag;
+    pines.visible = !!env.alone;
+    camp.visible = !!(env.alone && env.fire);
+    flag.visible = !!env.flag;
+    if (env.flag) (flag.position.x = train.position.x - 0.7, flag.rotation.y = Math.sin(t * 3) * 0.35);
+    steam.rate = env.alone ? 0 : 1;
+    head.visible = !env.alone;
     steam.tick(dt, -v);
     snow.tick(dt, t, -0.9 - v * 5);
-    fire.intensity = env.fire ? 9 + Math.sin(t * 11) * 2 : 0;
+    fire.intensity = env.alone && env.fire ? 14 + Math.sin(t * 11) * 2 : env.fire ? 9 + Math.sin(t * 11) * 2 : 0;
     head.intensity = 8 + Math.sin(t * 8) * 0.3;
     train.position.y = 0.02 + (v ? Math.sin(t * 13) * 0.012 : 0);
   } };
@@ -176,33 +202,37 @@ function bridge() {
   const mist = new Steam(40, [0, -0.6, -3.5, 14, 0.6, 1.5], { size: 3.2, rise: 0.12, drift: 0.2, life: 6, alpha: 0.16, color: '#c9c3e4' });
   root.add(mist);
   // iron trusses behind them, and the rail in front
-  root.add(put(card(18, 3.6, 100, (g) => {
+  const truss = put(card(18, 3.6, 100, (g) => {
     const beam = (x0, y0, x1, y1, w) => { const a = Math.atan2(y1 - y0, x1 - x0), sx = Math.sin(a) * w, sy = -Math.cos(a) * w; piece(g, poly([x0 + sx, y0 + sy], [x1 + sx, y1 + sy], [x1 - sx, y1 - sy], [x0 - sx, y0 - sy]), '#4a3f63', { edge: 4, edgeColor: 'rgba(235,225,255,.6)' }); };
     for (let x = -900; x < 900; x += 180) (beam(x, -10, x + 180, -330, 5), beam(x + 180, -10, x, -330, 5), beam(x, 0, x, -340, 8));
     beam(-900, -334, 900, -334, 9);
     beam(-900, -96, 900, -96, 5);
-  }), 0, 0, -1.3));
+  }), 0, 0, -1.3);
+  root.add(truss);
   root.add(flat(card(18, 5, 90, (g) => {
     for (let x = -900, i = 0; x < 900; x += 38, i++) wood(g, x, -500, 37, 500, i % 2 ? '#6a5f7c' : '#746988', { lift: 0.5 });
     for (let i = 0; i < 60; i++) piece(g, disc((rnd() - 0.5) * 1800, -rnd() * 490, 30 + rnd() * 90, 8 + rnd() * 16), '#dfe6fb', { lift: 0.6, edge: 2 });
     piece(g, rect(62, -500, 16, 500), '#c0392f', { lift: 0.4 }); // the line
   }, { cast: false, puff: 0.6 }), 3.4));
   // the barrier and its lamp
-  root.add(put(card(1.6, 1.9, 260, (g) => {
+  const barrier = card(1.6, 1.9, 260, (g) => {
     piece(g, rect(-7, -120, 14, 120, 2), '#3a3358', { edge: 3 });
     piece(g, rect(-12, -128, 24, 16, 2), '#c0392f', { edge: 2 });
     g.save(); g.translate(0, -112); g.rotate(-1.05);
     for (let i = 0; i < 6; i++) piece(g, rect(i * 13, -4, 13, 8), i % 2 ? '#f0e6d2' : '#c0392f', { edge: 1.4 });
     g.restore();
-  }), 0.92, 0, -0.75), put(halo(1.6, '#ff6a50', 0.45), 0.92, 1.35, -0.65));
+  });
+  put(barrier, 0.92, 0, -0.75);
+  root.add(barrier, put(halo(1.6, '#ff6a50', 0.45), 0.92, 1.35, -0.65));
   for (const x of [-2.9, 3.1]) root.add(put(card(0.5, 3, 200, (g) => { piece(g, rect(-3, -270, 6, 270), '#2c2648', { edge: 3 }); piece(g, 'M-14 -262L14 -262L9 -290L-9 -290Z', '#3a3358', { edge: 3 }); }), x, 0, -0.7), put(halo(2, '#ffb24d', 0.6), x, 2.55, -0.6));
   const snow = new Snow(900, 14, 6, 9, 0.05);
   root.add(snow);
   fill(root, '#a3a6e8', '#5a4a6c', 1.0);
   const sun = key(root, '#ffcfa0', 12, [3.6, 4.6, 6.2], [0, 0.9, -0.4], { angle: 0.6 });
   lamp(root, '#ffa850', 5, -2.9, 2.3, 0.3, 7); lamp(root, '#ffa850', 4, 3.1, 2.3, 0.3, 7);
-  return { root, wide: [0.1, 1.34, 6.4], fog: ['#6a6aa6', 10, 48], tick(dt, t, env) {
+  return { root, parts: { barrier, truss }, wide: [0.1, 1.34, 6.4], fog: ['#6a6aa6', 10, 48], tick(dt, t, env) {
     day.visible = !!env.dawn;
+    truss.visible = !env.broken;
     sun.intensity = env.dawn ? 17 : 12;
     mist.tick(dt);
     snow.tick(dt, t, -0.25);

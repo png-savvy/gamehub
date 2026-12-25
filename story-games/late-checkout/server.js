@@ -5,7 +5,7 @@ if (base && !/^(\/[a-z0-9-]+)+$/.test(base)) throw new Error('BASE_PATH must loo
 const story = JSON.parse(fs.readFileSync(path.join(here, 'story/story.json')));
 const files = new Map(); (function scan(dir, at) { for (const f of fs.readdirSync(dir, { withFileTypes: true })) f.isDirectory() ? scan(path.join(dir, f.name), at + f.name + '/') : files.set(at + f.name, path.join(dir, f.name)); })(path.join(here, 'public'), '/');
 files.set('/story.json', path.join(here, 'story/story.json')); for (const f of ['engine.js', 'profile.mjs', 'override.mjs', 'character.js']) files.set('/' + f, path.join(here, 'story', f));
-const types = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', mp4: 'video/mp4', m4a: 'audio/mp4', jpg: 'image/jpeg', ttf: 'font/ttf' };
+const types = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', txt: 'text/plain; charset=utf-8', json: 'application/json', mp4: 'video/mp4', m4a: 'audio/mp4', jpg: 'image/jpeg', ttf: 'font/ttf' };
 // only counts are kept: no names, no addresses, nothing about who
 const known = new Set([...Object.entries(story.nodes).flatMap(([n, d]) => (d.ask?.a || []).map((a) => `${n}>${a.to}`)), ...Object.keys(story.ends).map((e) => `end>${e}`)]);
 const tally = Object.fromEntries([...known].map((k) => [k, 0])); try { const old = JSON.parse(fs.readFileSync(TALLY)); for (const k of known) if (Number.isSafeInteger(old[k])) tally[k] = old[k]; } catch { /* the first night */ }

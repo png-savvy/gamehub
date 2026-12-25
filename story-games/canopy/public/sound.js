@@ -6,7 +6,9 @@ window.SOUND = (() => {
   let amb = { name: null, nodes: [] };
   let voice = null;
   const cache = new Map();
-  let muted = false;
+  let muted = false,
+    pulse = null,
+    asking = null;
   let musicMood = null,
     musicNodes = [];
 
@@ -25,9 +27,10 @@ window.SOUND = (() => {
     voiceMeter.smoothingTimeConstant = 0.72;
     voiceBus.connect(voiceMeter);
     voiceWave = new Uint8Array(voiceMeter.frequencyBinCount);
-    ambBus = bus(0.55);
+    ambBus = bus(0.3);
     sfxBus = bus(0.7);
-    musicBus = bus(0.32);
+    musicBus = bus(0.17);
+    import('./heart.js').then((m) => ((pulse = m.heart(ctx, sfxBus, 1.3)), beat(asking)));
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
     let b = 0;
@@ -237,7 +240,7 @@ window.SOUND = (() => {
   });
   const chainsLoop = () => every(2500, 6000, () => chains(0.05));
   const voices = () => every(2000, 6000, () => chirp(220 + Math.random() * 160, 180 + Math.random() * 100, 0.4, 0.015, ambBus, 'triangle'));
-  const heart = () => every(780, 820, () => (thump(70, 40, 0.18, 0.18, 0, ambBus), thump(70, 40, 0.15, 0.12, 0.22, ambBus)));
+  const heart = () => every(780, 820, () => pulse?.on || (thump(70, 40, 0.18, 0.18, 0, ambBus), thump(70, 40, 0.15, 0.12, 0.22, ambBus)));
 
   function ambience(name) {
     if (!ctx || name === amb.name) return;
@@ -349,7 +352,7 @@ window.SOUND = (() => {
     (SFX[name] || (() => {}))();
   }
 
-  // ---------- score: a slow pad, a pulse while choosing, a heartbeat in action ----------
+  // ---------- score: a slow pad ----------
   function music(mood) {
     if (!ctx || mood === musicMood) return;
     musicMood = mood;
@@ -367,8 +370,9 @@ window.SOUND = (() => {
       lfo.start();
       musicNodes.push({ stop: (x) => (t.stop(x), setTimeout(() => lfo.stop(), x * 1000 + 200)) });
     }
-    if (mood === 'choose') musicNodes.push(every(1180, 1220, () => thump(55, 40, 0.4, 0.12, 0, musicBus)));
   }
+  // while they choose: s is the question, or nothing
+  const beat = (s) => ((asking = s), s ? pulse?.start(s.left, s.limit) : pulse?.stop());
   function sting(kind) {
     if (!ctx || muted) return;
     if (kind === 'action') (thump(80, 30, 0.6, 0.6), burst(300, 0.5, 0.6, 0.3, sfxBus, 'lowpass'));
@@ -409,11 +413,11 @@ window.SOUND = (() => {
     src.playbackRate.value = rate;
     src.connect(voiceBus);
     // the ambience ducks under speech
-    ambBus.gain.setTargetAtTime(0.32, now(), 0.15);
+    ambBus.gain.setTargetAtTime(0.15, now(), 0.15);
     src.onended = () => {
       if (voice === src) {
         voice = null;
-        ambBus.gain.setTargetAtTime(0.55, now(), 0.6);
+        ambBus.gain.setTargetAtTime(0.3, now(), 0.6);
       }
     };
     src.start();
@@ -435,7 +439,7 @@ window.SOUND = (() => {
     if (on) stopVoice();
   }
 
-  return { init, ambience, sfx, music, sting, say, stopVoice, preload: clip, mute, level, get muted() {
+  return { init, ambience, sfx, music, beat, sting, say, stopVoice, preload: clip, mute, level, get muted() {
     return muted;
   }, get ready() {
     return !!ctx;

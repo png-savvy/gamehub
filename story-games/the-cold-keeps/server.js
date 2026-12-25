@@ -82,11 +82,18 @@ const wss = new WebSocketServer({ server, path: base + '/ws', maxPayload: 16384 
 function send(ws, data) {
   if (ws.readyState === 1 && ws.bufferedAmount < 256000) ws.send(JSON.stringify(data));
 }
+// Player one: the first phone that is still here, unless the hub in front says it is somebody else. That phone can do everything
+// the big screen can, except close the room.
+function lead(room) {
+  const p = room.party.people,
+    i = p.findIndex((a) => a.online && a.name.toLowerCase() === room.first);
+  return i >= 0 ? i : p.findIndex((a) => a.online);
+}
 function update(room) {
   if (!room.links.size) room.empty ||= Date.now();
   else room.empty = 0;
   for (const [id, ws] of room.links)
-    send(ws, { state: room.party.view(id === room.host ? -1 : room.ids.indexOf(id)), code: room.code });
+    send(ws, { state: { ...room.party.view(id === room.host ? -1 : room.ids.indexOf(id)), lead: lead(room), muted: !!room.muted }, code: room.code });
 }
 const token = () => randomBytes(20).toString('hex');
 function code() {
@@ -192,17 +199,19 @@ wss.on('connection', (ws, req) => {
     else if (a === 'look') ok = p.look(seat, m.i);
     else if (a === 'ready') ok = p.ready(seat);
     else if (a === 'skip' && !host) ok = p.skip(seat);
+    else if (a === 'pause') ok = (typeof m.on !== 'boolean' || m.on === !p.paused) && p.pause(); // anybody's phone
     else if (a === 'leave' && !host && p.stage === 'lobby') {
       room.ids.splice(seat, 1);
       p.remove(seat);
       room.links.delete(id);
-      send(ws, { reset: true });
+      send(ws, { reset: true, out: true });
       ws.close();
       ok = true;
-    } else if (host) {
+    } else if (host || seat === lead(room)) {
       if (a === 'next' && m.seq === p.seq) ok = p.advance();
       else if (a === 'turn' && m.seq === p.seq) ok = p.turn(m.d);
-      else if (a === 'pause') ok = p.pause();
+      else if (a === 'mute') ((room.muted = !room.muted), (ok = true));
+      else if (a === 'first' && host) ((room.first = clean(m.name, 14).toLowerCase()), (ok = true));
       else if (a === 'start' && (p.stage === 'lobby' || p.stage === 'end')) (p.start(), (ok = true));
       else if (a === 'retry' && Number.isInteger(m.ch)) ok = p.retry(m.ch);
       else if (a === 'lobby' && (p.stage === 'end' || p.paused)) (p.setStage('lobby', {}, 0), (ok = true));
@@ -218,6 +227,7 @@ wss.on('connection', (ws, req) => {
         a === 'remove' &&
         Number.isInteger(m.seat) &&
         room.ids[m.seat] &&
+        m.seat !== seat &&
         (p.stage === 'lobby' || !p.people[m.seat].online)
       ) {
         const [gone] = room.ids.splice(m.seat, 1);
@@ -225,11 +235,11 @@ wss.on('connection', (ws, req) => {
         const client = room.links.get(gone);
         room.links.delete(gone);
         if (client) {
-          send(client, { reset: true, error: 'You were removed from the story.' });
+          send(client, { reset: true, out: true, error: 'You were removed from the story.' });
           client.close();
         }
         ok = true;
-      } else if (a === 'close') {
+      } else if (a === 'close' && host) {
         rooms.delete(room.code);
         for (const client of room.links.values()) {
           send(client, { reset: true, error: 'The story has ended.' });

@@ -1,0 +1,81 @@
+'use strict';
+// node --test story-games/lead/test.js: player one's phone can do what the big screen can, and nobody else's can.
+const test = require('node:test'), assert = require('node:assert/strict'), path = require('node:path'), { spawn } = require('node:child_process'), { EventEmitter } = require('node:events');
+const { createRequire } = require('node:module');
+const dir = (g) => path.join(__dirname, '..', g), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let port = 45200 + (process.pid % 900);
+
+for (const g of ['vesper', 'the-cold-keeps', '72-hours', 'canopy'])
+  test(g, async (t) => {
+    const { WebSocket } = createRequire(dir(g) + '/')('ws'), at = port++;
+    const server = spawn(process.execPath, ['server.js'], { cwd: dir(g), env: { ...process.env, PORT: at, BASE_PATH: '', CREATE_KEY: '' }, stdio: ['ignore', 'pipe', 'inherit'] });
+    t.after(() => server.kill());
+    await new Promise((r) => server.stdout.once('data', r));
+    const open = async (hello) => {
+      const s = new WebSocket(`ws://127.0.0.1:${at}/ws`), me = { s, st: null };
+      s.on('message', (d) => { const m = JSON.parse(d); if (m.token) me.token = m.token, (me.code = m.code); if (m.state) me.st = m.state; if (m.reset) me.gone = true; });
+      await new Promise((r) => s.once('open', r));
+      me.say = async (action, o) => (s.send(JSON.stringify({ action, seq: me.st?.seq, ...o })), await wait(60));
+      await me.say(...hello);
+      return me;
+    };
+    const tv = await open(['create']), ana = await open(['join', { code: tv.code, name: 'Ana' }]), ben = await open(['join', { code: tv.code, name: 'Ben' }]), cy = await open(['join', { code: tv.code, name: 'Cy' }]);
+    t.after(() => { for (const p of [tv, ana, ben, cy]) p.s.terminate(); });
+    assert.equal(tv.st.lead, 0);
+    await ben.say('settings', { settings: { pace: 2 } });
+    await ben.say('start');
+    assert.equal(tv.st.stage, 'lobby', 'Ben is not player one');
+    await ana.say('settings', { settings: { pace: 2 } });
+    assert.equal(tv.st.settings.pace, 2);
+    await ana.say('remove', { seat: 0 });
+    assert.equal(tv.st.people.length, 3, 'nobody removes themselves by accident');
+    await ana.say('remove', { seat: 2 });
+    assert.ok(cy.gone && tv.st.people.length === 2);
+    await ana.say('close');
+    assert.equal(ana.s.readyState, 1, 'only the big screen closes the room');
+    await ana.say('first', { name: 'Ben' });
+    assert.equal(tv.st.lead, 0, 'nor does a phone say who player one is');
+    await ana.say('start');
+    assert.equal(tv.st.stage, 'title');
+    await ben.say('next');
+    assert.equal(tv.st.stage, 'title', 'Ben cannot hurry the story');
+    await ben.say('pause', { on: true });
+    assert.ok(tv.st.paused, 'but anybody can pause it');
+    await ana.say('pause', { on: true });
+    assert.ok(tv.st.paused, 'and two people who press it together do not undo each other');
+    await ben.say('lobby');
+    assert.equal(tv.st.stage, 'title', 'only player one can leave the story');
+    await ben.say('pause', { on: false });
+    assert.ok(!tv.st.paused);
+    await ana.say('mute');
+    assert.ok(tv.st.muted);
+    await ana.say('next');
+    assert.equal(tv.st.stage, 'scene');
+    await ana.say('pause');
+    assert.ok(tv.st.paused);
+    ana.s.terminate();
+    await wait(120);
+    assert.equal(tv.st.lead, 1, 'with Ana gone, Ben is player one');
+    await ben.say('pause');
+    assert.ok(!tv.st.paused);
+    const back = await open(['resume', { code: tv.code, token: ana.token }]);
+    assert.equal(tv.st.lead, 0, 'and Ana again when Ana is back');
+    await tv.say('first', { name: 'BEN' });
+    assert.equal(back.st.lead, 1, 'the hub may know better who came first');
+    await ben.say('pause');
+    await ben.say('lobby');
+    assert.equal(tv.st.stage, 'lobby');
+    back.s.terminate();
+  });
+
+test('late-checkout: a phone can only ask, and the big screen decides', async () => {
+  const { parties } = await import(path.join(dir('late-checkout'), 'party.js')), P = parties({}), said = [];
+  const line = () => Object.assign(new EventEmitter(), { writeHead() {}, write: (s) => s.startsWith('data') && said.push(JSON.parse(s.slice(6))), end() {} });
+  const req = { headers: { host: 'x' } }, room = P.post('open', {}, req, 'a')[1], ana = P.post('join', { room: room.room, name: 'Ana' }, req, 'b')[1];
+  P.listen(line(), new URLSearchParams({ room: room.room, token: room.token }));
+  assert.equal(P.post('press', { ...ana, b: 'go' }, req, 'b')[0], 200);
+  assert.deepEqual(said.at(-1), { press: { id: 1, b: 'go' } });
+  for (const m of [{ b: 'constructor!' }, { b: 7 }, { b: 'each', v: 'x' }]) assert.equal(P.post('press', { ...ana, ...m }, req, 'b')[0], 400);
+  assert.equal(P.post('press', { room: room.room, token: 'nobody', b: 'go' }, req, 'c')[0], 403);
+  P.stop();
+});

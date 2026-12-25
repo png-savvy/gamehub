@@ -45,6 +45,7 @@
     const trees = TREES.map((t) => ({ t, need: Math.min(t.need, n), cd: 2 + (t.i % 5) * 0.4, press: 0, on: t.pads.map(() => 0) }));
     const S = { g, K, R: Rs, G: Gs, trees, fruit: [], fid: 1, strikes: 0, target: (count === 3 ? K.TARGET_THREE : K.TARGET)[Math.min(n, 8)], time: total, total, t: 0, ev: [], over: null, held: 0, best: 0, lastTick: 99 };
     const emit = (k, o) => S.ev.push(Object.assign({ k }, o));
+    S.swap = RP.swap(Rs);
     S.setInput = (id, inp) => {
       if (id === cfg.solo.id && !cfg.solo.bot) { Gs[0].mx = +inp.mx || 0; Gs[0].my = +inp.my || 0; Gs[1].mx = +inp.ax || 0; Gs[1].my = +inp.ay || 0; return; }
       const e = Rs.find((r) => r.id === id);

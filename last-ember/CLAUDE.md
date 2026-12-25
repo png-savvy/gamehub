@@ -114,10 +114,18 @@ window into it. README.md is the player-facing reference (controls, enemies, gea
   per instance, so quads take their corner from a real buffer) and a 4 s first-visit freeze (`texture()` inside loops compiles for seconds: use `textureLod`).
   Art is baked by `tools/lastlight/` (`build.py` models from the SDF sculpts in `sculpt/horde/abomination/things.py`, `skin.py` the bodies'
   texture sheets `skin*.webp` (needs `pip install xatlas`; one 4096x2048 sheet for all, `-s` = half size for phones; looks are set in
-  `horde.SKIN`; keep the total within 2048 rows or video memory grows by half), `textures.py` ground,
+  `horde.SKIN`; keep the total within 2048 rows or video memory grows by half), `textures.py` ground (also in half size, `-s`, for phones),
   `icons.js` shop icons, `sound.py` sound) into `public/ll/`; **run `stamp.py` after any bake**, browsers keep those files for a year.
   A new zombie or build needs a sculpt there. To stage a scene without a server copy `tools/lastlight/lab/` into `public/` (never commit
   it there): `lab.html?scene=night|day|empty&s=lastlight&boss=boss&view=560&at=960,540`, then `step(1, true); draw()`.
+  **Its gore** is `ll-gore.js` (`window.LLGORE`, needs `ll-gl.js` first): the dead are ragdolls (points and sticks learned from each
+  mesh by `learn`), severed pieces, guts, chunks and casings with weight; `GUNS` there says how hard each gun pushes and how readily it tears.
+  Bodies at rest are baked into the ground. What happened to one body (blood, bullet holes, torn-out pieces, up to 7) travels in the last 8
+  texels (`EXT`) of its bone row. Blood on the ground is a liquid: `G.pour` adds, `G.flow` moves it downhill, `FS_BLIT` draws it; at dawn
+  `G.coat` blends back the clean ground kept by `G.keepPlate`. Limits (ragdolls, chunks, drops) are in `tick`/`room`/`part`: a horde of 240 must stay
+  smooth, so measure with `shots/prof.json` after changing them. `finer()` draws at 1.4x and shrinks it, only on a card that has timed itself fast enough.
+  Pictures on the real card: `tools/lastlight/lab/bench/shot.sh <out> shots/gore.json` (also `deaths`, `wall`, `fight`); a run with no
+  output means the machine's network blinked (ERR_NETWORK_CHANGED), run it again.
 - Its sound: `ll-sound.js` plays `ll/field.pak` (gun style `field`, which also replaces every effect) and `ll/score.pak` (music style
   `lastlight`, sequenced live in D minor by `score()`; layers enter by `heat`, a slow follower of intensity). audio.js calls it and
   plays the synthesized version whenever it answers false. Levels in `FX` were set by measuring each sound against the `real` set

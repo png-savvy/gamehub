@@ -1,12 +1,10 @@
 'use strict';
-// The story is data. Each chapter file exports nodes; a node is a staged beat:
-//   set    the paper set (public/stage/sets.js)
-//   on     who stands where: { ADA: { x, f: 1|-1 (facing), pose, mood, sit, z } }; replaces the whole cast
-//   put    the same, merged into the cast already on stage
-//   env    { roll: 0..1 train speed, ... } passed to the set
-//   lines  [speaker, text, { cam, mood, pose, put, fx, env }] or a function of the state returning one line / a list / nothing
-// and then ONE of: next, choice, look, action, end ({ n, title, text }: one of the 36, see endings.js).
-// cam: 'wide' | 'med:ADA' | 'cu:ADA' | 'two:ADA,EMIL' | 'detail:photo'. Nobody narrates: only characters speak.
+// The story is data; docs/STORY.md is the map. A node is a staged beat:
+//   set, amb, env, on   the paper set, its sound, its weather, and who stands where (say.js has short words for all of this)
+//   do     what it changes when it begins         beat   { play, ms } something acted out before the lines (public/stage/moves.js)
+//   lines  what is said: [speaker, text, how], or a function of the state returning one line, a list, or nothing
+// and then ONE of: next, choice, action (its `play` is acted out while the players do it), or end, with a `reel` of wordless shots before its title.
+// Nobody narrates: only characters speak.
 const cast = {
   ADA: { name: 'Ada', role: 'conductor of the Vesper', color: '#f3b562' },
   EMIL: { name: 'Emil', role: 'Ada’s brother', color: '#e58a6b' },
@@ -17,20 +15,14 @@ const cast = {
   MARTA: { name: 'Marta', role: 'Pia’s mother', color: '#e88f9b' },
   ODILE: { name: 'Madame Odile', role: 'stage magician, retired', color: '#cf9ad9' },
 };
-const chapters = [
-  { title: 'The Last Train', where: 'Karrow Station', when: '11:25 at night', clock: 23 * 60 + 25 },
-  { title: 'Compartment Seven', where: 'Somewhere past Vell', when: '20 past midnight', clock: 20 },
-  { title: 'The Extra Carriage', where: 'The mountains', when: '1:40 in the morning', clock: 100 },
-  { title: 'The Dining Car', where: 'Higher up', when: '2:50 in the morning', clock: 170 },
-  { title: 'Snow on the Line', where: 'Three kilometres from Halm', when: '4:35 in the morning', clock: 275 },
-  { title: 'The Halm Bridge', where: 'The border', when: '10 minutes to six', clock: 350 },
-];
-const goal = 'Get Pia over the border before six';
-const nodes = Object.assign({}, ...[1, 2, 3, 4, 5, 6].map((n) => require('./ch' + n)));
+// The card before the first scene: where and when this is.
+const opening = { place: 'Varnia, 1953', words: 'The border closes for good at six tomorrow morning. Tonight’s last train is the only way out.' };
+const nodes = Object.assign({}, ...['boarding', 'night', 'talks', 'turns', 'border', 'endings'].map((f) => require('./' + f)));
 for (const [id, n] of Object.entries(nodes)) n.id = id;
 
-// late: minutes behind the timetable. bond: how much each of them believes in Ada.
-const initial = () => ({ f: {}, saw: {}, late: 0, bond: { emil: 0, pia: 0, dahl: 0, odile: 0 } });
+// f: what has happened. dahl hunt|friend|thrown|cut|asleep|trunk|tied, janek law|ally|locked|drunk|cut|tied, emil here|left|cuffed|fell|jail.
+// late: minutes behind the timetable. heat: how close Dahl is. n: plans used. bond: how much they believe in Ada.
+const initial = () => ({ f: { dahl: 'hunt', janek: 'law' }, used: {}, seen: {}, last: '', n: 0, heat: 0, late: 0, time: 1405, shift: 0, talked: 0, bond: { pia: 0, dahl: 0 } });
 const at = (v, s) => (typeof v === 'function' ? v(s) : v);
 function lines(list, s) {
   const out = [];
@@ -43,15 +35,23 @@ function lines(list, s) {
   (list || []).forEach(add);
   return out;
 }
-// What became of everybody, for the last screen.
+// What the players are trying to do right now, in the corner of the screen.
+function goal(s) {
+  const f = s.f;
+  if (f.taken) return 'Get Pia back from Inspector Dahl';
+  if (f.no && !f.emil) return 'Decide who gets on the train';
+  if (!f.emil && !f.sold) return 'Leave Karrow Station on time';
+  return s.seen.a_room || f.told ? 'Get Pia to her mother before six' : 'Hide Pia from the secret police';
+}
+// What became of everybody, on the last page.
 function fates(s) {
-  const f = s.f, o = f.out, out = [];
-  const add = (who, text) => out.push({ who, text });
-  add('EMIL', f.emilDead ? 'never came back from the drift.' : f.emilTaken ? 'held the door, and was arrested.' : 'is alive, and still late for everything.');
-  add('DAHL', f.locked ? 'was found in the dining car at noon, with two empty bowls.' : { 6: 'let her go.', 7: 'left his badge on the bridge.', 8: 'took her home.', 9: 'took her by force.' }[o] || (s.bond.dahl >= 2 ? 'watched the barrier close, and told his men to go home.' : 'watched the barrier close.'));
-  add('JANEK', f.janekGone ? 'deserted, and walked eleven kilometres in the snow to do it.' : f.ally ? 'was very, very slow.' : f.janekScared ? 'told on you. He has not slept well since.' : 'still says sorry to everyone.');
-  add('BRUNO', o === 5 ? 'never let go of the valve.' : f.bruno ? 'brought his engine home, black from hat to boots.' : 'has moved in with his sister. The soup is terrible.');
-  add('ODILE', f.trunkNear ? 'still will not say how the trunk works.' : 'never got her trunk back from the baggage car.');
+  const f = s.f, out = [], add = (who, text) => text && out.push({ who, text });
+  add('ADA', f.ada === 'river' ? 'is somewhere down the river.' : f.stay ? 'stayed on this side, and never said she was sorry.' : '');
+  add('EMIL', { here: f.forgave ? 'writes to Ada every week. The letters are far too long.' : 'is alive, and still late for everything.', left: 'was arrested on the platform, and sang in the police car.', cuffed: 'was found in the baggage car, asleep on the mail.', fell: 'walked out of the snow two days later, with a dog.', jail: 'is teaching his whole prison to dance.' }[f.emil] || 'was arrested at Karrow Station, holding Pia’s mitten.');
+  add('DAHL', f.home ? 'took Pia home, and locked the door.' : f.over ? 'burns the toast every Sunday.' : { hunt: 'told his men to go home, and stayed on the bridge.', friend: f.pages ? 'got a letter from Marta. It said: “Page six was very useful.”' : 'gave back his badge.', thrown: 'never found his hat.', cut: 'was found with half a train, and no explanation.', asleep: 'woke up on Tuesday.', trunk: 'was let out of the trunk in Vienna, to loud applause.', tied: 'still has the tablecloth.' }[f.dahl]);
+  add('JANEK', { law: 'still says sorry to everyone.', ally: 'left the police, and planted a garden.', locked: 'was let out of the washroom in the spring.', drunk: 'woke up with no trousers, and no regrets.', cut: 'made soup for everybody in the back half of the train.', tied: 'made friends with the baker.' }[f.janek]);
+  add('BRUNO', f.wife ? 'walked across the bridge, and knocked on a kitchen door.' : s.seen.e_smash ? 'got his picture in the newspaper, twice.' : f.broken ? 'is still mending his engine.' : f.rough ? 'has forgiven you for the shovel. Nearly.' : 'drove his engine home, and slept for a week.');
+  add('ODILE', f.odileJail ? 'escaped from prison in a laundry basket.' : f.trunk || f.dahl === 'trunk' ? 'is booked in Vienna until 1961.' : 'finished her soup.');
   return out;
 }
-module.exports = { goal, fates, cast, chapters, nodes, initial, at, lines, start: 'c1_open', ENDINGS: Object.values(nodes).filter((n) => n.end).length };
+module.exports = { goal, fates, cast, opening, nodes, initial, at, lines, start: 'a_open', ENDINGS: Object.values(nodes).filter((n) => n.end).length, posters: Object.values(nodes).filter((n) => n.end).map((n) => ({ n: n.end.n, title: n.end.title, tag: n.end.tag })) };

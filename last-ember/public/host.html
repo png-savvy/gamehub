@@ -141,6 +141,12 @@
   .pintel { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
   .pintel .shop-body { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); max-height: 52vh; }
   .pintel .armtitle { font-size: 14px; font-weight: 800; color: #ffb54a; letter-spacing: 0.05em; }
+  .pcols:has(.pjoin) { display: flex; gap: 2vw; min-height: 0; }
+  .pcols .pintel { flex: 1; }
+  .pjoin { flex: none; width: min(30vh, 280px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: #c2cad4; overflow-wrap: anywhere; }
+  .pjoin img { width: 100%; border-radius: 12px; background: #fff; padding: 8px; box-sizing: border-box; }
+  .pjoin b { color: #fff; }
+  .pjoin span { max-width: 100%; }
   .pausebox .row { margin-top: 0; }
   .pausebox .btn.go { flex: 2 1 260px; }
   .pausebox #quitBtn { flex: 1 1 200px; }
@@ -302,6 +308,7 @@
     <p class="tag" id="pauseSub"></p>
     <div class="pcols">
       <div class="shop pintel"><div class="armtitle">TONIGHT'S THREATS</div><div class="shop-body" id="pauseIntel"></div></div>
+      <div class="pjoin"><img alt="QR code to join" src="/qr.svg"><b>Anybody can still join</b><span id="pauseUrl"></span></div>
     </div>
     <div class="row">
       <button class="btn go" id="resumeBtn">RESUME  (P)</button>
@@ -349,6 +356,7 @@
 <script src="/js/render.js"></script>
 <script src="/js/look-ember.js"></script>
 <script src="/js/ll-gl.js"></script>
+<script src="/js/ll-gore.js"></script>
 <script src="/js/look-lastlight.js"></script>
 <script src="/js/look-tide.js"></script>
 <script src="/js/look-whiteout.js"></script>

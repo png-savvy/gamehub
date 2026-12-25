@@ -1,6 +1,7 @@
 // The company: nine jointed figures, all drawn in three-quarter view facing right (a facing of -1 mirrors them).
 // Body units are centimetres. Bodies move on twelves, like stop motion; faces are repainted live for gaze, blink and speech.
 import { T, card, canvas, piece, poly, rect, disc, texture } from './paper.js';
+import { coolerCard } from './sets.js';
 
 const INK = '#1b1420';
 const S = {
@@ -461,7 +462,7 @@ const POSE = {
   pockets: [-0.28, 0.62, 0.05, 0.6, -0.02, -0.02],
   behind: [-0.42, 0.12, -0.3, 0.1, -0.015, 0],
   lamp: [0.42, 0.95, 0.1, 0.2, 0, 0],
-  raise: [2.25, 0.42, 0.1, 0.3, -0.03, -0.05],
+  raise: [1.72, 0.95, 0.1, 0.3, -0.03, -0.05],
   reach: [1.42, 0.1, 1.25, 0.2, 0.2, 0.06],
   fly: [0.72, 0.95, 0.95, 0.7, 0.03, 0],
   radio: [0.72, 2.1, 0.12, 0.2, 0, 0.03],
@@ -469,7 +470,7 @@ const POSE = {
   bound: [0.34, 0.98, -0.18, 1.18, 0.05, 0.05],
   aim: [1.5, 0.06, 1.18, 0.62, 0.02, 0.05],
   swim: [2.75, 0.1, 2.5, 0.1, 0.06, -0.1],
-  wide: [1.9, 0.5, -1.5, -0.5, -0.02, -0.02],
+  wide: [1.42, 0.3, -1.5, -0.4, -0.02, -0.02],
   give: [1.0, 0.7, 0.9, 0.85, 0.06, 0.05],
   arms: [0.36, 1.86, 0.5, 1.9, 0, 0],
 };
@@ -584,7 +585,25 @@ export class Puppet extends T.Group {
     this.body.add(this.head);
 
     this.props = {};
-    if (who === 'ROSA') this.hold(this.near.fore.hand, 'mic', handset());
+    if (who === 'ROSA' || who === 'LUZ') this.hold(this.near.fore.hand, 'mic', handset());
+    // the box, tied on to somebody's back; and what a bullet does to a shirt
+    if (who === 'TEO') {
+      this.pack = coolerCard(0.44, 700);
+      this.pack.position.set(-0.24, sh - this.hip - 0.52, -0.05);
+      this.pack.visible = false;
+      this.body.add(this.pack);
+    }
+    this.stain = card(0.34, 0.34, pp, (g) => {
+      const red = who === 'TEO' ? '#4a0b12' : '#a81c26'; // his shirt is red already
+      const wet = new Path2D();
+      for (const [x, y, r] of [[0, -2, 7], [-5, -6, 4.6], [5, -7, 4.2], [6, 2, 4.6], [-4, 4, 5], [2, 7, 4], [-1, 12, 2.4], [6, 9, 1.9]]) wet.addPath(disc(x, y, r));
+      g.fillStyle = red;
+      g.fill(wet);
+      for (const [x, y, r] of [[-12, -12, 1.4], [12, -4, 1.1], [-10, 11, 1.5]]) g.fill(disc(x, y, r));
+    }, { ay: 0.17, cast: false });
+    this.stain.position.set(who === 'TEO' ? 0.1 : 0.03, sh - this.hip - (who === 'TEO' ? 0.36 : 0.3), 0.012);
+    this.stain.visible = false;
+    this.body.add(this.stain);
     if (who === 'GRANT') this.hold(this.far.fore.hand, 'case', briefcase());
     this.hold(this.near.fore.hand, 'pistol', flareGun());
     this.hold(this.near.fore.hand, 'rope', rope());
@@ -621,6 +640,9 @@ export class Puppet extends T.Group {
     this.mood = o.mood;
     if (this.props.mic) this.props.mic.visible = o.pose === 'radio';
     if (this.props.case) this.props.case.visible = o.pose === 'clutch' && !o.nocase;
+    if (this.pack) this.pack.visible = !!o.pack;
+    this.stain.visible = !!o.shot;
+
     this.props.pistol.visible = !!o.gun;
     this.props.rope.visible = o.pose === 'bound';
     if (this.props.rifle) this.props.rifle.visible = o.pose === 'aim';

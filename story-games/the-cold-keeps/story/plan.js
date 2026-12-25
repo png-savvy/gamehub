@@ -125,7 +125,7 @@ module.exports = {
   c6_run: {
     place: 'in', amb: 'nest',
     lines: [['NELL', 'Here! I am here! Look how warm I am!', { shot: 'comes', mood: 'afraid', fx: 'burst' }]],
-    action: { kind: 'pull', label: 'Run!', ms: 7000, need: 0.6, shot: 'comes', okNote: 'You feel it touch your hair. Then you are through, and it is not.', failNote: 'You run well. It has more legs than you do.', after: 'You ran, and it ran after you.', ok: (s) => trap(s), fail: 'e_run' },
+    action: { kind: 'pull', label: 'Run!', ms: 7000, stakes: ['It catches you', 'You get there first'], need: 0.6, shot: 'comes', okNote: 'You feel it touch your hair. Then you are through, and it is not.', failNote: 'You run well. It has more legs than you do.', after: 'You ran, and it ran after you.', ok: (s) => trap(s), fail: 'e_run' },
   },
   c6_comes: {
     place: 'in', amb: 'nest',
@@ -142,13 +142,13 @@ module.exports = {
       ['NELL', 'It is in. Shut the door. Red handle, now!', { shot: 'freezer', mood: 'stern', fx: 'door' }],
       ['NELL', 'It has worked out what we did. Hold the door!', { shot: 'freezer', mood: 'afraid', fx: 'burst' }],
     ],
-    action: { kind: 'pull', label: 'Hold the door for ten minutes!', ms: 8000, need: 0.5, shot: 'freezer', okFx: pick('state', 'frozen'), failFx: () => {}, okNote: 'The knocking gets slower. It gets stiff. Then there is one last knock, like a spoon on a glass.', failNote: 'The hinge goes first. Then your wrist.', after: 'You held the freezer door.', ok: 'c6_iced', fail: 'e_door' },
+    action: { kind: 'pull', label: 'Hold the door for ten minutes!', ms: 8000, stakes: ['The door gives way', 'The door holds'], need: 0.5, shot: 'freezer', okFx: pick('state', 'frozen'), failFx: () => {}, okNote: 'The knocking gets slower. It gets stiff. Then there is one last knock, like a spoon on a glass.', failNote: 'The hinge goes first. Then your wrist.', after: 'You held the freezer door.', ok: 'c6_iced', fail: 'e_door' },
   },
   c6_iced: { place: 'store', lines: [['NELL', 'It froze with its hands up. All of its hands.', { shot: 'iced', mood: 'shock', fx: 'ice' }], ['NELL', 'Leave that switch exactly where it is.', { shot: 'iced', mood: 'stern' }]], next: 'c6_check' },
   c6_salt: {
     place: 'store', amb: 'store',
     lines: [['NELL', 'It is in. Now the salt. All of it, all of it!', { shot: 'comes', mood: 'stern', fx: 'burst' }]],
-    action: { kind: 'pull', label: 'Throw the salt!', ms: 8000, need: (s) => (s.f.place === 'tanks' ? 0.5 : 0.75), shot: 'comes', okFx: pick('state', 'salted'), okNote: 'It makes a noise like a kettle. It goes on for a long time, and it gets smaller.', failNote: 'You are one sack short. It climbs out over the empty ones.', after: 'You buried it in salt.', ok: 'c6_salted', fail: 'e_sack' },
+    action: { kind: 'pull', label: 'Throw the salt!', ms: 8000, stakes: ['Not enough salt', 'You bury it'], need: (s) => (s.f.place === 'tanks' ? 0.5 : 0.75), shot: 'comes', okFx: pick('state', 'salted'), okNote: 'It makes a noise like a kettle. It goes on for a long time, and it gets smaller.', failNote: 'You are one sack short. It climbs out over the empty ones.', after: 'You buried it in salt.', ok: 'c6_salted', fail: 'e_sack' },
   },
   c6_salted: { place: 'store', lines: [['NELL', 'It looks like rope. It looks like a heap of old rope, with teeth in it.', { shot: 'salted', mood: 'shock', fx: 'ice' }]], next: 'c6_check' },
   c6_ring: { place: 'out', amb: 'sea', lines: [['NELL', 'That is the last sack. The ring is closed. Look at it. It puts out one finger, and it pulls it back.', { shot: 'ring', mood: 'shock', fx: 'growl' }]], next: (s) => ((s.f.state = 'ring'), 'c6_check') },
@@ -193,6 +193,6 @@ module.exports = {
   c6_radio: {
     place: 'in', amb: 'room',
     lines: [['NELL', 'Corrigan, Corrigan. Do not land at Skarn. Do not come ashore. Something is...', { shot: 'radio', mood: 'afraid', fx: 'static' }], ['NELL', 'The snow is sliding off the roof.', { shot: 'radio', mood: 'shock', fx: 'growl' }]],
-    action: { kind: 'still', label: 'Lie down in the snow. Be cold. Be nothing.', ms: 9000, need: 0.78, shot: 'dark', okNote: 'It takes the radio in its arms, like a child. You crawl.', failNote: 'You are breathing too hard. The snow is melting under your cheek.', after: 'You warned the Corrigan, and it came for the radio.', ok: (s) => last(s), fail: 'e_valves' },
+    action: { kind: 'still', label: 'Lie down in the snow. Be cold. Be nothing.', ms: 9000, stakes: ['It finds you', 'It does not find you'], need: 0.78, shot: 'dark', okNote: 'It takes the radio in its arms, like a child. You crawl.', failNote: 'You are breathing too hard. The snow is melting under your cheek.', after: 'You warned the Corrigan, and it came for the radio.', ok: (s) => last(s), fail: 'e_valves' },
   },
 };

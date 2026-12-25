@@ -87,6 +87,15 @@ body.pad .how { display: none; }
 .start { margin-top: auto; align-self: stretch; }
 .corner { position: fixed; right: 12px; bottom: 10px; display: flex; gap: 8px; pointer-events: auto; }
 .corner button { background: rgba(12,13,15,0.65); color: var(--soft); font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); }
+.late { background: rgba(12,13,15,0.65); color: #fff; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+body.pad .late { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 92vw; margin: 0; font-size: 16px; text-align: center; }
+.pz { position: fixed; left: 78%; top: max(3px, env(safe-area-inset-top)); z-index: 4; transform: translateX(-50%); display: flex; gap: 5px; padding: 7px 12px; border-radius: 10px; background: rgba(12,13,15,0.5); } /* the one gap that every game's score bar leaves */
+.pz::after { content: ''; position: absolute; inset: -8px -8px -14px; }
+@media (orientation: portrait) { .pz { left: 50%; top: calc(60% + 14px); padding: 13px 17px; } } /* under the picture, between the thumbs */
+.pz i { width: 5px; height: 17px; border-radius: 2px; background: #fff; }
+.card.paused { width: min(92vw, 620px); }
+.card.paused img { display: block; width: min(38vh, 380px); margin: 0.6em auto; border-radius: 14px; background: #fff; }
+.card.paused b { overflow-wrap: anywhere; }
 body.screen[data-phase="lobby"] .corner { right: auto; left: 12px; }
 
 /* ---- lobby: phone */
@@ -110,6 +119,7 @@ body.pad .start { position: sticky; bottom: 10px; }
 
 /* ---- join */
 .join { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+body:not([data-phase="lobby"]) .join { pointer-events: auto; background: rgba(12,13,15,0.82); }
 .join form { display: flex; flex-direction: column; gap: 12px; width: min(340px, 100%); margin-top: 16px; }
 .join label { color: var(--soft); font-size: 15px; text-align: left; }
 .join input { font: inherit; font-size: 24px; font-weight: 800; padding: 12px 18px; border-radius: 18px; border: 4px solid var(--line); background: #fff; color: var(--ink); text-align: center; width: 100%; user-select: text; -webkit-user-select: text; }
@@ -190,3 +200,12 @@ body[data-game]:not([data-phase="lobby"]) .corner button { background: var(--t-b
 
 .practice button[aria-pressed=true] {background:#fff;color:var(--ink)}
 .side .players:has(.chip:only-child) .chip {cursor:pointer}
+
+/* Phantom Manor: pick a house by its floor plan */
+.houses { font-size: clamp(12px, 1.8vh, 18px); }
+.houses > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr)); gap: 8px; margin-top: 6px; }
+.houses button { display: flex; flex-direction: column; gap: 3px; padding: 6px; border-radius: 10px; background: var(--ink); color: var(--soft); text-align: left; border: 3px solid transparent; }
+.houses button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #ffb23e; }
+.houses canvas { display: block; width: 100%; height: auto; border-radius: 4px; }
+.houses small { line-height: 1.25; }
+.screen .houses > div { grid-template-columns: repeat(5, 1fr); }
