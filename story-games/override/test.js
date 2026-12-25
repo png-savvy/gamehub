@@ -2,7 +2,7 @@
 // The overrides of all the story games: node --test override/test.js. Late Checkout's vote runs in the browser; its room is tested in its own test.js.
 const test = require('node:test'), assert = require('node:assert'), path = require('node:path');
 const { Overrides, MOST } = require('./override.mjs');
-const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours'];
+const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours', 'naughty-list'];
 
 test('an override is spent once, and only somebody else can override it', () => {
   const v = new Overrides(1), here = ['a', 'b', 'c'], name = (w) => w.toUpperCase();

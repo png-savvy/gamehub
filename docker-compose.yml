@@ -4,7 +4,7 @@
 #   https://games.example.com/last-ember/  Last Ember   (last-ember/)
 #   https://games.example.com/zackbox-games/  Zackbox Games (zackbox-games/)
 #   https://games.example.com/story-games/ the shelf of story games (a page of the hub); each game has its own address:
-#     /canopy/ /vesper/ /the-cold-keeps/ /72-hours/ /late-checkout/   (story-games/<id>/)
+#     /canopy/ /vesper/ /the-cold-keeps/ /72-hours/ /naughty-list/ /late-checkout/   (story-games/<id>/)
 # Only the hub has a port. It passes each game's folder to that game's container, so the games cannot be reached any
 # other way (which is what lets them trust the visitor address the hub hands them).
 x-locked: &locked            # the games need nothing from the host
@@ -40,6 +40,7 @@ services:
       - vesper
       - the-cold-keeps
       - 72-hours
+      - naughty-list
       - late-checkout
 
   rival-park:
@@ -139,6 +140,20 @@ services:
     environment:
       PUBLIC_URL: "${PUBLIC_URL:-}"
       BASE_PATH: /72-hours
+      TRUST_PROXY: "1"
+      CREATE_KEY: "${CREATE_KEY:-}"
+      MAX_ROOMS: "16"
+    mem_limit: 256m
+    cpus: "1.0"
+
+  naughty-list:
+    <<: *locked
+    build: ./story-games/naughty-list
+    image: naughty-list:latest
+    container_name: naughty-list
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      BASE_PATH: /naughty-list
       TRUST_PROXY: "1"
       CREATE_KEY: "${CREATE_KEY:-}"
       MAX_ROOMS: "16"

@@ -17,15 +17,15 @@ hosting reference: keep it in step.
   opens the shelf page `/story-games/` (an entry with `games: [...]` in `hub/games.json`); each still runs at `/<id>/`. Canopy is `"hidden"` there: off the page, not gone. They have
   the same shape: the story is data in `story/`, `engine.js` walks it, `server.js` keeps rooms, `public/` draws. `npm test` in each
   plays thousands of random runs and requires every node and every ending to be reachable. No narrator: only characters speak.
-  - `profile/`: the page about each player after every ending, shared by all five (its README explains it). Edit it there and run
+  - `profile/`: the page about each player after every ending, shared by all six (its README explains it). Edit it there and run
     `node story-games/profile/copy.js`; never edit the copies. Every new answer needs a tag in that game's `story/character.js`.
     An ending is one screen without scrolling, on the TV and on phones: the list of everything they did stays behind its button.
-  - `override/`: how a player overrides the vote, shared by all five the same way (its README has the rules). A vote nobody
+  - `override/`: how a player overrides the vote, shared by all six the same way (its README has the rules). A vote nobody
     overrides must never take longer because of it.
-  - `lead/`: player one's phone (the first one still here) can do whatever the big screen can, shared by all five the same way
+  - `lead/`: player one's phone (the first one still here) can do whatever the big screen can, shared by all six the same way
     (`remote.js`, README, `test.js`). A new control on the big screen of a story game needs to be on that phone too.
-  - `late/`: joining in the middle and what the late phone is told, shared by all five the same way (`late.js`, README, `test.js`).
-  - `heart/`: the heartbeat on the big screen while players choose, shared by all five the same way (README, `test.js`). A new kind of
+  - `late/`: joining in the middle and what the late phone is told, shared by all six the same way (`late.js`, README, `test.js`).
+  - `heart/`: the heartbeat on the big screen while players choose, shared by all six the same way (README, `test.js`). A new kind of
     question must start it, and never two hearts at once.
   - `marks/`: the bar of an action moment (full = you did it, and it ends there), what to do, the seconds left and the words for what happens
     when it is full or not, shared by all but Late Checkout (which has no action moments) the same way (README, `test.js`). A new
@@ -45,7 +45,10 @@ hosting reference: keep it in step.
   - `late-checkout/`: stop-motion hotel horror, 13 endings. Always saying yes and always saying no both end badly (`docs/STORY.md`, spoilers). The browser tells the story by itself; with friends, `party.js` only
     carries questions and votes between it and up to 12 phones (`public/party.js`, `public/phone.js`), and it needs no packages. Every shot is a Blender puppet film
     made ahead of time (`render/`), so a changed line needs its voice, sound, shot and reel made again: the order is in its README.
-  - After changing a line in any of the other four, run its `tools/voices.py` (free Edge voices) and restart its server.
+  - `naughty-list/`: a felt-puppet Christmas story drawn live in three.js: a man raised by elves looks for his dad, a New York publisher on the
+    Naughty List. 24 endings on 24 roads that never join again, written as plain scripts in `story/*.txt` (`story/index.js` explains the
+    form). No vote without a consequence. Original names and scenes only: never the film's.
+  - After changing a line in any of the other five, run its `tools/voices.py` (free Edge voices) and restart its server.
 - `docker-compose.yml`: the whole site. Only the hub publishes a port. `test/hub.js` runs the hub and every game without Docker
   (it borrows `rival-park/node_modules`).
 

@@ -109,7 +109,7 @@ const AWARDS = [
   ['Most honest', (r) => r.lean[2]], ['Best liar', (r) => -r.lean[2]], ['Most trusting', (r) => r.lean[3]], ['Most suspicious', (r) => -r.lean[3]],
 ];
 const FEW = 3; // fewer votes than this, and anything we said would be made up
-const bare = (s) => String(s).replace(/^“([^”]*)”$/, '$1').replace(/[.]$/, '');
+const bare = (s) => String(s).replace(/^["“]([^"“”]*)["”]$/, '$1').replace(/[.]$/, '');
 const quote = (s) => `“${bare(s)}”`;
 
 // people: [{ who, name }], who being whatever was given to the book. speak(character, line) dresses one of the cast's lines for the screen.

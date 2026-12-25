@@ -44,6 +44,14 @@
         "upstream": "http://late-checkout:4880"
       },
       {
+        "id": "naughty-list",
+        "name": "Naughty List",
+        "blurb": "Raised by elves, six foot five, and his dad is on the Naughty List. A Christmas story in felt, and you can ruin it. 24 endings.",
+        "players": "1-12 players",
+        "needs": "Solo or big screen + phones",
+        "upstream": "http://naughty-list:4970"
+      },
+      {
         "id": "vesper",
         "name": "The Vesper",
         "blurb": "1953. The last night train out of the country, a hidden child, and the man who says he is her father. 32 endings.",

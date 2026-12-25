@@ -3,7 +3,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { Book, Album, read, point, PAIRS, SCALES } = require('./profile.mjs');
-const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours'], ALL = [...GAMES, 'late-checkout'];
+const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours', 'naughty-list'], ALL = [...GAMES, 'late-checkout'];
 const dir = (g, ...f) => path.join(__dirname, '..', g, ...f);
 const load = async (g) => (g === 'late-checkout' ? import(dir(g, 'story/character.js')) : require(dir(g, 'story/character')));
 const rng = (seed) => () => {

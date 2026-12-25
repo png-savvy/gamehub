@@ -1,7 +1,7 @@
 'use strict';
 // The line on the bar of an action moment: node --test marks/test.js
 const test = require('node:test'), assert = require('node:assert/strict'), path = require('node:path');
-const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours'];
+const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours', 'naughty-list'];
 const load = (g, f) => require(path.join(__dirname, '..', g, f));
 
 for (const g of GAMES) {

@@ -14,6 +14,7 @@ folder of this repository.
 | `/vesper/` | The Vesper: a night train, a hidden child and a man who says he is her father, 32 endings | `story-games/vesper/` |
 | `/the-cold-keeps/` | The Cold Keeps: survival horror on a frozen whaling station, 27 endings, most of them bad. For adults | `story-games/the-cold-keeps/` |
 | `/72-hours/` | 72 Hours: Canopy's people on 30 roads that never meet again, as a living woodcut, 30 endings | `story-games/72-hours/` |
+| `/naughty-list/` | Naughty List: a felt puppet Christmas story. A man raised by elves goes to find his dad, who is on the Naughty List. 24 endings | `story-games/naughty-list/` |
 | `/late-checkout/` | Late Checkout: a stop-motion horror story, alone or with up to 12 phones voting, 13 endings | `story-games/late-checkout/` |
 
 Every Bad Decisions game ends with a profile of each player, drawn from the answers they gave: see `story-games/profile/`. Players can also override
@@ -56,7 +57,7 @@ cp .env.example .env        # set PUBLIC_URL to the site's address
 docker compose up -d --build
 ```
 
-Nine containers run the hub and eight games. Only the hub has a port (`127.0.0.1:8080`); it passes everything under a
+Ten containers run the hub and nine games. Only the hub has a port (`127.0.0.1:8080`); it passes everything under a
 game's folder (`/rival-park/...`, `/canopy/...` and so on), WebSockets included, to that game's container.
 
 **Cloudflare Tunnel:** give the tunnel one public hostname (for example `games.example.com`) pointing at
@@ -94,9 +95,9 @@ an entry leaves its card off the page without taking the game down.
 (cd rival-park && PORT=4600 BASE_PATH=/rival-park node gateway.js) &
 (cd last-ember && PORT=4500 BASE_PATH=/last-ember node gateway.js) &
 (cd zackbox-games && npm ci && BASE_PATH=/zackbox-games node server.js) &
-for g in canopy vesper the-cold-keeps 72-hours; do (cd story-games/$g && npm ci && BASE_PATH=/$g node server.js) & done
+for g in canopy vesper the-cold-keeps 72-hours naughty-list; do (cd story-games/$g && npm ci && BASE_PATH=/$g node server.js) & done
 (cd story-games/late-checkout && BASE_PATH=/late-checkout node server.js) &
-UPSTREAM_CANOPY=http://127.0.0.1:4900 UPSTREAM_VESPER=http://127.0.0.1:4800 UPSTREAM_THE_COLD_KEEPS=http://127.0.0.1:4950 UPSTREAM_72_HOURS=http://127.0.0.1:4850 UPSTREAM_LATE_CHECKOUT=http://127.0.0.1:4880 UPSTREAM_ZACKBOX_GAMES=http://127.0.0.1:4700 UPSTREAM_RIVAL_PARK=http://127.0.0.1:4600 UPSTREAM_LAST_EMBER=http://127.0.0.1:4500 node hub/server.js   # last-ember needs "npm ci" in its folder first
+UPSTREAM_CANOPY=http://127.0.0.1:4900 UPSTREAM_VESPER=http://127.0.0.1:4800 UPSTREAM_THE_COLD_KEEPS=http://127.0.0.1:4950 UPSTREAM_72_HOURS=http://127.0.0.1:4850 UPSTREAM_NAUGHTY_LIST=http://127.0.0.1:4970 UPSTREAM_LATE_CHECKOUT=http://127.0.0.1:4880 UPSTREAM_ZACKBOX_GAMES=http://127.0.0.1:4700 UPSTREAM_RIVAL_PARK=http://127.0.0.1:4600 UPSTREAM_LAST_EMBER=http://127.0.0.1:4500 node hub/server.js   # last-ember needs "npm ci" in its folder first
 ```
 
-Then open http://localhost:8080. `node test/hub.js` checks the hub with all eight games behind it.
+Then open http://localhost:8080. `node test/hub.js` checks the hub with all nine games behind it.

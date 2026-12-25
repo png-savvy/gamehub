@@ -1,7 +1,7 @@
 'use strict';
 // Joining in the middle of a story: node --test late/test.js. Late Checkout keeps its vote in the browser and is not in here.
 const test = require('node:test'), assert = require('node:assert/strict'), path = require('node:path');
-const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours'], END = ['end', 'ending'];
+const GAMES = ['canopy', 'vesper', 'the-cold-keeps', '72-hours', 'naughty-list'], END = ['end', 'ending'];
 const rng = (seed) => () => {
   seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);

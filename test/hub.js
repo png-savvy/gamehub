@@ -1,10 +1,10 @@
-// The whole site without Docker: hub in front, all eight games behind it. Run: node test/hub.js
+// The whole site without Docker: hub in front, all nine games behind it. Run: node test/hub.js
 const { spawn } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.join(__dirname, '..'), MODS = path.join(ROOT, 'rival-park', 'node_modules');
 const WebSocket = require(path.join(MODS, 'ws'));
 function assert(c, msg) { if (!c) throw new Error('ASSERT: ' + msg); console.log('  ok  ' + msg); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const HUB = 4690, RP = 4691, LE = 4692, ZB = 4693, CN = 4694, STORY = { canopy: CN, vesper: 4695, 'the-cold-keeps': 4696, '72-hours': 4697, 'late-checkout': 4698 }, kids = [];
+const HUB = 4690, RP = 4691, LE = 4692, ZB = 4693, CN = 4694, STORY = { canopy: CN, vesper: 4695, 'the-cold-keeps': 4696, '72-hours': 4697, 'naughty-list': 4699, 'late-checkout': 4698 }, kids = [];
 const run = (dir, file, env) => { const k = spawn(process.execPath, [file], { cwd: path.join(ROOT, dir), stdio: 'ignore', env: Object.assign({}, process.env, { NODE_PATH: MODS, PUBLIC_URL: '', CREATE_KEY: '' }, env) }); kids.push(k); };
 const req = (port, p, o) => new Promise((res) => {
   o = o || {};
@@ -126,7 +126,7 @@ const req = (port, p, o) => new Promise((res) => {
     const say = async (what, m) => { const r = await req(HUB, '/party/' + what, { method: 'POST', body: JSON.stringify(m || {}) }); return { s: r.s, ...JSON.parse(r.b || '{}') }; };
     const listen = (token) => new Promise((res) => { const l = { said: [] }; l.req = http.get({ host: '127.0.0.1', port: HUB, path: '/party/live?token=' + token }, (q) => { let b = ''; q.on('data', (d) => { b += d; for (let i; (i = b.indexOf('\n\n')) >= 0; b = b.slice(i + 2)) if (b.startsWith('data: ')) l.said.push(JSON.parse(b.slice(6, i))); }); setTimeout(() => res(l), 150); }); });
     assert((await req(HUB, '/join')).b.includes('/join.js') && (await req(HUB, '/join.js')).s === 200 && (await req(HUB, '/party.js')).s === 200 && (await req(HUB, '/qr.js')).s === 200, 'the phone page and its scripts load');
-    for (const g of ['vesper', 'canopy', '72-hours', 'the-cold-keeps', 'late-checkout', 'zackbox-games']) { const h = (await req(HUB, '/' + g + '/')).b; assert(h.indexOf('<script src="/party.js"></script>') > 0 && h.indexOf('/party.js') < h.indexOf('app.js'), g + ' gets the party script before its own'); }
+    for (const g of ['vesper', 'canopy', '72-hours', 'naughty-list', 'the-cold-keeps', 'late-checkout', 'zackbox-games']) { const h = (await req(HUB, '/' + g + '/')).b; assert(h.indexOf('<script src="/party.js"></script>') > 0 && h.indexOf('/party.js') < h.indexOf('app.js'), g + ' gets the party script before its own'); }
     assert(page.b.indexOf('/party.js') > 0 && page.b.indexOf('/party.js') < page.b.indexOf('/js/core.js') && !rp.b.includes('/party.js'), 'so do the pages behind a session gateway, but not its door');
     assert(!(await req(STORY.vesper, '/vesper/')).b.includes('party.js'), 'a game on its own knows nothing of it');
     const tv = await say('start'), ana = await say('join', { code: tv.code.toLowerCase(), name: 'Ana' });
@@ -147,7 +147,7 @@ const req = (port, p, o) => new Promise((res) => {
     assert((await say('ask', { token: bo.token, go: 'vesper' })).s === 403 && (await say('ask', { go: 'vesper' })).s === 403 && (await say('ask', { token: ana.token, go: 'nothing' })).s === 400, 'only player one asks, and only for real games');
     assert((await say('ask', { token: ana.token, go: 'vesper' })).s === 200 && (await sleep(100), big.said.at(-1).go === 'vesper' && big.said.at(-1).page === '/story-games/'), 'the big screen is told what player one picked, and on which page it is');
     const list = JSON.parse((await req(HUB, '/party/games')).b);
-    assert(list.length === 7 && list.every((g) => g.name && g.img) && !list.some((g) => g.id === 'canopy') && list.find((g) => g.id === 'vesper').shelf === 'Bad Decisions', 'and the phone has a list to pick from');
+    assert(list.length === 8 && list.every((g) => g.name && g.img) && !list.some((g) => g.id === 'canopy') && list.find((g) => g.id === 'vesper').shelf === 'Bad Decisions', 'and the phone has a list to pick from');
     big.req.destroy();
     assert((await say('here', { token: bo.token, game: 'rival-park', room: 'FGHJK', host: true })).none, 'nobody else can take over as the big screen');
     const back2 = await say('home', { token: tv.token }); await sleep(100);

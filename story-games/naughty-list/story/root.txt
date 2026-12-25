@@ -18,7 +18,7 @@ HAZEL tired: Every year, Tiny. Every single year. | Move your elbow.
 HAZEL calm: There. What is rubbed out of the book never happened.
 [TINY sit hold:mug; two HAZEL TINY]
 TINY shock: My cup is full again.
-HAZEL stern: That rubber is for cocoa. It is never, ever for people. Do you understand me?
+HAZEL stern: That eraser is for cocoa. It is never, ever for people. Do you understand me?
 TINY warm: You say that every year too.
 HAZEL warm: And you're six foot five, and I still have to say it. | We called you Tiny. That was our mistake.
 [HAZEL 2.6 -hold; fx steps; med HAZEL]
@@ -27,32 +27,31 @@ HAZEL calm: I'm going for more ink. Do A to C. Do not touch the bottom drawer.
 ~ 1.6
 TINY worry: She has never said that before. | Which bottom drawer?
 [TINY 0.4 kneel hold:page; fx paper; cu TINY]
-TINY calm: Doyle, Frank. Queens, New York. Naughty. | Thirty years in a row.
+TINY calm: Doyle, Frank. New York. Naughty. | Twenty-nine years in a row.
 [prop file]
-TINY worry: Nobody is naughty thirty years in a row. And somebody has put black ink over the reason.
+TINY worry: "Works on Christmas Day. Every year." "Has a son. Doesn't know." | Oh, that's sad. Who's the son?
 [prop photo]
-TINY shock: That's him. Holding a baby. | That's my blanket.
-TINY shock: That baby has my blanket.
+TINY calm: That's him. That's a lady with my hair. | It says something on the back. "Tiny's mum and dad."
+[cu TINY]
+~ 1.2
+TINY shock: I'm Tiny.
+TINY shock: I've got a dad. | I've got a dad, and he's on the Naughty List.
 [HAZEL 2.2 stand; TINY stand; fx steps; two TINY HAZEL]
 HAZEL afraid: Tiny. | What have you got behind your back?
 ?? Hazel is looking at you. What do you do with the page?
-* Show her. "Is this my dad?" | honest trust | Hazel goes the colour of snow. | You asked Hazel straight out, and she had to look at you when she lied. | >root.ask #asked
-* Hide it down your trousers. | sly careful | It is cold, and it crackles when you walk. | You hid your father's page down your trousers, and it crackled all the way to New York. | >root.hide #hid
-* Eat it. | bold! sly | It tastes of ink and Queens. | You ate the only proof you had. | >root.eat #ate
+* Show her. "Is this my dad?" | honest trust | Hazel goes the colour of snow. Then she takes the big book, and locks it in the safe. | You asked Hazel straight out, and she could not look at you. | >root.ask #asked
+* Hide it down your trousers. | sly careful | It crackles when you walk. Hazel hears it. She goes to have a quiet word with Santa. | You hid your father's page down your trousers, and it crackled whenever you walked. | >root.hide #hid
+* Eat it. | bold! sly | It tastes of ink and Brooklyn. Hazel knows what you read. She goes to lock up the stable. | You ate your own father's page. | >root.eat #ate
 
 = root.ask
 [TINY stand hold:page; HAZEL stand; two TINY HAZEL]
 TINY sad: Is this man my dad?
-HAZEL worry: You were left with us. I've told you the story.
-TINY sad: You told me I came in a basket.
-HAZEL worry: You did come in a basket.
-TINY worry: Last year you said it was a bucket.
+HAZEL sad: Yes, love.
+TINY worry: You told me I was a tall elf.
+HAZEL worry: You are a tall elf. | You're a very, very tall elf.
 [cu HAZEL]
-HAZEL sad: You were very small, and it was a very long night. | Some things are kinder under ink.
-[cu TINY]
-TINY sad: You put the ink there. | Hazel. You did it.
-HAZEL afraid: Ask Santa. It's his to tell. It was always his to tell.
->> root.box
+HAZEL sad: You're a person, Tiny. I should have told you years ago. I kept thinking you'd notice.
+>> root.santa
 
 = root.hide
 [TINY stand; HAZEL stand; two TINY HAZEL]
@@ -61,11 +60,10 @@ TINY afraid: Nothing. | I have a stiff leg.
 HAZEL stern: Your leg is rustling.
 TINY afraid: It's a dry leg.
 HAZEL worry: Were you in the bottom drawer?
-TINY worry: How long have I lived here, Hazel?
+TINY worry: Hazel? Am I a tall elf?
 [cu HAZEL]
-HAZEL sad: Since you were small enough to sleep in a mitten. | Why would you ask me that?
-TINY calm: No reason. | My leg asked.
->> root.box
+HAZEL sad: Oh, love. | You read it.
+>> root.santa
 
 = root.eat
 [TINY stand cover; HAZEL stand; act eat; fx paper; cu TINY]
@@ -76,34 +74,45 @@ HAZEL shock: There's a paperclip on your lip.
 [two TINY HAZEL]
 TINY worry: I was hungry.
 HAZEL afraid: Which one? Tiny, spit it out. Which one was it?
-TINY sad: Doyle. Frank. Queens, New York. | I read it first. I'm not an animal.
+TINY sad: Doyle. Frank. New York. | I read it first. I'm not an animal.
 [cu HAZEL]
-HAZEL sad: Oh, my darling boy. | That's the one I've been afraid of for thirty years.
->> root.box
+HAZEL sad: Oh, my darling boy.
+>> root.santa
 
-= root.box | root
-[office+night; TINY 0 sit hold:box; cu TINY]
-TINY calm: I've got one thing from before the Pole. One tin box. | It was in my blanket.
-[prop tin; fx rattle]
-TINY calm: It's locked. Every elf in the workshop has had a go. The lock won't even laugh at us.
-[prop maker]
-TINY shock: Doyle and Son. Queens, New York. | It says it on the bottom. It has always said it on the bottom.
-[med TINY]
-TINY warm: I thought Doyle and Son was a kind of box.
-TINY sad: He's got a shop. He's got a son. And in four days Santa flies right over him, again.
-TINY stern: Nobody belongs on that list for thirty years. I'm going to New York, and I'm getting my dad off it.
-[TINY stand; wide]
-TINY worry: I'll need something for the journey. I've only got one free pocket.
-?? One free pocket. What goes in it?
-* Sleeping dust. One pinch, and a whole house is asleep. | sly careful | It is meant for children who stay up. It works on anybody. | You packed sleeping dust. | >root.go #dust
-* A bell. When it rings, Kevin the reindeer comes. Usually. | trust bold | Kevin is not one of the famous ones. | You packed the bell that calls Kevin. | >root.go #bell
-* Hazel's marmalade sandwich. She made it for you. | heart | It is wrapped in paper with your name on it. | You packed a marmalade sandwich. | >root.go #jam
+= root.santa
+[office; TINY -0.7 sit; HAZEL -2.2 stand; SANTA 2 stand hold:gift; act door; fx door; wide]
+SANTA joy: There they are! My two best clerks!
+HAZEL sad: He knows, Nick. He found the page.
+[cu SANTA]
+~ 1.2
+SANTA sad: Ah.
+[SANTA 0.8 stand; two TINY SANTA]
+SANTA sad: Your mum was called Anna. She was very funny, and very tall. She died when you were a baby.
+SANTA calm: I came to the children's home on Christmas Eve. You crawled into my sack, after a teddy bear. | I didn't notice till we were home.
+TINY sad: And my dad?
+SANTA sad: She never got to tell him about you. He doesn't know you were born.
+[cu TINY]
+TINY worry: Why is he on the Naughty List?
+[med SANTA]
+SANTA calm: He makes books, and he works. That's all he does. He's got a wife, and a little girl, and he's never home.
+HAZEL worry: This is his thirtieth year. If he's still on the List at midnight on Christmas Eve, he's on it for good.
+[cu TINY]
+TINY stern: Then I've got three days to get him off it.
+[-SANTA; fx door; two TINY HAZEL]
+HAZEL worry: Nobody ever has, Tiny.
+>> root.box
+= root.box
+[office+night; TINY 0 stand hold:toolbox; HAZEL 1.4 stand; wide]
+TINY warm: Mittens. Photograph. Marmalade sandwich. | I'm ready.
+HAZEL sad: I cut the crusts off.
+TINY warm: You always cut the crusts off.
+[two TINY HAZEL]
+HAZEL worry: What if he isn't nice, love?
+TINY warm: Then he'll need somebody nice.
+>> root.go
 
 = root.go
 [pole+night; TINY -0.6 stand hold:lantern; KEVIN 1.7; wide]
-?dust TINY calm: Sleeping dust. Left pocket. Do not sneeze.
-?bell TINY calm: The bell's in my left pocket. Kevin, you heard nothing.
-?jam TINY warm: Marmalade. Left pocket. | She cut the crusts off. She always cuts the crusts off.
 [med TINY]
 TINY calm: Four thousand miles. I've never been further than the bins.
 [KEVIN look; cu KEVIN; fx snort]
@@ -113,11 +122,14 @@ TINY worry: That's Kevin. He isn't one of the famous ones. He's got a bad knee, 
 [prop post]
 TINY calm: The last post leaves at midnight. New York is on it. I'm about the size of a parcel, if I fold.
 [HAZEL 2.8 hold:book; med HAZEL; fx steps]
-TINY worry: And Hazel's locking up the Naughty List. The whole book. | It knows what everybody on Earth has done.
+!asked TINY worry: And there's the Naughty List. The whole book. | It knows what everybody on Earth has done.
+?asked TINY sad: She's put the Naughty List in the safe. | That's because I asked.
 [wide]
-TINY calm: And there's a light on in Santa's study.
+!hid TINY calm: And there's a light on in Santa's study.
+?hid TINY worry: Santa's locked his study. Hazel told him about my leg.
+?ate TINY worry: And she's hidden Kevin's harness. She thinks I'll run away. | She's right.
 ?? Four ways to find your father. Choose one. There is no way back.
-* Steal Kevin, and fly. | bold! | Kevin did not agree to this. | You stole a reindeer who was afraid of rooftops. | >a.fly
+* Steal Kevin, and fly. | bold! | Kevin did not agree to this. | You stole a reindeer who was afraid of rooftops. | >a.fly | ate Hazel has hidden the harness. She knows what you ate.
 * Post yourself to New York. | trust bold | Fragile. This way up. | You climbed into a crate and posted yourself to New York. | >b.crate
-* Take the whole Naughty List. | steel! sly | Everything everybody has ever done, under your arm. | You stole the Naughty List. | >c.steal
-* Knock on Santa's door. | honest! | He says "Come in" before you have knocked. | You knocked on Santa's door and asked him. | >d.study
+* Take the whole Naughty List. | steel! sly | Everything everybody has ever done, under your arm. | You stole the Naughty List. | >c.steal | asked It is in the safe. You asked, so Hazel locked it up.
+* Knock on Santa's door. | honest! | He says "Come in" before you have knocked. | You knocked on Santa's door and asked him. | >d.study | hid His door is locked. Hazel told him about your leg.

@@ -38,6 +38,7 @@ h1 i::after{width:38%;height:38%;top:66%;right:75%;background:var(--aqua);animat
 .story-games{--color:#c79bff;--shadow:#7347b8}
 .vesper{--color:#f3b562;--shadow:#a5622a}
 [href="/72-hours/"]{--color:#ff6a4d;--shadow:#a5332a}
+.naughty-list{--color:#7fd08a;--shadow:#b3322c}
 .late-checkout{--color:#e8c877;--shadow:#8d1d1b}
 .the-cold-keeps{--color:#ff5a66;--shadow:#8f1f33}
 .art{overflow:hidden;position:relative;aspect-ratio:16/9;background:#201647;border-bottom:3px solid var(--color)}

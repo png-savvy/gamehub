@@ -5,7 +5,7 @@ const { createRequire } = require('node:module');
 const dir = (g) => path.join(__dirname, '..', g), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let port = 45200 + (process.pid % 900);
 
-for (const g of ['vesper', 'the-cold-keeps', '72-hours', 'canopy'])
+for (const g of ['vesper', 'the-cold-keeps', '72-hours', 'naughty-list', 'canopy'])
   test(g, async (t) => {
     const { WebSocket } = createRequire(dir(g) + '/')('ws'), at = port++;
     const server = spawn(process.execPath, ['server.js'], { cwd: dir(g), env: { ...process.env, PORT: at, BASE_PATH: '', CREATE_KEY: '' }, stdio: ['ignore', 'pipe', 'inherit'] });
