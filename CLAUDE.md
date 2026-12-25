@@ -45,8 +45,8 @@ hosting reference: keep it in step.
   - `late-checkout/`: stop-motion hotel horror, 13 endings. Always saying yes and always saying no both end badly (`docs/STORY.md`, spoilers). The browser tells the story by itself; with friends, `party.js` only
     carries questions and votes between it and up to 12 phones (`public/party.js`, `public/phone.js`), and it needs no packages. Every shot is a Blender puppet film
     made ahead of time (`render/`), so a changed line needs its voice, sound, shot and reel made again: the order is in its README.
-  - `naughty-list/`: a felt-puppet Christmas story drawn live in three.js: a man raised by elves looks for his dad, a New York publisher on the
-    Naughty List. 24 endings on 24 roads that never join again, written as plain scripts in `story/*.txt` (`story/index.js` explains the
+  - `naughty-list/`: a Christmas story drawn live on a 2D canvas in the look of a 1950s card: a man raised by elves looks for his dad, a New York publisher on the
+    Naughty List. 47 endings on 47 roads that never join again, written as plain scripts in `story/*.txt` (`story/index.js` explains the
     form). No vote without a consequence. Original names and scenes only: never the film's.
   - After changing a line in any of the other five, run its `tools/voices.py` (free Edge voices; Naughty List uses Gemini and needs a key, see its README) and restart its server.
 - `docker-compose.yml`: the whole site. Only the hub publishes a port. `test/hub.js` runs the hub and every game without Docker

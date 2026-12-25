@@ -1,5 +1,5 @@
 'use strict';
-// Naughty List: 24 roads that never join again. The story is written in *.txt, one file for the opening and one for each way to New York.
+// Naughty List: 47 roads that never join again. The story is written in *.txt, one file for the opening and one for each way to New York.
 // This file reads them. How a script is written (README.md has the longer version):
 //   == part.node | Title | when | where | goal | DAY      a node with a chapter title       = part.node      a node without one
 //   [set+light; WHO x pose hold:thing; -WHO; cu WHO; prop thing; act something; fx sound]   the picture from here on
@@ -185,4 +185,5 @@ function setsFrom(id, seen = new Set(), sets = new Set()) {
 // The empty place behind a chapter title.
 const cover = (id) => { const [set, ...env] = pics(nodes[id])[0] || ['sky']; return { ...empty(), set, env, cover: 1 }; };
 
-module.exports = { say, cast, nodes, parts, initial, at, lines, fates, leads, cover, setsFrom, MOODS, start: 'root.open' };
+const endings = Object.values(nodes).filter((n) => n.end).length;
+module.exports = { endings, say, cast, nodes, parts, initial, at, lines, fates, leads, cover, setsFrom, MOODS, start: 'root.open' };

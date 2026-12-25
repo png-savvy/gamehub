@@ -14,7 +14,7 @@ folder of this repository.
 | `/vesper/` | The Vesper: a night train, a hidden child and a man who says he is her father, 32 endings | `story-games/vesper/` |
 | `/the-cold-keeps/` | The Cold Keeps: survival horror on a frozen whaling station, 27 endings, most of them bad. For adults | `story-games/the-cold-keeps/` |
 | `/72-hours/` | 72 Hours: Canopy's people on 30 roads that never meet again, as a living woodcut, 30 endings | `story-games/72-hours/` |
-| `/naughty-list/` | Naughty List: a felt puppet Christmas story. A man raised by elves goes to find his dad, who is on the Naughty List. 24 endings | `story-games/naughty-list/` |
+| `/naughty-list/` | Naughty List: a Christmas story in the look of a 1950s card. A man raised by elves goes to find his dad, who is on the Naughty List. 47 endings | `story-games/naughty-list/` |
 | `/late-checkout/` | Late Checkout: a stop-motion horror story, alone or with up to 12 phones voting, 13 endings | `story-games/late-checkout/` |
 
 Every Bad Decisions game ends with a profile of each player, drawn from the answers they gave: see `story-games/profile/`. Players can also override

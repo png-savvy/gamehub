@@ -23,9 +23,24 @@ KROLL tired: Oh, wonderful. Now there's a child crying on my floor. Will somebod
 TINY warm: Hello, Beatrix. You're looking for the blue horse, aren't you? They've only put out the red ones.
 KID shock: How did you know that?
 TINY warm: You wrote it in your letter to Santa, and I'm the one who opens the letters. You drew the horse on the back. It was a very good drawing.
+KID sad: But there's only one blue one, and it's way up there.
+[cu KROLL]
+KROLL stern: Nobody touches that horse. It is holding up four hundred teddy bears.
+?? A little girl wants the blue horse. It's at the bottom of a mountain of teddy bears. What do you do?
+* Pull it out, very carefully. | bold! heart | You get the horse. Then you hear a sort of whisper. It's the bears. | You pulled out the one toy that was holding up four hundred bears. | >b.hired #bears
+* Paint a red one blue. | sly heart | You find the paint. You put it on the horse, and then on nearly everything else. | You painted a red horse blue, and quite a lot of a toy store. | >b.hired #blue
+= b.hired
+?bears [store; KROLL 1.6 stand; KID -1.6 stand hold:horse; TINY -0.4 lie; act bears; fx crash; wide]
+?bears ~ 1.8
+?bears KROLL angry: There is a bear in my hair. There is a bear down my dress!
+?bears KID joy: Do it again!
+?blue [store; KROLL 1.6 stand; KID -1.6 stand hold:horse; TINY -0.4 kneel hold:brush; act paint; fx splash; wide]
+?blue ~ 1.4
+?blue KROLL angry: There is a blue handprint on my coat. There is a blue handprint on my face!
+?blue TINY warm: It goes with the horse!
 [cu KROLL]
 KROLL shock: My staff have been asking that child what she wants for an hour. She wouldn't say a word to them.
-KROLL sly: Can you do that with the others?
+KROLL sly: Can you do that with the others? Without the mess?
 [-KID; TINY 0 stand hold:gift; KROLL 1.6; act wrap; wide]
 TINY joy: Of course! That's Marcus, and he wants a drum. And that's Priya. She asked for a microscope, and she'd like her brother not to touch it.
 KROLL warm: I pay two hundred people to guess what children want, and half the time they guess wrong. You're hired.
@@ -86,9 +101,10 @@ TINY warm: Did it make you want to go home?
 FRANK calm: It made me think about it. Then my phone rang.
 ?exposed FRANK worry: Hey, I know you. You're the guy from the news. You got into a fight with Santa Claus.
 ?exposed TINY stern: That was not Santa Claus.
-?taught FRANK calm: And your Santa asked me what I want for Christmas. Nobody's asked me that since I was nine.
-?taught TINY warm: He's getting really good. What did you tell him?
-?taught FRANK tired: I told him I was late for a meeting.
+?taught FRANK calm: And your Santa asked me what I want for Christmas. I said a parking space.
+?taught TINY warm: He's getting really good! Did he write it down?
+?blue FRANK worry: And why is my hand blue? All I touched was the door.
+?bears FRANK worry: And there's a teddy bear in my briefcase. I don't own a teddy bear.
 [cu KROLL]
 KROLL calm: Tiny, this is Frank Doyle, of Doyle Books. He owes me a great deal of money, and he's here to sign his company over to me.
 [cu TINY]
@@ -129,8 +145,21 @@ TINY sad: I think it's meant to be you. It's wearing a tie, and it's holding a p
 FRANK sad: That's my tie. She must have wanted me to see it. I walked right past it.
 [FRANK 0.5 give; TINY -0.4 reach; two TINY FRANK]
 FRANK tired: You look cold, pal. Here's five dollars. Go and get yourself something hot.
-TINY warm: Thank you. I'm going to keep this forever.
-FRANK worry: It's only five dollars. Buy a sandwich with it.
+[FRANK 1.4 stand hold:phone; wide]
+FRANK stern (back on the phone): No, I'm still here. Some guy likes my snowman. Go on.
+?? He has gone back to his phone. Vivian Kroll is watching you, and you promised not to tell him. What do you do?
+* Keep your promise. Take the five dollars, and go. | careful honest | You fold it up very small, and put it inside your hat. | You took five dollars from your father, and didn't say a word. | >b1.yard #five
+* Throw a snowball at him. | bold! | You weren't told that you couldn't. It gets him right in the ear. | You hit your father in the ear with a snowball. | >b1.yard #snowball
+= b1.yard
+?five [street+snow; TINY -0.6 stand; FRANK 1.4 stand hold:phone; two TINY FRANK]
+?five TINY warm: Thank you. I'm going to keep this forever.
+?five FRANK worry: It's only five dollars. Buy a sandwich with it.
+?snowball [street+snow; TINY -0.6 stand; FRANK 1.4 cover; act snowball; fx thud; wide]
+?snowball FRANK shock: Hey! My phone's in the hedge! Who does that?
+?snowball [act snowback; fx thud; wide]
+?snowball FRANK joy (throwing one back): I grew up in Brooklyn, pal! You picked the wrong guy!
+?snowball [KROLL -2.7 stand; wide]
+?snowball KROLL stern: That was not "hello," Tiny. Get in the car.
 >> b1.deal
 
 == b1.deal | Page Forty-One | December 23, morning | Kroll Tower, top floor | Keep your side of the deal | DEC 23
@@ -207,20 +236,32 @@ TINY tired: Are you happy, Vivian?
 [cu KROLL]
 KROLL sad: I dreamed about this place my whole life. I haven't had that dream once since I bought it.
 ?? A child's letter is stuck on the conveyor belt. It isn't an order, so the machine won't take it. What do you do?
-* Stop the belt, and read the letter. | heart | It says, "Dear Santa. Is it still you?" | You stopped the whole workshop to read one letter. | >b1a1.end #read
-* Throw it away. There are six thousand boxes to send. | steel | The belt starts again, very smoothly. | You threw a child's letter away, and the belt went on. | >b1a1.end #bin
-= b1a1.end
+* Stop the belt, and read the letter. | heart | It says, "Dear Santa. Is it still you?" | You stopped the whole workshop to read one letter. | >b1a1r.end
+* Throw it away. There are six thousand boxes to send. | steel | The belt starts again, very smoothly. | You threw a child's letter away, and the belt went on. | >b1a1b.end
+= b1a1r.end
 [prop letter "Is it still you?"; fx paper]
-?read TINY sad (reading): "Dear Santa. My horse came without a face. Is it still you?"
-?bin TINY tired (numb): I answered those letters for my whole life. I never threw one away until today.
+TINY sad (reading): "Dear Santa. My horse came without a face. Is it still you?"
 [workshop+cold; TINY 0 stand; ELF -1.8 stand; act belt; wide]
 ~ 1.6
 ELF worry: Boss, the belt's stopped. What do you want me to do?
-?read TINY sad: Leave it off for a while. I have to write to somebody.
-?bin TINY tired: Turn it back on, please. We have orders to send.
-## 9 | Open All Year | The presents come on time now, and they are just what people ordered. Nobody can say what is missing. | ?read Tiny answers one letter a night, by hand, when everybody has gone. He always writes the same thing: "It isn't us anymore. I'm sorry. I'm trying to fix it." | ?bin The rocking horses still don't have faces. After a while, the children stopped writing to ask why.
+TINY sad: Leave it off for a while. I have to write to somebody.
+## 32 | Is It Still You? | The presents come on time, and nobody can say what is missing. But every night, when the others have gone, Tiny turns off the belt and answers one letter by hand. He always writes the same thing: "It isn't us anymore. I'm trying to fix it."
+TINY: Has answered three hundred and sixty-five so far.
+FRANK: Got one of the letters. Went home early. Isn't sure why.
+HAZEL: Found out about the letters. Started bringing the stamps.
+KROLL: Knows about the letters. Hasn't stopped him.
+KEVIN: Lost his job to a truck.
+
+= b1a1b.end
+[prop letter "Is it still you?"; fx paper]
+TINY tired (numb): I answered those letters for my whole life. I never threw one away until today.
+[workshop+cold; TINY 0 stand; ELF -1.8 stand; act belt; wide]
+~ 1.6
+ELF worry: Boss, the belt's stopped. What do you want me to do?
+TINY tired: Turn it back on, please. We have orders to send.
+## 9 | Open All Year | The presents come on time now, and they are just what people ordered. Nobody can say what is missing. The rocking horses still don't have faces. After a while, the children stopped writing to ask why.
 TINY: Man of the Year. Eats his lunch standing up, the way his father does.
-FRANK: Kept his company, and stayed on the Naughty List.
+FRANK: Kept his company, and stayed on the Naughty List. | ?snowball Misses that snowball.
 HAZEL: Retired. They gave her a gift card.
 KROLL: Bought everything she ever wanted. It didn't help.
 KEVIN: Lost his job to a truck.
@@ -245,25 +286,40 @@ KROLL sad (remembering): I had a horse like this, before my mother got ill. She 
 ELF worry: Tiny, it's ten o'clock at night. If we don't start loading soon, there won't be a Christmas.
 KROLL sad: Then tell me what you want, all of you, and we'll finish this.
 ?? Vivian Kroll has paint on her nose, and she is ready to listen. What do you ask her for?
-* "Tear up the contract, and keep the horse you painted." | heart trust | She tears it up, slowly, and picks up her horse. | You got Vivian Kroll to tear up her contract, and gave her the horse. | >b1a2.end #horse
-* "We want Sundays off, a dentist, and half of your store." | steel sly bold | "Half?" says Vivian Kroll. She sounds impressed. | You won the elves Sundays off, a dentist, and half of Kroll's Toys. | >b1a2.end #half
-= b1a2.end
+* "Tear up the contract, and keep the horse you painted." | heart trust | She tears it up, slowly, and picks up her horse. | You got Vivian Kroll to tear up her contract, and gave her the horse. | >b1a2h.end
+* "We want Sundays off, a dentist, and half of your store." | steel sly bold | "Half?" says Vivian Kroll. She sounds impressed. | You won the elves Sundays off, a dentist, and half of Kroll's Toys. | >b1a2s.end
+= b1a2h.end
 [workshop; ELF -1.4 stand hold:horse; KROLL 0.9 stand hold:horse; TINY 0 stand; HAZEL -2.5; fx cheer; wide]
-?horse KROLL sad: I don't think I could sell this one.
-?horse HAZEL warm: It isn't for selling, love. It's yours. Merry Christmas.
-?half ELF joy: Half a toy store! And a dentist! What's a dentist?
-?half KROLL tired: You eat candy canes for breakfast. You'll find out.
+KROLL sad: I don't think I could sell this one.
+HAZEL warm: It isn't for selling, love. It's yours. Merry Christmas.
 [pole+night; SLEIGH 1.2; TINY -0.6 stand; HAZEL -1.8 stand; KROLL 2.6 stand; fx bells; wide]
 HAZEL worry: We've two hours to load the whole sleigh. We've never done it that fast.
 KROLL stern: You have never had six helicopters to help you. Pilots! Start loading!
 [two TINY HAZEL]
 TINY worry: Hazel, could one of them take me to Brooklyn first? I still have to say hello to my dad.
 HAZEL warm: Go on, love. And this time, just say hello.
-## 10 | Hammers Down | It was the first strike at the North Pole, and it lasted ten hours. The presents went out on time, and every horse had a face. | ?horse Vivian Kroll keeps hers on her desk. Its eyes are crooked, just like the one her mother made. | ?half Now half of Kroll's Toys is run by elves, and children can come in just to play.
+## 10 | Hammers Down | It was the first strike at the North Pole, and it lasted ten hours. The presents went out on time, and every horse had a face. Vivian Kroll keeps hers on her desk. Its eyes are crooked, just like the one her mother made.
 TINY: Knocked on his father's door at midnight, and said hello.
-FRANK: Let him in. They talked until the sun came up.
+FRANK: ?five Knew him right away. "You're the five-dollar guy," he said. | ?snowball Opened the door with a snowball ready.
 HAZEL: Runs the elves' union. Vivian Kroll is a little afraid of her.
 KROLL: Comes back every summer to paint horses.
+ELF: Went to the dentist. Has nine cavities.
+
+= b1a2s.end
+[workshop; ELF -1.4 stand hold:horse; KROLL 0.9 stand hold:horse; TINY 0 stand; HAZEL -2.5; fx cheer; wide]
+ELF joy: Half a toy store! And a dentist! What's a dentist?
+KROLL tired: You eat candy canes for breakfast. You'll find out.
+[pole+night; SLEIGH 1.2; TINY -0.6 stand; HAZEL -1.8 stand; KROLL 2.6 stand; fx bells; wide]
+HAZEL worry: We've two hours to load the whole sleigh. We've never done it that fast.
+KROLL stern: You have never had six helicopters to help you. Pilots! Start loading!
+[two TINY HAZEL]
+TINY worry: Hazel, could one of them take me to Brooklyn first? I still have to say hello to my dad.
+HAZEL warm: Go on, love. And this time, just say hello.
+## 33 | Sundays Off | It took Vivian Kroll four hours to agree to the dentist. The presents went out on time, and every horse had a face. Now half of Kroll's Toys is run by elves. Children can come in just to play, and nothing has a price on it before noon.
+TINY: Took the first Sunday off. Spent it in Brooklyn.
+FRANK: ?five Knew him right away. "You're the five-dollar guy," he said. | ?snowball Opened the door with a snowball ready.
+HAZEL: Runs the elves' union. Would like Saturdays, too.
+KROLL: Says it's the worst deal she ever made. Has framed it.
 ELF: Went to the dentist. Has nine cavities.
 
 == b1b.south | The Wrong Pole | December 24 | The South Pole | Tell her the truth | DEC 24
@@ -284,32 +340,63 @@ KROLL angry: We flew for nineteen hours! You had nineteen hours to tell me!
 KROLL afraid (into the phone): Hello? Pilot? What do you mean, you've gone to get fuel? When will you be back?
 KROLL shock: He says they can't come back until the day after Christmas.
 TINY worry: I did bring a tent.
-[tent; KROLL 0.9 sit; TINY -0.7 sit; fx wind; wide]
-~ 1.4
-KROLL tired: I own the biggest toy store in the world, and I'm spending Christmas Eve in a tent, with a man who lied to me.
-[cu TINY]
-TINY sad: It was the first lie I ever told. I didn't like it. Would you like the last of my peanuts?
+[ice; KROLL 1.1 stand; TINY -0.7 stand; PENGUIN 2.2; cu KROLL]
+KROLL shock: Tiny. That penguin has our food. All of it.
+?? A penguin is walking away with the only food you have. Its friends are coming to look. What do you do?
+* Chase it! | bold steel | It thinks this is a game. So do the other two hundred. | You chased two hundred penguins across the South Pole. | >b1b.tent #chased
+* Invite them all to dinner. | heart trust | They're very polite. They bring everyone they know. | You invited two hundred penguins to dinner. | >b1b.tent #shared
+= b1b.tent
+?chased [ice; KROLL 1.1 stand; TINY -0.7 stand; CROWD 0 penguins; fx wind; wide]
+?chased KROLL angry: They've taken the tent! Tiny, the penguins have taken our tent!
+?chased TINY worry: They left us one of the pegs.
+?shared [tent; KROLL 0.9 sit; TINY -0.7 sit; PENGUIN 2; fx wind; wide]
+?shared KROLL stern: There are nine penguins in this tent, and one of them is sitting on my hat.
+?shared TINY joy: But aren't you warm?
+[cu KROLL]
+KROLL tired: I own the biggest toy store in the world, and I'm spending Christmas Eve with penguins, and with a man who lied to me.
 [two KROLL TINY]
-KROLL tired: Thank you. I suppose you were only protecting them. Nobody has ever done that for me.
-TINY warm: What about your mother? What was she like?
-KROLL shock (caught off guard): Do you know, nobody has asked me that in sixty years.
-KROLL sad: She sang all the time, and she always got the words wrong. I'd give up the whole store to hear it again.
-[cu TINY]
+TINY sad: It was the first lie I ever told. I'm sorry. I'm not sorry about the workshop.
+KROLL tired: No. I'd have done the same. I'd have done it better.
+KROLL calm: My mother used to sing on Christmas Eve. She got all the words wrong.
 TINY warm: Would you teach me one of her songs?
->> b1b.end
-= b1b.end
+>> b1b.sing
+= b1b.sing
 [ice; KROLL 0.9 stand; TINY -0.6 stand; PENGUIN 2; CROWD 0 penguins; act carol; wide]
-KROLL warm: She sang this one every Christmas Eve. I haven't sung it since I was six.
+~ 2
 [two KROLL TINY]
 TINY joy: Look, Vivian! The penguins like it! Merry Christmas!
+[ice; KROLL 0.9 stand; TINY -0.6 stand; act copter; fx copter; wide]
+KROLL shock: The helicopters! They've come back early!
 [cu KROLL]
-KROLL warm (moved, laughing at herself): This is the coldest, silliest Christmas I have ever had. And do you know, I think it's the best one.
-## 11 | The Wrong Pole | They were rescued the day after Christmas. Vivian Kroll came home with a sunburn, and a penguin feather in her hat. Reporters asked if she had found the North Pole. "No," she said. "And nobody else is going to look for it, either."
+KROLL calm: Well, Tiny? I have fuel, and I have six pilots. I'm going to ask you once more. Which way is it?
+?? Vivian Kroll is asking for the way to the North Pole again. This time, she's asking nicely. What do you tell her?
+* Draw her a map. She can come as a guest. | trust! heart | You draw it on the back of page forty-one. She folds it as if it might break. | You trusted Vivian Kroll with the way to the North Pole. | >b1bn.end
+* "I'm never going to tell you, Vivian." | steel honest | She looks at you for a long time. Then she puts out her hand, and you shake it. | You told Vivian Kroll no, to her face. | >b1bs.end
+= b1bs.end
+[copter; KROLL 0.7 sit; TINY -0.7 sit; fx copter; wide]
+KROLL calm (to the pilot): Take us home, please. No, we didn't find it. There's nothing down there but penguins.
+[two KROLL TINY]
+TINY warm: Thank you, Vivian.
+KROLL stern: Don't thank me. You're working every weekend until you die.
+## 11 | The Wrong Pole | Vivian Kroll came home with a sunburn, and a penguin feather in her hat. Reporters asked if she had found the North Pole. "No," she said. "And nobody else is going to look for it, either."
 TINY: Works at Kroll's Toys. Isn't allowed to give directions.
 KROLL: Closes the store on Christmas Eve now, and sings.
 FRANK: Lost his company. Tiny knocked on his door, and he had time to talk.
 HAZEL: Never found out how close it was.
-PENGUIN: Still sings the song. Gets the words wrong.
+PENGUIN: ?chased Still has the tent. | ?shared Still sings the song. Gets the words wrong.
+= b1bn.end
+[pole+snow; KROLL 1.2 stand; TINY -0.2 stand; HAZEL -1.7 stand; fx bells; wide]
+HAZEL stern: So you're the one who wanted to buy us.
+KROLL worry: I've changed my mind. I'd only like to look, please. I'll wipe my feet.
+[workshop; ELF -0.6 stand hold:brush; KROLL 1 stand hold:horse; TINY 2.4 stand; two ELF KROLL]
+ELF joy: You can hold him, ma'am. He bites, but only on Tuesdays.
+KROLL joy (six years old again): He's perfect. How much is he? No. Sorry. Force of habit.
+## 34 | Visiting Hours | Vivian Kroll is the only customer who has ever seen the workshop. She had one hour, and she stayed for four days. She tore up page forty-one herself, and asked if anybody needed a hand with the painting.
+TINY: Took her home, and then went to find his dad. He knocked this time.
+KROLL: Has a visitor's badge. Wears it to meetings.
+FRANK: Got his company back, and a son, in the same phone call.
+ELF: Is teaching her to paint eyes. She's terrible at it.
+PENGUIN: ?chased Still has the tent. | ?shared Hid in her suitcase. Lives in the bath with Santa.
 
 == b2.vault | A Very Big Door | December 22, nine at night | The vault, under Kroll's Toys | Talk to your dad | DEC 22
 [vault; FRANK 1 stand hold:page; TINY -1.4 stand; act vaultshut; fx vault; wide]
@@ -332,12 +419,21 @@ TINY calm: What do you do for fun, when you're not on the phone?
 ~ 1.6
 FRANK worry (honestly stumped): I don't think I understand the question.
 [wide]
-TINY calm: There's an air vent up there. I could climb through it, and get help.
-FRANK worry: You? You're twice the size of that thing!
-[vault; FRANK 0.4 reach; TINY -0.5 lie; fx creak; wide]
-TINY@ worry (muffled, from inside the vent): You were right! I'm stuck! But I can see the teddy bear department!
-FRANK joy (laughing hard): Okay, hold still! I'm going to pull you out by your feet!
-FRANK joy: Oh, boy. I haven't laughed like that in years. I can't remember the last time.
+FRANK angry: I have to get out of here! I've got nine calls to make!
+TINY calm: Well, there's an air vent, and there's a fire alarm.
+?? You're locked in a vault with your father until nine in the morning. He wants to get out. What do you try?
+* Climb through the air vent. | bold | You get your head in, and your shoulders. That's as far as it goes. | You got stuck in an air vent, and your father had to pull you out. | >b2.mess #vent
+* Pull the fire alarm. | bold! sly | Nobody comes. But the sprinklers work beautifully. | You set off the sprinklers in a locked vault. | >b2.mess #wet
+= b2.mess
+?vent [vault; FRANK 0.4 reach; TINY -0.5 lie; fx creak; wide]
+?vent TINY@ worry (muffled, from inside the vent): I'm stuck! But I can see the teddy bear department!
+?vent FRANK joy (laughing hard): Okay, hold still! I'm going to pull you out by your feet!
+?vent FRANK joy: What do they feed you up there? Pianos?
+?wet [vault; FRANK 0.8 cover; TINY -0.6 up; act wet; fx splash; wide]
+?wet ~ 1.4
+?wet FRANK angry: My phone's soaked! My suit's soaked! And look at the papers! They're soup!
+?wet TINY joy: Then you can't sign them!
+?wet FRANK joy (starting to laugh): Huh. I guess I can't.
 >> b2.stuck
 = b2.stuck
 [vault; FRANK 0.9 sit; TINY -0.7 sit; wide]
@@ -352,7 +448,7 @@ FRANK tired: She's used to it. I've missed all of them.
 ~ 1.3
 TINY sad: Did you ever wish you had another child? A son, maybe?
 [cu FRANK]
-FRANK sad: I'm not doing such a great job with the one I've got.
+FRANK stern: You ask a lot of questions, for a guy in a bell. No. One's plenty. I can't even keep up with her.
 [wide]
 FRANK tired: What about you? Do you have a family?
 ?? You are locked in with your father until morning. He has just asked if you have a family. What do you say?
@@ -373,8 +469,10 @@ TINY afraid (gently): So did you, Frank. It's me.
 [cu FRANK]
 FRANK sad: She called me once. She said she had news, and I said I'd call her back. I had a big week at work. I never called.
 [TINY -0.6 sit; FRANK 0.7 sit; wide]
-FRANK calm (taking a breath): Okay. That door won't open until nine. Tell me everything. Start at the beginning.
-TINY warm: Well, it starts with a teddy bear, in a sack.
+FRANK afraid (pacing): No. No, I can't do this. I need some air. Why is there no air in here?
+TINY worry: You can't leave, Dad. It's locked until nine.
+~ 1.4
+FRANK tired (giving up, sitting down): Fine. Okay. Start at the beginning.
 [vault+dim; TINY -0.6 sit; FRANK 0.7 sit; fx clock; wide]
 ~ 1.3
 FRANK warm: So this lady Hazel raised you, and she still cuts the crusts off your sandwiches? How old are you?
@@ -452,6 +550,8 @@ FRANK joy: Ha! It worked! Grab a sack!
 [store+night; TINY 0 carry hold:sack; FRANK 1.2 carry hold:sack; PELL -2.6 stand hold:torch; fx steps; wide]
 !exposed PELL stern: Police! Is anybody in here? Somebody reported a light.
 ?exposed PELL stern: Police! Is anybody in here? If it's the guy who fought Santa Claus, I've seen the video!
+?blue PELL stern: These blue footprints go right to the vault. Very big feet.
+?bears PELL worry: Why are there so many bears?
 TINY afraid (whispering): Dad, it's a policeman! He's between us and the door!
 !! dodge | Sneak past the policeman's flashlight! | 9000 0.6 | He sees you | He doesn't see you | You tiptoe out behind the teddy bears, with four hundred toys. | The light lands on your face, and you both run for the van. | You carried four hundred stolen toys past a policeman. | >b2a2.out >b2a2.out !seen
 = b2a2.out
@@ -467,24 +567,35 @@ MO worry: If we just leave the toys on the steps, how will the kids know who the
 [cu FRANK]
 FRANK calm: Good question. We should leave a card. The thing is, whoever signs it is going to be in the news tomorrow.
 ?? Four hundred toys are on the steps of the children's home. Whose name do you put on the card?
-* Your own: "From Frank Doyle and his children." | bold honest! | Dad writes it himself. He underlines "his children" twice. | You signed your real names to the robbery. | >b2a2.end #signed
-* Hers: "From Vivian Kroll, with love." | sly! | By breakfast she is on every TV channel, and she can't take it back. | You signed the robbery "Vivian Kroll." | >b2a2.end #framed
-= b2a2.end
-?signed [cell+night; TINY -0.6 sit; FRANK 0.6 sit; PELL 2.2 stand hold:mug; wide]
-?signed PELL tired: Every kid from St. Vincent's is outside my police station, singing. They won't stop until I let you two go.
-?signed FRANK warm: Give us one more minute, Officer. We like this song.
-?framed [tower; KROLL 1 stand hold:phone; wide]
-?framed KROLL shock (on the phone): The Mayor wants to give me a medal? For giving away my toys? But I didn't... Oh. Yes. Of course I did.
-?framed [van; FRANK 0.7 sit; TINY -0.6 sit; MO 0.1 sit; two FRANK TINY]
-?framed FRANK joy: Now she'll have to do it every single year, or everybody will ask why!
+* Your own: "From Frank Doyle and his children." | bold honest! | Dad writes it himself. He underlines "his children" twice. | You signed your real names to the robbery. | >b2a2s.end
+* Hers: "From Vivian Kroll, with love." | sly! | By breakfast she is on every TV channel, and she can't take it back. | You signed the robbery "Vivian Kroll." | >b2a2f.end
+= b2a2s.end
+[cell+night; TINY -0.6 sit; FRANK 0.6 sit; PELL 2.2 stand hold:mug; wide]
+PELL tired: Every kid from St. Vincent's is outside my police station, singing. They won't stop until I let you two go.
+FRANK warm: Give us one more minute, Officer. We like this song.
 [two FRANK TINY]
 TINY warm: You weren't thinking about work at all tonight, Dad.
 FRANK warm: You're right. I haven't had a better night in my life.
-## 13 | The Doyle Boys | Two men and an eleven-year-old broke into the safest vault in New York, and every child at St. Vincent's got a present. | ?signed The judge asked Frank why he had done it. "I'm trying to get off a list," he said. She let him go home for Christmas. | ?framed Vivian Kroll got a medal. She delivers the toys herself now. She has even started to like it.
+## 13 | The Doyle Boys | Two men and an eleven-year-old broke into the safest vault in New York, and every child at St. Vincent's got a present. The judge asked Frank why he had done it. "I'm trying to get off a list," he said. She let him go home for Christmas.
 TINY: Wanted by the police. Loved by four hundred children.
 FRANK: Got off the Naughty List by robbing a store. Hazel checked twice.
-KROLL: ?framed The most generous woman in New York, and furious. | ?signed Lost her toys, and changed the number on her vault.
+KROLL: Lost her toys, and changed the number on her vault.
 MO: Planned the whole thing. Already has ideas for next year.
+PELL: Says he didn't see a thing.
+
+= b2a2f.end
+[tower; KROLL 1 stand hold:phone; wide]
+KROLL shock (on the phone): The Mayor wants to give me a medal? For giving away my toys? But I didn't... Oh. Yes. Of course I did.
+[van; FRANK 0.7 sit; TINY -0.6 sit; MO 0.1 sit; two FRANK TINY]
+FRANK joy: Now she'll have to do it every single year, or everybody will ask why!
+[two FRANK TINY]
+TINY warm: You weren't thinking about work at all tonight, Dad.
+FRANK warm: You're right. I haven't had a better night in my life.
+## 35 | With Love, Vivian Kroll | On Christmas morning Vivian Kroll was on every channel, with a medal, a bishop, and four hundred happy children. She had no idea why. She delivers the toys herself now. She has even started to like it.
+TINY: Got away with it. Told Hazel. Did not get away with it.
+FRANK: Off the Naughty List. Sends her a card every year, unsigned.
+KROLL: The most generous woman in New York, and furious.
+MO: Keeps the pen they signed it with.
 PELL: Says he didn't see a thing.
 
 == b2b.same | Same Time Next Year | December 23, nine in the morning | The vault, under Kroll's Toys | Tell him before he leaves | DEC 23
@@ -512,14 +623,31 @@ FRANK calm: It's funny. I see you one night a year, and I tell you things I don'
 TINY afraid (trying to say it): Frank, there's something I have to tell you. I'm...
 [two FRANK TINY]
 FRANK warm: I know, pal. You get lonely at Christmas. Me too. That's why I come.
->> b2b.end
-= b2b.end
 [store+night; FRANK 2.2 stand hold:phone; TINY -0.6 stand; fx steps; wide]
 FRANK warm: Same time next year?
-TINY sad: Same time next year, Frank.
+?? Your father has one foot out of the door. If you don't say it now, you'll have to wait another year. What do you say?
+* "I'm your son." | honest! bold | He has one foot out of the door. It stays there. | You finally finished the sentence. | >b2bt.end
+* "Same time next year, Frank." | careful sly | He waves without turning around. | You let your father leave without telling him. Again. | >b2bs.end
+= b2bt.end
+[store+night; FRANK 1.6 stand; TINY -0.6 stand; two TINY FRANK]
+~ 1.6
+FRANK shock: You've been sitting on that for a year?
+TINY afraid: I got as far as "I'm."
+FRANK stern: And the jam in the lock? That was you?
+TINY afraid: That was me. That was strawberry.
+[prop photo]
+~ 1.6
+[cu FRANK]
+FRANK sad (laughing and crying): Kid, I own nine phones. You could have called.
+## 36 | The Rest of the Sentence | It took Tiny one year, one night, and two jars of jam to say three words. Frank came back in, shut the door behind him, and made sure it was locked. They didn't need the jam that time.
+TINY: Can say the whole sentence now. Says it quite a lot.
+FRANK: Cancelled nine calls. Can't remember what they were about.
+KROLL: Let them both out at nine. Pretended that she had only just come in.
+MO: Wants to know why nobody ever tells her anything.
+= b2bs.end
 [prop photo2]
 ~ 2
-[cu TINY]
+[store+night; TINY -0.6 stand; cu TINY]
 TINY sad (to himself): I nearly said it. I got as far as "I'm." Next year I'll say the rest.
 ## 14 | Same Time Next Year | Every December, Frank Doyle comes to talk about the money, and every December the vault door gets stuck. They eat soup on the floor and talk until morning. It has been eleven years. He is off the Naughty List, and he still doesn't know that Tiny is his son.
 TINY: Buys a lot of jam. Practices saying it in the mirror.

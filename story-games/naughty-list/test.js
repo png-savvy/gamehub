@@ -9,10 +9,10 @@ walk((x) => scenes.push(x));
 const spoken = every();
 const ends = Object.values(STORY.nodes).filter((n) => n.end);
 
-// The only two places where answers meet again: the first answer decides how the opening goes, not where it leads, and one last test ends the same way.
-const MEET = new Set(['root.santa', 'a2a2.end']);
+// The only place where answers meet again: the first answer decides how the opening goes, not where it leads.
+const MEET = new Set(['root.santa']);
 
-test('twenty-four endings have twenty-four roads: every part of the story has one way in, and no road ever joins another', () => {
+test('forty-seven endings have forty-seven roads: every part of the story has one way in, and no road ever joins another', () => {
   const from = {}, into = {}; // part > the parts that lead to it; node > the nodes that lead to it
   for (const n of Object.values(STORY.nodes))
     for (const id of STORY.leads(n)) {
@@ -25,7 +25,7 @@ test('twenty-four endings have twenty-four roads: every part of the story has on
     }
   for (const part of Object.keys(STORY.parts)) assert.equal(from[part]?.size || 0, part === STORY.nodes[STORY.start].part ? 0 : 1, `${part} can be reached from ${[...(from[part] || [])]}`);
   for (const [id, ways] of Object.entries(into)) assert.ok(ways.size === 1 || MEET.has(id), `${id} can be reached from ${[...ways]}`);
-  assert.equal(new Set(ends.map((n) => n.part)).size, 24);
+  assert.equal(new Set(ends.map((n) => n.part)).size, 47);
 });
 test('every scene, answer and ending can be reached, and every random run ends', () => {
   const seen = new Set(scenes.map((x) => x.id));
@@ -34,7 +34,7 @@ test('every scene, answer and ending can be reached, and every random run ends',
   for (const { id, node, s } of scenes) node.choice?.options.forEach((o, i) => (!o.if || o.if(s)) && !o.no?.(s) && open.add(id + i));
   for (const n of Object.values(STORY.nodes)) n.choice?.options.forEach((o, i) => (assert.ok(open.has(n.id + i), `${n.id}: nobody can ever pick "${o.t}"`), assert.ok(o.after && o.note, String(o.t))));
   for (const r of runs) assert.equal(r.party.stage, 'end');
-  assert.equal(new Set(runs.map((r) => r.party.cur.ending.n)).size, 24);
+  assert.equal(new Set(runs.map((r) => r.party.cur.ending.n)).size, 47);
 });
 test('no vote is there for show: another answer is another scene, or changes the scene it leads to', () => {
   for (const n of Object.values(STORY.nodes)) {
@@ -46,9 +46,9 @@ test('no vote is there for show: another answer is another scene, or changes the
     assert.equal(new Set(what).size, what.length, n.id);
   }
 });
-test('there are twenty-four endings, each with its own title, words and a fate for everybody', () => {
-  assert.deepEqual(ends.map((n) => n.end.n).sort((a, b) => a - b), Array.from({ length: 24 }, (_, i) => i + 1));
-  assert.equal(new Set(ends.map((n) => n.end.title)).size, 24);
+test('there are forty-seven endings, each with its own title, words and a fate for everybody', () => {
+  assert.deepEqual(ends.map((n) => n.end.n).sort((a, b) => a - b), Array.from({ length: 47 }, (_, i) => i + 1));
+  assert.equal(new Set(ends.map((n) => n.end.title)).size, 47);
   for (const { node, s } of scenes) {
     if (!node.end) continue;
     const text = STORY.at(node.end.text, s);
@@ -57,7 +57,7 @@ test('there are twenty-four endings, each with its own title, words and a fate f
   }
   for (const { party } of runs) {
     const e = party.view(-1);
-    assert.equal(e.total, 24);
+    assert.equal(e.total, 47);
     assert.ok(e.fates.length >= 2 && e.fates.length <= 6, e.ending.title);
     assert.ok(e.log.length > 3 && e.log.every((l) => l.title && typeof l.after === 'string' && l.after), 'an answer without a consequence');
   }

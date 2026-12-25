@@ -274,7 +274,7 @@ class Party {
 
   finish(node) {
     const { n, title, text } = node.end;
-    this.setStage('end', { ending: { n, title, text: at(text, this.s) }, total: 24, fates: STORY.fates(node, this.s), log: this.log.map((l) => ({ ch: l.ch, title: l.title, after: at(l.after, this.s) })), agree: this.people.map((p) => ({ name: p.name, agree: p.votes ? Math.round((100 * p.agree) / p.votes) : 0 })) });
+    this.setStage('end', { ending: { n, title, text: at(text, this.s) }, total: STORY.endings, fates: STORY.fates(node, this.s), log: this.log.map((l) => ({ ch: l.ch, title: l.title, after: at(l.after, this.s) })), agree: this.people.map((p) => ({ name: p.name, agree: p.votes ? Math.round((100 * p.agree) / p.votes) : 0 })) });
     this.portraits();
   }
 

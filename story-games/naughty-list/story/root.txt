@@ -58,8 +58,6 @@ TINY sad: Why didn't you take me to my dad?
 SANTA sad: He never knew about you. Your mom called to tell him, and he was too busy to call her back.
 [cu HAZEL]
 HAZEL worry: He's always too busy. It's been thirty years. If he's still on the Naughty List at midnight on Christmas Eve, he stays on it forever.
-[cu TINY]
-TINY worry: How does he get off it?
 [med SANTA]
 SANTA calm: He has to put somebody else first, and really mean it. Nobody can do it for him.
 [cu TINY]
@@ -68,18 +66,12 @@ TINY stern (making up his mind): But somebody could help him. I'm going to New Y
 
 = root.go
 [pole+night; TINY -0.6 stand hold:lantern; KEVIN 1.7 look; HAZEL 2.8 hold:book; fx snort; wide]
-TINY joy: I've packed the photo and a marmalade sandwich. Now, how do I get to New York?
-[two TINY KEVIN]
-!ate TINY warm: Kevin could fly me there. He has a bad knee, and he's afraid of rooftops, but he's very brave.
-?ate TINY worry: I can't take Kevin. Hazel hid his harness, because she thinks I'll run away. She's right.
-[prop post]
-TINY calm: The last mail leaves at midnight. I could fit in a big box, if I fold my legs.
+HAZEL worry (chasing after him): You can't just leave, love! You don't even own a coat!
+TINY joy: I've got a sandwich! Now, how do I get to New York?
 [med HAZEL]
-!asked TINY sly: Or I could borrow the Naughty List. It knows everything about everyone.
-?asked TINY sad: I can't use the Naughty List. Hazel locked it in the safe when I showed her the page.
-[wide]
-!hid TINY calm: Or I could just ask Santa for help.
-?hid TINY sad: I can't ask Santa for help. He locked his study, because I hid that page.
+?ate HAZEL stern: Not by reindeer, you don't. I've hidden the harness.
+?asked HAZEL stern: And don't you look at the Naughty List. It's locked in the safe.
+?hid HAZEL stern: And it's no use asking Santa. He's locked his study door.
 ?? How will you get to New York? Each way leads to a different story, and you can't turn back.
 * Take Kevin the reindeer, and fly there. | bold! | Kevin shuts his eyes, and jumps. | You flew to New York on a reindeer who is afraid of rooftops. | >a.fly | ate Hazel hid the harness after you ate the page.
 * Climb in a box, and mail yourself. | trust bold | You write "Fragile" on the lid, and pull it shut. | You climbed into a box and mailed yourself to New York. | >b.crate

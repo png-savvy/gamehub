@@ -1,7 +1,7 @@
 // What happens while you watch: sleighs land, pages fall, boxes burst. ACTS[name](stage) starts one; it may return a function called twelve times a
 // second with its age in seconds, until that returns false. A set's own moving parts (drawers, vaults, belts) are in sets.js under `acts`.
 import { K, el, rect, poly, starpath } from './ink.js';
-import { giftbox, farsleigh } from './things.js';
+import { giftbox, bear, farsleigh } from './things.js';
 
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3), hop = (t) => Math.sin(Math.min(1, Math.max(0, t)) * Math.PI);
 const R = Math.random, spread = (n) => (R() - 0.5) * 2 * n, INKS = [K.red, K.green, K.must, K.teal];
@@ -14,6 +14,7 @@ const BITS = {
   page: () => (p) => p.fill(rect(-10, -13, 20, 26), K.cream).line('M-7 -8L7 -8M-7 -3L5 -3M-7 2L7 2M-7 7L3 7', 1.2, K.rust),
   brick: () => (p) => p.fill(rect(-10, -5, 20, 10), K.rust), plank: () => (p) => p.fill(rect(-44, -6, 88, 12), K.tan).line('M-40 0L40 0', 1, K.brown), straw: () => (p) => p.line('M-10 0L10 0', 1.4, K.must),
   gift: () => { const w = 18 + R() * 14, h = 14 + R() * 12, c = INKS[Math.floor(R() * 4)]; return (p) => giftbox(p, 0, h / 2, w, h, c); },
+  bear: () => { const k = 0.8 + R() * 0.7, c = [K.tan, K.brown, K.cream][Math.floor(R() * 3)]; return (p) => bear(p, 0, 12 * k, k, c); }, blue: dot('#3f7fb5', 2, 6), drop: () => (p) => p.line('M0 -12L0 10', 2.4, K.ice),
   star: () => (p) => p.fill(starpath(0, 0, 10), K.must), confetti: () => { const c = [...INKS, K.cream][Math.floor(R() * 5)]; return (p) => p.fill(rect(-3, -2, 6, 4), c); },
 };
 export class Bits {
@@ -37,7 +38,9 @@ export class Bits {
 const off = (s, who, dx, dy = 0) => { const a = s.on(who); if (a) ((a.dx = dx), (a.dy = dy)); };
 const riders = (s, all) => ['SLEIGH', 'KEVIN', 'SANTA', ...(all || !s.on('FRANK') ? ['TINY'] : []), ...(all ? ['FRANK', 'MO', 'HAZEL', 'DEE'] : [])].filter((w) => s.on(w));
 
-export const LASTING = ['pagesnow', 'fade', 'crowd', 'burn'];
+// A snowball from one person to another.
+const thrown = (s, a, b) => { let t = 0, hit; s.extras.push((p) => { const k = t / 0.45; if (k < 1) p.at((a.goal.x + (b.goal.x - a.goal.x) * k) * 100, -((a.eye - 0.2) + (b.eye - a.eye + 0.2) * k + hop(k) * 0.4) * 100, () => p.fill(el(0, 0, 9), K.cream)); }); return (x) => { t = x; if (t > 0.45 && !hit) ((hit = 1), (s.shake = 0.3), s.bits.burst('snow', 40, b.goal.x, b.eye, { v: 1.8, up: 1.4 })); return t < 0.6; }; };
+export const LASTING = ['pagesnow', 'fade', 'crowd', 'burn', 'wet'];
 export const ACTS = {
   spill: (s) => { const t = s.on('TINY'); s.bits.burst('cocoa', 34, t.goal.x + 0.1, 1.2, { v: 1.3, up: 2.4, floor: 0.6, life: 5 }); s.shake = 0.3; },
   eat: (s) => { const t = s.on('TINY'); let n = 0; return (a) => { if (a > n * 0.2) (n++, s.bits.burst('scrap', 3, t.x + 0.05, t.eye - 0.16, { v: 0.7, up: 0.9, life: 3 })); return a < 2; }; },
@@ -80,5 +83,12 @@ export const ACTS = {
   ride: (s) => (t) => { const a = s.on('TINY'); off(s, 'TINY', Math.sin(t * 0.9) * 1.5 - 0.5); a.face = Math.cos(t * 0.9) < 0 ? -1 : 1; a.turned = 1; a.rot = Math.sin(t * 7) * 0.05 * Math.exp(-t * 0.2); return true; },
   wreck(s) { let hit; return (t) => { const k = Math.min(1, t / 0.7); off(s, 'SLEIGH', 5 * (1 - k), 4 * (1 - k)); if (k >= 1 && !hit) ((hit = 1), (s.shake = 1.4), s.bits.burst('snow', 90, 1.1, 0.2, { v: 3, up: 2.6, r: 0.7 }), s.bits.burst('gift', 22, 1, 0.7, { v: 2.8, up: 3, r: 0.4, life: 99 })); return t < 0.9; }; },
   door: (s) => (t) => { s.set.open = t < 3 ? ease(t / 0.6) : 1 - ease((t - 3) / 0.8); return t < 4; },
+  bears(s) { let n = 0; s.shake = 1.1; return (t) => { while (n < Math.min(70, t * 45)) (n++, s.bits.burst('bear', 1, spread(2.4), 3.6, { r: 0.5, v: 0.7, up: 0.2, floor: 0.35, life: 12 })); return t < 2; }; },
+  paint(s) { const t = s.on('TINY'), k = s.on('KROLL'); s.bits.burst('blue', 90, t.goal.x + 0.2, 0.9, { v: 2.6, up: 3, r: 0.3, life: 8 }); if (k) s.bits.burst('blue', 24, k.goal.x, 1.5, { v: 0.5, up: 0.5, r: 0.25, g: 0.8, life: 7 }); s.shake = 0.3; },
+  wet: (s) => () => { for (let i = 0; i < 16; i++) { s.bits.burst('drop', 1, spread(3.4), 3.3, { v: 0.05, up: 0, g: 9, life: 0.8 }); Object.assign(s.bits.all.at(-1), { a: 6, w: 0, vy: -2 }); } return true; },
+  snowball(s) { const a = s.on('TINY'), b = s.on('FRANK'); return thrown(s, a, b); },
+  snowback(s) { const a = s.on('FRANK'), b = s.on('TINY'); return thrown(s, a, b); },
+  sootfall(s) { let hit; return (t) => { const k = Math.min(1, t / 0.5); for (const w of ['TINY', 'SANTA']) off(s, w, 0, 3 * (1 - k * k)); if (k >= 1 && !hit) ((hit = 1), (s.shake = 1.1), s.bits.burst('soot', 110, -1.2, 0.5, { v: 2, up: 2, r: 0.5, g: 1.4, life: 4 }), s.bits.burst('brick', 9, -1.2, 0.8, { v: 1.8, up: 1.6, life: 10 })); return t < 0.8; }; },
+  shaker: (s) => { s.shake = 0.8; },
   vaultshut: (s) => { s.shake = 0.9; },
 };
