@@ -37,7 +37,7 @@
       {
         "id": "late-checkout",
         "name": "Late Checkout",
-        "blurb": "A flooded hotel, two hundred infected guests, and a bellhop who still wants to carry your bags. Stop-motion horror, 34 endings.",
+        "blurb": "A flooded hotel, two hundred infected guests, and a bellhop who still wants to carry your bags. Stop-motion horror, 13 endings.",
         "players": "1-12 players",
         "needs": "Solo or big screen + phones",
         "join": "phone.html?room=*",
@@ -46,7 +46,7 @@
       {
         "id": "naughty-list",
         "name": "Naughty List",
-        "blurb": "Raised by elves, six foot five, and his dad is on the Naughty List. A Christmas story in felt, and you can ruin it. 24 endings.",
+        "blurb": "Raised by elves, six foot five, and his dad is on the Naughty List. You have three days to get him off it. 24 endings.",
         "players": "1-12 players",
         "needs": "Solo or big screen + phones",
         "upstream": "http://naughty-list:4970"

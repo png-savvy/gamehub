@@ -51,16 +51,16 @@ SNATCH = lambda g: [(g - .35, dict(nod=(0, 0, 0), brow=(20, 10, 0), lid=(60, -56
 def doorlight(dark): light('AREA', (-.6, 7.7, 2.3), (0, 6.6, 1.3), 60 if not dark else 46, (.5, .7, 1), .6); light('AREA', (-.18, 5.7, 2.3), (-.18, 6.7, 1.5), 40 if not dark else 14, (1, .74, .5) if not dark else (.5, .66, 1), .35)
 @moment('glass')
 def _(b, place):
-    sh = Shot(length(b), place); dark = b['set'] == 'lobbydark'; doorlight(dark); glasscam(1 if b['node'] == 'sleeve' else -1); hits = (.15, .42, .75) if b['gest'] == 'bang' else (); m = (-.20, 6.64, 0, .16); say(b, 'halloran', place, m, sh, 'front', first=dict(HAL, look=(0, 0, 0)), hit=(lambda f: lambda t, i: .0 if False else (f(t, i) if t < 1.0 else 0.) * .9)(hammer(hits)) if hits else None, extra=[(0, HAL)] if b['gest'] == 'bang' else []); G.splat((-.42, 6.09, 1.50), .07, 5, (.8, 1.6), (90, 0, 0), 5) if b['node'] != 'sleeve' else None
+    sh = Shot(length(b), place); dark = b['set'] == 'lobbydark'; doorlight(dark); glasscam(1 if b['node'] == 'hands' else -1); hits = (.15, .42, .75) if b['gest'] == 'bang' else (); m = (-.20, 6.64, 0, .16); say(b, 'halloran', place, m, sh, 'front', first=dict(HAL, look=(0, 0, 0)), hit=(lambda f: lambda t, i: .0 if False else (f(t, i) if t < 1.0 else 0.) * .9)(hammer(hits)) if hits else None, extra=[(0, HAL)] if b['gest'] == 'bang' else []); G.splat((-.42, 6.09, 1.50), .07, 5, (.8, 1.6), (90, 0, 0), 5) if b['node'] != 'hands' else None
     ls, e = storm(place); sh.tick = lambda t: flash(t, (1.9,)); sh.apply = lambda x: lights_on(ls, e, 1 + 7 * x); return sh
 @moment('taken')
 def _(b, place):
     sh = Shot(b['len'], place); ls, e = storm(place)
-    if b['node'] == 'sleeve':
+    if b['node'] == 'hands':
         doorlight(0); glasscam(1); act('halloran', [(0, dict(HAL, at=(-.20, 6.64, .16), turn=0, nod=(3, 30, 0), look=(20, 0, 0), aL=(.18, -.36, 1.20)))] + [(.5, dict(nod=(2, -20, 5), look=(-16, 0, 0)))] + SNATCH(1.15), sh, 'sad', trem=2, pant=8, stare=1); fl = (1.15, 2.5)
     else: # lights out: the four of them in the dark, and then who is standing out there
         G.camera((.50, -1.15, 1.75), (.0, 3.4, 1.16), 33, 2.4, (0, 2.0, 1.3), -2); [sh.still.append(bystander(w, place, (*place['marks'][w][:2], t), 'door', first=dict(nod=(0, 0, 0)))) for w, t in (('dee', 168), ('marcus', -166), ('rosalind', 150), ('toby', -150))]; act('gary', [(0, dict(down, at=(.02, 6.85, 0), turn=0, nod=(-2, 0, 0), look=(0, 0, 0), lid=(40, -34, 0), gone=True)), (.95, dict(gone=False)), (1.9, dict(nod=(-2, 0, 16))), (2.75, dict(gone=True))], sh, 'grin', stare=1, pant=.8); fl = (.95, 1.3, 1.95, 2.72); light('AREA', (-.4, 6.0, 1.9), (0, 6.9, 1.4), 9, (.6, .75, 1), .3)
-    sh.tick = lambda t: flash(t, fl) if b['node'] == 'sleeve' else (.25 if .9 < t < 2.8 else 0) + flash(t, fl); sh.apply = lambda x: lights_on(ls, e, 1 + 8 * x); sh.full = b['node'] == 'dark'; return sh
+    sh.tick = lambda t: flash(t, fl) if b['node'] == 'hands' else (.25 if .9 < t < 2.8 else 0) + flash(t, fl); sh.apply = lambda x: lights_on(ls, e, 1 + 8 * x); sh.full = b['node'] == 'dark'; return sh
 def gangwide(sh, place, who=('dee', 'marcus', 'rosalind', 'toby')):
     for w in who: sh.still.append(bystander(w, place, place['marks'][w], 'door' if w != 'toby' else 'dee', first=dict(nod=(0, 0, 0))))
 def ganglight(): light('SPOT', (-1.0, -1.5, 2.5), (.05, 1.8, 1.05), 330, (1, .72, .43), .16, 40, .9); light('AREA', (-.2, 4.0, 3.0), (0, 1.8, 1.0), 85, (.36, .60, 1), .8); light('AREA', (-2.4, .1, 1.9), (-1.1, 1.4, 1.1), 26, WARM, .5); light('AREA', (2.6, 0, 2.0), (1.2, 1.5, 1.1), 26, (1, .6, .36), .5)
@@ -146,7 +146,7 @@ def cashbox(place):
     for i in range(4):
         for j in range(3):
             for k in range(2): x, y, z, a = -.225 + i * .15, -.135 + j * .135, .075 + k * .05, r.uniform(-7, 7); ps += [box((x, y, z), (.132, .066, .044), g, (0, 0, 90 * 0 + a), .004), box((x, y, z), (.030, .068, .046), bd, (0, 0, a), .001)]
-    card = [box((.10, .02, .155), (.15, .10, .003), K.paint((.88, .84, .74), .6), (0, 0, 14), .001)]; t = G.word('For your discretion.\nA. Vane', (.10, .02, .158), .018, K.paint((.08, .06, .10), .6), 14, extrude=.0004, tilt=0); lid = L.group(lambda: (box((0, -.23, 0), (.66, .46, .03), le), box((0, -.45, -.06), (.66, .02, .10), le), [box((s * .33, -.23, -.06), (.02, .46, .10), le) for s in (-1, 1)], box((0, -.23, -.02), (.62, .42, .02), red)), 'lid'); lid.location = (0, .24, .18); lid.parent = e
+    card = [box((.10, .02, .155), (.15, .10, .003), K.paint((.88, .84, .74), .6), (0, 0, 14), .001)]; t = G.word('For your silence.\nA. Vane', (.10, .02, .158), .018, K.paint((.08, .06, .10), .6), 14, extrude=.0004, tilt=0); lid = L.group(lambda: (box((0, -.23, 0), (.66, .46, .03), le), box((0, -.45, -.06), (.66, .02, .10), le), [box((s * .33, -.23, -.06), (.02, .46, .10), le) for s in (-1, 1)], box((0, -.23, -.02), (.62, .42, .02), red)), 'lid'); lid.location = (0, .24, .18); lid.parent = e
     for o in ps + card + [t]: o.parent = e
     return e, lid
 @moment('cash')
@@ -219,14 +219,6 @@ def ballroomlight(): light('SPOT', (-1.6, .2, 3.6), (0, 4.7, 1.0), 260, (1, .80,
 @moment('ballroom')
 def _(b, place):
     sh = Shot(b['len'], place); couple(place, sh); ballroomlight(); guests(place, [(-1.55, 3.6, 150), (-1.05, 2.9, 165), (1.15, 3.0, -160), (1.75, 3.7, -145), (1.45, 2.2, -165), (-1.9, 2.6, 150), (2.4, 2.8, -140)], sh=None, seed=6); ps = [k for k in AC.values() if k.who.startswith('guest2')]; [act(p.who, [(0, dict(down, at=tuple(p.root.location), turn=math.degrees(p.root.rotation_euler.z), nod=(-4, 0, 4), lid=(24, -26, 6))), (1.7 + .22 * i, dict(nod=(-3, 56 if p.root.location.x < 0 else -56, 8), look=(24 if p.root.location.x < 0 else -24, 0, 0), w=dict(nod=4, turn=3), turn=math.degrees(p.root.rotation_euler.z) + (40 if p.root.location.x < 0 else -40)))], sh, 'smile', stare=1, pant=.8, seed=i + 1) for i, p in enumerate(ps)]; G.camera((-.25, -1.75, 1.85), (-.05, 3.9, 1.22), 27, 3, (0, 3.6, 1.2), 1.5); return sh
-def stagecu(b, place, who, foil):
-    sh = Shot(length(b), place); m = dict(bride=(.24, 4.75, -6, .17), groom=(-.32, 4.80, 8, .17))[who]; ex = ()
-    say(b, who, place, m, sh, b['look'] if b['look'] in ('groom', 'bride') else 'front', extra=ex); couple(place, sh, bride=who != 'bride') if False else None; o = 'groom' if who == 'bride' else 'bride'
-    if foil: (couple(place, sh, bride=True, still=True), sh.still.__setitem__(slice(None), [x for x in sh.still if x[0].who == o]))
-    h = 1.07 * U.CAST[who]['tall'] + .22 + .17; med = b['shot'] == 'med'; G.camera((m[0] + (.42 if who == 'bride' else -.34), m[1] - (2.5 if med else 1.62), h - .02), (m[0] + (-.12 if who == 'bride' else .10), m[1], h - (.34 if med else .10)), 44 if med else 52, 1.9, (m[0], m[1] - .15, h), 1.5); keylight('ballroom', m, h, 1 if who == 'bride' else -1, 1.1); return sh
-for _n, _w, _k in (('wed', 'bride', None), ('object', 'bride', None), ('cancel', 'bride', None), ('wed', 'groom', None), ('object', 'groom', 0)):
-    for _i, _b in enumerate([b for b in STORY['nodes'][_n]['beats'] if b.get('who') == _w]):
-        if _k in (None, _i): SPECIAL[_b['id']] = (lambda w: lambda b, place: stagecu(b, place, w, True))(_w)
 @moment('dance')
 def _(b, place):
     sh = Shot(b['len'], place); ballroomlight(); [pair(place, x, y, a, i, sh, 1) for i, (x, y, a) in enumerate(((-1.35, 3.3, 20), (1.5, 3.2, 100), (1.0, 1.9, 200)))]
@@ -308,12 +300,12 @@ def _(b, place): sh = Shot(b['len'], place); m = place['marks']['vane']; give(ac
 # ---------------------------------------------------------------- the van
 VSIT = dict(sink=.18, feet=(-.34, 0), aL=(.12, -.34, .74), aR=(-.12, -.34, .74), pL=FLOOR, pR=FLOOR)
 def vm(place, w): x, y, t = place['marks'][w]; return (x, y, t)
-CREW = dict(deal=('dee', 'vane'), sip=('dee', 'vane'), warn=('dee', 'vane'), aboard=('dee',), valet=('dee', 'rosalind'), drive=('dee', 'rosalind', 'marcus'), block=('dee', 'rosalind', 'marcus'), cure=('dee', 'marcus'), burn=('dee', 'marcus'), open_=('dee', 'marcus'))
-FRONT, REAR = (-.42, .78, 3), (.46, 1.98, -3); SEAT = dict(aboard=dict(dee=(.42, .78, -2), marcus=FRONT, halloran=(-.42, 1.98, 3), toby=(.07, 2.06, -2)), valet=dict(dee=FRONT), drive=dict(dee=(.42, .78, -2), rosalind=FRONT, marcus=REAR), block=dict(dee=(.42, .78, -2), rosalind=FRONT, marcus=REAR), **{n: dict(dee=(.42, .78, -2), marcus=FRONT) for n in ('cure', 'burn', 'open_')})
-def aboard(n, w): return [x for x in CREW[n] if x != base(w) and x != w and (there(x) or (n, x) == ('block', 'rosalind'))]
+CREW = dict(deal=('dee', 'vane'), sip=('dee', 'vane'), warn=('dee', 'vane'), aboard=('dee',), valet=('dee', 'rosalind'), drive=('dee', 'rosalind', 'marcus'), block=('dee', 'rosalind', 'marcus'), gate=('dee', 'rosalind'), tide=('dee', 'rosalind'), alone=('dee',), cure=('dee', 'marcus'), burn=('dee', 'marcus'), open_=('dee', 'marcus'))
+FRONT, REAR = (-.42, .78, 3), (.46, 1.98, -3); SEAT = dict(aboard=dict(dee=(.42, .78, -2), marcus=FRONT, halloran=(-.42, 1.98, 3), toby=(.07, 2.06, -2)), valet=dict(dee=FRONT), drive=dict(dee=(.42, .78, -2), rosalind=FRONT, marcus=REAR), block=dict(dee=(.42, .78, -2), rosalind=FRONT, marcus=REAR), **{n: dict(dee=(.42, .78, -2), marcus=FRONT) for n in ('cure', 'burn', 'open_', 'alone')}, **{n: dict(dee=(.42, .78, -2), rosalind=FRONT) for n in ('gate', 'tide')})
+def aboard(n, w): return [x for x in CREW[n] if x != base(w) and x != w and (there(x) or (n, x) in (('block', 'rosalind'), ('gate', 'rosalind'), ('tide', 'rosalind'), ('drive', 'rosalind')))]
 @moment('van', 'vancu', 'vankid')
 def _(b, place):
-    b['set'] = 'van'; sh = Shot(length(b), place); n = b['node']; place['marks'].update(SEAT.get(n, {})); w = b['who']; m = place['marks'][w]; crew = aboard(n, w); crew = ['vanex' if b['id'] == 'sip4' and x == 'vane' else x for x in crew]; drv = m[0] > .2 and m[1] < 1; f = dict(VSIT); moving = n not in ('valet', 'block', 'cure', 'burn')
+    b['set'] = 'van'; sh = Shot(length(b), place); n = b['node']; place['marks'].update(SEAT.get(n, {})); w = b['who']; m = place['marks'][w]; crew = aboard(n, w); crew = ['vanex' if b['id'] == 'sip4' and x == 'vane' else x for x in crew]; drv = m[0] > .2 and m[1] < 1; f = dict(VSIT); moving = n not in ('valet', 'block', 'cure', 'burn', 'open_', 'alone', 'gate', 'tide')
     if drv: f.update(aL=(.14, -.52, .80), aR=(-.14, -.52, .80), hL='grip', hR='grip')
     ex = [(0, {k: v for k, v in f.items() if not (k[0] in 'ap' and b['gest'] not in ('none', 'drive')) and not (k == 'hR' and b['gest'] in ('drink', 'read', 'mic', 'up'))})]; say(b, w, place, m, sh, first=f, extra=ex)
     for q in crew: mm = place['marks'][q]; d = mm[0] > .2 and mm[1] < 1; p, pf = bystander(q, place, mm, w if n in ('valet', 'block') or b['mood'] in ('panic', 'joy') else 'front', first=dict(VSIT, **(dict(aL=(.14, -.52, .80), aR=(-.14, -.52, .80), hL='grip', hR='grip') if d else {})), mood='bored' if q == 'vane' else 'gentle' if (n, q) == ('drive', 'rosalind') else 'sad' if (n, q) == ('block', 'rosalind') else 'grim' if n == 'burn' else None); sh.still.append((p, pf))

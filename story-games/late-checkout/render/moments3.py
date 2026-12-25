@@ -11,7 +11,7 @@ def walker(sh, w, path, keys=(), z=None, q=None, walk=5.2, **kw):
     if z: ks[0][1]['w'] = dict(at=16); ks += [(i / 6, dict(at=(0, 0, z(i / 6)))) for i in range(1, int(sh.T * 6) + 1)]
     return act(w, ks, sh, q or QUIET.get(w, 'rest'), ride=path, **kw)
 def line(w, x, y0, v, turn=180): return lambda t: (x, y0 + v * t, turn)
-def guest_at(sh, n, x, y, t, keys=(), q='smile', first=None, **kw): w = cast_guest(n); return act(w, [(0, dict(down, at=(x, y, 0), turn=t, nod=(-4, 0, 5 * (-1) ** n), lid=(30, -28, 5), **(first or {}))), *keys], sh, q, stare=1, pant=.8, seed=n, **kw)
+def guest_at(sh, n, x, y, t, keys=(), q='smile', first=None, **kw): w = cast_guest(n); return act(w, [(0, {**dict(down, at=(x, y, 0), turn=t, nod=(-4, 0, 5 * (-1) ** n), lid=(30, -28, 5)), **(first or {})}), *keys], sh, q, stare=1, pant=.8, seed=n, **kw)
 def ends(sh, k=1.25): return ending(sh, sh.T - k, sh.T - .25)
 def also(sh, tick, ap, full=False):
     """One more thing that moves, on top of whatever moves already."""

@@ -1,536 +1,567 @@
 # Road A: Steal Kevin. You land on your father's roof, and meet his family.
 == a.fly | A Tall Thin House | December 22, eleven at night | Over Brooklyn, New York | Find your dad | DEC 22
 [sky; TINY 0 fly; KEVIN 0 fly; act flyby; fx wind; wide]
-TINY joy: Kevin! We're doing it! You're doing it!
-TINY shock: That's New York. It's all on fire! | No. No, it's lamps. They leave them on all night.
+TINY joy (shouting over the wind): Kevin, we're doing it! We flew all the way to New York!
+TINY shock: Look at all those lights! There must be a million people down there, and one of them is my dad.
 [prop map]
-TINY calm: Number forty-one. It's the tall thin one. Dad's in there.
+TINY calm: Hazel's file says he lives at number forty-one. It's the tall, thin house, right there.
 [cu TINY]
-TINY worry: Down, Kevin. Gently. | I know. I know it's a rooftop. Close your eyes.
-TINY afraid: Not both of you. I mean, not you. One of us has to look!
-!! dodge | Steer Kevin between the chimneys! | 9000 0.6 | You hit a chimney | A clean landing | Four hooves, one roof. Nobody screamed except you. | The chimney is fine. Your ankle is not. | You landed a reindeer on your father's roof. | >a.roof >a.roof !limp
+TINY worry: We have to land on the roof. I know you hate rooftops. Close your eyes, and I'll steer.
+!! dodge | Steer Kevin between the chimneys! | 9000 0.6 | You hit a chimney | A clean landing | Kevin lands softly on the roof, with his eyes still shut. | You hit a chimney on the way down, and hurt your ankle. | You landed a reindeer on your father's roof. | >a.roof >a.roof !limp
 = a.roof
 [roof+night; KEVIN 2.1; TINY 0.5 stand; act landing; fx land; wide]
-?limp TINY worry: Ow. Ow. It's fine. I've got another ankle.
-!limp TINY joy: Good boy. Good, brave boy. You can open your eyes now.
+?limp TINY worry: Ow! I hurt my ankle on that chimney. But you did it, Kevin. We're down.
+!limp TINY joy: Good boy, Kevin! You were so brave. You can open your eyes now.
 [fx crash; cu TINY]
-TINY worry: What was that? | Was that a gutter?
+TINY worry: Uh-oh. I think we just broke the gutter.
 [MO -2 up hold:bat; fx steps; wide]
-MO stern: Hands up! | Wow. Put them down again. You're blocking the moon.
+MO stern: Hands up! I have a baseball bat, and I know how to use it!
 [two MO TINY]
-TINY warm: Hello! I'm looking for Frank Doyle.
-MO tired: He's not here. He's never here. He's at work. | I'm Mo. He's my dad.
-TINY joy: He's my dad!
+TINY warm: Please don't hit me. My name's Tiny. I'm looking for a man named Frank Doyle.
+MO tired: He's not home. He's never home, he's always at work. I'm Mo. Frank's my dad.
+TINY joy: Really? He's my dad, too!
 [cu MO]
 ~ 1.3
-MO shock: What?
+MO shock: What did you just say?
 [cu KEVIN; fx snort]
 ~ 1.2
 [MO -1.6 stand -hold; two MO TINY]
-MO shock: Is that a reindeer?
-TINY calm: That's Kevin. He isn't one of the famous ones.
+MO shock: And is that a real reindeer?
+TINY warm: That's Kevin. We flew here from the North Pole.
 [cu MO]
-MO shock: Mum? Mum! | There's a man on the roof! He says he's my brother!
+MO shock (yelling down the stairs): Mom! Mom, come up here! There's a giant on the roof, and he says he's my brother!
 >> a.kitchen
 
-== a.kitchen | Forty-One | December 22, midnight | The Doyles' kitchen | Meet your dad | DEC 22
+== a.kitchen | Number Forty-One | December 22, midnight | The Doyles' kitchen | Meet your dad | DEC 22
 [kitchen+night; TINY -0.7 sit hold:mug; CAROL 1.2 stand hold:pot; MO 2.3 sit; wide]
-CAROL calm: I'm Carol. I'm Frank's wife. Eat your soup, and tell me again. Slowly.
-TINY warm: I live at the North Pole. I found a page. My dad's on it.
-CAROL worry: And do you have anything that isn't | that?
-[prop photo]
-CAROL shock: That's Frank. That's Frank with hair.
-CAROL sad: He told me about Anna. He said she moved away, and he was too busy to ring.
+CAROL calm: I'm Carol. I'm Frank's wife, and Mo's mother. Have some soup, and tell me again why you think Frank is your father.
+TINY warm: I grew up at the North Pole. This week I found a photograph of my mom and dad, and I came to meet him.
 [two TINY MO]
-MO worry: He's got Dad's nose, Mum.
-TINY warm: Have I?
-MO sly: Sorry.
+MO shock: Wait. Are you putting maple syrup in your soup?
+TINY joy: I put it on everything! Would you like some on your bread?
+[two TINY CAROL]
+CAROL worry: Could I see that photograph?
+[prop photo]
+CAROL shock: That's Frank, all right. He had so much hair back then!
+CAROL sad: And that must be Anna. He told me about her once. She called him one night, and he never called her back. He still feels bad about it.
+[two TINY MO]
+MO worry: Mom, look at him. He's got Dad's nose.
+TINY joy: Do I? I've never looked like anybody before.
 [cu CAROL]
-CAROL tired: He'll be home soon. He said six. | So, about midnight.
+CAROL tired: You can ask him yourself. He said he'd be home at six, so he should be here any minute. It's midnight.
 [act door; fx door; -CAROL; CAROL 2.9 stand; FRANK 1.2 stand hold:phone; wide]
-FRANK angry: No. No! Tell him it's Christmas next year, too. He can see his mother then.
+FRANK angry (on the phone): No, he can't have Christmas off! Tell him he can visit his mother next year!
 [cu FRANK]
-FRANK stern: I'll call you back. | Who's the giant?
+FRANK stern (still on the phone): Hang on a second. Carol, who is this guy, and why is he eating my soup?
 [cu TINY]
 ~ 1.4
-TINY afraid: Hello.
-?? Your father is looking at you for the first time in his life. He is still holding his phone.
-* "I'm your son." | honest! bold | The phone says, "Frank? Frank?" Nobody answers it. | You told your father who you were, the first minute you met him. | >a1.told
-* "I've come to mend your gutter." | sly careful | It is midnight. You are holding a spoon. | You told your father that you had come to mend the gutter. | >a2.lie
+TINY afraid (very shy): Hello.
+?? Your father is looking at you for the first time in his life. He is still on the phone. What do you say?
+* "I'm your son." | honest! bold | His mouth drops open. The voice on the phone keeps asking if he's still there. | You told your father who you were the minute you met him. | >a1.told
+* "I'm here to fix your gutter." | sly careful | Mo stares at you. You did break the gutter, so it's half true. | You told your father you had come to fix his gutter. | >a2.lie
 
 == a1.told | Not This Week | December 23, five past midnight | The Doyles' kitchen | Make him listen | DEC 23
 [kitchen+night; TINY -0.7 stand; FRANK 1 stand hold:phone; MO 2.3 sit; CAROL -2.2 stand; wide]
-FRANK calm: I don't have a son.
-TINY sad: You do. You weren't told.
+FRANK calm: You've got the wrong house. I don't have a son.
+TINY sad: You do, but nobody ever told you. My mother's name was Anna.
 [two TINY FRANK]
-FRANK tired: What is this? Is this a lawyer thing? | How much do you want?
-TINY warm: Nothing. I brought you half a sandwich.
+FRANK stern: I don't know what you're after, pal. If it's money, you can forget it.
+TINY warm: I don't want any money. I just wanted to show you this.
 [prop photo]
 ~ 1.8
 [FRANK 1 stand -hold; cu FRANK]
-FRANK shock: Anna.
+FRANK shock (barely a whisper): Anna.
 [two MO CAROL]
-MO shock: He hung up the phone. | He never hangs up the phone.
+MO shock (whispering): Mom, he hung up the phone. He never hangs up the phone.
 [two TINY FRANK]
-FRANK sad: I was going to call her. I had a big week. | Then it was August.
-TINY sad: She died. I was very small. She wrote your name down for me.
+FRANK sad: She called me one night. She said she had something important to tell me. I told her I was busy, and I'd call her back.
+TINY sad: I think I was the something important. She died when I was a baby.
 [cu FRANK]
 ~ 1.5
-FRANK sad: How old are you?
-TINY warm: Thirty. On Tuesday.
+FRANK sad: And I never called her back. How old are you, kid?
+TINY warm: I'll be thirty next week.
 [wide]
-FRANK worry: I've got Vivian Kroll coming on Christmas Eve. If I don't have a Christmas book for her, she takes the company. | I can't have a son this week.
-TINY worry: What about next week?
-MO stern: Dad!
+FRANK worry (starting to panic): Look, I can't do this right now. My company's in trouble. On Christmas Eve I have to show Vivian Kroll a new Christmas book, or she takes everything I have.
+TINY worry: I only have until Christmas Eve, too. That's when the Naughty List closes, and you're on it.
+FRANK tired: Fine. I'm naughty. I still have a book to find, and I can't have a son this week.
+MO angry: Dad!
 [cu CAROL]
-CAROL stern: He's staying, Frank. He's staying as long as he likes.
-?? You have two days until midnight on Christmas Eve. Where do you spend them?
-* Go to work with him. That's where he lives. | trust bold | He puts you in the back of the cab with the coats. | You went to work with your father. | >a1a.work
-* Stay home with Mo and Carol. Give him something to come home to. | heart careful | Mo has never put up a tree with somebody who didn't need the ladder. | You stayed home, and made Christmas for your father's family. | >a1b.home
+CAROL stern: He's staying with us, Frank. He can stay as long as he likes.
+?? Dad has to put somebody ahead of his work before midnight on Christmas Eve. How will you spend the next two days?
+* Go to work with him, and help him find a book. | trust bold | He sighs, and holds the taxi door open for you. | You went to work with your father. | >a1a.work
+* Stay home with Mo and Carol. Make a Christmas he'll want to come home to. | heart careful | Dad goes to the office without you. Mo goes to look for the decorations. | You stayed home and made Christmas for your father's family. | >a1b.home
 
-== a1a.work | Eighty Floors Up | December 23, morning | Doyle Books, top floor | Find out what he does all day | DEC 23
+== a1a.work | Eighty Floors Up | December 23, morning | Doyle Books, top floor | Help Dad find a Christmas book | DEC 23
 [tower; FRANK 1.4 stand hold:phone; TINY -0.7 stand; PETRA -2.4 stand hold:page; wide]
-PETRA tired: Nine calls, Mr. Doyle. And the printer has cried again.
-FRANK stern: Tiny, that's Mrs. Petrakis. She runs my life. Don't touch anything. Don't answer anything.
+PETRA worry: You're late, Mr. Doyle. The elevator's been stopping at every single floor. All eighty of them!
+TINY joy: That was me! I pressed all the buttons, and it lit up like a Christmas tree!
+FRANK tired: It was the longest forty minutes of my life.
+PETRA tired: You have nine calls waiting, and Vivian Kroll wants to know if you've found her a book.
+FRANK stern: Tell her it's nearly done. Tiny, this is my secretary, Mrs. Petrakis. Sit over there, and please don't touch anything.
 [TINY -0.7 stand hold:phone; fx clink; med TINY]
-TINY joy: Hello! Doyle Books! | He's right here! He's waving his arms!
+TINY joy (into the phone): Hello, Doyle Books! Yes, he's right here! He's waving his arms at me!
 [two PETRA TINY]
-PETRA warm: I like him.
+PETRA warm: Oh, I like him. Can we keep him?
+[tower; CROWD 1.9; TINY -0.2 up; PETRA -1.7 up; act carol; fx cheer; wide]
+~ 1.8
+PETRA joy: Thirty years I've worked here, and nobody has ever danced in this office!
+TINY joy: Dad's in a meeting! Quick, everybody, one more song!
+[tower; CROWD 1.9; TINY -0.2 stand; PETRA -1.7 stand; FRANK -2.8 stand; fx door; wide]
+FRANK shock: I was gone for ten minutes! Why is my whole company dancing?
+TINY warm: They looked so sad, Dad. They aren't sad now.
+FRANK tired: Everybody, back to work. Tiny, come and sit where I can see you.
 [tower; FRANK 1.4 sit; TINY -0.7 sit; two TINY FRANK]
-FRANK tired: This is all I've got for Kroll. It's a duck. | The duck gets a mortgage.
-TINY worry: Does the duck want a mortgage?
-FRANK sad: Nobody wants a mortgage. That's what's good about it.
+FRANK tired: This is the best I've got for tomorrow. It's a picture book about a duck who buys a house.
+TINY worry: Does anything happen to the duck?
+FRANK sad: He gets a very good deal on the house. You're right. It's terrible. I'm finished.
 [cu TINY]
-TINY calm: I know a story. It's about a reindeer who's afraid of rooftops.
+TINY calm: I could tell you a story. It's about a reindeer who's afraid of rooftops.
 [cu FRANK]
 ~ 1.4
-FRANK calm: Go on.
+FRANK calm: A reindeer who's afraid of rooftops? Okay. Tell me what happens.
 [tower; FRANK 0.9 sit hold:pen; TINY -0.6 sit hold:mug; fx clock; wide]
-TINY warm: So he shuts his eyes, and he jumps. And he misses. And he lands in somebody's bath.
-FRANK joy: Ha! In the bath! | What does he say?
-TINY warm: He's a reindeer, Dad.
+TINY warm: He wants to pull the sleigh with the others, but he's too scared to land. So one night he shuts his eyes, he jumps, and he comes down in somebody's bathtub!
+FRANK joy: Ha! In the bathtub! Was there anybody in it?
+TINY joy: There was a mailman in it!
 [cu FRANK]
-FRANK warm: It's four in the morning. | I haven't stayed up for something good since I was twenty-five.
+FRANK warm: This is good, Tiny. This is really good. It's four in the morning, and I didn't even notice.
+FRANK warm (surprised at himself): I haven't had this much fun since I started the company.
 >> a1a.pitch
 = a1a.pitch
 [tower; KROLL 1.9 stand; FRANK 0.6 stand hold:book; TINY -1 stand; PETRA -2.4 stand; fx steps; wide]
-KROLL calm: It's Christmas Eve, Mr. Doyle. It's ten to six. Impress me.
-FRANK afraid: "The Reindeer Who Was Afraid of Rooftops."
+KROLL calm: It is Christmas Eve, Mr. Doyle, and it is ten minutes to six. Show me a book I can sell, or hand me the keys to your company.
+FRANK afraid (reading the cover, nervous): It's called "The Reindeer Who Was Afraid of Rooftops."
 [cu KROLL]
 ~ 1.6
-KROLL shock: This is | very good.
+KROLL shock (surprised): This is wonderful. I haven't laughed at a book in forty years.
 [two PETRA TINY]
-PETRA worry: Your Mo rang. Her concert's at six. She said to say, don't worry, she knows he isn't coming.
+PETRA worry (whispering): Mr. Doyle, your daughter called. She sings in her Christmas concert at six. She said not to worry, because she knows you won't be there.
 [two KROLL FRANK]
-KROLL sly: I'll print two million. You keep your company. One question. | Who wrote it?
+KROLL sly: I'll order two million copies, and you can keep your company. I only need the author's name for the contract. Who wrote it?
 [cu FRANK]
 ~ 1.4
-?? Vivian Kroll has the pen in her hand. Your father is looking at you, and he looks frightened.
-* Say nothing. Let Dad say he wrote it. | heart sly | "I did," says Frank. He does not look at you again until Tuesday. | You let your father put his name on your story. | >a1a1.signing
-* "Dad. It's ten to six. Mo's singing." | bold! heart | He looks at the pen. He looks at the clock. | You told your father to walk out of the most important meeting of his life. | >a1a2.run
-* "I did. And it isn't for sale." | honest! steel | Vivian Kroll puts the top back on her pen. It clicks. | You took your story back in front of Vivian Kroll. | >a1a3.out
+?? It's your story, but Dad's company depends on it. And Mo sings in ten minutes. What do you do?
+* Say nothing. Let Dad say that he wrote it. | heart sly | "I did," says Frank. He signs, and he misses Mo's concert. | You let your father put his name on your story. | >a1a1.signing
+* "Dad, forget the book. Mo sings in ten minutes!" | bold! heart | He looks at the pen in his hand. Then he looks at the clock. | You told your father to walk out of the biggest meeting of his life. | >a1a2.run
+* "I wrote it. And I don't want to sell it." | honest! steel | Vivian Kroll puts her pen away, and walks out. | You told Vivian Kroll the story was yours, and not for sale. | >a1a3.out
 
-== a1a1.signing | By Frank Doyle | One year later | Kroll's Toys, Fifth Avenue | Smile for the line | DEC 24
+== a1a1.signing | By Frank Doyle | One year later | Kroll's Toys, Fifth Avenue | Help Dad sign his books | DEC 24
 [store; FRANK 0.6 sit hold:pen; TINY -0.9 stand hold:gift; CROWD -2 line; fx crowd; wide]
-KROLL@ joy: Ladies and gentlemen! Two million copies! The man who wrote it, Mr. Frank Doyle!
+KROLL@ joy (over a loudspeaker): Ladies and gentlemen, we have sold two million copies! Please welcome the man who wrote it, Mr. Frank Doyle!
 [cu FRANK]
-FRANK joy: Thank you! Thank you. Who's next?
+FRANK joy: Thank you, everybody! Thank you! Okay, who's first?
 [KID 1.7 stand hold:book; two FRANK KID]
-KID stern: Why is he afraid of rooftops?
+KID calm: This is my favorite book. Why is the reindeer afraid of rooftops?
 [cu FRANK]
 ~ 1.5
-FRANK worry: He's | it's a metaphor.
-KID stern: That's not a reason. You wrote it. Why's he afraid?
+FRANK worry (making it up): Well, he's, uh. He's just a nervous kind of reindeer.
+KID stern: That isn't a reason. You wrote the book. You should know why he's afraid.
 [wide]
-FRANK afraid: Tiny?
-?? Four hundred people are waiting. Only one person in the shop knows the answer.
-* Tell her. "He fell off one once. I caught him." | honest! heart | The shop goes very quiet. Frank puts the pen down. | You told a little girl the truth, in front of four hundred people. | >a1a1.end #told
-* "It's in the next book." | sly heart | Everybody claps. Frank breathes out. There is going to have to be a next book. | You covered for your father, and promised another book. | >a1a1.end #cover
+FRANK afraid (whispering): Tiny, help me out here. Why is he afraid?
+?? Four hundred people are listening. Everybody thinks your father wrote your story. What do you say?
+* Tell the girl the truth: "I wrote it. He fell off a roof once." | honest! heart | The whole store goes quiet. Slowly, Dad puts down his pen. | You told four hundred people who really wrote the book. | >a1a1.end #told
+* Cover for Dad: "You'll find out in the next book!" | sly heart | Everybody cheers. Now there has to be a next book. | You covered for your father, and promised another book. | >a1a1.end #cover
 = a1a1.end
 ?told [cu KID]
-?told KID calm: You wrote it. | Not him. You.
+?told KID calm: So you're the one who wrote it. Then why does it have his name on it?
 ?told [two FRANK TINY]
-?told FRANK sad: Yeah. | Yeah, he did.
+?told FRANK sad: Because I took it. He's my son, it's his story, and I should have said so a year ago. I'm sorry, Tiny.
 !told [store+night; FRANK 0.8 sit; TINY -0.7 sit hold:page; two FRANK TINY]
-!told FRANK tired: They want it by March. Have you got any more?
-!told TINY tired: I've got one about a man who's never home.
-!told FRANK calm: Huh. | Would that sell?
-## 1 | By Frank Doyle | It is the best-loved Christmas book in the world. | ?told The second printing says "By Tiny Doyle." Frank did the crossing-out himself, two million times, until somebody told him about computers. He was off the List by the letter D. | !told There are nine of them now. Frank's name is on every one. He never got off the List. He never noticed. He was very busy.
-TINY: ?told Signs his own books. Dots the i with a bell. | !told Writes in the back room. Has a very good chair.
-FRANK: ?told Carries the pens. | !told Rich. Misses the concerts in person, on purpose, by taxi.
-KROLL: Sold two million. Read it to herself, once, with the door shut.
-MO: ?told Is in the third one. Asked for a cut. | !told Is in none of them. Noticed.
-KEVIN: Wants a word with somebody about the bath.
+!told FRANK tired: Kroll wants the next one by March. Do you have any more stories?
+!told TINY tired: I have one about a man who works so hard that he never sees his family.
+!told FRANK calm (not getting it at all): Huh. Do you think that would sell?
+## 1 | By Frank Doyle | It became the best-loved Christmas book in the world. | ?told Frank had every new copy printed with the words "By Tiny Doyle," and he told every newspaper why. It cost him a fortune. It also took him off the Naughty List. | !told There are nine of them now, and every one has Frank's name on it. He never got off the Naughty List. He has been too busy to notice.
+TINY: ?told Signs his own books now. | !told Writes the books in a back room. Nobody knows his name.
+FRANK: ?told Sits beside Tiny at every signing, and carries the pens. | !told Very rich. Still misses every concert.
+KROLL: Has sold more copies than she can count.
+MO: ?told Is in the third book. She asked for a share of the money. | !told Stopped inviting her dad to concerts.
+KEVIN: Would like everybody to know that he never fell in a bathtub.
 
-== a1a2.run | Ten to Six | December 24, ten to six | Eighty floors up, and late | Get Dad to the concert | DEC 24
+== a1a2.run | Ten to Six | December 24, ten minutes to six | Doyle Books, top floor | Get Dad to Mo's concert | DEC 24
 [tower; KROLL 1.9 stand; FRANK 0.4 stand; TINY -1 stand; PETRA -2.4 stand; wide]
-KROLL stern: Sit down, Mr. Doyle. If you walk out of that door, you haven't got a company.
+KROLL stern: Sit down, Mr. Doyle. If you walk out of that door, I take your company tonight.
 [cu FRANK]
-FRANK afraid: Eleven concerts. | I've missed eleven concerts.
+FRANK afraid: Mo's had eleven Christmas concerts, and I've missed every single one.
 [two TINY FRANK]
-TINY calm: You haven't missed this one yet.
+TINY warm: You haven't missed this one yet. We have ten minutes.
 [cu FRANK]
 ~ 1.4
-FRANK stern: Mrs. Petrakis? Hold my calls.
-PETRA joy: How long for?
-FRANK joy: I don't know! | For ever!
+FRANK stern (deciding): Mrs. Petrakis, hold all my calls. I'm going to hear my daughter sing.
+PETRA joy: Yes, Mr. Doyle! It's about time!
+KROLL shock: You would give up your whole company for a school concert?
+FRANK joy: You know what? I think I would!
 [street+night; TINY 0.2 stand; FRANK -0.9 stand; fx horn; wide]
-FRANK afraid: Six minutes! There's no cabs! There's never any cabs!
-TINY joy: Get on my back, Dad!
-!! dodge | Run! Through the traffic, with Dad on your back! | 9000 0.6 | You get there late | You get there on time | You go over one taxi and under another. | You take a wrong turn at a man selling hats. | You carried your father across New York on your back. | >a1a2.end >a1a2.end !late
+FRANK afraid: There are no cabs, and it's nine blocks away! We'll never make it!
+TINY joy: Yes we will! Get on my back, Dad!
+!! dodge | Run through the traffic with Dad on your back! | 9000 0.6 | You get there late | You get there in time | You run nine blocks in six minutes, with your father yelling directions. | You take a wrong turn, and lose five minutes. | You carried your father across New York on your back. | >a1a2.end >a1a2.end !late
 = a1a2.end
 [square+night; CROWD 0; MO 0.3 stand; act carol; cu MO]
-?late MO sad: That was the last song. | He didn't come.
-!late MO worry: I'm on in one minute. He isn't here. | He's never here.
+?late MO sad: That was our last song, and he didn't come. I don't know why I thought he would.
+!late MO worry: It's my turn to sing, and he's not here. He's never here.
 [FRANK -1.6 stand; TINY -2.4 stand; fx steps; wide]
-FRANK tired: Mo! | Mo, I'm here. I'm here. I can't breathe, but I'm here.
+FRANK tired (gasping for breath): Mo! Mo, wait! I'm here! I'm right here!
 [two FRANK MO]
-MO shock: You came?
-?late FRANK sad: I missed it. Again. | Would you sing it one more time? Just for me?
-!late FRANK joy: I'm in the front row! I've never seen the front row!
+MO shock: Dad? You left work?
+?late FRANK sad: I left work for good. I'm so sorry I missed it, honey. Would you sing it one more time, just for me?
+!late FRANK warm: I left work for good. I wanted to hear you sing. Go on, honey. I'm not going anywhere.
 [square+night; MO 0.9 stand; FRANK -0.2 stand; TINY -1.2 up; CROWD 0; act carol; fx bells; wide]
 ~ 2.4
-FRANK joy: I don't know any of the words!
-MO joy: Nobody does, Dad!
-## 2 | Ten to Six | Frank Doyle lost his company at one minute past six. At fourteen minutes past, at the North Pole, a very small woman watched a name walk across the page from one list to the other, all by itself. | ?late Mo sang it twice. The second time, forty strangers joined in. | !late He clapped before she had started. He clapped all the way through.
-TINY: Is in the choir now. Stands at the back. Everybody can see him.
-FRANK: Off the List, by five hours and forty-six minutes.
-MO: Twelve concerts. He's been to one. It's the one she counts.
-PETRA: Started her own company. Frank answers the phones.
-KROLL: Found she had an empty evening. Stood at the back, and listened.
+FRANK joy: I don't know the words!
+MO joy: Just sing it anyway, Dad!
+## 2 | Ten to Six | At six o'clock Frank Doyle lost his company. At six o'clock, far away at the North Pole, Hazel watched his name move from the Naughty List to the Nice List, all by itself. | ?late Mo sang her song twice. The second time, the whole square joined in. | !late He clapped before she had even started, and he didn't stop until the end.
+TINY: Joined the choir. He stands at the back, so everybody can see.
+FRANK: Off the Naughty List, with six hours to spare.
+MO: Has had twelve concerts. Her dad has been to one, and it was the best.
+PETRA: Started her own book company. She hired Frank to answer the phones.
+KROLL: Followed them to the concert, and stayed until the end.
 
-== a1a3.out | Not for Sale | December 24, six o'clock | Doyle Books, top floor | Stand by what you said | DEC 24
+== a1a3.out | Not for Sale | December 24, six o'clock | Doyle Books, top floor | Face what you've done | DEC 24
 [tower; FRANK 0.8 stand; TINY -0.9 stand; fx door; wide]
 ~ 1.4
-FRANK calm: She's gone. | Thirty years, and she's gone.
-TINY sad: I couldn't let her have him, Dad. Kevin's real. He's my friend.
+FRANK calm (stunned): She's gone. I spent thirty years building this company, and now it's hers.
+TINY sad: I'm sorry, Dad. But that story's about Kevin. He's my best friend, and I couldn't sell him.
 [cu FRANK]
-FRANK angry: It was a story! It was one story! You could have made up another one!
+FRANK angry: It was one story, Tiny! You could have made up another one tomorrow!
 [two TINY FRANK]
-TINY sad: I thought you liked it.
+TINY sad: I thought you liked it because it was mine.
 FRANK angry: I liked it because it was going to save me!
 [cu FRANK]
-FRANK angry: I had a life before you walked in with your hat. Go home, Tiny. | Wherever that is. Go home.
+FRANK angry: My life was fine until you walked into it. Go home, Tiny. Just go back to wherever you came from.
 [pier+night; TINY 0 sit; KEVIN 1.9; fx wind; wide]
 ~ 1.6
-TINY sad: He's still Naughty, Kevin. I think I made him worse.
+TINY sad: I came to get him off the Naughty List, Kevin. I think I only made him worse.
 [kitchen+night; FRANK 0.9 stand; MO -0.6 sit; CAROL -1.9 stand; fx door; wide]
-MO worry: Where's Tiny?
-FRANK tired: I told him to go home.
+MO worry: Dad, you're home early. Where's Tiny?
+FRANK tired: He lost me the company. I told him to go home.
 [cu MO]
-MO angry: He was home.
+MO angry: But he was home! We're his home!
 [cu FRANK]
 ~ 1.8
+FRANK sad (realizing): What did I do? Mo, get your coat. We have to find him.
 [pier+night; TINY 0 stand; KEVIN 1.7; fx horn; wide]
-?? It is twenty to midnight. Kevin is ready. Nobody is coming down the pier.
-* Go. Dad has said what he wants. | careful steel | You look back once, over the bridge. You are too high up to see the van. | You left New York at twenty to midnight. | >a1a3.end #gone
-* Wait ten more minutes. | trust! heart | Kevin sighs. Kevin sits down on your foot. | You waited ten more minutes for your father. | >a1a3.end #waited
+TINY sad: It's twenty minutes to midnight. I don't think he's coming, Kevin.
+?? Your father told you to leave. Kevin is ready to fly you back to the North Pole. Do you go?
+* Go. Dad told you what he wants. | careful steel | You fly away over the bridge. You are too high up to see your father's car. | You left New York at twenty minutes to midnight. | >a1a3.end #gone
+* Wait ten more minutes, just in case. | trust! heart | Kevin sighs, and sits down on your foot. | You waited ten more minutes for your father. | >a1a3.end #waited
 = a1a3.end
 ?gone [pier+night; FRANK 0 stand; MO -1.2 stand; fx wind; wide]
-?gone MO sad: Those are hoofprints. | They stop.
-?gone FRANK sad: Tiny! | TINY!
+?gone MO sad: These are Kevin's hoofprints. They go right to the end of the pier, and then they stop.
+?gone FRANK sad (shouting at the sky, heartbroken): Tiny! Come back! I didn't mean it!
 !gone [pier+night; TINY 0.3 stand; KEVIN 2; FRANK -1.7 stand; fx brake; wide]
-!gone FRANK tired: I said a terrible thing. I say them all day. I didn't know they went in.
-!gone TINY sad: That one went in.
+!gone FRANK tired (out of breath): Tiny! Thank God you're still here. I said a terrible thing to you, and I'm sorry.
+!gone TINY sad: I lost you your company.
 !gone [TINY 0.1 hug; FRANK -0.4 hug; two FRANK TINY]
-!gone FRANK sad: I don't have a company. I don't have a book. | I've got two kids. Can we start with that?
-## 3 | Not for Sale | He lost the best story he ever heard, and he knew whose fault it was. | ?gone He writes to the North Pole every week. He has no address, so he puts "Tiny, he's tall." They all arrive. There is a drawer full of them, and one of them is nearly answered. | !gone At two minutes to midnight, on the end of a pier, Frank Doyle came off the Naughty List. He was too busy to notice, for once in a good way.
-TINY: ?gone Does A to C. Reads the letters at lunch. | !gone Tells the story every night. It is not for sale.
-FRANK: ?gone Still on the List. Trying, though. Hazel has made a note. | !gone Unemployed. Home by six. Home by five. Home.
-MO: ?gone Adds a PS to every letter. It is always "Come back." | !gone Has a brother. Has told everyone. Has a photo.
-KEVIN: Real.
+!gone FRANK sad: I don't care about the company. I nearly lost my son. Come home, kid.
+## 3 | Not for Sale | Frank Doyle lost his company that night. | ?gone He found the pier empty, and midnight came with his name still on the List. Now he writes to the North Pole every week, to say he is sorry. Tiny keeps the letters in his desk. He has nearly answered one. | !gone He didn't mind as much as he expected to. He came off the Naughty List at ten minutes to midnight, on the end of a pier, hugging his son.
+TINY: ?gone Back at his desk at the North Pole. Reads every letter. | !gone Tells the family a story about Kevin every night.
+FRANK: ?gone Still on the Naughty List. Still writing. | !gone Has no job. Has never been happier.
+MO: ?gone Adds "Please come back" to every letter. | !gone Tells everyone at school about her giant brother.
+KEVIN: Is still Tiny's best friend, and still not for sale.
 
-== a1b.home | Something to Come Home To | December 23, morning | Forty-one | Make it Christmas in here | DEC 23
+== a1b.home | Something to Come Home To | December 23, morning | The Doyles' house | Make it feel like Christmas | DEC 23
 [kitchen+day; TINY -0.7 stand; MO 0.9 stand; CAROL 2.4 stand hold:mug; wide]
-TINY worry: Where's the tree?
-MO tired: We get one on the twenty-sixth. Dad says they're cheaper.
-TINY shock: Where's the paper chains? Where's the oranges? | Where's the goat?
-MO worry: What goat?
+TINY worry: It's nearly Christmas. Where's your tree?
+MO tired: We get one the day after Christmas. Dad says they're cheaper then.
+TINY shock: But that's too late! Where are the paper chains, and the gingerbread?
+CAROL sad: We used to do all that. It's hard to decorate for three when there should be four.
 [bedroom; MO 1.2 sit; TINY -0.5 stand; two TINY MO]
-MO calm: He says he'll be home by six. He's said it since I was born.
-TINY worry: And is he?
-MO calm: He was once. There was a power cut.
+MO calm: Every morning Dad promises he'll be home by six. He's done it one time. There was a blackout, and his office was closed.
+TINY worry: Have you ever told him how you feel about it?
 [MO 1.2 give hold:page; cu MO]
-MO sad: I wrote to Santa about it. I never posted it. It's stupid.
+MO sad: I wrote it in a letter to Santa, but I never mailed it. It's kind of dumb.
 [prop letter "I don't need a toy. I want my dad to come home."]
-TINY sad: It isn't stupid. We get a lot of those. | We usually send a bike.
+TINY sad (reading): "I don't need a toy. I want my dad to come home."
 [cu TINY]
-TINY sad: I always thought that was wrong.
+TINY sad: It isn't dumb, Mo. At the North Pole we get thousands of letters like this one. We never know what to send, so we send a bike.
+>> a1b.snow
+= a1b.snow
+[street+snow; MO -1.2 stand; TINY 0 stand; CROWD 2.7 line; fx crowd; wide]
+TINY joy: Come on, let's go and find a tree! You can show me the park!
+MO afraid: Wait, stay back! Those are the big kids from the next block. They throw snowballs at me every time I go out.
+[two MO TINY]
+TINY stern: Nobody throws snowballs at my sister. Get behind me, Mo. You make them, and I'll throw them.
+!! dodge | Snowball fight! Protect Mo! | 9000 0.6 | You both get soaked | You win the fight | You throw forty snowballs in nine seconds, and the big kids run for home. | You lose badly. Mo has snow down her neck, and she can't stop laughing. | You got into a snowball fight to protect your sister. | >a1b.eve >a1b.eve !soaked
+= a1b.eve
 [kitchen+night; TINY -0.8 stand; MO 0.4 sit; CAROL 1.6 stand hold:pie; fx clock; wide]
-CAROL warm: It's Christmas Eve, it's nine o'clock, and there's a goat made of bread. | I've never seen this room look like this.
-MO worry: That's his chair. It's still empty.
+!soaked MO joy: You should have seen them run, Mom! He throws like a cannon! Nobody's ever going to bother me again!
+?soaked MO joy: We lost, Mom! I still have snow in my ears! It was the best day ever!
+CAROL worry: I'm glad, honey. But why is there an enormous tree stuck in my front door?
+TINY warm: We got it from the park! It was so nice of them to grow it for us.
+CAROL warm: It's nine o'clock on Christmas Eve, and just look at this room. You two did a beautiful job.
+MO worry: Dad's chair is still empty, though.
 [fx clink; cu CAROL]
-FRANK@ tired: Carol? I'm going to be late. Kroll wants the numbers by morning. Start without me.
+FRANK@ tired (on the phone): Carol, it's me. I'm going to be late. I have to finish this book for Vivian Kroll by morning. Start dinner without me.
 CAROL sad: We always do, Frank.
 [two TINY MO]
-MO sad: Told you.
-?? Three hours to midnight. Four chairs, three people. How do you get him home?
-* Take him Mo's letter. Make him read it. | honest heart! | Mo says no. Then she puts it in your mitten. | You took your sister's letter to your father's office. | >a1b1.letter
-* Take Kevin, and steal him. | bold! | Mo is already on the roof. | You decided to steal your own father. | >a1b2.window
+MO sad: I told you. He's never going to change.
+?? There are three hours left until midnight, and Dad is still at his office. How do you get him to come home?
+* Take him Mo's letter, and ask him to read it. | honest heart! | Mo says no at first. Then she puts it in your mitten. | You took your sister's letter to your father's office. | >a1b1.letter
+* Fly to his office on Kevin, and grab him. | bold! | Mo laughs for the first time all day. | You decided to kidnap your own father. | >a1b2.window
 
-== a1b1.letter | Unsolicited Mail | December 24, ten at night | Doyle Books, top floor | Make him read it | DEC 24
+== a1b1.letter | A Letter for Frank Doyle | December 24, ten at night | Doyle Books, top floor | Get him to read it | DEC 24
 [tower; FRANK 1.4 sit hold:pen; TINY -1 stand hold:page; fx steps; wide]
-FRANK tired: Not now, Tiny. I'm on page nine hundred.
-TINY calm: I've got something for you to read. It's short.
+FRANK tired: Not now, Tiny. I have two hundred pages left to fix, and Kroll wants them by morning.
+TINY calm: I only brought you one page. It's very short.
 [TINY 0.3 give hold:page; two TINY FRANK]
-FRANK tired: Everybody's got something for me to read.
+FRANK tired: Okay. Give it here.
 [prop letter "I don't need a toy. I want my dad to come home."]
-~ 1.8
+~ 2
 [cu FRANK]
-FRANK shock: That's good. | That's really good. No fat on it. Who wrote this? Can we get them under contract?
+FRANK shock (impressed, all business): Now that's good writing. It's simple, and it breaks your heart. Who's the author? I want to publish this.
 [cu TINY]
-TINY sad: She's eleven. | She lives in your house.
+TINY sad: The author's eleven years old. She lives in your house.
 [cu FRANK]
 ~ 2.2
-FRANK sad: Mo wrote this?
+FRANK sad (very quiet): Mo wrote this? About me?
 [two TINY FRANK]
-TINY sad: She didn't post it. She thought it was stupid.
-FRANK sad: I read four hundred things a week. | Nobody told me there was one for me.
-?? It is ten at night. Your father is holding the only letter that was ever written about him.
-* "Come home. Right now. Leave the pen." | bold heart | He leaves the pen. He leaves his coat, too. He leaves the lights on. | You made your father walk out in the middle of a page. | >a1b1.end #now
-* "Write back to her." | careful trust | It takes him two hours and eleven tries. | You told your father to write back to his daughter. | >a1b1.end #write
+TINY sad: She was too embarrassed to mail it.
+FRANK sad: I read all day long. I read hundreds of pages every week. And I never knew my own daughter wrote me this.
+?? It is ten at night. Your father is holding Mo's letter, and there are tears in his eyes. What do you tell him?
+* "Come home right now. Leave everything." | bold heart | He drops his pen, and runs for the elevator without his coat. | You got your father to walk out in the middle of a page. | >a1b1.end #now
+* "Write her an answer." | careful trust | It takes him an hour and a half, and he throws eleven tries away. | You told your father to write back to his daughter. | >a1b1.end #write
 = a1b1.end
 ?now [kitchen+night; MO 0.4 sit; CAROL 1.8 stand; FRANK -1.4 stand; TINY -2.4 stand; act door; fx door; wide]
-?now FRANK worry: Hi. | Is that my chair?
-?now MO calm: It's a bit dusty.
+?now FRANK worry (nervous, at the door): Hi, everybody. I'm sorry I'm late. Is there any dinner left?
+?now MO shock: Dad? What about your work?
 ?now [cu FRANK]
-?now FRANK joy: Is that a goat?
+?now FRANK warm: It can wait. I read your letter, Mo. I'm home, and I'm staying home.
 !now [bedroom+night; MO 1.2 sit hold:page; TINY -0.6 stand; fx paper; two TINY MO]
-!now MO sad: "Dear Mo. You are right. It isn't stupid. I am." | He's crossed out ten things.
-!now MO shock: He's signed it "Frank Doyle." | And then he's crossed that out, and he's put "Dad."
+!now MO sad (reading): "Dear Mo. Your letter isn't dumb. I am. I'm sorry I missed so much, and I want to do better."
+!now MO shock (reading): He signed it "Frank Doyle." Then he crossed that out, and he wrote "Dad."
 !now [bedroom+night; MO 1.2 sit; FRANK -1.2 kneel; TINY -2.2 stand; wide]
-!now FRANK sad: I was going to post it. | I thought I'd bring it.
-## 4 | Unsolicited Mail | The best thing Frank Doyle ever read was fourteen words long, counting "Dear Santa." | ?now He sat in his own chair at ten to eleven, and ate some goat. The List closed at midnight. He was not on it. He was asleep, with his face on the table, in the middle of everybody. | !now He slid off the List with seven minutes left, on his knees, on a bedroom floor. The letter is in a frame now. So is hers. They hang side by side.
-TINY: Runs the letters department at Doyle Books. There wasn't one.
-MO: Got her answer. Kept the envelope as well.
-FRANK: Home by six. Set an alarm for it. The alarm is Mo.
-CAROL: Four chairs, four people. Bought a fifth, in case.
-HAZEL: Keeps a copy in the bottom drawer.
+!now FRANK sad: I was going to mail it. Then I thought I should bring it home myself.
+## 4 | A Letter for Frank Doyle | It was the best thing Frank Doyle ever read, and it was only two sentences long. | ?now He sat down in his own chair at half past ten, and ate three plates of cold dinner. At midnight he was asleep at the table with his family all around him, and his name was off the List. | !now He came off the Naughty List just before midnight, on his knees on Mo's bedroom floor. Both letters hang in frames in the hall now.
+TINY: Answers all the children's letters at Doyle Books.
+MO: Got exactly what she asked for.
+FRANK: Home by six every night. Mo sets an alarm for him.
+CAROL: Sets four plates, and all four get used.
+HAZEL: Keeps a copy of Mo's letter in the bottom drawer.
 
-== a1b2.window | Room Service | December 24, half past ten | Outside the eightieth floor | Steal Dad | DEC 24
+== a1b2.window | Special Delivery | December 24, half past ten | Outside the eightieth floor | Grab Dad | DEC 24
 [sky; KEVIN 0 fly; TINY 0 fly; act flyby; fx wind; wide]
-TINY joy: Left a bit, Kevin! It's the one with the light on! | It's the only one with the light on!
-!! still | Hold Kevin steady, right outside the window. | 8000 0.6 | You go through the window | Dad opens it himself | You knock. Your father opens the window to complain. | Kevin does not see glass. Kevin has never seen glass. | You hovered a reindeer outside your father's office. | >a1b2.end >a1b2.end !glass
+TINY joy: Up a bit, Kevin! That's Dad's office, on the eightieth floor. It's the only light still on in the whole building!
+!! still | Hold Kevin steady outside Dad's window! | 8000 0.6 | You crash through the window | Dad opens the window | You knock on the glass, and your father opens the window to see who it is. | Kevin has never seen glass before. He flies right through it. | You flew a reindeer to your father's office window. | >a1b2.end >a1b2.end !glass
 = a1b2.end
 [tower; FRANK 1.4 stand hold:phone; TINY -0.6 stand; KEVIN -2.4; fx snort; wide]
-?glass FRANK shock: That was a window! | That was a nine-thousand-dollar window!
-!glass FRANK shock: We're on the eightieth floor. | How are you knocking on the eightieth floor?
+?glass FRANK shock: You broke my window! With a reindeer!
+!glass FRANK shock: Tiny? We're on the eightieth floor! How did you get up here?
 [two TINY FRANK]
-TINY calm: Hello, Dad. You're being stolen.
-FRANK angry: I am not being...
+TINY calm: We flew. I'm taking you home for Christmas, Dad. You can come with me, or I can carry you.
+FRANK angry: I'm not going anywhere! I have work to do! Hey! Put me down!
 [sky; KEVIN 0 fly; TINY 0.1 fly; FRANK -0.5 cover fly; act flyby; fx wind; wide]
-FRANK afraid: Put me down! | No! No, don't put me down!
+FRANK afraid (terrified, yelling): Put me down! No, wait! Don't put me down! Don't put me down!
 [cu FRANK]
-FRANK shock: That's my office. It's so small. | It's the only light on in the whole building.
+FRANK shock (calming, looking back): Hey. That's my office. Everybody else went home hours ago. Mine's the only light on.
 [two FRANK TINY]
-FRANK sad: Is that what it looks like from out here?
-TINY sad: That's what it looks like from everywhere, Dad.
+FRANK sad: That's a sad thing to look at, isn't it?
+TINY sad: Mo can see it from her bedroom. She looks at it every night.
 [cu FRANK]
 ~ 1.4
-FRANK worry: I dropped my phone. | Over the river, I think.
+FRANK worry: I just dropped my phone in the river.
 TINY worry: Do you want to go back for it?
-?? Your father is on a reindeer. He has no phone, and there is an hour and a half until midnight.
-* "Home, Dad." | heart careful | He points the way. He has never seen his own roof before. | You flew your father home for Christmas Eve. | >a1b2.last #home
-* Fetch Mo first. Then once round the moon. | bold! | Mo was on the roof with her boots on. She had packed for four. | You took your father and your sister flying. | >a1b2.last #moon
+FRANK sad: You know something? I don't.
+?? It is an hour and a half until midnight. Your father has no phone, and nobody to call. Where do you take him?
+* Straight home, to Mo and Carol. | heart careful | He points the way. He has never seen his own roof before. | You flew your father home for Christmas Eve. | >a1b2.last #home
+* Pick up Mo, and all go flying together. | bold! | Mo is already waiting on the roof, with her boots on. | You took your father and your sister flying. | >a1b2.last #moon
 = a1b2.last
 ?home [roof+night; KEVIN 2.2; FRANK 0.4 stand; TINY 1.2 stand; MO -1.4 stand; act landing; fx land; wide]
-?home MO shock: Dad? | It's only eleven.
-?home FRANK joy: I know! I'm early! | I came in through the roof!
+?home MO shock: Dad? It's only eleven o'clock! You're never home at eleven o'clock!
+?home FRANK joy: I'm early! And I came in on a reindeer! Merry Christmas, Mo!
 !home [sky; KEVIN 0 fly; TINY 0.2 fly; FRANK -0.2 fly; MO -0.6 up fly; fx bells; wide]
-!home MO joy: Again! Again! Go round again!
-!home FRANK joy: That's the Bronx! I've got a printer in the Bronx! | Hello, Gary!
-!home TINY joy: Hold on to each other!
+!home MO joy: Again! Dad, tell him to go around again!
+!home FRANK joy: You heard her, Tiny! One more time around the city!
 [cu FRANK]
-FRANK warm: What time is it?
-TINY warm: Nearly midnight.
-FRANK joy: Good. | Who cares?
-## 5 | Room Service | The police report says "man removed from eightieth floor by large elf." Frank Doyle has it framed. | ?home He was home by eleven, with snow in his ears. He came off the List while he was looking for a bigger pan. | !home At one minute to midnight he was over Yonkers, screaming with laughter, with his arms round both his children. That was enough. That was plenty.
-TINY: Is not allowed in the building. Uses the window.
-FRANK: Never replaced the phone. People come and find him.
-MO: Wants a reindeer. Is getting a bike. Is fine with it.
-CAROL: Watched them land on her tomatoes. Laughed till she sat down.
-KEVIN: Afraid of rooftops. Fine with office blocks.
+FRANK warm: What time is it, anyway?
+TINY warm: It's nearly midnight, Dad.
+FRANK joy: Good! For once in my life, I don't care!
+## 5 | Special Delivery | The police report says that a man was taken from the eightieth floor by a giant on a reindeer. Frank Doyle keeps a copy on his wall. | ?home He was home by eleven, with snow in his ears, and he came off the Naughty List while he was helping Carol with dinner. | !home At midnight he was high over the city, laughing, with an arm around each of his children. That was enough.
+TINY: Isn't allowed in Dad's building anymore. He uses the window.
+FRANK: Never bought another phone.
+MO: Asked for a reindeer. Got a bike, and rides on Kevin.
+CAROL: Heard them land on the roof, and laughed until she cried.
+KEVIN: Is still afraid of rooftops. Office buildings are fine.
 
-== a2.lie | The Gutter Man | December 23, just after midnight | The Doyles' kitchen | Don't let him find out | DEC 23
+== a2.lie | The Gutter Man | December 23, just after midnight | The Doyles' kitchen | Keep your secret | DEC 23
 [kitchen+night; TINY -0.7 sit; FRANK 1.1 stand hold:phone; CAROL 2.6 stand; MO -2 stand; wide]
-FRANK worry: At midnight?
-TINY afraid: It's a very bad gutter.
+FRANK worry: You came to fix the gutter at midnight?
+TINY afraid (a terrible liar): It's a very bad gutter. It could fall off at any moment.
 [two MO CAROL]
-MO shock: Mum. He just...
-CAROL calm: Let him, love. | Let him do it his way.
+MO shock (whispering): Mom, that's not what he told us! Why doesn't he just say it?
+CAROL calm (whispering): He's scared, honey. Let him do it in his own time.
 [two TINY FRANK]
-FRANK tired: Fine. Fifty bucks, and there's a bed in the basement. Fix the stairs while you're down there. | Fix everything. I'm never here.
+FRANK tired: Okay, I'll give you fifty bucks. There's a bed in the basement. You might as well fix the stairs too, because I'm never here to do it.
 [hall; TINY 0.6 kneel hold:toolbox; FRANK -1.2 sit; fx clink; wide]
-FRANK tired: You're still up?
-TINY worry: You are, too.
-FRANK tired: I can't sleep. I sit on the stairs. | Don't tell my wife.
+FRANK tired: You're still working? It's three in the morning.
+TINY worry: You're still awake, too.
+FRANK tired: I can't sleep. I sit here on the stairs most nights. Don't tell my wife.
 [two FRANK TINY]
-TINY calm: What do you think about, on the stairs?
+TINY calm: What do you think about, when you sit here?
 [cu FRANK]
-FRANK sad: Numbers. | There was a girl, once. I was going to ring her. I think about that.
+FRANK sad: Work, mostly. And there was a girl named Anna, a long time ago. She called me, and I was too busy to call her back. I still think about that.
 [cu TINY]
 ~ 1.4
-TINY sad: What was she like?
-FRANK warm: Tall. | She laughed at everything. She laughed at me.
+TINY sad (careful): What was she like?
+FRANK warm: She was tall, and she laughed at everything. Mostly at me.
 [two FRANK TINY]
-FRANK worry: Why am I telling you this? You're the gutter guy.
-TINY sad: I've got one of those faces.
+FRANK worry: I don't know why I'm telling you this. I don't tell anybody this stuff.
+TINY sad: I don't mind. I like hearing about her.
 >> a2.home
 = a2.home
 [kitchen+dawn; TINY -0.7 stand hold:pot; MO 1.2 stand hold:page; fx steps; wide]
-MO stern: I went in your bag.
+MO stern: I looked in your bag, and I found this page about Dad.
 [prop file]
-MO worry: "Has a son. Doesn't know." | You've got to tell him, Tiny.
+MO worry: It says he has a son, and he doesn't know. You have to tell him, Tiny.
 [two TINY MO]
-TINY afraid: He likes me. He sat on the stairs and he liked me. | If I tell him, I'll be one more person who wants something.
+TINY afraid: But he likes me, Mo. He talked to me on the stairs. If I tell him now, he'll think I tricked him.
 [cu MO]
-MO sad: I've lived here eleven years. He's never told me about the stairs.
-MO stern: Midnight on Christmas Eve. After that he's on that list for good. | Do something, or I will.
+MO sad: He talked to you? He never talks to me. I didn't even know he sits on the stairs.
+MO stern: And what about the Naughty List? You said it closes at midnight tomorrow. If you don't do something, I will.
 >> a2.eve
 = a2.eve
 [kitchen+night; FRANK 0.9 sit hold:mug; TINY -0.6 stand hold:pot; MO 2.2 sit; CAROL -2.2 stand; fx clock; wide]
-CAROL shock: Frank. It's eight o'clock. It's Christmas Eve, and you're | here.
-FRANK warm: The gutter guy said there'd be soup.
+CAROL shock: Frank, it's eight o'clock on Christmas Eve, and you're home. What happened?
+FRANK warm: The gutter guy said he was making soup. I thought I'd come home and have some.
 [two FRANK MO]
-MO worry: Are you ill?
-FRANK warm: I sold nothing today. I came home. I don't know. It's a nice kitchen. | Was it always this color?
+MO worry: Are you sick, Dad?
+FRANK warm: No, I'm fine. I left the office early, and nothing terrible happened. This is a nice kitchen. Has it always been this color?
 [cu FRANK]
-FRANK warm: I want to say something. To Tiny. | I've known you two days. I don't know anybody else I've talked to for two days.
+FRANK warm: I'd like to say thanks to Tiny. I've known you for two days, and I've talked to you more than I've talked to anyone in years.
 [cu TINY]
 ~ 1.5
 [wide]
-MO worry: Tiny.
-?? He came home. He is happy. He still doesn't know who you are.
-* "Frank. I'm your son." | honest! bold | The spoon stops halfway. | You told your father the truth, two days late, over soup. | >a2a.table
-* Say nothing. He's happy. | heart careful | Mo gets up, and leaves the table. | You decided that your father never had to know. | >a2b.quiet
+MO worry (whispering): Tiny, tell him. Now.
+?? Your father came home, and he is happy. He still thinks you are the man who fixes the gutter. Do you tell him?
+* Tell him: "Frank, I'm your son." | honest! bold | His spoon stops halfway to his mouth. | You told your father the truth, two days late, over soup. | >a2a.table
+* Say nothing. He's happy, and you don't want to spoil it. | heart careful | Mo gets up, and walks out of the kitchen. | You decided your father never had to know who you were. | >a2b.quiet
 
-== a2a.table | Forty Thousand Dollars | December 24, five past eight | The Doyles' kitchen | Wait for him to say something | DEC 24
+== a2a.table | Forty Thousand Dollars | December 24, five past eight | The Doyles' kitchen | Make him understand | DEC 24
 [kitchen+night; FRANK 0.9 stand; TINY -0.7 stand hold:page; MO 2.2 stand; CAROL -2.2 stand; wide]
 ~ 1.6
-FRANK calm: Say that again.
-TINY sad: Anna was my mum. She never got to tell you.
+FRANK calm (dangerously quiet): Say that again.
+TINY sad: I'm your son. Anna was my mom. When she called you, she was calling to tell you about me.
 [prop photo]
 ~ 1.5
 [cu FRANK]
-FRANK sad: Two days. | You sat on my stairs. I told you about her. And you sat there, and you let me.
+FRANK sad: I sat on the stairs and told you about her. You knew who she was the whole time, and you didn't say one word.
 [two TINY FRANK]
-TINY sad: I was scared you'd stop.
-FRANK stern: Everybody wants something from me. I thought you just did gutters.
+TINY sad: I was scared that you'd stop talking to me.
+FRANK stern: Everybody I meet wants something from me. I thought you were the one guy who didn't.
 [FRANK 0.9 stand hold:pen; cu FRANK]
-FRANK stern: How much?
-CAROL shock: Frank!
-FRANK angry: No! How much does he want? | Forty thousand? There. Forty thousand dollars. Merry Christmas.
+FRANK stern: So how much do you want?
+CAROL shock: Frank! He doesn't want your money!
+FRANK angry: They all want money! Here. That's a check for forty thousand dollars. Take it, and leave us alone.
 [cu TINY]
 ~ 1.6
-?? Your father is holding out a cheque. His hand is shaking.
-* Take it. | sly steel | He looks as if he had hoped you wouldn't. | You took forty thousand dollars from your father. | >a2a1.cheque
-* Tear it up. Go out on the roof. | bold heart! | It makes a very small noise, for forty thousand dollars. | You tore up your father's cheque. | >a2a2.roof
+?? Your father is holding out a check. He wants you to take it and go away. His hand is shaking. What do you do?
+* Take the check, and walk out. | sly steel | He looks as if he had hoped you wouldn't. | You took forty thousand dollars from your father. | >a2a1.check
+* Tear it up, and go to the roof to leave with Kevin. | bold heart! | The pieces land in his soup. Nobody says a word. | You tore up your father's check. | >a2a2.roof
 
-== a2a1.cheque | Paid in Full | December 24, nine at night | Outside number forty-one, Brooklyn | Spend it before midnight | DEC 24
+== a2a1.check | Paid in Full | December 24, nine at night | Outside the Doyles' house | Decide what the money is for | DEC 24
 [street+night; TINY 0 stand hold:page; MO -1.4 stand; fx wind; wide]
-MO angry: You took it? You actually took it?
-TINY calm: I've never had any money. | Is this a lot?
-MO angry: Yes!
+MO angry: You took it? You actually took his money? I thought you were different!
+TINY calm: I don't want it for me. But I've never had any money before. Is forty thousand dollars a lot?
+MO angry: Yes, it's a lot!
 [two MO TINY]
-TINY calm: How much is a table?
+TINY warm: Is it enough to do something nice for him?
 [cu MO]
-MO worry: What?
-?? You have forty thousand dollars, and three hours. What is it for?
-* Dinner. For the whole street. Outside, on one long table. | bold! heart | You buy every pie in Brooklyn. It takes eleven people to carry them. | You spent your father's money on dinner for the whole street. | >a2a1.end #dinner
-* Post it back to him, with a note. | honest careful | You use a stamp with a robin on it. | You posted forty thousand dollars back to your father. | >a2a1.end #back
+MO worry: For Dad? After what he just said to you?
+?? You have three hours until midnight, and forty thousand dollars of your father's money. What do you do with it?
+* Buy Christmas dinner for the whole street, and say it's from Dad. | bold! heart | You buy every pie in Brooklyn. The neighbors carry out their tables. | You spent your father's money on dinner for the whole street. | >a2a1.end #dinner
+* Mail it back to him, with a note. | honest careful | You put a stamp on it, and Mo shows you the mailbox. Then you fly home. | You mailed forty thousand dollars back to your father. | >a2a1.end #back
 = a2a1.end
 ?dinner [street+night; CROWD -0.6 stand; TINY 0.4 up; MO 1.4 stand hold:pie; DEE -1.4 stand hold:plate; fx crowd; wide]
-?dinner DEE joy: Who's paying for all this?
-?dinner TINY joy: My dad!
-?dinner DEE joy: To the guy's dad!
+?dinner DEE joy: This is the best Christmas dinner this street ever had! Who's paying for all of it?
+?dinner TINY joy: My dad is! Frank Doyle, at number forty-one!
+?dinner DEE joy: Then here's to Frank Doyle, everybody!
 ?dinner [FRANK 2.6 stand; act door; fx door; two TINY FRANK]
-?dinner FRANK shock: They're cheering. | Why are they cheering me?
-?dinner TINY warm: You bought them dinner.
-?dinner FRANK sad: I've lived here nineteen years. | I don't know one of their names.
+?dinner FRANK shock: Why is the whole street cheering for me?
+?dinner TINY warm: You bought them all dinner. I told them it was from you.
+?dinner FRANK sad: I threw that money at you to make you leave, and you did this with it. I've lived here for nineteen years, and I don't even know their names.
+?dinner TINY warm: Then come and sit down, Dad. We'll ask them.
 !dinner [kitchen+night; FRANK 0.9 sit hold:page; CAROL -1.6 stand; fx paper; wide]
-!dinner FRANK calm: It's my own cheque. He's sent me back my own cheque. | There's a note.
+!dinner FRANK calm: Carol, look at this. It's my own check. He mailed it back to me, with a note.
 !dinner [prop letter "I only wanted to know if you like soup."]
+!dinner FRANK sad (reading): "I only wanted to know if you like soup."
 !dinner ~ 1.6
 !dinner [cu FRANK]
-!dinner FRANK sad: I do. | I do like soup.
-## 6 | Paid in Full | It was meant to make him go away. | ?dinner Two hundred people ate pie in the snow until two in the morning. At midnight a man in an expensive suit was going up and down the table asking everybody what they were called. It is hard to stay on a list while you are doing that. | !dinner It came in the post on the second of January. By then the List was closed, with Frank's name on it. He got in the van, and drove north until the road ran out. He is still up there, asking.
-TINY: ?dinner Sat next to his father. Passed the salt. | !dinner Back at his desk. Jumps whenever anybody knocks.
-FRANK: ?dinner Knows a hundred and forty names. Is working on the rest. | !dinner On the List for good. Driving anyway.
-MO: ?dinner Apologised for shouting. Had four pies. | !dinner Went with him. Does the map.
-DEE: ?dinner Had seconds. Drove everybody home. | !dinner Lent them a flask.
+!dinner FRANK sad (breaking): I do like soup. I liked his soup. What have I done?
+## 6 | Paid in Full | Frank Doyle paid his son to go away. | ?dinner Instead, two hundred neighbors ate pie together in the snow. At midnight Frank was going up and down the table asking everybody's name, and his own name was fading off the Naughty List. | !dinner The check came back in January, after the List had closed with his name on it. That same day he got in his car, and drove north to find Tiny.
+TINY: ?dinner Sat next to his dad, and passed him the salt. | !dinner Back at the North Pole. Looks up whenever somebody knocks.
+FRANK: ?dinner Off the Naughty List. Knows all his neighbors' names. | !dinner On the List forever. He's driving north anyway.
+MO: ?dinner Said sorry to Tiny, and ate four pieces of pie. | !dinner Went with her dad. She reads the map.
+DEE: ?dinner Drives a cab. She took everybody home for free. | !dinner Is the cab driver who told them which way was north.
 
-== a2a2.roof | The Gutter | December 24, twenty to midnight | The Doyles' roof | Hold on | DEC 24
+== a2a2.roof | The Gutter | December 24, twenty minutes to midnight | The Doyles' roof | Leave with Kevin | DEC 24
 [roof+night; TINY 0.5 stand; KEVIN 2.4; fx wind; wide]
-TINY sad: Come on, Kevin. We're going home. | He isn't going to change.
+TINY sad: Come on, Kevin. We're going home. He thinks I only wanted his money.
 [MO -2.4 stand; fx steps; wide]
-MO afraid: Tiny, don't stand there! You never mended the...
+MO afraid: Tiny, get away from the edge! That's the broken gutter! You never really fixed it!
 [MO -2.4; TINY 1 up; act jump; fx crash; wide]
 ~ 1.4
-!! pull | Get your fingers over the edge! | 7000 0.55 | You slip | You hold on | You are hanging from the gutter you said you had mended. | You drop. The fire escape does not. | You hung off your father's roof by the gutter you never mended. | >a2a2.held >a2a2.fell
+!! pull | The gutter breaks! Grab the edge of the roof! | 7000 0.55 | You fall | You hold on | You catch the edge with your fingers, and hang there. | Your fingers slip, and you fall into the yard. | You fell with the gutter you had only pretended to fix. | >a2a2.held >a2a2.fell
 = a2a2.held
 [roof+night; TINY 0.8 kneel; FRANK -0.2 reach; MO -2.2; fx grab; two FRANK TINY]
-FRANK angry: Give me your hand! | The other hand! What are you, crazy?
-TINY afraid: I never fixed the gutter!
-FRANK angry: I know you never fixed the gutter!
-TINY afraid: I'm sorry! You can have your fifty dollars back!
+FRANK angry (terrified, yelling): Give me your hand! I've got you! Don't you dare let go!
+TINY afraid: I'm sorry, Dad! I never fixed the gutter! You can have your fifty dollars back!
+FRANK angry: I don't care about the fifty dollars! Hold on to me!
 [cu FRANK]
 ~ 1.4
-FRANK sad: I don't want fifty dollars. | I want you to not fall off my house.
+FRANK sad (shaking): I heard Mo scream, and I thought I'd lost you. I only just got you.
 >> a2a2.end #held
 = a2a2.fell
 [street+night; TINY 0.2 lie; FRANK -1 kneel; MO -2.2 stand; act fall; fx crash; wide]
 ~ 1.6
-FRANK afraid: Tiny! Don't move. Don't move! | Mo, call somebody!
+FRANK afraid: Tiny! Don't move! Mo, call an ambulance!
 [two FRANK TINY]
-TINY tired: I never fixed the gutter.
-FRANK sad: I know. | I know, kid. Shut up about the gutter.
+TINY tired (weak): I'm sorry, Dad. I never really fixed the gutter.
+FRANK sad: Forget about the gutter. You're going to be okay. I'm right here.
 [cu FRANK]
-FRANK afraid: I was out of the door before I'd thought about it. | I didn't bring my phone. I didn't even look for it.
+FRANK afraid (to himself): I ran out here without even thinking. I left my phone upstairs, and I don't even care.
 >> a2a2.end #fell
 = a2a2.end
 ?held [roof+night; TINY 0.3 hug; FRANK -0.3 hug; MO -2; KEVIN 2.4; wide]
-?held FRANK sad: You really don't want anything.
-?held TINY sad: I want a dad.
-?held FRANK sad: That's a big one. | Okay. Okay. I don't know how. Show me.
+?held FRANK sad: You tore up forty thousand dollars. You really didn't want anything from me, did you?
+?held TINY sad: I did want something. I wanted a dad.
+?held FRANK sad (crying a little): Okay. I don't know how to do that very well. But I'd like to learn.
 ?fell [cell+white; TINY 0 lie; FRANK -1.1 sit hold:mug; MO 1.4 sit; CAROL 2.4 stand; wide]
-?fell MO warm: Two legs, one arm, nine ribs. The doctor said it was like you fell off a building.
-?fell TINY warm: I did fall off a building.
-?fell CAROL warm: He's been here all night. | He told Vivian Kroll he was with his son.
-?fell FRANK tired: He snores like me. | It's awful.
-## 7 | The Gutter | Nobody has ever got off the Naughty List faster. | ?held It took one second, at eighteen minutes to midnight. It was the second when Frank Doyle threw himself across an icy roof and grabbed. Nobody had asked him to. He hadn't checked his diary. | ?fell The nurse asked who the next of kin was. "Me," said Frank. "I am. That's me." He said it four times. She had only needed it once. It was one minute to midnight.
-TINY: ?held Has mended the gutter. It took nine minutes. | ?fell Walks with a stick. Tells everybody why.
-FRANK: ?held Checks the roof every night. Checks the bed, too. | ?fell Slept in the chair for a month. Read out loud.
-MO: Tells it better than anybody. Leaves out that she cried.
-CAROL: Tore up the other cheques.
-KEVIN: Has been proved right about rooftops.
+?fell MO warm: You broke two legs, an arm, and nine ribs. The doctor said you must be made of rubber.
+?fell CAROL warm: Your dad's been in that chair all night. His office kept calling, and he told them he was busy with his son.
+?fell TINY warm (weak, happy): You said "my son"?
+?fell FRANK warm: I said it about nine times. I'm trying to get used to it.
+## 7 | The Gutter | Nobody ever got off the Naughty List faster. | ?held It took Frank Doyle one second. At eighteen minutes to midnight he threw himself across an icy roof to catch his son, and he never once thought about himself. | ?fell At one minute to midnight a nurse asked who Tiny's family was. "I am," said Frank. "I'm his father." It was the first time he had ever said it.
+TINY: ?held Has fixed the gutter now. It took him nine minutes. | ?fell Walks with a stick, and tells everybody why.
+FRANK: ?held Checks the roof every night, and checks on Tiny, too. | ?fell Slept in that chair for a month, and read Tiny stories.
+MO: Tells the story better than anyone.
+CAROL: Burned the checkbook.
+KEVIN: Was right about rooftops all along.
 
-== a2b.quiet | The Man in the Basement | December 24, two minutes to midnight | Forty-one | Watch the clock | DEC 24
+== a2b.quiet | The Man in the Basement | December 24, two minutes to midnight | The Doyles' house | See if he's off the List | DEC 24
 [hall; TINY 0.6 stand; MO -1 sit; fx clock; two MO TINY]
-MO stern: It's two minutes to midnight. Did it work? Is he off it?
-TINY warm: Look at him.
+MO stern: It's two minutes to midnight, and you still haven't told him. Is he still on the Naughty List?
+TINY warm: I don't think so. Go and look at him.
 [kitchen+night; FRANK 0.6 sit sleep; CAROL -0.9 sit; fx clock; wide]
 ~ 2
 [hall; TINY 0.6 stand; MO -1 sit; cu TINY]
-TINY warm: He came home. He had three bowls. He washed up. | He's off it, Mo. He's been off it since the washing-up.
+TINY warm: He left work early to be with his family. He washed the dishes, and he sang while he did it. That's all he ever needed to do, Mo.
 [cu MO]
-MO sad: And he thinks you do gutters.
+MO sad: But he thinks you're just some guy who fixes gutters.
 [two MO TINY]
-TINY sad: He's got a full house. I don't want to be the bit where it goes wrong.
-MO sad: You're not a bit where it goes wrong. | You're my brother.
-?? He is off the List. You did it. He will never know who did.
-* Stay. There's always something to mend. | heart trust | You break the stairs again, a bit, so that they need you. | You stayed on in your father's basement, and never told him. | >a2b.end #stay
-* Go home. The job's done. | careful steel | You leave the fifty dollars on the stairs. | You went home to the North Pole, and left the fifty dollars on the stairs. | >a2b.end #go
+TINY sad: I came here to help him, and I did. If I tell him now, he'll only feel bad about Mom again.
+MO sad: You're not something bad that happened to him, Tiny. You're my brother.
+?? Your father is off the Naughty List, and he will never know that you did it. Do you stay, or do you go home?
+* Stay in the basement, and keep fixing things. | heart trust | You break the stairs again, just a little, so that they still need you. | You stayed in your father's basement, and never told him who you were. | >a2b.end #stay
+* Go home to the North Pole. Your job is done. | careful steel | You leave the fifty dollars he paid you on the stairs. | You went home, and left your father's fifty dollars on the stairs. | >a2b.end #go
 = a2b.end
 ?stay [hall; TINY 0.6 kneel hold:toolbox; FRANK -1.2 sit hold:mug; fx clink; two FRANK TINY]
-?stay FRANK warm: You know, you've been here nine years. | You ever think about having a family?
-?stay TINY warm: I think about it all the time.
-?stay FRANK calm: You'd be good at it.
+?stay FRANK warm: You know, you've been living in my basement for nine years. Did you ever think about having a family of your own?
+?stay TINY warm (bittersweet): I think about it all the time, Frank.
+?stay FRANK warm: You should do it. You'd make a great dad. Any kid would be lucky.
 !stay [hall; FRANK -0.6 sit; MO 1 stand; wide]
-!stay FRANK sad: He didn't even say goodbye. He left the money. | Who leaves the money?
+!stay FRANK sad: He left without saying goodbye. And he left all the money I paid him. Who does that?
 !stay [cu MO]
-!stay MO sad: Dad. Move up. | I've got to tell you something about the gutter guy.
-## 8 | The Man in the Basement | Frank Doyle came off the Naughty List at nine minutes to ten, with a tea towel over his shoulder. | ?stay He tells people the best thing he ever did was hire a man to fix a gutter. It still leaks. He has never once asked for it to be looked at. | !stay Mo told him on the stairs. He was quiet for a long time. Then he asked her how you get to the North Pole, and she said, "Badly."
-TINY: ?stay Has his tea with them on Sundays. Sits in the fourth chair. | !stay Heard a knock in March. Nobody ever knocks up there.
-FRANK: ?stay Home by six. Says it's the soup. | !stay Took the first holiday of his life. Packed three coats.
-MO: ?stay Knows. Has never said. It is the heaviest thing she owns. | !stay Broke a promise. Would do it again.
-HAZEL: Moved the page herself. Used her best pen.
+!stay MO sad: Move over, Dad. I have to tell you something. He wasn't really the gutter guy.
+## 8 | The Man in the Basement | Frank Doyle came off the Naughty List on Christmas Eve, while he was washing the dishes. | ?stay He tells everyone that hiring Tiny was the best thing he ever did. He still doesn't know that Tiny is his son. | !stay Mo told him everything that night, right there on the stairs. He was quiet for a long time. Then he asked her how you get to the North Pole.
+TINY: ?stay Has dinner with the family every Sunday. | !stay Heard a knock at the door in March. It was his dad.
+FRANK: ?stay Home by six every night. He says it's because of the soup. | !stay Took the first vacation of his life, and packed three coats.
+MO: ?stay Has kept the secret for nine years. It isn't easy. | !stay Broke a promise, and is glad she did.
+HAZEL: Moved Frank's page to the Nice List herself.

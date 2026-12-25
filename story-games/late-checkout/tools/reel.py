@@ -1,7 +1,7 @@
 """Puts pictures and sound together: render/out/takes + audio/beats -> public/film/*.mp4 and public/film/film.json (what plays when, and every subtitle).
 python reel.py [node ...]    (only what is missing or older than its pictures is made again; --draft lets missing shots be a still;
 --sound keeps the pictures of every film that exists and only lays its new sound under them, for when nothing else has changed)"""
-import json, subprocess, sys, hashlib; from pathlib import Path
+import json, subprocess, sys, hashlib, shutil; from pathlib import Path
 import numpy as np, soundfile as sf
 from PIL import Image, ImageFilter
 R = Path(__file__).resolve().parent.parent; S = json.loads((R / 'story/story.json').read_text()); C = json.loads((R / 'audio/cut_full.json').read_text()); AT = json.loads((R / 'audio/cut.json').read_text())['at']; SH = R / 'render/out/takes'; CL = R / 'render/out/clip'; OUT = R / 'public/film'; OUT.mkdir(parents=True, exist_ok=True)
@@ -13,6 +13,13 @@ def frames(i):
     p = Path('/tmp/proof2') / f'{i}@0.45.png'
     if draft and p.exists(): n = sf.info(R / 'audio/beats' / f'{i}.wav').duration if (R / 'audio/beats' / f'{i}.wav').exists() else 3; return [p] * int(max(1, n - 1.7) * FPS)
     return None
+def pictures(p): # a shot is kept as one small video of its pictures: taken apart here, for as long as its film is being made
+    v = p.parent / 'frames.mkv'
+    if p.exists() or not v.exists(): return p
+    d = Path('/tmp/reel_shot') / p.parent.name; q = d / f'{p.stem}.png'
+    if not q.exists(): d.mkdir(parents=True, exist_ok=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(v), '-start_number', '0', '-vsync', '0', str(d / '%03d.png')], check=True)
+    return q
+def when(p): v = p.parent / 'frames.mkv'; return (p if p.exists() else v).stat().st_mtime
 def glow(im): # light bleeds off lamps and wet edges, as it does through a real lens
     a = np.asarray(im, np.float32) / 255; l = a.max(2, keepdims=True); b = Image.fromarray(np.clip(a * np.clip((l - .80) / .2, 0, 1) * 255, 0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR); g = sum(np.asarray(b.filter(ImageFilter.GaussianBlur(r)).resize((W, H), Image.BILINEAR), np.float32) / 255 * k for r, k in ((4, .16), (14, .13), (34, .10))); return Image.fromarray(np.clip((1 - (1 - a) * (1 - np.clip(g, 0, 1))) * 255, 0, 255).astype(np.uint8))
 # Every line was filmed with the same breath before it and after it, which is how a metronome talks. Here people get to interrupt, and silences get to sit.
@@ -36,7 +43,7 @@ def film(name, ids, ask=False):
     fs = [cutdown(i, f, x) for i, f, x in zip(ids, fs, P)]; HEAD[name] = [x[0] / FPS for x in P]
     out = OUT / f'{name}.mp4'; wavs = [] if ask else [R / 'audio/beats' / f'{i}.wav' for i in ids]; T = [len(f) / FPS for f in fs]
     if any(not w.exists() for w in wavs): return None, [w.stem for w in wavs if not w.exists()]
-    newest = max(p.stat().st_mtime for p in {q for f in fs for q in f} | set(wavs) | {Path(__file__)})
+    newest = max(when(p) for p in {q for f in fs for q in f} | set(wavs) | {Path(__file__)})
     if dub and ask and out.exists(): return T, []
     if not out.exists() or out.stat().st_mtime < newest:
         seq = [(i, p) for i, f in zip(ids, fs) for p in f]; seq += seq[-2:0:-1] if ask else []; cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-framerate', str(FPS), '-i', '-']
@@ -48,9 +55,9 @@ def film(name, ids, ask=False):
             new = out.with_suffix('.new.mp4'); k = cmd.index('rawvideo') - 1; subprocess.run(cmd[:k] + ['-i', str(out)] + cmd[cmd.index('-') + 1:] + ['-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-movflags', '+faststart', str(new)], check=True); new.replace(out); Path(f'/tmp/reel_{name}.wav').unlink(missing_ok=True); print('DUB', name, flush=True); return T, []
         p = subprocess.Popen(cmd + ['-vf', 'fps=24,unsharp=5:5:.25,eq=gamma=1.08:saturation=1.06,vignette=PI/9', '-c:v', 'libx264', '-crf', '22', '-preset', 'slow', '-tune', 'animation', '-x264-params', 'aq-mode=3', '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE); last = None; raw = b''
         for i, q in seq:
-            if q != last: im = Image.open(q).convert('RGB').resize((W, H), Image.LANCZOS); raw = glow(im).tobytes(); last = q
+            if q != last: im = Image.open(pictures(q)).convert('RGB').resize((W, H), Image.LANCZOS); raw = glow(im).tobytes(); last = q
             p.stdin.write(raw)
-        p.stdin.close(); assert p.wait() == 0; Path(f'/tmp/reel_{name}.wav').unlink(missing_ok=True); print('REEL', name, round(sum(T), 1), 's', out.stat().st_size // 1024, 'KB', flush=True)
+        p.stdin.close(); assert p.wait() == 0; Path(f'/tmp/reel_{name}.wav').unlink(missing_ok=True); [shutil.rmtree(Path('/tmp/reel_shot') / i, ignore_errors=True) for i in ids]; print('REEL', name, round(sum(T), 1), 's', out.stat().st_size // 1024, 'KB', flush=True)
     return T, []
 HEAD = {}
 def main():

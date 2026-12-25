@@ -20,7 +20,7 @@ film, two video elements take turns so there is no gap, a third idles behind eac
 ## What decides the night
 
 `docs/STORY.md` has the rules of the night (spoilers), and `docs/read-through.html` plays all of it without the film. Nothing is counted in secret. A yes costs
-something you need later, a no brings that person back once for one of you, and `have` in `story/story.json` lists what the players hold and who is coming back. Before a scene in another part of the hotel, a lantern travels there on Mr. Vane's model (`map_*` shots, routes in `WAY` in `render/places.py`)
+something you need later, a no brings that person back once for one of you, and `have` in `story/story.json` lists what the players hold, who has cold hands and who is coming back; the big screen shows it in small print under every question. Before a scene in another part of the hotel, a lantern travels there on Mr. Vane's model (`map_*` shots, routes in `WAY` in `render/places.py`)
 and the players are seen getting there.
 
 ## How it is made
@@ -43,7 +43,7 @@ Everything is sculpted, lit and filmed ahead of time, so any phone can play it. 
 
 In `render/`: `puppets.py` and `troupe.py` are the cast (`sculpt.py` and `craft.py` give them folds, cloth and skin), `places.py` the sets, `weather.py` the
 skies and the rain on the glass, `finish.py` the air, the light and the camera of each room, `perform.py` how a body moves, `direct.py` how a line is staged,
-`moments.py`, `moments2.py` and `moments3.py` every shot that is more than somebody talking. `present.json` says who is surely still there in each shot. `proof.py` takes a quick still of any shot. `lineup.py` takes a cast photograph. Bodies move six times a second and
+`moments.py` to `moments4.py` every shot that is more than somebody talking. `present.json` says who is surely still there in each shot. `proof.py` takes a quick still of any shot. `lineup.py` takes a cast photograph. Bodies move six times a second and
 mouths twelve, as in real stop motion. Pictures are 1920×1080. Where the camera and the light stay put, `film.py` photographs the room once and then only the
 part where somebody moves. Blender 4.2 and the voice models are only needed to make the film, not to play it.
 

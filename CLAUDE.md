@@ -48,7 +48,7 @@ hosting reference: keep it in step.
   - `naughty-list/`: a felt-puppet Christmas story drawn live in three.js: a man raised by elves looks for his dad, a New York publisher on the
     Naughty List. 24 endings on 24 roads that never join again, written as plain scripts in `story/*.txt` (`story/index.js` explains the
     form). No vote without a consequence. Original names and scenes only: never the film's.
-  - After changing a line in any of the other five, run its `tools/voices.py` (free Edge voices) and restart its server.
+  - After changing a line in any of the other five, run its `tools/voices.py` (free Edge voices; Naughty List uses Gemini and needs a key, see its README) and restart its server.
 - `docker-compose.yml`: the whole site. Only the hub publishes a port. `test/hub.js` runs the hub and every game without Docker
   (it borrows `rival-park/node_modules`).
 

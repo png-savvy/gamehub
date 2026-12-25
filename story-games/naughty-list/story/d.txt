@@ -1,466 +1,454 @@
 # Road D: Knock on Santa's door.
 == d.study | Come In | December 21, eleven at night | Santa's study | Ask him for help | DEC 21
 [study+night; SANTA 1.2 sit hold:mug; TINY -1.4 stand; act door; fx door; wide]
-SANTA warm: Come in, lad. Mind the... | Yes. That beam. Every time.
-TINY worry: You said "come in" before I knocked.
-SANTA calm: I've been expecting you all day.
+SANTA warm: Come in, lad. I thought you might come and see me tonight.
 [TINY -0.7 stand; two TINY SANTA]
-TINY stern: You're Santa. You can take him off the List. You could do it now.
+TINY stern: You're Santa. Can't you just take my dad off the Naughty List?
 [cu SANTA]
-SANTA sad: I can't, lad. I've tried. It doesn't work from this side. | He's got to do it himself.
+SANTA sad: I'm afraid I can't. The List belongs to the people who are on it. He has to earn his own way off.
 [two TINY SANTA]
-TINY worry: Then you could go and talk to him.
-SANTA worry: To Frank Doyle? | Oh, no. No, no.
+TINY worry: Then come to New York with me. If he met you, he'd have to believe in all of this. He might listen to you.
+SANTA worry: Meet him? In person? Oh, no. No, I couldn't do that.
 [cu SANTA]
 ~ 1.2
-SANTA afraid: He doesn't believe in me, Tiny. I've never met one up close.
-TINY shock: You're scared of him!
-SANTA afraid: I'm not scared. | I'm a bit scared.
+SANTA afraid (confessing): I've never talked to a grown-up who doesn't believe in me. What if he laughs at me?
+TINY shock: You're scared of my dad!
+SANTA afraid: I'm not scared. Well, I'm a little bit scared.
 >> d.photos
 = d.photos
 [study+night; SANTA 1.2 stand hold:album; TINY -0.6 stand; HAZEL -2.4 stand; fx paper; wide]
-SANTA sad: I made something, though. It isn't for you. It's for him.
+SANTA sad: There's something I've been keeping for him, though. I started it the day we found you.
 [prop album]
-SANTA warm: Every birthday. Every lost tooth. I took one of everything, and I wrote the date on the back.
-TINY joy: That's me in the glue!
-SANTA sad: I thought, some day somebody's going to want to know what they missed.
+SANTA warm: It's a photograph album. It has every birthday, and every lost tooth. I thought that one day your father would want to know what he'd missed.
+TINY joy: That's me, when I got stuck in the glue!
 [cu HAZEL]
-HAZEL sad: He'd get as far as the post hut with it. Every year. He'd stand there till his beard froze.
+HAZEL sad: He tries to mail it every Christmas. He gets as far as the mailbox, and he stands there, and then he brings it home again.
 [two TINY SANTA]
-TINY warm: What's the first one?
+TINY warm: Which one's the first?
 [prop firstphoto]
-SANTA warm: That's the first morning. You'd got hold of my beard, and you wouldn't let go.
+SANTA warm: This is your first morning here. You'd grabbed hold of my beard, and you wouldn't let go.
 [cu TINY]
-TINY sad: I'm taking it to him. | He's going to see every single one.
+TINY sad: Dad has to see these. I'm going to take them to him.
 >> d.choose
 = d.choose
 [study+night; SANTA 1.2 stand; TINY -0.7 stand; HAZEL -2.4 stand; wide]
-HAZEL stern: He won't believe a page. He won't believe a photograph. He'll have to see Santa Claus, in his own kitchen.
+HAZEL stern: He won't believe a few photographs. He's a grown man in New York. He'll only believe it if Santa Claus is standing in his kitchen.
 [cu SANTA]
-SANTA afraid: In his | kitchen?
+SANTA afraid: In his kitchen?
 [wide]
-HAZEL calm: Well, somebody has to wear the coat. | You're about the right size, Tiny. You're the only one who is.
-?? Your father has to meet Santa Claus. Which one?
-* The real one. Take him to New York yourself. By road, so he can't fly off. | honest! trust | He packs four hats. He is ready by dawn. He is not ready at all. | You put Santa Claus in a van, and drove him to New York. | >d1.border
-* You. Put on the coat. Do Christmas, and finish at Dad's. | bold! steel | It fits. Santa has to sit down for a minute. | You put on Santa's coat, and took his place for one night. | >d2.coat
+HAZEL calm: Well, somebody has to do it. And it doesn't have to be you, Nick. Tiny's the only one of us who's big enough for your coat.
+?? Somebody in a red coat has to stand in your father's kitchen on Christmas Eve. Who will it be?
+* The real Santa. Drive him to New York yourself. | honest! trust | Kevin comes along, too. Santa packs four hats. | You put Santa Claus in a van, and drove him to New York. | >d1.border
+* You. Take Santa's place, and do Dad's house last. | bold! steel | You put on the coat. It fits. Santa has to sit down for a minute. | You put on Santa's coat, and took his place for one night. | >d2.coat
 
 == d1.border | Anything to Declare | December 22, dawn | The border between Canada and the United States | Get Santa into America | DEC 22
 [border+snow; VAN -1; TINY -0.6 fly; SANTA -1.4 fly; GUARD 1.5 stand hold:torch; fx engine; wide]
-GUARD tired: Morning. Passports.
+GUARD tired: Good morning. Passports, please.
 [two TINY GUARD]
 TINY worry: What's a passport?
-GUARD tired: Oh, good. One of these. | Sir? In the red? Name?
-SANTA calm: I've got several.
+GUARD tired: It's going to be one of those mornings. You, sir, in the red coat. What's your name?
+SANTA calm: It depends which country you're from. I'm Father Christmas, Saint Nicholas, or Santa Claus.
 [cu GUARD]
-GUARD stern: Date of birth?
-SANTA worry: It was before they were numbering them.
-GUARD calm: Purpose of visit?
+GUARD stern: Right. And what's the purpose of your visit, Mr. Claus?
 [cu SANTA]
-SANTA worry: I'm going to be believed in by a man in New York.
+SANTA worry: I'm going to New York to meet a man who doesn't believe in me.
 [cu GUARD]
 ~ 1.2
-GUARD worry: Business or pleasure?
-TINY worry: Neither, I don't think.
-[wide]
-GUARD stern: Any fruit, plants or animals?
+GUARD calm: I'm starting to see his point. Do you have any fruit, plants, or animals in the van?
 [KEVIN 2.8 look; cu KEVIN; fx snort]
 ~ 1.2
-GUARD shock: Is that reindeer with you?
+GUARD shock: Is that a reindeer?
 [two TINY SANTA]
-TINY afraid: Hold on to something.
+TINY afraid (whispering): Santa, hold on to something.
 [act away; fx crash; wide]
-TINY shock: Sorry! | Sorry! Sorry!
+TINY shock (yelling as they speed off): I'm sorry! I'm so sorry about your gate!
 ~ 1.4
 >> d1.van
 
-== d1.van | Four Thousand Miles | December 23, somewhere in Canada | A borrowed post van | Get Santa to Brooklyn | DEC 23
+== d1.van | Are We Nearly There? | December 23, somewhere on the highway | A borrowed mail van | Get Santa to Brooklyn | DEC 23
 [van+snow; TINY 0.6 sit; SANTA -0.6 sit; fx engine; wide]
 SANTA worry: Are we nearly there?
-TINY tired: No.
-SANTA calm: It's much quicker by air.
-TINY stern: You're not allowed by air.
-SANTA worry: There's still a piece of barrier on the front. It's got a light on it.
+TINY tired: No. You asked me that ten minutes ago.
+SANTA calm: It's much quicker by sleigh, you know.
+TINY stern: If I let you have the sleigh, you'd fly straight home.
 [two SANTA TINY]
-SANTA worry: Can we stop at that house? They've left something out. I can smell it.
-TINY stern: It's the twenty-third. That's somebody's bin.
-[cu SANTA]
-~ 1.1
-SANTA sad: I've never seen it from down here. The roads. | I only ever see the roofs.
+SANTA sad: Yes, I suppose I would. It's a pretty road, though. I've never seen the front of a house before. I only ever see the roofs.
 [diner; SANTA 0.8 sit hold:pie; TINY -0.7 sit hold:mug; DEE 2.4 stand hold:pot; wide]
-DEE calm: That's his ninth pie. Is your grandad okay?
-TINY calm: He isn't my grandad. | He's Santa.
+DEE calm: That's his ninth slice of pie. Is your grandpa all right, honey?
+TINY calm: He isn't my grandpa. He's Santa Claus.
 [cu DEE]
-DEE calm: Sure he is, honey.
+DEE calm: Sure he is, honey. And I'm the tooth fairy. More coffee?
 [two SANTA TINY]
-SANTA sad: You see? You see? She didn't even look up!
-DEE calm: You look like a guy who comes in here every December, talking about how nobody visits. | More coffee?
+SANTA sad: You see? She didn't believe it for one second. Your father won't, either.
 [cu SANTA]
-SANTA afraid: What if he laughs, Tiny?
+SANTA afraid: What if he laughs at me, Tiny?
 [cu TINY]
-TINY calm: Then he'll have laughed. Hazel says he hasn't done that since May.
+TINY calm: Then he'll have had a good laugh. I don't think he's had one in years.
+SANTA worry: Yes. Quite right. Would you excuse me? I'm just going to the bathroom.
 [-SANTA; TINY -0.7 stand; DEE 2.2 stand; fx door; wide]
-DEE worry: Honey? Santa's just gone out the bathroom window.
-TINY shock: He's stuck in it, isn't he.
-DEE calm: He's very stuck in it.
-!! pull | Pull him out! Everybody, by the boots! | 7000 0.55 | He pops out the wrong side | He pops back in | He comes out like a cork. He is holding a tap. | He is off across the car park, in his socks. | Santa tried to run away through a toilet window, and you got hold of his boots. | >d1.road >d1.road !ran
+~ 1.4
+DEE worry: Honey? Your Santa Claus is climbing out of my bathroom window.
+TINY shock: He's running away! Did he get out?
+DEE calm: No. He had nine slices of pie. He's stuck.
+!! pull | Pull Santa back inside by his boots! | 7000 0.55 | He gets out | You pull him back in | He pops out like a cork, and he's still holding the faucet. | He slips free, and runs across the parking lot in his socks. | Santa tried to run away through a bathroom window, and you grabbed his boots. | >d1.road >d1.road !ran
 = d1.road
 ?ran [diner+out; SANTA 1 stand; TINY -0.7 stand; fx steps; wide]
-?ran TINY angry: You go round the whole world in one night! And you can't walk up one path?
-?ran SANTA sad: The whole world's asleep. | He won't be.
+?ran TINY angry: Santa, stop! You visit the whole world in one night! Why can't you visit one man?
+?ran SANTA sad (panting): Because everybody else is asleep! Nobody ever sees me. He's going to look right at me.
 !ran [van+snow; TINY 0.6 sit; SANTA -0.6 sit hold:tap; wide]
-!ran SANTA sad: I'm sorry. I panicked.
-!ran TINY tired: You're going to have to post that tap back.
-TINY tired: Here. Hazel's marmalade. Half each. | She made it for me. I don't know why I'm giving you any.
+!ran SANTA sad: I'm sorry, lad. I lost my nerve. Everybody else is asleep when I visit. He's going to look right at me.
+!ran TINY tired: I know. I'm scared, too. And you still have that lady's faucet.
+TINY warm: Here. It's Hazel's marmalade sandwich. We'll have half each, and then we'll both be brave.
 [street+night; VAN 2.6; SANTA 0.7 stand; TINY -0.4 stand; fx wind; wide]
 ~ 1.3
-SANTA afraid: That's the house.
-TINY afraid: There's a light on.
-SANTA worry: There always is. He's always working. I have to do that chimney on tiptoe.
+SANTA afraid (whispering): That's his house. There's a light on. He's always awake, working, when I come.
+TINY afraid (whispering): Okay. On three. One, two, three.
 [prop bellbutton; fx doorbell]
 ~ 1.5
 [kitchen+night; FRANK 1.2 stand hold:bat; TINY -0.7 stand; SANTA -1.8 stand; act door; fx door; wide]
-FRANK stern: It's one in the morning. Whatever you're collecting for, no.
-SANTA afraid: Hello, Frank. | I'm Santa Claus.
+FRANK stern: It's one o'clock in the morning! Who are you people?
+SANTA afraid (voice shaking): Hello, Frank. I'm Santa Claus.
 [cu FRANK]
 ~ 1.6
-FRANK calm: Okay. Out.
+FRANK calm: No, you're not. Get out of my house.
 [two SANTA FRANK]
-SANTA afraid: You had a red sledge. You called it Gerald.
+SANTA afraid: You had a red sled when you were seven. You called it Gerald. I brought it to you.
 [cu FRANK]
-FRANK shock: Who told you that? | Who sent you? Did Kroll send you?
+FRANK shock: Nobody knows about Gerald. Who told you that? Did Vivian Kroll send you, to scare me out of my company?
 [wide]
-FRANK angry: Move out of the way, kid. I'm throwing him out.
-?? Your father has a baseball bat. Santa has shut his eyes.
-* Let them sort it out. | steel trust | You step to the left. Santa says "Tiny?" in a very small voice. | You stepped out of the way. | >d1a.swing
-* Stand in front of Santa. "Dad. Don't." | heart bold! | The bat stops an inch from your nose. "What did you call me?" says Frank. | You stood in front of a baseball bat, and called him Dad. | >d1b.sit
+FRANK angry: Get out of the way, kid. I'm going to throw this guy out in the snow.
+?? Your father has a baseball bat, and he thinks Santa is a crook. Santa has shut his eyes. What do you do?
+* Step aside. They have to work this out themselves. | steel trust | You step back. "Tiny?" says Santa, in a very small voice. | You stepped out of the way, and left Santa to face your father. | >d1a.swing
+* Stand in front of Santa. "Dad, don't!" | heart bold! | The bat stops an inch from your nose. | You stood in front of a baseball bat, and called him Dad. | >d1b.sit
 
-== d1a.swing | One Good Punch | December 24, one in the morning | The Doyles' kitchen | Pick Santa up | DEC 24
+== d1a.swing | One Good Punch | December 24, one in the morning | The Doyles' kitchen | Help Santa up | DEC 24
 [kitchen+night; FRANK 0.2 reach; SANTA -1 cover; TINY 1.6 stand; act punch; fx punch2; wide]
 ~ 1.8
 [SANTA -1.2 lie; FRANK 0.2 stand; wide]
-FRANK shock: I put the bat down! Did you see that? I put it down, and I used my hand!
-SANTA tired: I saw. | Thank you, Frank.
+FRANK shock: I only gave him a little push! Okay, it was a punch! But I put the bat down first!
+SANTA tired (groaning): I noticed. Thank you, Frank.
 [cu FRANK]
-FRANK worry: He's got a real beard. | I got a handful of it. That's a real beard.
+FRANK worry: Hold on. I got a handful of his beard, and it didn't come off. That's a real beard.
 [KEVIN 2.8 look; cu KEVIN; fx snort]
 ~ 1.3
 [two TINY FRANK]
-FRANK afraid: Oh, no. | Oh, no. I hit Santa Claus.
-TINY worry: Do you want some snow for your hand?
-FRANK afraid: Who are you, his lawyer?
+FRANK afraid: And there's a reindeer in my hallway. Oh, no. I just punched Santa Claus.
+TINY worry: It's okay. He's had worse from chimneys.
+FRANK afraid: Who are you, anyway?
 [prop photo]
 ~ 1.6
 [cu FRANK]
-FRANK sad: Anna? | Where did you...
+FRANK sad: That's me, with Anna. Where did you get this?
 [two TINY FRANK]
-TINY afraid: I was going to say it after the hello. There wasn't an after.
+TINY afraid: She was my mom. You're my dad. I was going to tell you as soon as you'd said hello to Santa.
 ~ 1.5
 [kitchen+night; FRANK 0.9 sit hold:ice; TINY 0 stand; SANTA -1.4 sit; wide]
-SANTA tired: I can't see out of this one. And I can't feel my nose.
-TINY worry: You can't fly like that.
-SANTA tired: No. | I don't believe I can.
+FRANK sad (reeling): I have a son. She was calling to tell me I have a son, and I never called her back.
+SANTA tired: I hate to interrupt. But it's Christmas Eve, and I can't see out of this eye. I can't fly the sleigh like this.
 [cu FRANK]
-FRANK worry: It's Christmas Eve. I've got a son, and I just knocked out Santa Claus. | I'm going to be on that list till I'm dead.
-?? Santa has one eye. The van is outside, and four billion people are asleep.
-* You and Dad do the round, in the van. As much of it as you can. | bold heart | "I'll drive," says Frank. "You read the labels." | You and your father set off to do Christmas in a van. | >d1a.end #van
-* Prop Santa up. You be his eyes, Dad can be his hands. | trust | They do not speak until Portugal. Then Frank says, "Left a bit." | You put your father and Santa Claus on the same sleigh. | >d1a.end #three
+FRANK worry: So nobody's getting any presents this year, and it's my fault. What can I do? How do I fix this?
+?? Santa can't see, and every child in the world is waiting for a present. Your father wants to put it right. How?
+* You and Dad deliver the presents yourselves, in the van. | bold heart | "I'll drive," says Dad. "You read me the addresses." | You and your father set off to deliver Christmas in a van. | >d1a.end #van
+* All three of you take the sleigh. Dad can be Santa's eyes. | trust | They don't speak until Portugal. Then Dad says, "Go left a bit." | You put your father and Santa Claus on the same sleigh. | >d1a.end #three
 = d1a.end
 ?van [van+night; FRANK 0.6 sit; TINY -0.6 sit hold:gift; fx engine; two FRANK TINY]
-?van TINY joy: That's Brooklyn! We've done all of Brooklyn!
-?van FRANK joy: How many's left?
+?van TINY joy: That was the last house in Brooklyn, Dad! We did all of Brooklyn!
+?van FRANK joy: How much do we have left?
 ?van TINY calm: The rest of the world.
-?van FRANK joy: Okay. | Queens.
+?van FRANK joy: Okay! Next stop, Queens!
 ?three [sky; SLEIGH 0 fly; SANTA 0.5 fly; FRANK 0 fly; TINY -0.5 fly; fx bells; wide]
-?three SANTA worry: Is that a chimney, or a man?
-?three FRANK tired: It's a chimney. | You're a lousy driver, you know that?
-?three SANTA sad: Somebody hit me in the eye.
+?three SANTA worry: Is that a chimney, straight ahead?
+?three FRANK afraid: It's a church! Go up! Go up! You're a terrible driver, you know that?
+?three SANTA stern: I'm a very good driver, Frank. Somebody punched me in the eye.
 ?three [cu FRANK]
 ?three FRANK joy: I said I was sorry! I've said it in nine countries!
-## 20 | One Good Punch | Every child in the world woke up that year to a present with a small dent in it. | ?van Brooklyn and Queens were done by dawn. The rest of the planet got theirs in January, with a note: "Sorry for the delay. My fault. F. Doyle." He signed every one, and he was off the List by the letter G. | ?three They got round with four minutes to spare. Frank came off the List over Peru, carrying a doll's house down a drainpipe. Santa has a crooked nose now. He tells the elves he hit a pigeon.
-TINY: Has a dad with one swollen hand. Holds the other one.
-FRANK: Believes. Tells everybody. Has the hand to prove it.
-SANTA: Has been back for dinner. Sits a long way from Frank.
-HAZEL: Heard about the punch. Is still deciding.
-MO: Slept through the whole thing. Will never forgive anyone.
+## 20 | One Good Punch | Every child in the world got a present that year. | ?van Brooklyn and Queens got theirs by morning. Everybody else got theirs in January, with a note that said, "Sorry it's late. It was my fault. Frank Doyle." He signed every one himself, and he came off the List. | ?three They finished with four minutes to spare. Frank came off the Naughty List somewhere over Peru, sliding down a drainpipe with a dollhouse.
+TINY: Has a dad, and spent his first Christmas with him.
+FRANK: Believes in Santa Claus. Has a sore hand to prove it.
+SANTA: Comes back for dinner every year. Sits a long way from Frank.
+HAZEL: Heard about the punch. Hasn't decided if she forgives him.
+MO: Slept through all of it, and will never forgive anybody.
 
-== d1b.sit | Both of You | December 24, one in the morning | The Doyles' kitchen | Keep them talking | DEC 24
+== d1b.sit | Both of You | December 24, one in the morning | The Doyles' kitchen | Get them to talk | DEC 24
 [kitchen+night; FRANK 1 stand hold:bat; TINY -0.1 up; SANTA -1.6 cover; wide]
-FRANK shock: What did you call me?
+FRANK shock: What did you just call me?
 [TINY stand; cu TINY]
-TINY afraid: Dad. | It says so on the back.
+TINY afraid: I called you Dad. You're my dad. I can prove it.
 [prop photo]
 ~ 2
 [cu FRANK]
-FRANK sad: Anna. | I was going to ring her back.
+FRANK sad: That's Anna. She called me one night, and I was too busy to call her back. Was it about you?
 [TINY 0.2 stand; FRANK 0.8 stand; two TINY FRANK]
-FRANK worry: You're | very big.
-TINY warm: It was vegetables.
+TINY sad: Yes. She died when I was a baby, and Santa took me home. He's really Santa, Dad. He came all this way to meet you, and he's terrified.
 ~ 1.3
 [kitchen+night; FRANK 1.2 sit; TINY 0 stand hold:pot; SANTA -1.3 sit hold:album; wide]
-TINY stern: Sit down, both of you. Nobody hits anybody. I'm making soup.
-FRANK worry: Is he really | him?
-SANTA worry: I'm really me. You're in my chair, I think. No. It's your house.
+TINY stern: So nobody's going to hit anybody. Sit down, both of you. I'm making soup.
+FRANK worry: You raised him? All this time?
+SANTA worry: I did my best. I brought you some photographs, if you'd care to see them.
 [two SANTA FRANK]
 ~ 1.6
-FRANK worry: What was he like? | When he was three?
+FRANK worry (almost afraid to ask): What was he like, when he was little?
 [cu SANTA]
-SANTA warm: He was afraid of the dark. In a place where it's dark for six months.
+SANTA warm: He was afraid of the dark, and at the North Pole it's dark for half the year.
 SANTA warm: So Hazel hung a lamp outside his window, and told him it was a star that liked him.
 [cu FRANK]
-FRANK sad: And four?
+FRANK sad: What about when he was four?
 [two SANTA FRANK]
-SANTA warm: At four he fell in the glue.
-TINY warm: It's page nine, Dad.
-FRANK shock: In the glue?
-SANTA joy: We had to cut him out! He wore a reindeer's haircut until Easter!
+SANTA joy: When he was four, he fell in the glue! We had to cut all his hair off!
 [cu FRANK]
-FRANK joy: Ha! | Ha! Let me see that.
+FRANK joy (bursting out laughing): Ha! In the glue? Show me that one!
 [MO 2.4 stand; fx steps; two FRANK MO]
-MO shock: Dad? Are you laughing? | Is that Santa?
-FRANK warm: Mo! Come here. Come and see your brother in the glue.
+MO shock: Dad, are you laughing? And is that Santa Claus?
+FRANK warm: Mo! Come here, honey. This is your brother. Come and see what he looked like covered in glue!
 [kitchen+dawn; FRANK 1.2 sit; SANTA -1.3 sit; TINY 0 sleep; MO 2.2 sit; fx clock; wide]
-SANTA calm: And that's twenty-six. He'd got too tall for the skis.
-FRANK worry: Hang on. What time is it? | What day is it?
+SANTA calm: And this is his twenty-sixth birthday. That's when he got too tall for his skis.
+FRANK worry: Wait a minute. It's getting light outside. How long have we been talking? What day is it?
 [cu SANTA]
-SANTA shock: Oh, dear. | Oh, dear me. It's the twenty-sixth.
-?? You all talked through Christmas. The whole world is awake, and it has no presents.
-* Tell the world the truth. "Sorry. We were talking." | honest! | You write it on a card. Santa signs it. Frank corrects the spelling. | You told the whole world why Christmas was late. | >d1b.end #truth
-* Say it was the weather. Go! Go now! | sly bold | Frank opens the window. He has a very good fog story. He has used it on Kroll. | You blamed the weather for the latest Christmas in history. | >d1b.end #weather
-* Swap. Santa runs the company, and Dad takes the sleigh. | heart trust bold! | Santa has always wanted to know what people do on a Tuesday. | You gave Santa a publishing company, and gave your father the sleigh. | >d1b.end #swap
+SANTA shock: Oh dear. Oh dear, oh dear. It's the twenty-sixth of December. We've missed Christmas!
+?? You all talked right through Christmas. The whole world is awake, and nobody has any presents. What do you tell them?
+* Tell the truth: "Sorry. We were catching up." | honest! | You write a card for the whole world. Dad checks the spelling. | You told the whole world the truth about why Christmas was late. | >d1b.end #truth
+* Blame the weather, and deliver everything now. | sly bold | Dad calls the newspapers. He tells them all about the terrible fog. | You blamed the fog for the latest Christmas in history. | >d1b.end #weather
+* Trade jobs. Santa rests at Dad's office, and Dad takes the sleigh. | heart trust bold! | Santa has always wondered what people do in an office. | You gave Santa an office job, and you gave your father the sleigh. | >d1b.end #swap
 = d1b.end
 ?truth [prop card]
-?truth FRANK calm: "Christmas is on the twenty-seventh this year. We had some catching up to do." | That's good. That's plain.
+?truth FRANK warm (reading): "Christmas is on the twenty-seventh this year. We had some catching up to do." That's good. That's the best thing I ever published.
 ?weather [prop news "FREAK FOG DELAYS CHRISTMAS"]
-?weather SANTA calm: There wasn't any fog.
-?weather FRANK calm: There's always fog. Shut up and fly.
+?weather SANTA worry: But there wasn't any fog, Frank.
+?weather FRANK sly: There is now. It's in the newspaper. Come on, let's go!
 ?swap [tower; SANTA 0.9 stand hold:phone; PETRA -1.2 stand; fx clink; wide]
-?swap SANTA joy: Hello! Doyle Books! Yes, you can have a year off! Everybody can!
-?swap PETRA joy: Nobody tell Mr. Doyle. I want this one to stay.
+?swap SANTA joy (on the phone): Hello, Doyle Books! You'd like a day off? Of course! Everybody can have a day off!
+?swap PETRA joy: I've worked here for thirty years, and this is the best boss I've ever had.
 [sky; SLEIGH 0 fly; FRANK 0.2 fly; TINY -0.4 fly; act flyby; fx bells; wide]
-FRANK joy: Okay, okay. At four, he fell in the glue. What about five?
-TINY joy: I'll tell you on the way, Dad!
-## 21 | The Twenty-Sixth | It was the latest Christmas ever recorded. Frank Doyle came off the Naughty List somewhere around page forty, and missed it. | ?truth A lot of people read the card, and put down their phones, and went to talk to someone in the kitchen. The twenty-sixth is a holiday now. Nobody gives anything. They just catch up. | ?weather The Weather Service has never been able to explain the fog. There is a man in Brooklyn who laughs every time it is mentioned. | ?swap Doyle Books has the happiest staff in New York. It has not published anything since. Nobody has complained.
-TINY: Makes the soup now. Puts in too much lemon.
-FRANK: Knows all thirty years by heart. Asks to hear four again.
-SANTA: ?swap Has Tuesdays. Loves them. | !swap Has one more person who believes in him. Counts him twice.
-MO: ?swap Has been round the world. Twice. Got a B in geography. | !swap Keeps the glue one by her bed.
-HAZEL: Arrived with a suitcase of drawings. Stayed a month.
+FRANK joy: Okay, so when you were four, you fell in the glue! What happened when you were five?
+TINY joy: I'll tell you on the way, Dad! We've got the whole world to do!
+## 21 | The Twenty-Sixth | It was the latest Christmas ever. Frank came off the Naughty List while he was looking at the photographs, and he didn't even notice. | ?truth People read the card, put down their phones, and went to talk to their families. | ?weather The weather service still can't explain the fog. A man in Brooklyn laughs whenever they try. | ?swap Santa was so kind to the staff at Doyle Books that Frank had to be kind to them, too.
+TINY: Makes the soup every Christmas now.
+FRANK: Knows all thirty years by heart. Likes the glue one best.
+SANTA: ?swap Goes back to the office every Tuesday. He loves meetings. | !swap Isn't afraid of grown-ups anymore.
+MO: ?swap Went around the world twice, and still had to go to school. | !swap Keeps the glue photograph by her bed.
+HAZEL: Came to visit for a day, and stayed for a month.
 
 == d2.coat | The Right Size | December 22, morning | Santa's workshop | Learn to be Santa in two days | DEC 22
 [workshop; TINY 0 santa; HAZEL -1.5 stand hold:page; ELF 1.7 stand; wide]
-HAZEL stern: Say it.
-TINY worry: Ho ho | ho?
-HAZEL tired: You sound as if you've lost something.
-TINY worry: I have lost something. I've lost a dad. | I've never even had him yet.
+HAZEL stern: You have two days to learn how to be Santa Claus. Let's hear you say it.
+TINY worry (nervous, unconvincing): Ho, ho, ho?
+HAZEL tired: You sound as if you're asking a question.
 [two ELF TINY]
-ELF worry: What's Santa doing?
-SANTA@ joy: I'm having a bath! I've never had a December bath!
-TINY warm: Let him. It's been four hundred years.
+ELF worry: Where's the real Santa? Isn't he going to help us?
+SANTA@ joy (from another room, echoing): I'm in the bath! I've never had a day off in December! It's wonderful!
 [cu HAZEL]
-HAZEL calm: Chimneys. How do you get down a chimney?
+HAZEL calm: Let him enjoy it. Now, the chimney. You go in boots first, and you think thin thoughts. Off you go.
 [act chimney; fx crash; wide]
 ~ 1.6
-TINY tired: Not like that.
+TINY tired (from the floor): I don't think my thoughts were thin enough.
 >> d2.practice
 = d2.practice
 [bedroom+night; INGRID 1.2 sleep; TINY -1.6 santa sneak hold:sack; fx soot; wide]
-SANTA@ calm: This is your practice house, lad. Norway. One child, one stocking. In and out. | And don't touch the dog.
+SANTA@ calm (on a small radio): This is your practice house, lad. It's in Norway. There's one child, and one stocking. Whatever you do, don't wake her up.
 [TINY -0.6 santa sneak hold:gift; fx creak; med TINY]
 ~ 1.4
-TINY worry: Boots first. Think thin. | Think | thin.
+TINY worry (whispering): Just put the present in the stocking. Nice and quiet. Nice and...
 [act fall; fx crash; INGRID 1.2 sit; wide]
-INGRID shock: Are you Santa?
+INGRID shock: Are you Santa Claus?
 [cu TINY]
-TINY afraid: Yes. | Ho.
+TINY afraid: Yes. I am. Ho, ho.
 [cu INGRID]
-INGRID stern: Your beard's on upside down.
+INGRID calm: Your beard is on upside down.
 [two TINY INGRID]
-TINY worry: It's windy up there.
-INGRID sad: I wasn't really asleep. I was waiting. | I wanted to ask you if you can bring my grandpa back. He's dead, but Mum says you can do anything.
+INGRID sad: I stayed awake because I have to ask you something. Can you bring my grandpa back? He died, and my mom is so sad.
 [cu TINY]
 ~ 1.6
-TINY sad: Oh.
-TINY sad: No. | I can't. I'm so sorry.
+TINY sad (very gently): No. I'm so sorry. I can't do that. Nobody can.
 [cu INGRID]
 ~ 1.2
-INGRID sad: That's what I thought.
+INGRID sad: I thought so. I just wanted to ask.
 [bedroom+night; INGRID 1.2 sleep; TINY 0 santa sit; wide]
-TINY warm: I'll stay till you're asleep, though.
+TINY warm: I can stay with you until you fall asleep, though. Would you like to tell me about him?
+INGRID warm (sleepy): He made very good waffles.
 ~ 1.6
 >> d2.night
 = d2.night
 [workshop; TINY 0 santa hold:sack; HAZEL -1.5; ELF 1.7; fx clock; two TINY HAZEL]
-HAZEL calm: Again. Boots first. Think thin.
-TINY worry: Hazel? What if I get to Dad's, and I'm no good?
+TINY worry: I did it all wrong, Hazel. I fell over, I woke her up, and I couldn't give her what she wanted.
 [cu HAZEL]
-HAZEL warm: You sat with that little girl for an hour. That's not in the training. | That's just you.
-HAZEL stern: Now do it while you're lifting that sack.
+HAZEL warm: You sat with a sad little girl until she fell asleep. That's the only part of this job I can't teach. You're ready.
 [pole+night; SLEIGH 1.2; KEVIN 2.6; TINY -0.6 santa; HAZEL -1.8 stand; wide]
 ~ 1.2
-HAZEL worry: The others won't pull for you. They only pull for him.
+HAZEL worry: There's a problem. It's Christmas Eve, and the other reindeer will only fly for the real Santa. They won't move.
 [KEVIN 1.9 look; cu KEVIN; fx snort]
 ~ 1.3
 [two TINY KEVIN]
-TINY warm: Kevin? You're afraid of rooftops.
-TINY sad: So am I. I'm mainly afraid of one of them.
+TINY warm: Kevin? You'd do it? But you're afraid of rooftops.
+TINY sad: So am I. There's one in Brooklyn that scares me to death. Let's be scared together.
+[two TINY HAZEL]
+HAZEL calm: And if the sleigh ever gets stuck, love, get people singing. It needs reindeer to steer it, but it's happy people that lift it.
 [SANTA 3.2 stand; wide; fx steps]
-SANTA warm: Good luck, lad. Do your dad last. And don't bother tiptoeing. | He'll be up. He's always up.
+SANTA warm: Good luck, lad. Leave your father's house until last. He'll be awake. He always is.
 [cu TINY]
-TINY calm: What do I say to him?
-SANTA calm: I've no idea. I've always run away.
+TINY worry: What should I say to him?
+SANTA calm: I don't know. I've always been too frightened to stay and find out.
 [sky; SLEIGH 0 fly; TINY 0 santa fly; KEVIN 1.5 fly; act flyby; fx wind; wide]
-TINY joy: Come on, Kevin! We've got the whole world to do!
-!! dodge | Fly the sleigh through the storm! | 10000 0.6 | The sleigh goes down | You fly through it | You come out above the clouds, and every star there is comes with you. | Kevin has seen a rooftop. Kevin has gone the other way. | You flew Santa's sleigh into the worst storm in forty years. | >d2a.trap >d2b.ohio
+TINY joy: Come on, Kevin! We've got the whole world to visit, and Dad's house at the end of it!
+!! dodge | Fly the sleigh through the storm! | 10000 0.6 | The sleigh crashes | You fly through it | You come out above the clouds, under a sky full of stars. | The wind flips the sleigh over, and you fall toward a dark field. | You flew Santa's sleigh into the worst storm in forty years. | >d2a.trap >d2b.ohio
 
-== d2a.trap | Last House | December 24, ten to midnight | The Doyles' roof | Get him off the List | DEC 24
+== d2a.trap | The Last House | December 24, ten minutes to midnight | The Doyles' roof | Get Dad off the List | DEC 24
 [roof+night; SLEIGH 1.9; TINY 0.4 santa stand; act landing; fx land; wide]
-TINY tired: Two billion houses. One left. | Hello, Dad.
+TINY tired: We did it, Kevin. We visited every house in the world, and there's only one left. Hello, Dad.
 [kitchen+night; FRANK 1.1 sit hold:pen; TINY -1.6 santa sneak hold:sack; fx soot; wide]
 ~ 1.5
-FRANK tired: Take the silver. Leave the laptop.
+FRANK tired (not looking up): If you're a burglar, take the silver. Just leave the laptop. I'm working.
 [two TINY FRANK]
-TINY afraid: Ho | ho?
-FRANK calm: Carol put you up to this. How much is she paying you?
+TINY afraid: Ho, ho, ho?
+FRANK calm: Oh, I get it. My wife hired a Santa. How much is she paying you?
 [cu TINY]
-TINY worry: Nothing. It's just the biscuit.
+TINY worry: Nobody's paying me. I came down the chimney.
 [FRANK 1.1 stand; cu FRANK]
-FRANK worry: How did you get in? That chimney's nine inches wide.
-TINY calm: Boots first. Think thin.
+FRANK worry: That's impossible. That chimney's nine inches wide.
+TINY calm: You go in boots first, and you think thin thoughts.
 [wide]
 ~ 1.4
-FRANK shock: There's a reindeer on my fire escape.
+FRANK shock: There's a reindeer looking in my window.
 [cu FRANK]
-FRANK afraid: I stopped believing in you when I was nine. | I wrote you a letter. I didn't get an answer.
+FRANK afraid (shaken): You're real? I stopped believing in you when I was nine. I wrote you a letter, and you never answered it.
 [two TINY FRANK]
-TINY sad: You're on the wrong list, Frank. You've got ten minutes.
-?? Ten minutes to midnight. Your father has just started to believe in Santa Claus, and it's you.
-* Take off the beard. | honest! heart | It comes away in your hand. He looks at your nose. He touches his own. | You took off Santa's beard in front of your father. | >d2a1.beard
-* Keep it on. Ask him what was in the letter. | sly heart | He looks at the floor. He knows it by heart. | You kept the beard on, and asked your father what he had wanted when he was nine. | >d2a2.keep
+TINY sad: I'm sorry, Frank. But I'm here now. You're on the Naughty List, and at midnight you'll be on it forever. You have ten minutes.
+?? Your father believes that you are Santa Claus. You have ten minutes to get him off the Naughty List. What do you do?
+* Take off the beard, and tell him who you really are. | honest! heart | He looks at your nose. Then he touches his own. | You took off Santa's beard in front of your father. | >d2a1.beard
+* Keep the beard on. Ask what he wrote in his letter. | sly heart | He looks at the floor. He still knows it by heart. | You kept the beard on, and asked your father what he had wanted when he was nine. | >d2a2.keep
 
-== d2a1.beard | Ten Minutes | December 24, ten to midnight | The Doyles' kitchen | Let him look | DEC 24
+== d2a1.beard | Ten Minutes | December 24, ten minutes to midnight | The Doyles' kitchen | Get Dad off the List | DEC 24
 [kitchen+night; TINY -0.6 coat stand; FRANK 0.9 stand; cu TINY]
-TINY afraid: I'm not him. I only borrowed the coat. | I'm Anna's boy. I'm yours.
+TINY afraid: I'm not really Santa. I'm only wearing his coat. My name's Tiny. I'm Anna's son, and I'm yours.
 [prop photo]
 ~ 1.8
 [cu FRANK]
-FRANK shock: I've got a son? | I've got a son, and he's Santa?
+FRANK shock: I have a son? And my son is Santa Claus?
 TINY worry: Just for tonight.
 [two TINY FRANK]
-FRANK sad: She laughed like a drain. Do you laugh like that?
-TINY sad: I don't know. | I'll have to find something funny.
-~ 1.5
+FRANK sad: That's why she called me. She said it was important, and I never called her back. I'm so sorry, kid.
+TINY warm: You can still do something about it, Dad. You have nine minutes left.
 [wide]
-FRANK worry: You said ten minutes. What do I do? Do I sign something? | I'm good at signing things.
-TINY calm: You can't sign it, Dad. You've got to do something nice, and not get paid.
+FRANK worry: To get off this list? Okay. What do I do? Do I sign something? I'm good at signing things.
+TINY calm: No. You have to do something kind for somebody, and get nothing for it.
 [cu FRANK]
-FRANK afraid: In ten minutes?
-?? Your father has ten minutes left. He is asking you what nice people do.
-* "Come with me. We missed a house." | trust bold | He goes in for his good hat. | You took your father on the last run of the night. | >d2a1.end #with
-* "Mo's awake. She's always awake. Go and give her this yourself." | heart careful | He stands outside her door for four of the ten. | You sent your father upstairs with a present for Mo. | >d2a1.end #mo
+FRANK afraid: In nine minutes? I haven't done that in thirty years!
+?? Your father wants to change, and he doesn't know how. He is asking you what to do. What do you tell him?
+* "Come with me. There's one baby we haven't visited." | trust bold | He grabs his good hat, and climbs up the chimney after you. | You took your father on the last delivery of the night. | >d2a1.end #with
+* "Take this present up to Mo, and give it to her yourself." | heart careful | He stands outside her door for four of the nine minutes. | You sent your father upstairs with a present for Mo. | >d2a1.end #mo
 = d2a1.end
 ?with [sky; SLEIGH 0 fly; TINY 0 coat fly; FRANK 0.6 fly; act flyby; fx bells; wide]
-?with FRANK joy: You do this every year?
-?with TINY joy: He does! I only do the paperwork!
-?with FRANK afraid: What do I say if they wake up?
-?with TINY joy: "Ho," Dad! You say "ho!"
+?with FRANK joy: We're flying! We're really flying! What do I do when we get there?
+?with TINY joy: You go down the chimney, Dad! Boots first, and think thin thoughts!
+?with FRANK afraid: What if the baby wakes up?
+?with TINY warm: Then you stay with her until she falls asleep.
 !with [bedroom+night; MO 1.2 sit; FRANK -0.8 kneel hold:gift; fx creak; two FRANK MO]
-!with FRANK worry: Hi. I'm | I live downstairs.
-!with MO shock: Dad? It's midnight.
-!with FRANK sad: I know. I've been outside your door a while. I didn't know if you knock.
+!with MO shock: Dad? It's the middle of the night. What are you doing in my room?
+!with FRANK worry (awkward, tender): I brought you a present. I was standing outside your door for a while. I didn't know if I should knock.
 !with [cu MO]
-!with MO warm: You're not very good at this.
-!with FRANK sad: No. | Can I stay and get better?
-## 22 | Ten Minutes | It takes most people a lifetime to get off the Naughty List. | ?with He went down a chimney in Hoboken with a rocking horse under his arm, got stuck, and sang to the baby until she went back to sleep. He came off the List with nineteen seconds left. He was still stuck. | !with Mo got a torch, a book about knots, and her father. He fell asleep on her floor. The clock struck twelve, and the page at the North Pole was blank.
-TINY: Gave the coat back. Kept the dad.
-FRANK: ?with Smells of soot. Won't wash the hat. | !with Knows how to knock now. Practises.
-MO: ?with Was told in the morning. Wants to go next year. | !with Got what she asked for. Took eleven years to arrive.
+!with MO warm: You're not very good at this, Dad.
+!with FRANK sad: I know I'm not. Could I stay for a while, and get better at it?
+## 22 | Ten Minutes | Most people have a whole lifetime to get off the Naughty List. Frank Doyle had nine minutes. | ?with He went down a chimney with a toy horse under his arm, woke up the baby, and sang to her until she fell asleep. He came off the List with nineteen seconds left. | !with He sat on Mo's floor, and she told him about her year. When the clock struck twelve, his name was gone.
+TINY: Gave back the coat, and kept the dad.
+FRANK: ?with Still has soot on his good hat. He won't clean it off. | !with Knocks on Mo's door every night now, to say good night.
+MO: ?with Heard about it in the morning. Wants to go next year. | !with Says it was the best present she ever got.
 SANTA: Says it was the best bath of his life.
-KEVIN: One of the famous ones.
+KEVIN: Pulled the sleigh all by himself. He's famous now.
 
-== d2a2.keep | Age Nine | December 24, five to midnight | The Doyles' kitchen | Answer the letter | DEC 24
+== d2a2.keep | Nine Years Old | December 24, five minutes to midnight | The Doyles' kitchen | Answer his letter | DEC 24
 [kitchen+night; TINY -0.6 santa stand; FRANK 0.9 sit; two TINY FRANK]
-FRANK sad: I asked for a rocking horse. | I got a savings bond.
-TINY sad: Who from?
-FRANK calm: My father. He was at work. He sent it over with a man.
+FRANK sad: I asked you for a rocking horse. I wanted one so badly.
+TINY sad: And what did you get?
+FRANK calm: Nothing from you. My father gave me some money. He was at work, so he had somebody bring it over.
 [cu FRANK]
 ~ 1.5
-FRANK sad: And I thought, okay. That's how it goes. | I'll get a job, then.
+FRANK sad: So I figured that's what grown-ups do. They go to work, and they send money. And that's what I've done ever since.
 [cu TINY]
 ~ 1.4
+TINY sad: Your letter got lost, Frank. We found it this year, behind a cabinet. I'm sorry that it took us fifty years.
 [kitchen+night; TINY -0.6 santa give hold:horse; FRANK 0.9 stand; fx paper; wide]
-TINY warm: It's a bit late. | We found it behind the letter Q.
+TINY warm: Merry Christmas.
 [cu FRANK]
 ~ 2
-FRANK shock: It's got a crooked eye.
-TINY warm: They all have. That's how they look back at you.
+FRANK shock (like a little boy): It's my rocking horse. Its eyes are a little bit crooked.
+TINY warm: That's because somebody painted them by hand.
 [two TINY FRANK]
-FRANK sad: I'm fifty-nine years old. | What am I supposed to do with a rocking horse?
+FRANK sad (laughing and crying): I'm fifty-nine years old. What am I going to do with a rocking horse?
 [cu TINY]
-TINY calm: You've got a little girl upstairs, Frank. | You'll think of something.
+TINY warm: You have a little girl upstairs, Frank. I think you'll know what to do.
 [-TINY; FRANK 0.4 kneel; act door; fx door; wide]
 ~ 1.8
-?? There was a note on the horse. You wrote it in the sleigh, over Queens.
-* "Mo sings at six tomorrow. Go." | careful heart | It is not signed. He turns it over twice. | You left your father a note about Mo, and didn't sign it. | >d2a2.end #mosings
-* "You have a son. He was the one in the coat." | honest! bold | He is out of the back door before he has finished the sentence. | You told your father who you were, in a note. | >d2a2.end #coat
+?? You are gone, and your father has found a note tied to the horse. You wrote it on the way here. What does it say?
+* "Mo sings at six tomorrow. Go and hear her." | careful heart | He turns it over, to see who signed it. Nobody did. | You left your father a note about Mo, and didn't sign it. | >d2a2.end #mosings
+* "You have a son. He was the one in the red coat." | honest! bold | He is running up to the roof before he finishes reading. | You told your father who you were, in a note. | >d2a2.end #coat
 = d2a2.end
-?mosings [prop noteback "MO SINGS AT SIX TOMORROW. GO."]
-?mosings ~ 1.8
+?mosings [prop noteback "MO SINGS AT SIX TOMORROW. GO AND HEAR HER."]
+?mosings ~ 2.2
 ?mosings [square+night; CROWD 0; MO 0.6 stand; FRANK -1.2 stand; act carol; two FRANK MO]
-?mosings MO shock: You came.
-?mosings FRANK warm: I got a note. | I've got something to show you at home. It's got a crooked eye.
-?coat [prop noteback "YOU HAVE A SON. HE WAS THE ONE IN THE COAT."]
-?coat ~ 1.8
+?mosings MO shock: Dad! You came! How did you know what time it was?
+?mosings FRANK warm: Somebody left me a note. You were wonderful, Mo. Come on home. I've got a horse I want you to meet.
+?coat [prop noteback "YOU HAVE A SON. HE WAS THE ONE IN THE RED COAT."]
+?coat ~ 2.2
 ?coat [roof+night; FRANK -0.6 up; act sleighpass; fx bells; wide]
-?coat FRANK shock: Come back! | COME BACK!
+?coat FRANK shock (yelling at the sky): Wait! Come back! You're my son! Come back!
 ?coat [sky; SLEIGH 0 fly; TINY 0 santa fly; cu TINY]
-?coat TINY joy: Merry Christmas, Dad! I'll use the front door next time!
-## 23 | Age Nine | A letter from 1974 was answered, fifty years late, at four minutes to midnight. | ?mosings He went. He sat in the front row with a rocking horse on his knee. He has never found out who the tall man was. He leaves two biscuits out every year, and a chair. | ?coat He stood on the roof until the bells were gone. Then he moved the printer out of the back bedroom. On New Year's Day, at nine in the morning, somebody very tall knocked on the front door.
-TINY: ?mosings Goes past every year. Has the biscuits. Sits in the chair. | ?coat Has a room. Hits his head on it.
-FRANK: Off the List with a minute left. He was laughing at a horse.
-MO: ?mosings Has a horse, and a dad on Tuesdays. And Wednesdays. | ?coat Has a horse and a brother. Has named them both Gerald.
-SANTA: Asked how it went. Had to be passed a towel.
-ELF: Made that horse. Remembers the eye.
+?coat TINY joy (calling down): Merry Christmas, Dad! I'll come back tomorrow! I'll use the front door!
+## 23 | Nine Years Old | A little boy's letter was answered, fifty years late. Frank came off the Naughty List laughing, with his arms around a rocking horse. | ?mosings He has never found out who was under that beard. Every Christmas Eve he leaves out two cookies and an extra chair, just in case. | ?coat On Christmas morning, somebody very tall knocked on his front door. Frank had been sitting beside it all night.
+TINY: ?mosings Stops by every Christmas Eve. Sits in the chair. | ?coat Has his own room now. Hits his head on the door.
+FRANK: ?mosings Hasn't missed a concert since. | ?coat Has a son, a daughter, and a horse.
+MO: ?mosings Loves the horse. Loves having her dad there more. | ?coat Has a horse, and a brother who can almost ride it.
+SANTA: Asked how it went, from the bath.
+ELF: Made that horse. Remembers painting the eyes.
 
-== d2b.ohio | The Ohio Christmas | December 24, eleven at night | A field in Ohio | Get up | DEC 24
+== d2b.ohio | The Ohio Christmas | December 24, eleven at night | A field in Ohio | Save Christmas | DEC 24
 [field+night; SLEIGH 1.3 wreck; TINY -0.4 santa lie; KEVIN 2.7; act wreck; fx crash; wide]
 ~ 1.8
-TINY tired: Kevin? | Kevin, are you all right?
+TINY tired (groaning): Kevin? Are you okay?
 [cu KEVIN; fx snort]
 ~ 1.2
 [TINY santa sit; two TINY KEVIN]
-TINY sad: That's four billion presents. | They're all over Ohio.
+TINY sad: The sleigh's broken, and the presents are scattered all over the field.
 [prop scatter]
-TINY sad: I had one thing to do. I had to do Christmas, and then get my dad off the List. | That's two things. I couldn't do either of them.
+TINY sad: I had to do Christmas, and then I had to help my dad. I've ruined both of them.
 [BARB -2 stand hold:torch; TINY -0.4 santa stand; fx steps; wide]
-BARB calm: You all right there, mister? | You're in my corn.
-TINY sad: I'm sorry about your corn.
-BARB calm: It's December. There isn't any corn. | Is that a reindeer?
-TINY tired: That's Kevin. He isn't one of the famous ones.
+BARB calm: Evening. Are you all right there, mister? I heard a crash. This is my field.
+TINY sad: I'm so sorry about your field. I was trying to be Santa, and I'm not very good at it.
 [two BARB TINY]
-BARB worry: My kids said they saw Santa crash. I said, go to sleep. | There's a doll's house in my gutter.
+BARB warm: My kids told me they saw Santa fall out of the sky, and I told them to go back to bed. I guess I owe them an apology.
+BARB calm: How many presents are we talking about?
+TINY sad: All of them. For everybody in the world.
 [field+night; TINY 0 santa stand; BARB -1.3 stand hold:phone; CROWD 2 line; fx truck; wide]
 ~ 1.2
-BARB calm: I rang the Hendersons. They rang everybody. That's the whole of Darke County, and their trucks. | What do we do?
-?? Four thousand people from Ohio, four billion presents, and eight hours.
-* "Take one each, and drive. As far as you can. Give it to somebody." | trust! bold | Barb puts it on the radio. By midnight there are headlights in every direction. | You asked Ohio to deliver Christmas, and Ohio did. | >d2b.end #drive
-* "Pick them all up. We sort them. Properly. By the List." | careful steel | You are very good at A to C. It turns out nobody has done D. | You sorted Christmas by hand, in a barn in Ohio. | >d2b.end #sort
+BARB warm: Well, I called my neighbors, and they called theirs. That's everybody in the county, with their trucks. Just tell us what to do.
+?? Hundreds of people have come to help you. It is nearly midnight. How do you save Christmas?
+* "Take whatever you can carry, and drive! Give it to anyone you meet!" | trust! bold | They all start their engines at once. | You asked the people of Ohio to deliver Christmas. | >d2b.end #drive
+* "Sing with me! It's the only thing that can lift a broken sleigh!" | heart! bold | Nobody moves. Then Barb starts to sing, very loudly. | You got a whole county singing in a field, to lift a broken sleigh. | >d2b.end #sing
+* "Let's sort them all first, so that everybody gets the right one." | careful steel | Barb opens up her barn, and puts on some coffee. | You sorted every present in the world, in a barn in Ohio. | >d2b.end #sort
 = d2b.end
 ?drive [field+night; TINY 0 santa stand; BARB -1.3 stand; act trucks; fx truck; wide]
-?drive BARB shock: Look at that. You can see them all the way to Indiana. | They're ringing people. It's gone past us. There's somebody driving in France.
-?drive TINY joy: It's not even their job!
+?drive BARB shock: Would you look at that! There are headlights all the way to Indiana! People are passing them on to other people!
+?drive TINY joy: They're all helping! And they don't even know who the presents are for!
+?sing [field+night; SLEIGH 0.7; KEVIN 2.6; TINY -0.6 santa up; BARB -1.9 up; CROWD 0; act carol; fx bells; wide]
+?sing ~ 2.4
+?sing BARB joy: It's moving! Louder, everybody! It's coming right up off the ground!
+?sing [sky; SLEIGH 0 fly; TINY 0 santa fly; KEVIN 1.5 fly; act flyby; fx bells; wide]
+?sing TINY joy: It's flying! Thank you, Ohio! Don't stop singing! I can hear you from up here!
 ?sort [field+dawn; TINY 0 santa sit; BARB -1.4 stand hold:mug; SANTA 1.8 stand; wide]
-?sort BARB tired: That's all of E. | It's Christmas morning, mister.
-?sort SANTA sad: Tiny. Lad. It's all right. | Move up. I'll take F.
+?sort BARB tired: It's Christmas morning, and we've only sorted up to the letter E.
+?sort SANTA warm: I got out of the bath as soon as I heard. You should have called me, lad. Move over, and I'll do F.
 [street+dawn; TRUCK 1.4; TINY 0.2 coat stand hold:gift; FRANK -1.4 stand; act door; fx doorbell; wide]
-?drive TINY tired: I got a lift. I had one left. | It says Doyle.
-?sort TINY tired: We got to D on the sixth of January. I'm sorry it's late. | It says Doyle.
+?drive TINY tired: Good morning. A lady named Barb gave me a ride. I have one last present, and it's for Frank Doyle.
+?sing TINY tired: Good morning. I've delivered every present in the world but one, and it's for Frank Doyle.
+?sort TINY tired: Good morning. I'm sorry this is twelve days late. We only just got to D. It's a present for Frank Doyle.
 [cu FRANK]
-FRANK tired: Who's it from? | I'm not expecting anything.
+FRANK tired: That's me. But I didn't order anything. Who's it from?
 [two TINY FRANK]
-TINY sad: It's a bit battered. It's been in a field. | It's me.
-## 24 | The Ohio Christmas | It is still the only Christmas ever delivered by Chevrolet. | ?drive People gave the parcels to whoever was next. A man in Dayton got a doll's house, and he has never been so happy. Nobody got what they had asked for. Nobody has ever stopped talking about it. | ?sort It took until the sixth of January. Half of Darke County learned the alphabet by lantern. In Ohio they still leave a chair out for whoever is doing F.
-TINY: Has corn in his beard. Has a father in Brooklyn.
-FRANK: Still on the List. Rang Ohio to say thank you. Hazel has hopes.
-BARB: Runs the Midwest route now. Nobody argues.
-SANTA: ?drive Slept through it. Woke up to forty million thank-you letters. | ?sort Did F. Did G. Was very quiet, and very useful.
-KEVIN: Lives in Ohio. It's flat.
+TINY afraid (gathering his courage): It's from Anna. She called you once, to tell you about it. It's me. I'm your son.
+[cu FRANK]
+~ 1.6
+FRANK shock (overcome): You'd better come inside. You look frozen.
+## 24 | The Ohio Christmas | !sing It is the only Christmas that was ever delivered by pickup truck. | ?drive Nobody got what they had asked for. They got whatever a stranger handed them, and most of them say it was the best one ever. | ?sing A field full of strangers sang a broken sleigh back into the sky. Just before midnight, Frank heard them on the radio. He put down his work, woke up Mo, and sang along with her. That was enough to take him off the Naughty List. | ?sort It took them until the sixth of January. Everybody got the right present, and half of Ohio is now very good at the alphabet.
+TINY: Has two new friends in Ohio, and a father in Brooklyn.
+FRANK: !sing Stayed on the Naughty List. But he let Tiny in, and that's a start. | ?sing Off the List. Still doesn't know the words.
+BARB: Delivers to the whole Midwest now. Santa asked her to.
+SANTA: ?drive Slept through it all, and woke up to a million thank-you letters. | ?sing Heard the singing from the bath, and joined in. | ?sort Did F and G. Was very quiet, and very helpful.
+KEVIN: Lives in Ohio. It's nice and flat.

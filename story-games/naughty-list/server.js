@@ -68,7 +68,7 @@ const server = http.createServer((req, res) => {
     'Content-Length': end - start + 1,
     ...(range ? { 'Content-Range': 'bytes ' + start + '-' + end + '/' + size } : {}),
     'Content-Type': types[file.split('.').pop()] || 'application/octet-stream',
-    'Cache-Control': /^\/(voice\/.*mp3|audio\/.*mp3|vendor|fonts)/.test(file) ? 'public, max-age=3600' : 'no-store',
+    'Cache-Control': /^\/(voice\/.*mp3|audio\/.*mp3|fonts)/.test(file) ? 'public, max-age=3600' : 'no-store',
     'Content-Security-Policy':
       "default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
   });

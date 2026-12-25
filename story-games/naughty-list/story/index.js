@@ -3,7 +3,7 @@
 // This file reads them. How a script is written (README.md has the longer version):
 //   == part.node | Title | when | where | goal | DAY      a node with a chapter title       = part.node      a node without one
 //   [set+light; WHO x pose hold:thing; -WHO; cu WHO; prop thing; act something; fx sound]   the picture from here on
-//   WHO mood: text      a spoken line; "|" is a breath. WHO@ is heard, not seen.      ~ 1.5      a silent moment of 1.5 seconds
+//   WHO mood (how): text      a spoken line; "how" is a note for the actor, never shown; "|" is a breath. WHO@ is heard, not seen.      ~ 1.5      a silent moment of 1.5 seconds
 //   ?flag / !flag       in front of any of these: only if the story has (or has not) got that flag
 //   ?? question   * answer | what it says about you | what happens | how the ending recalls it | >node #flag ?needs | flag why it is shut once that flag is set
 //   !! kind | what to do | ms need | not full | full | note if full | note if not | recalled as | >full >notfull !flagIfNot
@@ -15,15 +15,15 @@ const cast = {
   TINY: { name: 'Tiny', role: 'raised by elves, six foot five', color: '#7fd08a' },
   HAZEL: { name: 'Hazel', role: 'head of the Department of Lists', color: '#f2b6c6' },
   SANTA: { name: 'Santa', role: 'you know who he is', color: '#ff8a7a' },
-  FRANK: { name: 'Frank', role: 'runs a publishing company, and nothing else', color: '#f2c56b' },
+  FRANK: { name: 'Frank', role: 'runs a book company, and is never home', color: '#f2c56b' },
   MO: { name: 'Mo', role: 'Frank\'s daughter, eleven', color: '#8fd3f0' },
-  KROLL: { name: 'Vivian Kroll', role: 'owns the biggest toy shop in the world', color: '#d9b8ff' },
-  DEE: { name: 'Dee', role: 'has seen everything twice', color: '#ffd84f' },
+  KROLL: { name: 'Vivian Kroll', role: 'owns the biggest toy store in the world', color: '#d9b8ff' },
+  DEE: { name: 'Dee', role: 'has driven a cab for thirty years', color: '#ffd84f' },
   PELL: { name: 'Officer Pell', role: 'New York police', color: '#9db7e8' },
   CAROL: { name: 'Carol', role: "Frank's wife", color: '#a8e0d2' },
   ELF: { name: 'Bixby', role: 'makes rocking horses', color: '#c5e08a' },
   KID: { name: 'Beatrix', role: 'knows what she wants', color: '#ffc2a1' },
-  ROBBER: { name: 'Leonard', role: 'robbing a shop', color: '#c8c8c8' },
+  ROBBER: { name: 'Leonard', role: 'having a very bad night', color: '#c8c8c8' },
   PETRA: { name: 'Mrs. Petrakis', role: 'Frank\'s secretary', color: '#d7c2e6' },
   INGRID: { name: 'Ingrid', role: 'not asleep, seven', color: '#ffc2a1' },
   GUARD: { name: 'Border guard', role: 'twelve minutes from the end of her shift', color: '#b9c98f' },
@@ -95,7 +95,7 @@ function read(file) {
     if (c) line = c[3].trim();
     if ((m = /^\[(.*)\]$/.exec(line))) item.pic = picture(m[1]);
     else if ((m = /^~ ([\d.]+)$/.exec(line))) item.beat = m[1] * 1000;
-    else if ((m = /^([A-Z]+)(@?) (\w+): (.+)$/.exec(line)) && cast[m[1]] && MOODS.has(m[3])) Object.assign(item, { who: m[1], radio: !!m[2], mood: m[3], say: m[4].trim() });
+    else if ((m = /^([A-Z]+)(@?) (\w+)(?: \((.+?)\))?: (.+)$/.exec(line)) && cast[m[1]] && MOODS.has(m[3])) Object.assign(item, { who: m[1], radio: !!m[2], mood: m[3], how: m[4] || '', say: m[5].trim() });
     else bad('cannot read this');
     n.items.push(item);
   });
@@ -164,7 +164,7 @@ function lines(node, s) {
       continue;
     }
     if (!it.radio && !cues.prop) pic = follow(pic, it.who, out.length);
-    const l = it.beat ? { beat: it.beat, text: '' } : spoken({ who: it.who, say: it.say, mood: it.mood, radio: it.radio });
+    const l = it.beat ? { beat: it.beat, text: '' } : spoken({ who: it.who, say: it.say, mood: it.mood, how: it.how, radio: it.radio });
     out.push({ ...l, pic: { ...pic, prop: cues.prop || null, act: cues.act || null }, fx: cues.fx || '' });
     cues = {};
   }

@@ -2746,9 +2746,9 @@
      "id": "st_d2",
      "say": "st_d2n3",
      "who": "marcus",
-     "shot": "cu",
+     "shot": "upside",
      "mood": "panic",
-     "gest": "wavearm",
+     "gest": "none",
      "look": "dee",
      "text": "He's got me! Dee, he's really strong! Give him the case!"
     },
@@ -3975,7 +3975,26 @@
     {
      "id": "up_lobbylight",
      "act": "lobbylight",
-     "len": 3.4
+     "len": 3.4,
+     "if": "!marcus&&!toby"
+    },
+    {
+     "id": "up_lobbylight_m",
+     "act": "lobbylight_m",
+     "len": 3.4,
+     "if": "marcus&&!toby"
+    },
+    {
+     "id": "up_lobbylight_t",
+     "act": "lobbylight_t",
+     "len": 3.4,
+     "if": "!marcus&&toby"
+    },
+    {
+     "id": "up_lobbylight_mt",
+     "act": "lobbylight_mt",
+     "len": 3.4,
+     "if": "marcus&&toby"
     }
    ],
    "fx": {},
@@ -4434,7 +4453,7 @@
      "who": "marcus",
      "shot": "upside",
      "mood": "upset",
-     "gest": "wavearm",
+     "gest": "none",
      "look": "dee",
      "text": "Dee? He won't put me down.",
      "if": "mc==1"
@@ -4636,7 +4655,26 @@
     {
      "id": "go_rundoor",
      "act": "rundoor",
-     "len": 2.8
+     "len": 2.8,
+     "if": "!mout&&!tout"
+    },
+    {
+     "id": "go_rundoor_m",
+     "act": "rundoor_m",
+     "len": 2.8,
+     "if": "mout&&!tout"
+    },
+    {
+     "id": "go_rundoor_t",
+     "act": "rundoor_t",
+     "len": 2.8,
+     "if": "!mout&&tout"
+    },
+    {
+     "id": "go_rundoor_mt",
+     "act": "rundoor_mt",
+     "len": 2.8,
+     "if": "mout&&tout"
     }
    ],
    "fx": {},
@@ -6486,7 +6524,7 @@
      "id": "desk5",
      "say": "desk5n3",
      "who": "guest",
-     "shot": "garycu",
+     "shot": "coatman",
      "mood": "polite",
      "gest": "reach",
      "look": "front",
@@ -6557,7 +6595,7 @@
      "id": "cities3",
      "say": "radio3n2",
      "who": "guest",
-     "shot": "chaircu",
+     "shot": "athome",
      "mood": "polite",
      "gest": "none",
      "look": "front",
@@ -6567,7 +6605,7 @@
      "id": "cities4",
      "say": "radio4n2",
      "who": "dee",
-     "shot": "athome",
+     "shot": "cu",
      "mood": "haunted",
      "gest": "none",
      "look": "front",
@@ -6654,7 +6692,7 @@
    ]
   },
   "thirst": {
-   "set": "lobbydawn",
+   "set": "lobbydark",
    "beats": [
     {
      "id": "thirst_drytaps",

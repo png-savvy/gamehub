@@ -114,7 +114,7 @@ async function raise() {
   } catch (e) {
     console.error(e);
     raise.busy = false;
-    return toast('This browser could not open the stage. Try Chrome, Edge or Safari with 3D graphics turned on.');
+    return toast('This browser could not open the stage. Try an up-to-date Chrome, Edge or Safari.');
   }
   stage.talk.level = SND.level;
   let last = performance.now();

@@ -1,438 +1,422 @@
 # Road C: Take the whole Naughty List. You know what everybody on Earth has done.
-== c.steal | Everybody's Business | December 22, five in the morning | A pier in Brooklyn | Find Frank Doyle | DEC 22
+== c.steal | Everybody's Secrets | December 22, five in the morning | A pier in Brooklyn | Find Frank Doyle | DEC 22
 [pier+night; TINY 0 stand hold:book; fx horn; wide]
-TINY warm: Thank you, Captain! Thank you for the ride!
-TINY worry: And I'm sorry about what I read out. I'm sure she's forgiven you.
+TINY warm (calling out): Thank you for the ride, Captain! And I'm sorry I read your page out loud to the crew!
 [prop book]
-TINY calm: Every name there is. It writes itself. | Somebody in Peru has just pushed in front in a queue.
+TINY calm: The Naughty List. Every bad thing anybody ever did is in here, and it writes itself. It will help me find Dad.
 [street+night; TINY -1 stand hold:book; CAB 1.4; DEE 0.4 stand; fx car; wide]
-DEE tired: You getting in, or are you a statue?
-TINY joy: A yellow car! | Hello! I'm Tiny.
-DEE tired: Sure you are.
+DEE tired: Are you getting in, honey, or are you just going to stand there with that big book?
+TINY joy: Yes, please! Hello! I'm Tiny. I've never been in a taxi before!
 [cab; DEE 0.6 sit; TINY -0.6 sit hold:book; wide]
-DEE calm: Where to, Tiny?
-TINY calm: Doyle Books, please. My dad works there. | You're Dee. You took forty dollars out of your sister's purse in 1988.
+DEE calm: Well, you picked a good one. I'm Dee. Where are we going?
+TINY calm: To Doyle Books, please. My dad works there. Dee Morales. You're in here! You took forty dollars from your sister's purse in 1988.
 [act brake; fx brake; cu DEE]
-DEE shock: What did you say?
+DEE shock: What did you just say to me?
 [cu TINY]
-TINY worry: It's all right. You put sixty back. That's why it's crossed out.
+TINY worry: It's okay! It says you felt bad, and you put sixty dollars back. So it's crossed out.
 [two DEE TINY]
-DEE afraid: Nobody knows that. I never told anybody that. | Who are you?
-TINY warm: I'm from the North Pole. I've stolen the Naughty List.
+DEE afraid: I never told anybody about that. Nobody in the world knows about that. What is that book?
+TINY warm: It's the Naughty List. I borrowed it from the North Pole.
 [cu DEE]
 ~ 1.3
-DEE calm: Eleven years sober. | Eleven years, and today of all days, this gets in my cab.
-[two DEE TINY]
-DEE sly: What's it say about my landlord?
-TINY calm: How long have you got?
+DEE calm (deciding to go with it): Okay. I've driven a cab in this city for thirty years. I guess it was only a matter of time.
 [street+night; CAB 2.4; TINY -0.6 stand hold:book; DEE 1.1 stand; ROBBER -2 stand hold:bat; fx glass; wide]
-DEE afraid: Get down. That guy's robbing the bodega.
-TINY worry: Which one's he? | Oh. That's Leonard.
-TINY calm: Leonard? It says here you carried Mrs. Lee's shopping. Every week. For a year.
+DEE afraid: Get down! That man's robbing the grocery store!
+TINY worry: Wait, I know him. He's in the book, too. That's Leonard.
+TINY calm (kindly, calling out): Leonard? It says you used to carry Mrs. Lee's groceries home for her every week. Isn't this her store?
 [cu ROBBER]
-ROBBER shock: Who said that?
-TINY warm: It's written down. | It also says you had a goldfish.
+ROBBER shock: How do you know that? Who are you?
+TINY warm: It's all written down here. You did it for a whole year, and you never told anybody.
 >> c.word
 = c.word
 [street+night; TINY -0.4 stand hold:book; ROBBER -1.6 kneel; DEE 1.2 stand; two TINY ROBBER]
-ROBBER sad: I never told anybody about the goldfish.
-TINY sad: It's all right, Leonard. It's a big book. Everybody's got a goldfish.
+ROBBER sad (breaking down): I lost my job. I didn't know what else to do. I can't believe I was going to rob Mrs. Lee.
+TINY sad: You haven't done it yet, Leonard. You could just say sorry about the window.
 [-ROBBER; fx steps; two DEE TINY]
-DEE shock: You know what you've got there? | You've got the whole city in there.
-DEE worry: Don't show that to anybody. I mean it. There are people who'd kill for one page.
+DEE shock: You talked a man out of a robbery by reading to him. Do you know what you've got there?
+DEE worry: That book has everybody's secrets in it. There are people who would do anything to get it. Don't you show it to anyone.
 >> c.page
 = c.page
 [diner; DEE 0.8 sit hold:mug; TINY -0.7 sit hold:book; fx clink; wide]
-DEE calm: Your dad's place doesn't open till nine. Eat your eggs. | You're allowed to eat, right? You're not going to turn into something?
-TINY warm: They've got faces! You've put a face on my eggs!
-DEE tired: That's how they come, Tiny.
+DEE calm: Your dad's office doesn't open until nine, so we've got time for breakfast. Eat your eggs, honey.
+TINY warm: Somebody made my eggs into a smiling face!
+TINY joy: And the sign says these pancakes are world famous! Is the cook here? I'd like to shake his hand!
+DEE warm: Honey, every diner in New York says that.
+TINY shock: They're all world famous? What a city!
 [cu DEE]
-DEE worry: Can I ask you something? | How long's mine?
-TINY calm: Your page? It's about average.
-DEE worry: What's average?
-[two TINY DEE]
-TINY calm: Longer than people think. | It's hardly ever what they think, either.
+DEE worry: Tiny, can I ask you something? There's a night I don't remember. It was Christmas Eve, eleven years ago. I was still drinking then.
+DEE sad: I was supposed to pick my daughter up from school. I've always been afraid that I drove drunk, with her in the car. I never dared to ask her.
+[cu TINY]
+TINY sad: Do you want me to look?
 [cu DEE]
-DEE sad: There was a night. Eleven years ago, on Christmas Eve. I was supposed to pick up my kid. | I don't remember it. I never had the nerve to ask her.
-DEE afraid: It's in there, isn't it? What I did.
+DEE afraid: I haven't had a drink since that night. Yeah. I think I need to know.
 [prop deepage]
-TINY sad: Yes. | It's in there.
-TINY warm: "Sat outside the school in the cab, crying. Didn't drive."
+TINY warm (reading, gently): It says, "Sat outside the school in the cab, crying. Didn't drive."
 [cu DEE]
 ~ 1.4
-DEE sad: I didn't drive. | Eleven years. I didn't drive.
+DEE sad (crying with relief): I didn't drive. Eleven years I've been scared of that, and I didn't drive.
 >> c.crowd
 = c.crowd
 [street; TINY 0 stand hold:book; DEE 1.3 stand; CROWD -1.8 line; prop news "HE KNOWS WHAT YOU DID"]
 ~ 2
 [street; TINY 0 stand hold:book; DEE 1.3 stand; CROWD -1.8 line; fx crowd; wide]
-DEE tired: I went for coffee. I was gone ten minutes. | There's four hundred people here.
-TINY worry: They want to know what's on their page. Half of them want it read out. The other half want it burned.
+DEE worry: Leonard talked to a reporter. You're on the front page, and now there are four hundred people here.
+TINY worry: They all want to see their page. Half of them want me to read it, and the other half want me to burn it.
 [cu DEE]
-DEE worry: Wait. Who's this guy? He's pushed in front of everybody.
+DEE worry: Wait a second. Who's this guy, pushing to the front?
 [FRANK -1.2 stand hold:phone; fx steps; med FRANK]
-FRANK joy: You! Are you the guy with the book? | Frank Doyle. Doyle Books.
+FRANK joy: Hey! You're the guy with the book! I've been looking all over for you. Frank Doyle, of Doyle Books.
 [cu TINY]
 ~ 1.5
-TINY shock: It's you.
+TINY shock (breathless): It's you.
 [two FRANK TINY]
-FRANK joy: Is it true? It's got everybody in it? Everybody on Earth?
-FRANK joy: Do you know what that is? That's two billion copies! Everybody would buy it, to see if they're in it!
+FRANK joy: Is it true? You've got everybody's secrets in there? I want to publish it! Everybody on Earth will buy a copy, just to see what it says about them!
 [two DEE TINY]
-DEE worry: Tiny. Is that | him?
+DEE worry (low): Tiny, is that him? Is that your dad?
 [cu FRANK]
-FRANK warm: Kid, I've waited my whole life for you to walk in.
-?? Your father has never smiled at anybody like that. He is smiling at the book.
-* Give it to him. | trust bold | He carries it to the cab himself. He carries it like a baby. | You gave your father the Naughty List. | >c1.favour
-* "Can I read you one page first? It's yours." | honest! careful | He looks at his watch. "One page," he says. | You asked your father to listen to his own page. | >c2.desk
+FRANK warm: Kid, my company's going broke. I've been waiting my whole life for somebody to walk in with a book like this.
+?? Your father doesn't know who you are. He is smiling, but he's smiling at the book. What do you do?
+* Give him the book. It will make him happy. | trust bold | He hugs the book. Then he drives you to his office. | You gave your father the Naughty List. | >c1.favour
+* Ask him to listen to his own page first. | honest! careful | "My page?" he says. He looks at his watch. "Okay. Make it quick." | You asked your father to listen to his own page. | >c2.desk
 
-== c1.favour | My Boy | December 23, morning | Doyle Books, top floor | Make him proud | DEC 23
+== c1.favour | That's My Boy | December 23, morning | Doyle Books, top floor | Make Dad proud | DEC 23
 [tower; FRANK 0.9 stand hold:book; TINY -0.7 stand; DEE -2.4 stand; wide]
-FRANK joy: "Peel, Arthur. Read somebody else's postcard." It's beautiful! It's all like this!
-TINY warm: There's one more thing. | I'm your son.
+DEE tired: Sorry we're late, Mr. Doyle. I couldn't get him out of your revolving door.
+TINY joy: I went around forty-one times! It's a ride, and it's free!
+FRANK joy: This is incredible! Listen to this one. "Arthur Peel. Reads his neighbor's mail." I can sell this in every country in the world!
+TINY warm: I'm glad you like it. There's something else I have to tell you. I'm your son.
 [prop photo]
 ~ 1.5
 [cu FRANK]
-FRANK shock: Anna's boy? | You're mine?
+FRANK shock: That's Anna. You're Anna's boy? You're my son?
 [two TINY FRANK]
-FRANK joy: My son brought me this? My own son? | That's my boy! That's my boy!
+FRANK joy: My own son found me the biggest book in history! That's my boy! That's my boy!
 [cu TINY]
-TINY joy: He said it twice, Dee.
+TINY joy: Did you hear that, Dee? He called me his boy!
 [KROLL 2.2 stand; fx steps; wide]
-KROLL calm: Mr. Doyle. I'm told you have a book that isn't a duck. | I don't believe a word of it.
-FRANK sly: Read her hers, Tiny.
+KROLL calm: Good morning, Mr. Doyle. I've come to close your company down. I hear you have some silly story about a magic book.
+FRANK sly: It's not a story. Tiny, read Vivian Kroll her page.
 [prop krollpage; fx paper]
-TINY calm: "Kroll, Vivian. Age six. Wrote to Santa for her mother to get well. | Got a doll. Cut off its hair."
+TINY calm (reading, then slowing as he realizes): "Vivian Kroll, age six. Wrote to Santa for her mother to get well. Got a doll. Cut off its hair."
 [cu KROLL]
 ~ 1.4
-KROLL afraid: Close it. | How much do you want for it?
+KROLL afraid (shaken): Close it. Close that book. How much do you want, to keep that quiet?
 [cu FRANK]
-FRANK joy: Ha! | Did you see her face?
+FRANK joy: Ha! Did you see her face? She's finally scared of me!
 [two DEE TINY]
-DEE worry: Yeah. I saw it.
-TINY sad: I saw it, too.
+DEE worry (low): I saw her face. She was a little girl whose mother died, Tiny.
+TINY sad: I know. I didn't like doing that.
 >> c1.crown
 
 = c1.crown
 [tower; TINY -0.7 stand hold:book; FRANK 0.9 stand hold:phone; DEE -2.2 stand; fx clock; wide]
-FRANK joy: Christmas Eve! Six o'clock, Times Square! Every screen they've got! | The biggest book in the history of books!
+FRANK joy: I've rented every screen in Times Square for tomorrow night! We'll put the whole book up in lights, and by morning everybody will want a copy!
 [two TINY FRANK]
-TINY worry: Dad? You're still on it. You've got till midnight.
-FRANK calm: Who cares? I'll be the guy who owns it.
+TINY worry: But Dad, you're in the book, too. If you're still on the List at midnight tomorrow, you're on it forever.
+FRANK calm: Who cares about that? I'm going to be the man who owns the List.
 [cu TINY]
-TINY worry: There's one more thing. There's an eraser. It was in the spine.
+TINY worry: There is one other thing we could do. The eraser was tucked inside the cover.
 [prop rubber]
-TINY afraid: What is rubbed out of the book never happened.
+TINY afraid: If you rub something out of this book, it never happened. Hazel says we must never use it on people.
 [cu FRANK]
 ~ 1.4
-FRANK calm: Huh. | Never happened?
-?? The List, the eraser, and a father who is proud of you at last. What is the book for?
-* Everybody. Put it up on the big screens, like he wants. No more secrets. | honest! bold | He puts his arm round you all the way to Times Square. | You put the whole Naughty List up in lights. | >c1a.square
-* You two. Don't print it. Keep it. Everybody will do what you say. | steel! sly | Frank thinks about it. Then he sits you down in his own chair. | You and your father kept the Naughty List for yourselves. | >c1b.chair
-* Him. Rub out the worst thing he ever did. | heart careful! | It is one short line. "Never rang Anna back." It takes four rubs. | You rubbed out the worst thing your father ever did, so that it never happened. | >c1c.rub
+FRANK calm (very interested): It never happened? So a man could fix the biggest mistake of his life?
+?? You have the List and the eraser, and your father is proud of you at last. What do you do with them?
+* Do what he wants, and show everybody the whole List. | honest! bold | He keeps his arm around you all the way to Times Square. | You put the whole Naughty List up in lights. | >c1a.square
+* Keep the List secret. Everybody will have to do what you two say. | steel! sly | Dad thinks about it. Then he sits you down in his own chair. | You and your father kept the Naughty List, and used it. | >c1b.chair
+* Erase Dad's mistake: the night he never called Anna back. | heart careful! | It is one short line. You start to rub. | You erased the worst thing your father ever did. | >c1c.rub
 
-== c1a.square | Everybody | December 24, nine at night | Times Square | Read it all | DEC 24
+== c1a.square | Everybody | December 24, nine at night | Times Square | Show everybody the truth | DEC 24
 [square+night; TINY 0 stand hold:book; FRANK -1.2 stand; DEE 1.3 stand; CROWD 0; fx crowd; wide]
-DEE afraid: There's a million people here. | You sure about this?
-TINY worry: He is. | He says it's what everybody wants.
+DEE afraid: There must be a million people here. Once they've seen this, they can't un-see it. Are you sure, Tiny?
+TINY worry: Dad says it's what everybody wants.
 [act screens; fx switch; wide]
 ~ 1.8
 [prop screen "MARTIN HOLT: READ HIS WIFE'S DIARY"]
-~ 1.5
+~ 1.8
 [prop screen "JOY ABARA: TOLD HER MOTHER SHE WAS FINE"]
-~ 1.5
+~ 1.8
 [square+night; CROWD 0 angry; TINY 0 stand; DEE 1.3; FRANK -1.2; fx crowd; wide]
-DEE afraid: They're reading each other's. | Tiny, they're reading each other's!
-PELL@ stern: All units, Times Square. It's a riot. It's a million people having the same argument.
+DEE afraid: They're not reading their own secrets, Tiny. They're reading each other's!
+PELL@ stern (on a police radio): All units to Times Square! We have a million people here, and every one of them is having an argument!
 [cu FRANK]
-FRANK afraid: This isn't | they were supposed to buy it. Turn it off. Turn it off!
+FRANK afraid: This isn't what I wanted! They were supposed to buy it, not fight about it! Turn it off!
 [cu TINY]
-TINY afraid: It doesn't turn off. It's got two billion names.
-!! still | Hold your nerve. Wait. | 9000 0.6 | A window breaks | Somebody laughs | One woman reads her husband's page, and laughs until she has to sit down. | It takes one broken window. Then somebody says "sorry" to the glass. | You stood in the middle of Times Square and let everybody read everything. | >c1a.end >c1a.end !glass
+TINY afraid: I can't turn it off! It won't stop until it's shown everyone!
+!! still | Stay calm. Wait for the crowd to calm down. | 9000 0.6 | Somebody breaks a window | Somebody starts to laugh | A woman reads her husband's page, and starts to laugh. Then he laughs, too. | A window breaks. Then the man who broke it says he is sorry. | You stood in Times Square while a million people read each other's secrets. | >c1a.end >c1a.end !glass
 = c1a.end
 [square+night; CROWD 0; DEE 1.3 stand; TINY 0 stand; FRANK -1.2 stand; wide]
 ~ 1.5
-DEE shock: Listen. | What is that?
+DEE shock: Listen to that. The shouting's stopped. What are they doing?
 [cu TINY]
-TINY shock: They're saying sorry.
-?glass FRANK shock: The guy who broke the window's sweeping it up. | He's asking people's names.
-!glass FRANK shock: I never heard a city go quiet before.
+TINY shock (in wonder): They're saying sorry to each other. All of them.
+?glass FRANK shock: The guy who broke that window is sweeping up the glass, and people are helping him.
+!glass FRANK shock: Everybody's done something. I guess it's hard to stay mad, when you can see that.
 [prop screen "DEE MORALES: $40. PAID BACK $60."]
-DEE sad: That's me. That's up there, sixty feet high.
-DEE sad: And there's that night. "Didn't drive." Everybody can see it. | Good.
+DEE sad: There's mine, sixty feet high. My sister's going to see that.
 [two DEE TINY]
-TINY worry: Are you cross?
+TINY worry: Are you mad at me, Dee?
 [cu DEE]
-DEE sad: My sister's just texted. | She says, "I knew. Come for Christmas."
+DEE warm (tearful, laughing): She just sent me a message. It says, "I always knew. Come over for Christmas."
 [square+night; act pagesnow; CROWD 0; TINY 0 up; FRANK -1.2; DEE 1.3; fx bells; wide]
 ~ 2.4
-FRANK sad: It put mine up. | "Has a daughter. Has missed eleven concerts." Mo's just rung me. She read it off a bus.
+FRANK sad: Mine went up, too. "Has a daughter. Missed eleven concerts." Mo called me. She read it on the side of a bus.
 TINY worry: What did she say?
-FRANK sad: She said, "Well? Are you coming home, then?"
-## 15 | Everybody | It was the loudest night in the history of New York, and then it was the quietest. By dawn there were nine hundred divorces and forty thousand reunions. When Santa came over the rooftops he had no List. He looked down at them all, still up, still talking, and gave everybody something.
-TINY: His own page had one line. "Stole a book." He has a cousin for every copy.
-FRANK: Never sold one copy. Was home by eleven. Off the List by five past.
-DEE: Christmas at her sister's. Paid for the wine.
-SANTA: Read his own page off a bus shelter. It was mostly biscuits.
-PELL: Resigned, apologised, was forgiven, un-resigned.
+FRANK sad: She said, "Well, are you coming home, or not?" So I'm going home. Are you coming, son?
+## 15 | Everybody | It was the loudest night in the history of New York, and then it was the quietest. A million people walked home and told each other the truth. When Santa flew over that night he had no List to check, so he left something for everyone.
+TINY: His own page had one line: "Stole a book." It has been crossed out.
+FRANK: Never sold a copy. Was home by eleven, and off the List by midnight.
+DEE: Had Christmas dinner at her sister's house.
+SANTA: Saw his own page on a bus stop. It was mostly about cookies.
+PELL: Said sorry to his whole police station.
 
-== c1b.chair | The Chair | Christmas Eve, twenty years later | The back room of a bakery in Brooklyn | Stay in the chair | DEC 24
+== c1b.chair | The Man with the Book | Christmas Eve, twenty years later | A back room in Brooklyn | Stay in charge | DEC 24
 [parlor+red; TINY 0 sit hold:book; CROWD -2.2 line; KROLL 1.6 kneel; wide]
-KROLL afraid: Please, Mr. Tiny. It was one factory. | Nobody has to know about one factory.
-TINY calm: Vivian. You come to my house, on Christmas Eve. And you bring me | shop biscuits.
+KROLL afraid: Please, Mr. Doyle. It was only one factory. Nobody has to find out what happened there.
+TINY calm (soft and frightening): I know what happened there, Vivian. It's in my book. And you'll do what I ask, just like everybody else does.
 [cu KROLL]
-KROLL afraid: What do you want?
+KROLL afraid: Of course. Anything. What do you want?
 [cu TINY]
-TINY calm: Nothing. I never want anything. | I only like to know.
+TINY calm: Nothing today. Go home, and have a merry Christmas.
 [-KROLL; -CROWD; DEE 1.8 stand; TINY 0 sit hold:book; fx door; wide]
-DEE tired: That's the last of them. | You eat today?
+DEE tired: That was the last of them. Did you eat anything today, Tiny?
 TINY stern: You were eleven minutes late this morning. It's written down.
 [cu DEE]
-DEE sad: Yeah. I went by the cemetery. | It's five years for Frank today. I thought you'd be there.
+DEE sad: I went to the cemetery. It's five years today since your dad died. I thought you'd be there.
 [cu TINY]
 ~ 1.5
 TINY calm: I was busy.
 [two DEE TINY]
-DEE sad: You know what he told me? At the end? He said, "I taught him everything I know." | He didn't say it as if it was good.
+DEE sad: That's just what he used to say. He told me, near the end, that he'd taught you everything he knew. He wasn't proud of it. He was sorry.
 [prop tinypage]
-~ 1.6
-DEE sad: You ever read your own page?
-TINY afraid: It's a long one.
-DEE sad: I quit, Tiny. Write that down.
+DEE sad: You read everybody else's page. Did you ever read your own?
+TINY afraid (the old Tiny, for a second): No. It's gotten very long.
+DEE sad: I can't do this anymore. You were the sweetest person I ever met. I quit, honey.
 [-DEE; fx door; wide]
 ~ 1.8
-?? The room is empty. The book is open. It is snowing on the skylight.
-* Close the book. | heart | It has not been closed for twenty years. It does not quite shut. | After twenty years, you tried to close the book. | >c1b.end #close
-* Turn to the next name. | steel | There is always a next name. | You turned to the next name. | >c1b.end #next
+?? Everybody has gone. You are alone with the book on Christmas Eve. What do you do?
+* Close the book. | heart | You push on the cover. It has been open for so long that it won't shut. | After twenty years, you tried to close the book. | >c1b.end #close
+* Turn to the next name. | steel | You lick your finger, and turn the page. | After twenty years, you turned to the next name. | >c1b.end #next
 = c1b.end
 [parlor+red; TINY 0 sit hold:book; HAZEL -1.9 stand; fx soot; wide]
-HAZEL sad: Hello, love. | Look at you. You finally fit a chair.
+HAZEL sad: Hello, love. I came down the chimney. I've been trying to find you for a very long time.
 [cu TINY]
-TINY shock: Hazel? | You're so small.
+TINY shock: Hazel?
 [two TINY HAZEL]
-HAZEL sad: I've come for my book.
-?close TINY sad: Take it. I can't get it to shut.
-?close HAZEL sad: No. It won't, now. | Come and hold the other side. We'll do it together.
-?next TINY stern: Four hundred and twelve years. Do you want to know what it says about you, Hazel?
-?next HAZEL sad: I know what it says. I'm the one who left you to find out on your own. | Good night, Tiny.
-## 16 | The Chair | He was the most powerful man in New York, and in twenty years nobody ever told him the truth. They didn't need to. He had it in writing. | ?close Two of them carried the book out of there, one very tall and one very small. It took them all night, and it weighed less the further they got. | ?next On the last page there is one line, in Hazel's hand. "Tiny. Needed somebody to say no." She has not inked it out.
-TINY: ?close Does A to C again. Is relearning how to spill. | ?next Has never been lied to. Has never been hugged.
-FRANK: Got everything he ever wanted. Asked for Mo at the end.
-DEE: Drives a cab. Thirty-one years sober. Sends a card.
-HAZEL: Cut the crusts off, and left it on his desk.
-KROLL: Sends better biscuits.
+HAZEL sad: I've come to take my book back. And I've come to see if my boy's still in there.
+?close TINY sad (breaking down): Take it. Please. I tried to close it, and I can't.
+?close HAZEL warm (tender): Then we'll do it together. You take that side. That's it. Now push.
+?next TINY stern (cold): Sit down, Hazel. I've got a page here about you, too.
+?next HAZEL sad (heartbroken): I know what it says. It says I kept the truth from you. I'm sorry, Tiny. Good night.
+## 16 | The Man with the Book | For twenty years he was the most powerful man in New York, because he knew what everybody was ashamed of. | ?close That night he and Hazel closed the book together, and carried it home. It took them until morning. It felt lighter with every step. | ?next Hazel went home without the book, and without him. He is still in that chair. Nobody has said no to him since.
+TINY: ?close Back at his old desk. Has spilled his cocoa again. | ?next Knows everything about everyone. Doesn't have a single friend.
+FRANK: Got rich, and never got off the List. Asked for Mo at the end.
+DEE: Drives her cab again. Sends Tiny a card every Christmas.
+HAZEL: ?close Still cuts the crusts off his sandwiches. | ?next Left a sandwich on his desk, with the crusts cut off.
+KROLL: Does what she's told.
 
-== c1c.rub | It Never Happened | December 24 | A small bookshop in Brooklyn | Wake up | DEC 24
+== c1c.rub | It Never Happened | December 24, but not the same one | A small apartment in Brooklyn | Wake up | DEC 24
 [prop rubbing; fx scrape]
 ~ 2.4
 [tower; TINY 0 stand; FRANK 1 stand; act fade; two TINY FRANK]
-TINY afraid: Dad? | I can't remember what Hazel's jam tastes like.
+TINY afraid: Dad, something's wrong. I can't remember Hazel's face.
 FRANK afraid: Who's Hazel?
 ~ 1.4
 [kitchen+day; FRANK 1.1 stand hold:mug; TINY -0.6 sit; fx radio; wide]
-FRANK warm: Danny! You going to sit there all day? The shop opens at nine!
-TINY tired: I'm up, Pop. I'm up. | I had the weirdest dream.
-FRANK calm: Was it the one where you're too big for the desk?
-TINY calm: Yeah.
+FRANK warm: Good morning, Danny! Are you going to sit there all day? We have to open the bookstore at nine.
+TINY tired: I'm awake, Pop. I had a really strange dream. I was an elf, and I was too big for my desk.
 [cu FRANK]
-FRANK warm: Your mother's still asleep. Let her sleep. | Best thing I ever did, picking up that phone.
+FRANK warm: You always did have a big imagination. Keep your voice down. Your mom's still asleep.
+FRANK warm: You know, I almost didn't call her back, thirty years ago. I was so busy. Picking up that phone was the best thing I ever did.
 [two TINY FRANK]
-TINY worry: Pop? Did I ever have a sister?
-FRANK worry: No. | Why?
-TINY worry: I don't know. I laid four plates.
+TINY worry: Pop, did I ever have a sister?
+FRANK worry: No, it was always just the three of us. Why?
+TINY worry: I don't know. I set the table for four this morning.
 [cu TINY]
 ~ 1.4
-TINY worry: There's something in my pocket. | It's an eraser. It's worn right down.
+TINY worry (puzzled): There's something in my pocket. It's an old pink eraser. It's nearly all used up.
 [kitchen+day; TINY -0.6 stand; FRANK 1 stand; prop sign]
-FRANK warm: Get your coat. And bring the ladder. It's going to snow.
+FRANK warm: Come on, Danny. Get your coat. It's Christmas Eve, and people need books.
 [street+snow; TINY 0 stand hold:toolbox; HAZEL -2.6 stand; fx wind; wide]
 ~ 2
 [cu HAZEL]
-HAZEL sad: Excuse me. | You dropped your glove.
+HAZEL sad (hoping he'll know her): Excuse me, dear. I think you dropped this mitten.
 [two TINY HAZEL]
-TINY warm: Oh. Thanks, ma'am. | That's not mine, though. Look at the size of it. That'd fit a baby.
-HAZEL sad: So it would. | Silly me.
+TINY warm: Thank you, ma'am, but that can't be mine. Look how small it is! It would only fit a baby.
+HAZEL sad: Yes. It was yours when you were a baby. I mean, it must be somebody's. Silly me.
 [cu TINY]
-TINY worry: Do I know you?
-?? A very small old woman is holding a very small mitten. She looks as if she has walked a long way.
-* "You look cold. Do you want some soup?" | heart trust | She sits in the kitchen for an hour. She will not say why she is crying. She cuts the crusts off your toast. | You asked a stranger in for soup, and she cut your crusts off. | >c1c.end #soup
-* "Have a good Christmas, ma'am." | careful | She watches you all the way to the corner. | You wished Hazel a good Christmas, and walked away. | >c1c.end #drove
+TINY worry: I'm sorry, but do I know you from somewhere?
+?? You don't remember Hazel, but she remembers you. She raised you, in the life that you erased. What do you say to her?
+* "You look cold. Come in and have some soup." | heart trust | She sits in your kitchen for an hour, and she cuts the crusts off your toast. | You invited a stranger in for soup. She was the one who raised you. | >c1c.end #soup
+* "Merry Christmas, ma'am." Then go to work. | careful | She watches you until you turn the corner. | You wished Hazel a merry Christmas, and walked away. | >c1c.end #drove
 = c1c.end
 ?soup [kitchen+day; HAZEL -0.6 sit hold:mug; TINY 0.8 stand; two HAZEL TINY]
-?soup TINY warm: That's funny. How did you know I hate crusts?
-?soup HAZEL sad: You've just got | the face for it.
+?soup TINY warm: You cut the crusts off! How did you know I like it that way?
+?soup HAZEL sad (smiling through tears): Oh, I used to know a little boy who was just the same.
 ?drove [van; FRANK 0.7 sit; TINY -0.6 sit; two FRANK TINY]
-?drove TINY sad: Pop? You ever miss somebody, and you don't know who?
-?drove FRANK sad: Yeah. | I thought it was just me.
+?drove TINY sad: Pop, do you ever miss somebody, and you don't know who it is?
+?drove FRANK sad: Yeah. Every Christmas. I thought it was just me.
 [office; HAZEL 0.8 stand hold:mug; wide]
 ~ 1.5
 [cu HAZEL]
-HAZEL sad: Four days to Christmas. Two billion names. | Who's next?
+HAZEL sad (alone, to an empty desk): Four days until Christmas, and half the world to check. Who's next?
 ~ 2
-## 17 | It Never Happened | Frank rang her back. That was all it took. He has one son, one small bookshop, and he is home by six every day of his life. There is an empty desk at the North Pole, much too small for anybody that tall. And in a tall thin house, somebody else's family has no Mo in it.
-TINY: Has no idea. Is happy. Hums something in the shop.
-FRANK: Was never on the List. Still lays four plates, some nights.
-CAROL: Has a feeling she has left something on a bus.
-HAZEL: Kept the mitten. Somebody has to know.
-KEVIN: Still looks up when a tall man walks past.
+## 17 | It Never Happened | This time, Frank called Anna back. They got married, opened a little bookstore, and named their son Danny. He is happy. But Mo was never born, and there is an empty desk at the North Pole. Only Hazel remembers why.
+TINY: Is called Danny. Sometimes hums a song he can't place.
+FRANK: Was never on the Naughty List. Home by six every night.
+CAROL: Always feels as if she's forgotten something.
+HAZEL: Kept the mitten.
+KEVIN: Still looks up whenever a tall man walks past.
 
-== c2.desk | Page One | December 23, evening | A diner in Manhattan | Read it to him | DEC 23
+== c2.desk | Page One | December 23, evening | A diner in Manhattan | Read Dad his page | DEC 23
 [diner; FRANK 0.8 sit hold:mug; TINY -0.7 sit hold:book; DEE 2.4 stand; fx clink; wide]
-FRANK calm: Okay. Let's hear it. This'll be good.
-TINY calm: "Doyle, Frank. Works on Christmas Day." | "Fired a man for whistling."
-FRANK joy: Ha! He was flat!
+FRANK calm: Okay, let's hear it. What does the famous book say about me?
+TINY calm (reading): "Frank Doyle. Works on Christmas Day. Once fired a man for whistling."
+FRANK joy: Ha! It's true! He whistled all day long! This is great stuff!
 [two TINY FRANK]
-TINY calm: "Has missed eleven concerts."
+TINY calm (reading): "Has missed eleven of his daughter's concerts."
 [cu FRANK]
-FRANK worry: Eleven? | It's not eleven.
-TINY sad: It's got the dates.
+FRANK worry: Eleven? No. It can't be that many. She's only eleven years old.
+TINY sad: It has all the dates.
 [two TINY FRANK]
-TINY sad: "Told his wife he was in Chicago. Was on the stairs." | "Left the light off, so she wouldn't ask."
+TINY sad (reading): "Told his wife he was in Chicago. He was sitting on the stairs at home, because he didn't know what to say to her."
 [cu FRANK]
 ~ 1.8
-FRANK sad: This isn't funny any more.
+FRANK sad: Stop reading. This isn't fun anymore.
 [cu TINY]
-TINY afraid: There's one more line.
+TINY afraid: There's only one more line. I think you should hear it.
 [prop file]
-TINY afraid: "Has a son. Doesn't know."
+TINY afraid (reading): "Has a son. Doesn't know."
 [cu FRANK]
 ~ 1.8
-FRANK afraid: Whose is that? | Who's the son?
+FRANK afraid: I have a son? Who is he? Where is he?
 [prop photo]
 ~ 1.8
 [two TINY FRANK]
-TINY afraid: Hello.
+TINY afraid (very small): Hello, Dad.
 >> c2.ride
 = c2.ride
 [cab; DEE 0.6 sit; TINY -0.6 sit hold:book; FRANK 0 back sit; fx car; wide]
-DEE calm: I'm not turning round. I'm not crying either. It's the heater.
+DEE warm (sniffing): Don't mind me back there. I'm not crying. I'm just driving.
 [cu FRANK]
-FRANK sad: Thirty years. | You take sugar? I don't even know if you take sugar.
-TINY warm: Nine.
-FRANK shock: Nine sugars?
-[wide]
-DEE warm: He's your problem now, pal.
+FRANK sad: Anna tried to tell me, and I was too busy to call her back. You're thirty years old, and I don't know one thing about you.
+TINY warm: I like soup, and I put nine sugars in my tea.
+FRANK shock (laughing despite himself): Nine?
 [cu FRANK]
-FRANK worry: That book. It's got everybody? | What's my wife's say?
+FRANK worry: Does that book say anything about my wife?
 [prop carolpage; fx paper]
-TINY sad: "Lies to her friends. Says he's travelling." | "Lays a place for him anyway."
+TINY sad (reading): "Carol Doyle. Lies to her friends. Says he's traveling. Sets a place for him anyway."
 [cu FRANK]
 ~ 1.8
-FRANK sad: Can you drive any faster?
-DEE warm: Pal, I've been waiting all day for somebody to ask me that.
+FRANK sad: She sets a place for me every night? Can you drive any faster, please?
+DEE joy: Mister, I thought you'd never ask!
 >> c2.home
 
 == c2.home | Four Plates | December 23, nine at night | The Doyles' kitchen | Keep the book safe | DEC 23
 [kitchen+night; FRANK 1 sit; TINY -0.5 sit hold:book; MO 2.2 sit; DEE -2 stand hold:mug; wide]
-FRANK sad: I missed eleven. I counted. | I'd like to come tomorrow. If that's okay.
-MO worry: Are you ill?
-FRANK warm: Mo, this is Tiny. He's your brother.
+FRANK sad: Mo, I've missed all your concerts, and I'm sorry. I'd like to come to the one tomorrow, if you'll let me.
+MO worry: Are you sick, Dad?
+FRANK warm: No, honey. I'm fine. And this is Tiny. He's your brother.
 [cu MO]
 MO shock: He's my what?
 [cu DEE]
-DEE worry: Not to break this up. There's a crowd on the steps. They followed the cab. | They want the book, and they aren't asking nicely.
+DEE worry: I hate to break this up, but there's a crowd outside. They followed my cab. They want that book, and they're getting angry.
 [kitchen+night; FRANK 1 stand; TINY -0.5 stand hold:book; DEE -2 stand; MO 0.25 stand; HAZEL 2.6 stand; act door; fx door; wide]
-HAZEL tired: Four thousand miles. In these shoes. | Hello, Tiny.
+HAZEL tired: I've come four thousand miles, in these shoes. Hello, Tiny. I believe you have something of mine.
 [two HAZEL TINY]
-TINY shock: Hazel! You're wearing a moustache!
-HAZEL stern: It's a disguise. | I've come for my book.
+TINY shock: Hazel! How did you find me?
+HAZEL stern: You're on the front page of every newspaper in the world, love. It wasn't hard.
 [cu FRANK]
-FRANK worry: Is she the one who cuts the crusts off?
+FRANK worry: So you're Hazel. You're the one who raised my son.
 [cu HAZEL]
-HAZEL calm: Mr. Doyle. I've written your name twenty-nine times. I had you down as taller.
+HAZEL calm: I am, Mr. Doyle. And I've written your name on the Naughty List for twenty-nine years.
 [wide]
-MO shock: That's an elf. There's an elf in our kitchen.
-HAZEL worry: That crowd wants to read it, or sell it, or burn it. | What do you want, love?
-?? The crowd is at the door. Hazel is in the kitchen. The book is in your hands.
-* Burn it. In the stove, right now. | bold! heart | It burns for a long time. It smells of birthday candles. | You burned the Naughty List in your father's stove. | >c2a.burn
-* Give it back to Hazel. All of it. It's her job, and it matters. | trust careful | She checks it for jam. | You gave the Naughty List back to Hazel. | >c2b.back
+MO shock: Is she a real elf? There's a real elf in our kitchen!
+HAZEL worry: Those people outside want to sell the book, or steal it. We have to decide what happens to it now. What do you think, love?
+?? The angry crowd is at the door. The book has everybody's secrets in it. What do you do with it?
+* Burn it in the stove, so nobody can ever use it. | bold! heart | You open the stove. Hazel covers her eyes. | You burned the Naughty List in your father's stove. | >c2a.burn
+* Give it back to Hazel. She'll keep it safe. | trust careful | She hides it under her coat, and Dee sneaks her out the back. | You gave the Naughty List back to Hazel. | >c2b.back
 
-== c2a.burn | No List | December 24, night | Brooklyn, and everywhere else | See what happens | DEC 24
+== c2a.burn | No More List | December 24, night | The Doyles' house | Find out what happens now | DEC 24
 [kitchen+fire; TINY -0.6 stand; HAZEL 0.8 stand; FRANK 1.9 stand; DEE -2 stand; act burn; fx fire; wide]
 ~ 1.8
-HAZEL shock: Six hundred years of work. | I did most of the S's.
-TINY sad: I'm sorry, Hazel.
+HAZEL shock: That was six hundred years of work.
+TINY sad: I'm sorry, Hazel. I just kept thinking about how scared everybody was of it.
 [cu HAZEL]
-HAZEL shock: I'm not sure I am. | It's very quiet. I've never heard it so quiet.
+HAZEL shock (wondering): I'm not sure I'm sorry. I've listened to that book scratching away my whole life. It's so quiet now.
 [two HAZEL FRANK]
-HAZEL sad: Your page went up first, Mr. Doyle. I watched it.
-FRANK worry: So am I on the list, or off the list?
-HAZEL shock: There isn't a list. | You'll just have to be nice, and hope.
+FRANK worry: So am I still on the Naughty List, or am I off it?
+HAZEL calm: There isn't a list anymore, Mr. Doyle. You'll just have to be good because you want to.
 [cu FRANK]
-FRANK afraid: Every day?
-FRANK sad: He says please. He says it to the toaster. | Somebody taught him that. It wasn't me.
+FRANK afraid: Every day? With nobody checking?
+HAZEL warm: That's how everybody else will have to do it, too.
 [roof+night; SLEIGH 1.7; SANTA 1.4 stand hold:sack; TINY -0.4 stand; FRANK -1.5 stand; HAZEL 0.4 stand; act landing; fx land; wide]
-SANTA afraid: Hazel! There's no List! I've got four billion presents, and I don't know who's been good!
+SANTA afraid: Hazel! The List has gone! I have a sleigh full of presents, and I don't know who's been good!
 [cu TINY]
-TINY calm: Nobody has. And everybody has. | I read it, Santa. All of it. It's the same page over and over.
+TINY calm: I read the whole book on the way here, Santa. Everybody's done something bad. And nearly everybody was sorry about it.
 [cu SANTA]
-SANTA worry: So what do I do?
-?? Santa Claus has no List. He is asking you.
-* "Everybody gets one." | heart! trust | He looks at the sack. He looks at the city. "Well," he says. "That's a lot simpler." | You told Santa that everybody gets one. | >c2a.end #all
-* "Ask them. Knock, and ask them how they've been." | honest bold | It takes until March. He has never had so much tea. | You told Santa to knock on every door and ask. | >c2a.end #ask
+SANTA worry: So who gets a present? What do I do?
+?? It's Christmas Eve, and Santa has no List. He is asking you how to choose. What do you tell him?
+* "Give one to everybody." | heart! trust | He looks at his sack, and then at the city. "Well," he says. "That's a lot simpler." | You told Santa to give a present to everybody. | >c2a.end #all
+* "Knock on the door, and ask them how they've been." | honest bold | "And talk to them?" says Santa. He straightens his hat. | You told Santa to knock on every door, and ask. | >c2a.end #ask
 = c2a.end
 [two SANTA FRANK]
-FRANK shock: You're | you're real.
-SANTA warm: Hello, Frank. You stopped writing when you were nine.
+FRANK shock: You're Santa Claus. You're really real.
+SANTA warm: Hello, Frank. You stopped writing to me when you were nine.
 [cu FRANK]
-?ask FRANK worry: So ask me. | Ask me how I've been.
+?ask FRANK worry: So start with me. Ask me how I've been.
 ?ask SANTA warm: How have you been, Frank?
-?ask FRANK sad: Busy. | That's it. That's the whole thirty years.
-?all FRANK worry: Everybody? | Even me?
-?all SANTA warm: What would you like?
-?all FRANK sad: I think I got it. He's standing right there. | He's eating a sandwich.
+?ask FRANK sad: I've been busy. That's all I've been, for thirty years. I'd like to try something else.
+?all FRANK worry: You said everybody gets a present. Does that mean me, too?
+?all SANTA warm: Of course it does. What would you like, Frank?
+?all FRANK sad: I think I already got it. He's standing right there.
 [sky; SLEIGH 0 fly; SANTA 0.2 fly; act flyby; fx bells; wide]
 ~ 2.4
-## 18 | No List | Nobody was naughty that year. It was not in writing. | ?all There were some strange scenes on Christmas morning. A great many people who knew exactly what they had done got a present anyway. They sat and looked at it for a long time. | ?ask There are two billion doors in the world. Santa has done nine thousand. He says he is learning more than he ever did from the book.
-TINY: Unemployed. Hazel is as well. They have opened a sandwich shop.
-FRANK: Eats there every day, with Mo. Leaves his phone at work.
-HAZEL: Can't stop writing things down. Mostly recipes now.
-SANTA: Uses the front door.
-DEE: Got a present. First one in eleven years. Hasn't opened it yet. Likes knowing.
-MO: Got everything she wrote for. He was in the front row.
+## 18 | No More List | There is no Naughty List anymore. | ?all That Christmas, many people who knew just what they had done got a present anyway. They looked at it for a long time. A lot of them were kinder the next year, and nobody was even checking. | ?ask Santa knocks now. It takes him all year to get around the world, and he says he has learned more from talking to people than he ever did from the book.
+TINY: Opened a sandwich shop in Brooklyn, with Hazel.
+FRANK: Eats there with Mo every day, and leaves his phone at work.
+HAZEL: Cuts the crusts off for everybody.
+SANTA: ?all Says it's the easiest Christmas he ever had. | ?ask Uses the front door now. Has had a lot of coffee.
+DEE: Got a present from Santa, her first one in years.
+MO: Sang in her concert, and her dad was in the front row.
 
-== c2b.back | A to C | December 24, afternoon | Outside a tall thin house | Say goodbye properly | DEC 24
+== c2b.back | Two Homes | December 24, afternoon | Outside the Doyles' house | Say goodbye | DEC 24
 [street+snow; HAZEL 0.8 stand hold:book; TINY -0.5 stand; FRANK -1.8 stand; CAB 2.6; fx wind; wide]
-HAZEL calm: It's all here. | Somebody's drawn a horse on page nine hundred.
-TINY warm: That was me. When I was six.
-[cu HAZEL]
-HAZEL sad: I know. I never let them rub it out.
+HAZEL calm: The crowd's gone home, and the book's safe. I'll have it back at the North Pole by tonight.
+FRANK worry: Before you go, can I ask? Am I still on the Naughty List?
+HAZEL warm: You came off it at lunchtime, Mr. Doyle. You were washing the dishes, and you'd forgotten all about it. That's usually when it happens.
 [two HAZEL TINY]
-HAZEL sad: When you were ten, you asked me why you were so tall. I said it was vegetables. | That's the naughtiest thing in the whole book, and I never wrote it down.
+HAZEL sad: There's something I have to put in the book, Tiny. I told you that you were tall because you ate your vegetables. I should have told you the truth.
 [cu TINY]
-TINY sad: Write it down now. | Then cross it out.
+TINY sad: Then write it down, Hazel. And I'll cross it out.
 [prop crossed; fx paper]
-~ 1.6
-[street+snow; HAZEL 0.8 stand hold:book; TINY -0.5 stand; FRANK -1.6 stand; two HAZEL FRANK]
-FRANK worry: What about mine? My page?
-HAZEL warm: It moved over at lunchtime. By itself. You were doing the washing-up.
+~ 1.8
 [wide]
-HAZEL worry: There's a desk, Tiny. It's still too small. It's still yours.
-FRANK worry: There's a room here. It's got a printer in it. | I could move the printer.
+HAZEL worry: Your desk's still there, love. You don't have to come back. But it's yours.
+FRANK worry: And there's a room for you here. It's full of boxes, but I could move the boxes.
 [cu TINY]
 ~ 1.4
-?? Two people who love you are standing in the snow. The cab's meter is running.
-* Go back with Hazel. Come home for summers. | trust careful | Frank does up your top button. He does it wrong. It is his first one. | You went back to the Pole, and promised your father the summers. | >c2b1.north
-* Stay with Frank. Go up for Christmas. | heart bold | Hazel does up your top button. She has done it eleven thousand times. | You stayed with your father, and promised Hazel every Christmas. | >c2b1.north #stay
+?? Two people who love you are standing in the snow, and they both want you to come home. Where will you live?
+* At the North Pole, with Hazel. Spend every summer with Dad. | trust careful | Dad buttons up your coat for you. He gets the buttons wrong. | You went back to the North Pole, and promised your father the summers. | >c2b1.north
+* Here, with Dad. Spend every Christmas with Hazel. | heart bold | Hazel buttons up your coat for you, one last time. | You stayed with your father, and promised Hazel every Christmas. | >c2b1.north #stay
 = c2b1.north
 ?stay [street+snow; HAZEL 1.5 stand hold:book; TINY -0.5 stand; FRANK -1.4 stand; CAB 2.6; wide]
-?stay HAZEL sad: You'll want a vest on, till April.
-?stay TINY sad: I know, Hazel.
-?stay HAZEL sad: And you don't like dill.
-?stay FRANK worry: He doesn't like dill?
+?stay HAZEL sad (fussing, trying not to cry): You'll have to look after him, Mr. Doyle. He forgets his hat, and he doesn't like dill.
+?stay FRANK worry: He doesn't like dill? What else should I know?
 ?stay [cu HAZEL]
-?stay HAZEL warm: There's thirty years of this, Mr. Doyle. | I'll write you a list.
+?stay HAZEL warm: Oh, there's thirty years of it. I'll write you a list.
+?stay TINY sad: I'll see you at Christmas, Hazel. I love you.
 !stay [street+snow; HAZEL 1.8 stand hold:book; TINY 0.8 stand; FRANK -1.2 stand; CAB 2.6; wide]
-!stay FRANK sad: June. | You said June.
-!stay TINY sad: The first of June. I'll use the front door.
-!stay FRANK sad: I'll be in. | I'll make sure I'm in.
+!stay FRANK sad: You said the first of June, right? You'll really come?
+!stay TINY sad: I promise. The first of June. Will you be home, or will you be at work?
+!stay FRANK sad: I'll be right here, on these steps. I promise, too.
 !stay [cu TINY]
-!stay TINY warm: I know you will. It's written down.
+!stay TINY warm: I know you will, Dad.
 [street+snow; CAB 1.4; FRANK -1.2 stand; act cableave; fx car; wide]
 ~ 2.4
-## 19 | A to C | Every family has to work out the holidays. | ?stay He goes up on the first of December, and he does A to C. On Boxing Day a very small woman walks him to the post hut and tells him to put his hat on. He is thirty-one. He puts his hat on. | !stay He comes on the first of June, every year, with a suitcase that rattles. Frank starts looking down the street in the middle of May.
-TINY: Two homes, two keys, two people who worry.
-FRANK: ?stay Was given a list, eleven pages long. It's on the fridge. | !stay Off the List. Checks every day. Hazel sends a card.
-HAZEL: Goes to Brooklyn in August. Hates the heat. Never misses it.
-DEE: Drove Hazel to the airport. Didn't charge her. It's in the book.
-KEVIN: Summers in Prospect Park.
+## 19 | Two Homes | Every family has to work out the holidays. | ?stay Tiny lives in Brooklyn now. Every December he goes up to the North Pole to help Hazel with the List, and every January she walks him to the mail sled and tells him to put his hat on. | !stay Every year Tiny comes on the first of June, with a suitcase full of toys. Frank starts watching the street in the middle of May.
+TINY: Has two homes, two keys, and two people who worry about him.
+FRANK: ?stay Got Hazel's list. It's eleven pages long, and it's on the fridge. | !stay Was sitting on the steps on the first of June, as promised.
+HAZEL: Visits Brooklyn every August. Complains about the heat.
+DEE: Drove Hazel to the airport, and wouldn't take any money.
+KEVIN: Comes along, and spends the summer in the park.

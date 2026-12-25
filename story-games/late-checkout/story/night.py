@@ -324,7 +324,7 @@ node('back', 'corridor', """
 node('st_d', 'corridor', """
 dennis | med | tender | reach | marcus | You look tired, sir. I said I'd come back. | Kind, soft, certain.
 - | carried | 3.4
-marcus | cu | panic | wavearm | dee | He's got me! Dee, he's really strong! Give him the case! | Upside down, winded, terrified.
+marcus | upside | panic | none | dee | He's got me! Dee, he's really strong! Give him the case! | Upside down, winded, terrified.
 dennis | cu | polite | none | dee | One or the other, miss. I don't mind which. | Patient, elderly English manners.
 ?know dee | cu | thinking | none | marcus | Three days, and it wears off. But we can't sit out three days with nothing to drink. | Low, fast, torn.
 """, ask=('You told Dennis no. He’ll carry the water, or he’ll carry Marcus.', [('Give him the water.', 'd_bag'), ('Keep the water. He takes Marcus.', 'd_marcus')]))
@@ -456,7 +456,10 @@ dee | cu | uneasy | none | rosalind | You're welcome. Again. | Slow, not liking 
 """, go='up')
 node('up', 'corridor', """
 - | map_up | 2.6
-- | lobbylight | 3.4
+?!marcus&&!toby - | lobbylight | 3.4
+?marcus&&!toby - | lobbylight_m | 3.4
+?!marcus&&toby - | lobbylight_t | 3.4
+?marcus&&toby - | lobbylight_mt | 3.4
 """, go=[('kid==1', 'six'), ('kid==2', 'six'), ('', 'last')])
 # ================================================================== 5.50. They have come for Birdie.
 node('six', 'lobbydawn', """
@@ -513,7 +516,7 @@ mom | med | gentle | glass | front | Drink your water, darlings. All of you. | B
 node('last', 'lobbydawn', """
 - | queue | 4.0
 dee | med | haunted | none | front | They've got their bags. They're queuing. They all want to go home. | Hushed, the size of it landing.
-?mc==1 marcus | upside | upset | wavearm | dee | Dee? He won't put me down. | Upside down over a shoulder, exhausted.
+?mc==1 marcus | upside | upset | none | dee | Dee? He won't put me down. | Upside down over a shoulder, exhausted.
 ?tc==1 toby | cu | sad | none | dee | She scrubbed me, Dee. I'm so clean it hurts. | Small, pink, wrapped in towels.
 ?left kid | cu | sad | glass | dee | I drank it all, like Mommy said. | Tiny, obedient, hoping it was right.
 ?mcold&&marcus marcus | cu | sad | palm | dee | I'm not getting in, am I? Feel that. Go on. Feel it. | Quiet, brave, holding out a hand.
@@ -531,7 +534,10 @@ dee | med | haunted | none | front | They've got their bags. They're queuing. Th
 """, ask=('Six o’clock. The road is open.', [('Drive out.', 'go', '!dcold'), ('Give them the keys, and stay behind.', 'send', 'dcold&&driver'), ('Sit down with Rosalind, and wait.', 'wait', 'dcold&&!driver'), ('Take everybody with you. All two hundred.', 'desk'), ('Lock the doors and stay, until it wears off.', 'stay', 'know&&hal!=1')]), at=('5.55 am, Saturday', 'The front desk', 'The road opens at six. They burn the hotel at first light'))
 # ------------------------------------------------------------------ driving out: past Mr. Halloran, however you left him
 node('go', 'lobbydawn', """
-- | rundoor | 2.8
+?!mout&&!tout - | rundoor | 2.8
+?mout&&!tout - | rundoor_m | 2.8
+?!mout&&tout - | rundoor_t | 2.8
+?mout&&tout - | rundoor_mt | 2.8
 """, go=[('hal==1', 'paid'), ('hal==2', 'check'), ('stayer', 'waited'), ('', 'locked')])
 node('paid', 'lobbydawn', """
 guest | garydoor | eerie | reach | halloran | May I park your car, sir? | Polite, hollow, patient. He has been waiting all night.
@@ -755,7 +761,7 @@ dee | med | polite | bell | front | Good morning. Checkout is now open. Who's fi
 guest | cu | relief | none | front | At last.
 - | leaving | 5.0
 coast | torch | panic | none | front | Stop! Stay where you are! All of you! | Shouting, overwhelmed, far too many of them.
-guest | garycu | polite | reach | front | You look cold, sir. May I take your coat? | Hollow, courteous, kind.
+guest | coatman | polite | reach | front | You look cold, sir. May I take your coat? | Hollow, courteous, kind.
 ?!marcus dee | cu | relief | none | front | I got everybody out. I got every single one of them out. | Out of breath, certain it was right.
 ?marcus marcus | cu | uneasy | none | dee | Dee? They're not stopping. They're walking right past him. | Slow, looking back up the road.
 """, go='cities', fx=dict(dead=7))
@@ -764,8 +770,8 @@ node('cities', 'home', """
 coast | wireless | grim | none | front | This is the last broadcast from this station. If somebody offers to help you tonight, let them. | A tired radio announcer, very calm.
 coast | wireless | grim | none | front | Do not refuse them. Do not drink the water. And do not open the door. | A tired radio announcer, very calm.
 - | homeknock | 3.4
-guest | chaircu | polite | none | front | Housekeeping.
-dee | athome | haunted | none | front | Come in.
+guest | athome | polite | none | front | Housekeeping.
+dee | cu | haunted | none | front | Come in.
 """, end='cities', at=('A week later', 'A long way from the sea', ''))
 # ------------------------------------------------------------------ staying: three days, with or without anything to drink
 node('stay', 'lobbydawn', """
@@ -776,7 +782,7 @@ dee | med | firm | phone | front | Watch the top window. I'll light it every nig
 dee | med | polite | bell | front | Good morning, everybody. Checkout is on Tuesday. Please, take a seat. | Bright, warm, professional, to two hundred people.
 - | tapoff | 3.0
 """, go=[('bag', 'dry'), ('', 'thirst')])
-node('thirst', 'lobbydawn', """
+node('thirst', 'lobbydark', """
 - | drytaps | 4.4
 dee | med | tired | none | front | Two days. One more. It's only one more. | Cracked lips, a whisper.
 dennis | med | tender | tray | dee | You look thirsty, miss. I fetched it up from the cellar. | Kind, proud, holding out one full glass.

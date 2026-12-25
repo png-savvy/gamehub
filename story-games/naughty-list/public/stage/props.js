@@ -1,158 +1,73 @@
-// Things held up close, each on its own little table. PROPS[name](...words) gives a group about 1.7 wide and 1.1 high, standing on y = 0.
-import { T, felt, wood, paint, metal, glow, ball, cyl, cone, pill, ring, box, tube, plane, group, put, sign, gift, star, canvas, print, rnd, mesh, HAND, DISPLAY, TEXT } from './felt.js';
-import { Puppet, bigbook, horse } from './puppets.js';
+// Things held up close. PROPS[name](...words) gives { back(p), live(p, t) }: drawn in centimetres on a table top, about 170 wide and 100 high, 0 in the middle.
+import { K, TITLE, HAND, TEXT, el, rect, round, poly, starpath, rnd } from './ink.js';
+import { Person } from './people.js';
+import { giftbox, horse, bear, bigbook } from './things.js';
+import { xtree } from './sets.js';
 
-// ---------- paper ----------
-const K = 900; // dots to a unit
-const leaf = (w, h, draw, o = {}) => {
-  const t = canvas(Math.round(w * K), Math.round(h * K), (g, W, H) => {
-    g.fillStyle = o.bg || '#f4e8cb';
-    g.fillRect(0, 0, W, H);
-    const r = rnd(o.seed || 3);
-    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,80,40,${r() * 0.05})`; g.fillRect(r() * W, r() * H, 2 + r() * 16, 1.5); }
-    draw(g, W, H);
-  });
-  return box2(w, h, print(t));
-};
-const box2 = (w, h, m) => { const o = group(plane(w, h, m, 0, 0, 0.006), box(w, h, 0.008, paint('#d8c9a8', 0.9), 0, 0, 0)); return o; };
-const lean = (o, y, s = 1, rz = 0) => { o.position.y = y; o.rotation.set(-0.1, 0, rz); o.scale.setScalar(s); return o; };
-// lines of writing, wrapped: returns the y it ended on
-function write(g, text, x, y, w, px, o = {}) {
-  g.font = `${px}px ${o.font || HAND}`;
-  g.fillStyle = o.color || '#3a2a22';
-  g.textAlign = o.align || 'left';
-  g.textBaseline = 'alphabetic';
-  for (const para of String(text).split('\n')) {
-    let line = '';
-    for (const word of para.split(' ')) {
-      if (line && g.measureText(line + word).width > w) { g.fillText(line.trim(), o.align === 'center' ? x + w / 2 : x, y); y += px * (o.gap || 1.2); line = ''; }
-      line += word + ' ';
-    }
-    g.fillText(line.trim(), o.align === 'center' ? x + w / 2 : x, y);
-    y += px * (o.gap || 1.2);
-  }
+const INK = '#2a2320', FAINT = '#8a7a62';
+const desk = (p, c = K.teal, ink = K.night) => { p.fill(rect(-400, -300, 800, 600), c).spray([-400, -300, 400, 300], 'l', 0.55, ink, 0.5).spray([-400, -300, 400, 300], 'r', 0.55, ink, 0.5); p.at(0, 0, () => { for (let j = -4; j < 5; j++) for (let i = -6; i < 7; i++) p.fill(poly(i * 44 + (j % 2) * 22, j * 30 - 7, i * 44 + (j % 2) * 22 + 5, j * 30, i * 44 + (j % 2) * 22, j * 30 + 7, i * 44 + (j % 2) * 22 - 5, j * 30), K.cream); }, { a: 0.13 }); };
+// lines of writing, wrapped to a width: returns the y it ended on
+function write(p, text, x, y, w, px, o = {}) {
+  const g = p.g, k = px / 100, font = o.font || HAND;
+  g.save(); g.font = `100px ${font}`;
+  const out = [];
+  for (const para of String(text).split('\n')) { let line = ''; for (const word of para.split(' ')) { if (line && g.measureText(line + ' ' + word).width * k > w) { out.push(line); line = word; } else line = line ? line + ' ' + word : word; } out.push(line); }
+  g.restore();
+  for (const l of out) { p.text(l, o.align === 'center' ? x + w / 2 : x, y, px, o.color || INK, { align: o.align || 'left', font }); y += px * (o.gap || 1.2); }
   return y;
 }
+const sheet = (p, w, h, r, f, c = K.cream) => p.at(0, 0, () => { p.at(3, 4, () => p.fill(rect(-w / 2, -h / 2, w, h), K.black), { a: 0.45 }).sh(rect(-w / 2, -h / 2, w, h), c, 'b', 0.14, '#b09a72', 0.6); f(p); }, { r });
 // A page of the Naughty List: rules, a red margin, a name, and what they did
-const listpage = (name, sub, lines, o = {}) => leaf(1.02, 1.02, (g, W, H) => {
-  g.strokeStyle = 'rgba(90,130,170,.35)';
-  g.lineWidth = 2;
-  for (let y = 250; y < H; y += 74) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-  g.strokeStyle = 'rgba(190,60,50,.6)';
-  g.beginPath(); g.moveTo(96, 0); g.lineTo(96, H); g.stroke();
-  write(g, name, 124, 122, W, 78, { font: DISPLAY, color: '#7a2320' });
-  if (sub) write(g, sub, 126, 184, W, 44, { color: '#7a6250' });
-  let y = 306;
-  for (const l of lines) y = write(g, l, 126, y, W - 180, o.px || 62, { gap: 74 / (o.px || 62) }) + (o.gap || 0);
-  o.over?.(g, W, H);
+const listpage = (name, sub, lines, o = {}) => ({
+  back(p) { desk(p, o.c); sheet(p, 112, 104, o.r ?? -1.6, () => { p.fill(rect(-56, -52, 112, 9), K.red).text('SANTA’S NAUGHTY LIST', 0, -45.4, 5.6, K.cream); for (let y = -14; y < 50; y += 8.6) p.line(`M-56 ${y}L56 ${y}`, 0.3, K.pale); p.line('M-45 -43L-45 52', 0.4, K.red); p.text(name, -41, -31, 9.6, '#8c2a2c', { align: 'left', fit: 92 }); if (sub) p.text(sub, -41, -23, 5.6, FAINT, { align: 'left', font: HAND }); let y = -8; for (const l of lines) y = write(p, l, -41, y, 90, 7.8, { gap: 8.6 / 7.8 }); o.over?.(p); if (o.clip) p.line('M38 -56L38 -44Q38 -41 41 -41Q44 -41 44 -44L44 -54Q44 -58 40.5 -58Q37 -58 37 -54L37 -46', 0.9, K.steel); }); },
+  live: o.live,
 });
+// ---------- photographs: the cast themselves, in a white frame ----------
+const someone = (p, who, x, y, s, a = {}) => { const m = new Person(who); m.place({ x: 0, up: 0, pose: 'stand', worn: '', hold: '', ...a }, true, { seat: 0.44 }); for (let i = 0; i < 9; i++) { m.blink = 2; m.tick(0.1, 1, { talk: 0, side: a.side || 1, mood: a.mood || 'warm', gx: a.gaze ?? 0.4, gy: 0 }); } m.blink = 2; m.st.shut = false; p.at(x, y, () => m.draw(p), { s }); };
+export const baby = (p, x, y, s = 1) => p.at(x, y, () => p.sh('M-15 -4Q-22 22 0 28Q22 22 15 -4Z', K.sky, 'l', 0.5).fill(el(0, -10, 16), K.sky).fill(el(0, -8, 12.5), K.pink).fill(el(-4, -9, 1.6) + el(5, -9, 1.6), K.dark).line('M-3 -3Q1 0 5 -3', 1.2, K.red).fill('M-5 -19Q0 -26 6 -19Q1 -16 -5 -19Z', K.rust).text('D', 0, 17, 13, K.cream), { s });
+const photo = (w, h, bg, f, note, r = -2, c) => ({ back(p) { desk(p, c || '#8c2a2c', '#3a1016'); sheet(p, w + 9, h + 9 + (note ? 15 : 0), r, () => { const y = -(h + 9 + (note ? 15 : 0)) / 2 + 4.5; p.clip(rect(-w / 2, y, w, h), () => { p.fill(rect(-w / 2, y, w, h), bg); f(p, y + h); p.spray([-w / 2, y, w / 2, y + h], 'l', 0.3, K.brown, 0.3); }); if (note) p.text(note, 0, y + h + 11.6, 9, INK, { font: HAND, fit: w - 4 }); }, '#fff6de'); } });
+const stripe = (p, c) => { for (let i = -8; i < 9; i++) p.fill(rect(i * 14, -80, 7, 160), c); };
 
-// ---------- photographs: real puppets, seen through a white frame ----------
-export const baby = () => group(ball(0.13, '#8fb6d8', 0, 0, 0, 1, 1.45, 0.85), ball(0.105, '#eac0a0', 0, 0.2, 0.035), ball(0.108, '#8fb6d8', 0, 0.215, -0.005, 1.08, 1.06, 0.95), ball(0.07, '#eac0a0', 0, 0.2, 0.075), ball(0.012, paint('#1a1216'), -0.032, 0.212, 0.142), ball(0.012, paint('#1a1216'), 0.032, 0.212, 0.142), ball(0.014, '#e08a74', 0, 0.185, 0.146), ball(0.03, '#b4763a', 0, 0.29, 0.085, 1.2, 0.5, 0.7), put(sign('D', 0.12, 0.12, { fg: '#f6ecd2' }), 0, -0.03, 0.118));
-const someone = (who, x, y, s, a = {}) => { const p = new Puppet(who); p.place({ x: 0, up: 0, pose: 'stand', worn: '', hold: '', ...a }, true, { lift: () => 0, seat: 0.44, seated: 1 }); p.tick(0.1, 1, true, 0, a.gaze || 0, a.mood || 'warm', a.face || 0); for (let i = 0; i < 9; i++) p.tick(0.1, 1, true, 0, a.gaze || 0, a.mood || 'warm', a.face || 0); p.position.set(x, y, 0); p.scale.setScalar(s); p.traverse((o) => (o.castShadow = false)); return p; };
-function photo(w, h, back, kids, note, rz = 0) {
-  const hole = new T.Shape(), a = 2.4, y0 = -h / 2, y1 = h / 2;
-  hole.moveTo(-w / 2 - 0.05, y0 - (note ? 0.17 : 0.05)).lineTo(w / 2 + 0.05, y0 - (note ? 0.17 : 0.05)).lineTo(w / 2 + 0.05, y1 + 0.05).lineTo(-w / 2 - 0.05, y1 + 0.05).closePath();
-  const cut = new T.Path();
-  cut.moveTo(-w / 2, y0).lineTo(-w / 2, y1).lineTo(w / 2, y1).lineTo(w / 2, y0).closePath();
-  hole.holes.push(cut);
-  // the cloth it lies on hides whatever stands outside the frame
-  const cloth = new T.Shape(), hid = new T.Path();
-  cloth.moveTo(-a, -a).lineTo(a, -a).lineTo(a, a).lineTo(-a, a).closePath();
-  hid.moveTo(-w / 2 - 0.02, y0 - 0.02).lineTo(-w / 2 - 0.02, y1 + 0.02).lineTo(w / 2 + 0.02, y1 + 0.02).lineTo(w / 2 + 0.02, y0 - 0.02).closePath();
-  cloth.holes.push(hid);
-  const f = mesh(new T.ExtrudeGeometry(hole, { depth: 0.012, bevelEnabled: false }), paint('#f7f1e4', 0.6), 0, 0, 0.45), c = mesh(new T.ShapeGeometry(cloth), '#6a2f36', 0, 0, 0.44), b = plane(w * 2.4, h * 2.4, back, 0, 0, -0.62);
-  const o = group(b, c, f, ...kids);
-  if (note) o.add(put(sign(note, w * 0.9, 0.13, { font: HAND, fg: '#4a3a30' }), 0, y0 - 0.085, 0.47));
-  o.rotation.z = rz;
-  o.position.y = 0.56;
-  o.userData.wide = 1;
-  return o;
-}
-const wallpaper = (a, b) => print(canvas(256, 256, (g) => { g.fillStyle = a; g.fillRect(0, 0, 256, 256); g.fillStyle = b; for (let i = 0; i < 9; i++) g.fillRect(i * 30, 0, 12, 256); }));
-
-const news = (title) => lean(leaf(1.3, 1.0, (g, W, H) => {
-  write(g, 'THE DAILY RECORD', 0, 96, W, 84, { align: 'center', font: DISPLAY, color: '#2a201c' });
-  g.fillStyle = '#2a201c';
-  g.fillRect(50, 122, W - 100, 5); g.fillRect(50, 164, W - 100, 3);
-  write(g, 'NEW YORK, DECEMBER          SNOW LATER          TWO DOLLARS', 0, 154, W, 26, { align: 'center', font: TEXT });
-  let px = 140, end;
-  g.font = `${px}px ${DISPLAY}`;
-  const words = title.split(' '), cut = Math.ceil(words.length / 2), two = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
-  while (Math.max(...two.map((t) => g.measureText(t).width)) > W - 110) g.font = `${(px -= 3)}px ${DISPLAY}`;
-  end = write(g, two.join('\n'), 0, 190 + px * 0.9, W, px, { align: 'center', font: DISPLAY, color: '#17110f', gap: 1.05 });
-  g.fillStyle = '#b9ad94';
-  g.fillRect(60, end - px * 0.5, 470, H);
-  g.fillStyle = '#7d7464'; // the picture that goes with it, in grey
-  g.beginPath(); g.arc(295, end + 150, 74, 0, 7); g.fill(); g.fillRect(190, end + 225, 210, 400);
-  g.beginPath(); g.moveTo(222, end + 100); g.lineTo(300, end - 30); g.lineTo(368, end + 100); g.fill();
-  g.fillStyle = 'rgba(42,32,28,.5)';
-  for (let y = end - px * 0.4; y < H - 24; y += 27) (g.fillRect(570, y, 250, 9), g.fillRect(860, y, 230 - ((y * 7) % 60), 9));
-}, { bg: '#ece2cc' }), 0.55, 1, -0.03);
-const letter = (text) => lean(leaf(0.86, 1.02, (g, W) => {
-  g.strokeStyle = 'rgba(90,130,170,.3)'; g.lineWidth = 2;
-  for (let y = 190; y < 900; y += 92) { g.beginPath(); g.moveTo(40, y); g.lineTo(W - 40, y); g.stroke(); }
-  const y = write(g, 'Dear Santa,\n' + text, 70, 176, W - 130, 78, { color: '#3a5a9a', gap: 92 / 78 });
-  g.fillStyle = '#d8a02c'; g.beginPath();
-  for (let i = 0; i < 10; i++) { const a = i * 0.628 - 1.571, q = i % 2 ? 26 : 60; g.lineTo(W - 150 + Math.cos(a) * q, y + 60 + Math.sin(a) * q); }
-  g.fill();
-}, { bg: '#fbf6ea' }), 0.55, 1, 0.03);
-const screen = (text) => {
-  const [who, what] = text.split(': ');
-  const t = canvas(1200, 760, (g, W, H) => {
-    g.fillStyle = '#1a0d10'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#f7e6c0';
-    let px = 150; do g.font = `${(px -= 4)}px ${DISPLAY}`; while (g.measureText(who).width > W - 120);
-    g.textAlign = 'center'; g.fillText(who, W / 2, 230);
-    g.fillStyle = '#ff7a5a'; g.fillRect(W / 2 - 220, 280, 440, 10);
-    write(g, what, 70, 420, W - 140, 122, { align: 'center', color: '#ffd27a', gap: 1.05 });
-    g.fillStyle = 'rgba(0,0,0,.28)';
-    for (let i = 0; i < W; i += 8) g.fillRect(i, 0, 2, H);
-    for (let i = 0; i < H; i += 8) g.fillRect(0, i, W, 2);
-  });
-  return put(group(box(1.86, 1.2, 0.1, paint('#15161e'), 0, 0, -0.07), plane(1.72, 1.09, new T.MeshBasicMaterial({ map: t, color: new T.Color(1.5, 1.5, 1.5) }), 0, 0, 0)), 0, 0.56, 0, -0.1);
-};
-const doorlock = (body, extra) => group(box(2.6, 1.9, 0.1, wood('#6e2f28'), 0, 0.55, -0.12), box(0.05, 1.9, 0.14, wood('#4e201c'), 0.75, 0.55, -0.12), box(0.3, 0.72, 0.05, body, 0, 0.52, -0.04), ball(0.12, body, 0, 0.73, 0.08), cyl(0.035, 0.035, 0.1, body, 0, 0.73, 0.0, 1.571), cyl(0.09, 0.09, 0.04, body, 0, 0.36, 0, 1.571), cyl(0.024, 0.024, 0.05, paint('#15100d'), 0, 0.375, 0.01, 1.571), box(0.02, 0.07, 0.05, paint('#15100d'), 0, 0.34, 0.01), extra);
-const santaface = (g, x, y, r) => { g.fillStyle = '#e8b8a0'; g.beginPath(); g.arc(x, y, r * 0.72, 0, 7); g.fill(); g.fillStyle = '#f7f3ea'; for (let i = 0; i < 11; i++) { const a = 0.2 + i * 0.275; g.beginPath(); g.arc(x + Math.cos(a) * r * 0.72, y + 0.12 * r + Math.sin(a) * r * 0.8, r * 0.3, 0, 7); g.fill(); } g.fillStyle = '#b32d2b'; g.beginPath(); g.moveTo(x - r * 0.8, y - r * 0.32); g.quadraticCurveTo(x, y - r * 1.7, x + r * 1.15, y - r * 0.7); g.lineTo(x + r * 0.8, y - r * 0.32); g.fill(); g.fillStyle = '#f7f3ea'; g.beginPath(); g.roundRect(x - r * 0.9, y - r * 0.52, r * 1.8, r * 0.3, r * 0.15); g.fill(); g.beginPath(); g.arc(x + r * 1.15, y - r * 0.68, r * 0.17, 0, 7); g.fill(); g.fillStyle = '#1d1512'; g.beginPath(); g.arc(x - r * 0.25, y - r * 0.02, r * 0.07, 0, 7); g.arc(x + r * 0.25, y - r * 0.02, r * 0.07, 0, 7); g.fill(); };
+const news = (title) => ({ back(p) { desk(p, K.rust, '#3a1710'); sheet(p, 138, 104, -2, () => {
+  p.text('THE DAILY RECORD', 0, -40, 9.4, INK).fill(rect(-64, -37, 128, 0.7) + rect(-64, -32, 128, 0.4), INK).text('NEW YORK, DECEMBER     SNOW LATER     TWO DOLLARS', 0, -33.2, 2.8, INK, { font: TEXT });
+  const words = title.split(' '), cut = Math.ceil(words.length / 2); [words.slice(0, cut).join(' '), words.slice(cut).join(' ')].forEach((l, i) => p.text(l, 0, -15 + i * 17, 17, i ? INK : K.red, { fit: 124 }));
+  p.fill(rect(-62, 9, 56, 42), '#cbb98e').fill(el(-34, 24, 8), '#7d7050').fill('M-48 51Q-46 33 -34 33Q-22 33 -20 51Z', '#7d7050').fill(poly(-43, 20, -25, 20, -33, 7), '#7d7050');
+  for (let y = 11; y < 50; y += 3.4) p.fill(rect(0, y, 28, 1.2) + rect(33, y, 24 + ((y * 7) % 6), 1.2), '#8a7a62');
+}, '#ece0c0'); } });
+const letter = (text) => ({ back(p) { desk(p, K.green, '#12301a'); sheet(p, 90, 104, 2.4, () => { for (let y = -30; y < 48; y += 10.4) p.line(`M-42 ${y}L42 ${y}`, 0.3, K.pale); const y = write(p, 'Dear Santa,\n' + text, -38, -32, 78, 9, { color: '#24405a', gap: 10.4 / 9 }); p.fill(starpath(28, Math.min(40, y + 6), 7), K.must).fill(poly(-24, Math.min(30, y - 4), -14, Math.min(42, y + 12), -34, Math.min(42, y + 12)), K.green).fill(el(-24, Math.min(33, y + 1), 1.6) + el(-28, Math.min(39, y + 8), 1.6) + el(-20, Math.min(39, y + 8), 1.6), K.red); }, '#fff6de'); } });
+const screen = (text) => { const [who, what] = text.split(': '); return { back(p) { p.fill(rect(-400, -300, 800, 600), K.night); p.spray([-400, -300, 400, 60], 't', 0.5, K.black); p.fill(rect(-92, -58, 184, 116), K.black).fill(rect(-86, -52, 172, 104), '#8c2a2c').spray([-86, -52, 86, 52], 'b', 0.6, K.black); p.text(who, 0, -20, 21, K.cream, { fit: 156 }).fill(rect(-30, -11, 60, 1.8), K.must); write(p, what, -80, 12, 160, 14.6, { align: 'center', color: K.must, font: TITLE, gap: 1.12 }); }, live(p, t) { for (let i = 0; i < 31; i++) { const c = (i + Math.floor(t * 4)) % 2 ? K.must : K.cream; p.fill(el(-90 + i * 6, -55, 1.6) + el(-90 + i * 6, 55, 1.6), c); } } }; };
+const lockplate = (p, c = K.must) => { p.fill(rect(-400, -300, 800, 600), '#8c2a2c').spray([-400, -300, 400, 300], 'l', 0.6, K.black, 0.7).line(rect(-150, -140, 210, 300), 2, K.cream).sh(round(-20, -42, 40, 84, 6), c, 'l', 0.5, K.rust).sh(el(0, -18, 15), K.cream, 'l', 0.5, K.rust).fill(el(0, 17, 6) + 'M-3 18L3 18L5 32L-5 32Z', K.black); };
+const windowframe = (p) => { p.line(rect(-100, -62, 200, 128), 7, K.must).line(rect(-100, -62, 200, 128), 1.4, K.night); };
+const eraser = (p, s = 1) => p.at(0, 0, () => p.sh('M-46 -18L20 -18L20 18L-46 18Q-56 14 -55 0Q-54 -16 -46 -18Z', '#ef9a94', 'b', 0.5, K.red).sh(rect(4, -19, 50, 38), K.navy, 'l', 0.4).text('ERASER', 29, 4.4, 11.6, K.cream), { s });
 
 export const PROPS = {
-  file: () => lean(listpage('DOYLE, FRANK', 'New York', ['Works on Christmas Day. Every year.', 'Has a son.', 'Doesn’t know.']), 0.54, 1, 0.02),
-  krollpage: () => lean(listpage('KROLL, VIVIAN', 'Age six', ['Wrote to Santa for her mother to get well.', 'Got a doll.', 'Cut off its hair.']), 0.54, 1, 0.02),
-  tinypage: () => lean(listpage('TINY', 'also: Doyle', ['Took the List.', 'Read it out loud to a taxi driver, a ship’s captain, four hundred people in a line, and a woman who did not ask.', 'Meant well.']), 0.54, 1, 0.02),
-  deepage: () => lean(listpage('MORALES, DEE', 'Christmas Eve, eleven years ago', ['Sat outside the school in the cab, crying.', 'Didn’t drive.']), 0.54, 1, -0.02),
-  carolpage: () => lean(listpage('DOYLE, CAROL', 'Brooklyn', ['Lies to her friends.', 'Says he’s travelling.', 'Lays a place for him anyway.']), 0.54, 1, 0.02),
-  crossed: () => lean(listpage('HAZEL', 'Department of Lists', ['Told Tiny he was tall because of vegetables.'], { over: (g, W) => { g.strokeStyle = '#2f4470'; g.lineWidth = 9; g.lineCap = 'round'; for (const [y, w] of [[288, 780], [362, 250]]) { g.beginPath(); g.moveTo(116, y); g.bezierCurveTo(300, y - 16, 480, y + 14, 116 + w, y - 5); g.stroke(); } } }), 0.54, 1, 0.02),
-  rubbing: () => { const p = lean(listpage('DOYLE, FRANK', 'New York', ['Works on Christmas Day.', 'Never rang An'], { over: (g) => { g.fillStyle = 'rgba(244,232,203,.86)'; g.fillRect(330, 330, 400, 66); g.fillStyle = 'rgba(160,140,120,.35)'; for (let i = 0; i < 30; i++) g.fillRect(320 + ((i * 53) % 480), 330 + ((i * 37) % 90), 26, 3); } }), 0.54), e = eraser(0.42); p.add(e); p.userData.live = (t) => { e.position.set(0.02 + Math.sin(t * 7) * 0.16, 0.12 + Math.sin(t * 1.1) * 0.03, 0.08); e.rotation.z = 0.4 + Math.sin(t * 7) * 0.08; }; return p; },
-  contract: () => lean(leaf(0.86, 1.08, (g, W, H) => { write(g, 'Page 41', 0, 84, W, 48, { align: 'center', color: '#7a6250' }); g.fillStyle = 'rgba(50,40,36,.45)'; for (let y = 130; y < H - 60; y += 27) if (y < 390 || y > 640) g.fillRect(70, y, W - 140 - ((y * 13) % 120), 8); g.fillStyle = 'rgba(240,190,70,.55)'; g.fillRect(52, 420, W - 104, 196); write(g, '“Everything under the ice.”', 60, 506, W - 120, 82, { align: 'center', color: '#2a1d18' }); }), 0.56, 1, 0.02),
+  file: () => listpage('DOYLE, FRANK', 'New York', ['Works on Christmas Day. Every year.', 'Has a son.', 'Doesn’t know.'], { clip: 1 }),
+  krollpage: () => listpage('KROLL, VIVIAN', 'Age six', ['Wrote to Santa for her mother to get well.', 'Got a doll.', 'Cut off its hair.'], { c: K.plum }),
+  tinypage: () => listpage('TINY', 'also: Doyle', ['Took the List.', 'Learned everybody’s secrets.', 'Used them. Every day, for twenty years.', 'Meant well, at first.'], { c: K.rust }),
+  deepage: () => listpage('MORALES, DEE', 'Christmas Eve, eleven years ago', ['Sat outside the school in the cab, crying.', 'Didn’t drive.'], { c: K.navy, r: 1.6 }),
+  carolpage: () => listpage('DOYLE, CAROL', 'Brooklyn', ['Lies to her friends.', 'Says he’s traveling.', 'Sets a place for him anyway.'], { c: K.coral }),
+  crossed: () => listpage('HAZEL', 'Department of Lists', ['Told Tiny he was an elf.', 'Said it was the vegetables.'], { c: K.green, over: (p) => p.line('M-43 -10.6Q-10 -13 30 -10.4M-43 -2Q-6 -4 40 -2.4', 1.6, K.navy) }),
+  rubbing: () => listpage('DOYLE, FRANK', 'New York', ['Works on Christmas Day.', 'Never called An'], { c: K.navy, r: 0, over: (p) => { p.at(0, 0, () => p.fill(el(26, -3, 24, 6), K.cream), { a: 0.9 }); for (let i = 0; i < 14; i++) p.line(`M${4 + ((i * 53) % 46)} ${2 + ((i * 7) % 8)}L${8 + ((i * 53) % 46)} ${3 + ((i * 7) % 8)}`, 1, '#ef9a94'); }, live: (p, t) => p.at(24 + Math.sin(t * 7) * 15, -2 + Math.sin(t * 1.1) * 3, () => eraser(p, 0.52), { r: -24 + Math.sin(t * 7) * 5 }) }),
+  contract: () => ({ back(p) { desk(p, K.navy); sheet(p, 92, 112, 1.6, () => { p.text('PAGE 41', 0, -46, 5.4, FAINT); const r = rnd(4); for (let y = -40; y < 52; y += 3.6) if (y < -18 || y > 14) p.fill(rect(-38, y, 76 - r() * 14, 1.2), '#a08d6c'); p.fill(rect(-41, -15, 82, 27), K.must); write(p, '“Everything under the ice.”', -36, -4, 72, 10.4, { align: 'center', font: HAND, gap: 1.05 }); }); } }),
   letter, news, screen,
-  noteback: (text) => group(put(horse(), -0.5, 0.1, -0.05, 0.4, 0.86), lean(leaf(0.92, 0.76, (g, W) => write(g, text, 60, 200, W - 110, 96, { color: '#3f7f58', gap: 1.25 }), { bg: '#fbf6ea' }), 0.48, 1, 0.04).translateX(0.44)),
-  card: () => lean(leaf(1.36, 0.92, (g, W, H) => { write(g, 'Christmas is on the twenty-seventh this year. We had some catching up to do.', 60, 180, W * 0.52, 82, { color: '#7a2320', gap: 1.25 }); write(g, 'Tiny + Dad', 60, 720, W, 74, { color: '#2f4470' }); santaface(g, W - 260, 400, 150); g.strokeStyle = '#c0a878'; g.lineWidth = 5; g.beginPath(); g.moveTo(W * 0.6, 60); g.lineTo(W * 0.6, H - 60); g.stroke(); }, { bg: '#fbf4e0' }), 0.53, 1, -0.02),
-  map: () => { const m = lean(leaf(1.45, 1.02, (g, W, H) => { g.fillStyle = '#a8cbe0'; g.fillRect(0, 0, W, H); g.fillStyle = '#efe0b8'; g.beginPath(); g.moveTo(210, 0); g.lineTo(420, 0); g.lineTo(330, 700); g.lineTo(200, H); g.lineTo(120, H); g.closePath(); g.fill(); g.beginPath(); g.moveTo(560, 0); g.lineTo(W, 0); g.lineTo(W, H); g.lineTo(420, H); g.lineTo(480, 400); g.closePath(); g.fill(); g.strokeStyle = '#cdb888'; g.lineWidth = 7; for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo(560, 60 + i * 80); g.lineTo(W, 130 + i * 80); g.moveTo(600 + i * 66, 0); g.lineTo(540 + i * 70, H); g.stroke(); } write(g, 'MANHATTAN', 212, 330, 200, 34, { font: DISPLAY, color: '#a08a5a' }); write(g, 'BROOKLYN', 640, 170, 500, 92, { font: DISPLAY, color: '#b08a4a' }); write(g, 'number 41', 700, 700, 500, 70, { color: '#7a2320' }); }), 0.55, 1, -0.03); m.add(put(group(box(0.44, 0.16, 0.03, paint('#b8302a', 0.4), 0, 0, 0), sign('DAD', 0.3, 0.13, { fg: '#f6e8c4' }).translateZ(0.022)), 0.3, -0.06, 0.09), cyl(0.012, 0.004, 0.16, metal(), 0.3, -0.16, 0.06)); return m; },
-  book: () => lean(put(bigbook(), 0, 0, 0, -0.35, 1.12), 0.54, 1.12, 0).rotateY(-0.35),
-  rubber: () => put(eraser(1), 0, 0.42, 0, 0.35),
-  lockjam: () => doorlock(metal('#c9a040', 0.3), group(ball(0.075, paint('#e8842c', 0.12), 0, 0.345, 0.035, 1, 1.2, 0.6), pill(0.026, 0.13, paint('#e8842c', 0.12), 0.01, 0.23, 0.02), ball(0.036, paint('#e8842c', 0.12), 0.01, 0.15, 0.03), ball(0.015, paint('#c8601c', 0.2), -0.02, 0.37, 0.075))),
-  bellbutton: () => { const f = group(pill(0.12, 0.5, '#3f8a5a', 0, 0, 0.42, 1.571), ball(0.13, '#f4ead2', 0, 0, 0.12, 0.95, 0.95, 1.2)), o = group(box(2.6, 1.9, 0.1, print(canvas(512, 384, (g) => { g.fillStyle = '#8a4a38'; g.fillRect(0, 0, 512, 384); g.fillStyle = '#b89a80'; for (let j = 0; j < 10; j++) { g.fillRect(0, j * 38, 512, 5); for (let i = 0; i < 6; i++) g.fillRect(i * 90 + (j % 2) * 45, j * 38, 5, 38); } })), 0, 0.55, -0.12), box(0.5, 0.86, 0.06, metal('#c9a040'), 0, 0.55, -0.04), still(cyl(0.12, 0.12, 0.05, glow('#ffcf80', 1.6), 0, 0.7, 0.01, 1.571)), put(sign('DOYLE', 0.4, 0.16, { bg: '#f6ecd4', fg: '#3a2a22' }), 0, 0.34, 0.0), f); o.userData.live = (t) => f.position.set(0.05, 0.7, 0.12 + Math.max(0, 0.5 - t * 0.7)); return o; },
-  parcel: () => { const w = wood('#a9763f'), o = group(); for (let i = 0; i < 5; i++) o.add(box(1.9, 0.25, 0.08, w, 0, 0.05 + i * 0.27, -0.08)); o.add(lean(leaf(1.16, 0.62, (g, W) => { write(g, 'TO:', 40, 88, W, 56, { color: '#7a2320' }); write(g, 'The Biggest Toy Shop in New York', 40, 200, W - 90, 98, { gap: 1.12, color: '#2f4470' }); write(g, 'FROM: a friend', 40, 500, W, 54, { color: '#7a6250' }); }, { bg: '#f6ecd4' }), 0.58, 1, -0.03).translateZ(0.02), put(sign('FRAGILE', 0.52, 0.16, { fg: '#b8302a' }), -0.6, 1.04, 0.0), ring(0.13, 0.012, '#7a2320', 0.72, 0.95, -0.02)); return o; },
-  post: () => group(...[[-0.62, 0, 1], [0.0, -0.15, 1.15], [0.66, 0, 0.95]].map(([x, z, s], i) => put(group(ball(0.32, ['#a8713c', '#b98248', '#96653a'][i], 0, 0.28, 0, 1, 1, 0.8), cyl(0.09, 0.17, 0.2, '#a8713c', 0, 0.62, 0), ring(0.1, 0.02, '#e8dcc4', 0, 0.58, 0, 1.571), i === 1 ? put(sign('NEW YORK', 0.44, 0.13, { fg: '#fbf1d8' }), 0, 0.32, 0.268) : null), x, 0, z, 0, s)), put(gift(0.34, 0.26, 0.3), -0.25, 0, 0.42, 0.3), put(gift(0.26, 0.3, 0.26, '#3f7f58'), 0.36, 0, 0.44, -0.3), put(sign('LAST POST  MIDNIGHT', 1.5, 0.2, { bg: '#2a4a6a', fg: '#f6ecd4' }), 0, 1.02, -0.2)),
-  sign: () => put(group(box(1.9, 0.7, 0.1, paint('#2f5a48', 0.4), 0, 0, 0), box(1.98, 0.05, 0.14, metal('#d8b45a'), 0, 0.36, 0), box(1.98, 0.05, 0.14, metal('#d8b45a'), 0, -0.36, 0), put(sign('DOYLE & SON', 1.75, 0.38, { fg: '#f6e8c4' }), 0, 0.1, 0.055), put(sign('BOOKS', 0.8, 0.2, { fg: '#f0c860' }), 0, -0.2, 0.055)), 0, 0.55, 0, 0.08),
-  window: () => { const m = paint('#f2f1f4', 0.35), dummy = (x) => put(group(cyl(0.09, 0.13, 0.42, m, 0, 0.52, 0), ball(0.075, m, 0, 0.86, 0, 0.85, 1.15, 0.9), cyl(0.028, 0.028, 0.1, m, 0, 0.76, 0), cyl(0.045, 0.03, 0.34, m, 0, 0.16, 0)), x, 0, -0.2); return group(box(2.1, 1.3, 0.05, paint('#fbfbfd', 0.4), 0, 0.62, -0.5), box(2.1, 0.05, 0.9, paint('#e6e6ec', 0.2), 0, -0.02, 0), dummy(-0.66), dummy(0.7), group(box(0.4, 0.5, 0.2, paint('#e8dcf4', 0.1), 0, 0.27, 0), box(0.14, 0.12, 0.14, metal('#d8b45a'), 0, 0.6, 0), put(sign('mood', 0.32, 0.13, { fg: '#7a5a98' }), 0, 0.26, 0.105)), box(2.24, 0.1, 0.12, metal('#c9a040'), 0, 1.24, 0.2), box(0.1, 1.3, 0.12, metal('#c9a040'), -1.08, 0.6, 0.2), box(0.1, 1.3, 0.12, metal('#c9a040'), 1.08, 0.6, 0.2)); },
-  chair: () => group(box(2.1, 1.3, 0.05, '#2a3452', 0, 0.62, -0.5), box(2.1, 0.05, 0.9, wood('#7a4c2a'), 0, -0.02, 0), box(0.5, 0.16, 0.42, '#a8443a', -0.1, 0.24, -0.1), box(0.52, 0.56, 0.12, '#a8443a', -0.1, 0.44, -0.3), box(0.1, 0.24, 0.42, '#a8443a', -0.38, 0.34, -0.1), box(0.1, 0.24, 0.42, '#a8443a', 0.18, 0.34, -0.1), cyl(0.014, 0.014, 0.8, metal('#c9a040'), 0.55, 0.42, -0.2), cone(0.15, 0.17, glow('#ffd48a', 1.3), 0.55, 0.88, -0.2), cyl(0.12, 0.09, 0.3, wood('#8a5a34'), 0.55, 0.14, 0.14), cyl(0.09, 0.05, 0.06, paint('#f4efe4'), 0.55, 0.32, 0.14), cyl(0.08, 0.08, 0.01, paint('#d8782c'), 0.55, 0.352, 0.14), box(2.24, 0.1, 0.12, metal('#c9a040'), 0, 1.24, 0.2), box(0.1, 1.3, 0.12, metal('#c9a040'), -1.08, 0.6, 0.2), box(0.1, 1.3, 0.12, metal('#c9a040'), 1.08, 0.6, 0.2)),
-  shelf: () => { const o = group(...[0.02, 0.56].map((y) => box(2.0, 0.05, 0.4, metal('#7c8692', 0.4), 0, y, 0))), c = ['#a8713c', '#c9925a', '#8a5a34']; for (let i = 0; i < 4; i++) o.add(put(group(ball(0.12, c[i % 3], 0, 0.12, 0), ball(0.095, c[i % 3], 0, 0.3, 0), ball(0.035, c[i % 3], -0.07, 0.38, 0), ball(0.035, c[i % 3], 0.07, 0.38, 0), ball(0.012, paint('#1a1216'), -0.035, 0.32, 0.085), ball(0.012, paint('#1a1216'), 0.035, 0.32, 0.085), box(0.13, 0.08, 0.005, paint('#f6ecd4'), 0.08, 0.1, 0.125, 0, 0, 0.2)), -0.72 + i * 0.48, 0.045, 0)); o.add(put(horse(), -0.6, 0.59, 0, 0.3, 0.42), put(gift(0.3, 0.26, 0.24, '#3f7f58'), 0.0, 0.59, 0), put(gift(0.24, 0.2, 0.24), 0.55, 0.59, 0), put(sign('TOY DRIVE  NOVEMBER', 1.4, 0.16, { bg: '#f3e6c8', fg: '#a8302a' }), 0, 0.53, 0.215)); return o; },
-  blocks: () => group(...[['D', '#c8322c', -0.5, 0, 0.1], ['A', '#4a78a8', -0.05, 0, -0.12], ['D', '#e0a838', 0.42, 0, 0.12], ['1', '#3f7f58', -0.14, 0.34, 0.2]].map(([t, c, x, y, r]) => put(group(box(0.32, 0.32, 0.32, wood('#e6cfa0'), 0, 0.16, 0), box(0.25, 0.25, 0.33, wood(c), 0, 0.16, 0), put(sign(t, 0.22, 0.22, { fg: '#fbf1d8' }), 0, 0.16, 0.17)), x, y, 0.1, r, 1.05)), put(ball(0.1, '#c8322c', 0, 0.1, 0), 0.82, 0.1, 0.2)),
-  scatter: () => { const o = group(box(4, 0.1, 1.8, '#e9eef6', 0, -0.05, 0)), r = rnd(31), c = ['#b8332e', '#3f7f58', '#e0a838', '#4a78a8']; for (let i = 0; i < 8; i++) { const p = put(gift(0.3 + r() * 0.16, 0.2 + r() * 0.14, 0.26, c[i % 4]), -1 + i * 0.29, -0.03 + r() * 0.05, (i % 3) * 0.24 - 0.3, r() * 3); p.rotation.z = (r() - 0.5) * 0.9; o.add(p); } o.add(...Array.from({ length: 7 }, (_, i) => cyl(0.012, 0.016, 0.7, '#c9a860', -1.1 + i * 0.36, 0.3, -0.65, 0, 0, (r() - 0.5) * 0.5)), put(horse(), 0.32, 0.12, 0.5, 0.5, 0.45)); o.children.at(-1).rotation.z = 1.2; return o; },
-  photo: () => photo(1.05, 0.84, wallpaper('#d8c088', '#c9ae72'), [someone('YOUNG', -0.23, -0.98, 0.72, { mood: 'joy' }), someone('ANNA', 0.22, -1.04, 0.72, { mood: 'joy' })], 'Tiny’s mum and dad', -0.04),
-  photo2: () => photo(1.15, 0.84, wallpaper('#8a2f36', '#7a282f'), [someone('FRANK', -0.24, -0.82, 0.66, { mood: 'warm' }), someone('TINY', 0.25, -0.98, 0.66, { mood: 'joy' })], 'Same time next year', 0.03),
-  firstphoto: () => photo(1.05, 0.84, wallpaper('#5c2a30', '#6e343a'), [someone('SANTA', 0, -1.1, 0.82, { pose: 'carry', mood: 'shock' }), put(baby(), 0.06, -0.06, 0.32, -0.1, 0.86)], 'The first morning', -0.03),
-  album: () => photo(1.3, 0.84, wallpaper('#8a5a34', '#7c5030'), [[-0.42, 0.24], [-0.08, 0.36], [0.36, 0.54]].map(([x, s], i) => someone('TINY', x, -0.42, s, { mood: ['joy', 'warm', 'joy'][i], pose: i === 1 ? 'up' : 'stand' })), 'Four. Nine. Fifteen. Still too tall for the door', 0.02),
+  noteback: (text) => ({ back(p) { desk(p, K.rust, '#3a1710'); horse(p, 1.05, -52, 44); p.at(34, 2, () => sheet(p, 92, 78, 3, () => write(p, text, -40, -20, 80, 10.4, { color: '#24603a', gap: 1.28 }), '#fff6de')); } }),
+  card: () => ({ back(p) { desk(p, K.green, '#12301a'); sheet(p, 142, 98, -1.6, () => { p.line('M6 -44L6 44', 0.7, '#b09a72'); write(p, 'Christmas is on the twenty-seventh this year. We had some catching up to do.', -64, -26, 64, 9, { color: '#8c2a2c', gap: 1.25 }); p.text('Tiny + Dad', -64, 38, 9, K.navy, { align: 'left', font: HAND }); p.fill(rect(12, -43, 54, 86), K.teal); p.clip(rect(12, -43, 54, 86), () => someone(p, 'SANTA', 38, 74, 0.74, { mood: 'joy' })); }, '#fff6de'); } }),
+  map: () => ({ back(p) { desk(p, K.rust, '#3a1710'); sheet(p, 150, 106, -2, () => { p.clip(rect(-75, -53, 150, 106), () => { p.fill(rect(-75, -53, 150, 106), K.sky).sh('M-54 -53L-32 -53L-38 30L-52 53L-62 53Z', K.cream, 'l', 0.2, K.brown).sh('M-14 -53L75 -53L75 53L-28 53L-20 -4Z', K.cream, 'l', 0.2, K.brown); p.at(0, 0, () => { for (let i = -2; i < 12; i++) p.line(`M-26 ${-56 + i * 11}L75 ${-46 + i * 11}M${-12 + i * 9} -53L${-26 + i * 10} 53`, 1.4, K.must); for (let i = 0; i < 9; i++) p.line(`M-60 ${-46 + i * 11}L-34 ${-44 + i * 11}`, 1, K.must); }, { a: 0.7 }); p.line('M-46 34Q-24 20 -6 26', 2.4, K.brown).text('MANHATTAN', -46, 0, 6, K.rust, { r: -84 }).text('BROOKLYN', 26, -26, 13, K.rust).text('number 41', 46, 34, 8.4, '#8c2a2c', { font: HAND }).fill(starpath(26, 21, 8), K.red); }); }); }, live: (p, t) => p.at(-38 + Math.min(1, t * 0.36) * 60, 16 + Math.sin(t * 9) * 0.6, () => p.fill(round(-9, -7, 18, 7, 2) + poly(-5, -7, -2, -12, 5, -12, 8, -7), K.must).fill(el(-5, 1, 2.4) + el(5, 1, 2.4), K.dark)) }),
+  book: () => ({ back(p) { desk(p, K.must, K.rust); p.at(0, 44, () => bigbook(p, 1.9), { r: -5 }); } }),
+  rubber: () => ({ back(p) { desk(p, K.teal); p.at(5, 6, () => p.fill(round(-88, -30, 176, 60, 10), K.black), { r: -8, a: 0.4 }); p.at(0, 0, () => eraser(p, 1.6), { r: -8 }); for (let i = 0; i < 12; i++) p.line(`M${-92 + i * 6} ${40 + ((i * 7) % 12)}L${-88 + i * 6} ${42 + ((i * 7) % 12)}`, 1.6, '#ef9a94'); } }),
+  lockjam: () => ({ back(p) { lockplate(p); p.at(0, 20, () => p.sh('M-14 -6Q-13 -16 0 -15Q14 -15 13 -3Q12 8 8 12L8 34Q7 42 3 42Q-1 42 -1 34L-2 24Q-3 32 -7 32Q-11 31 -10 23L-10 10Q-15 4 -14 -6Z', '#e8842c', 'l', 0.45, K.rust).fill(el(-6, -8, 3.4, 2.2), K.cream)); } }),
+  bellbutton: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), K.rust); p.at(0, 0, () => { for (let j = -8; j < 9; j++) for (let i = -8; i < 9; i++) p.line(rect(i * 36 + (j % 2) * 18, j * 16, 36, 16), 1.4, K.cream); }, { a: 0.4 }); p.spray([-400, -300, 400, 300], 'l', 0.6, K.black, 0.6).sh(round(-32, -48, 64, 96, 6), K.must, 'l', 0.5, K.rust).fill(el(0, -14, 18), K.cream).fill(el(0, -14, 13), K.red).fill(rect(-25, 22, 50, 16), K.cream).text('DOYLE', 0, 34, 12, INK); }, live: (p, t) => p.at(8 + Math.max(0, 1 - t * 1.6) * 60, -10 + Math.max(0, 1 - t * 1.6) * 30, () => p.line('M10 8L90 60', 25, K.green).line('M8 7L16 12', 30, K.cream, 'butt').line('M-2 0L14 10', 11, K.pink).fill(el(14, 14, 13), K.pink)) }),
+  parcel: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), K.tan); for (let i = -6; i < 7; i++) p.sh(rect(-400, i * 27, 800, 26), i % 2 ? K.tan : '#b97f43', 'b', 0.4, K.brown); p.at(-52, -48, () => p.line(rect(-36, -12, 72, 20), 2, K.red).text('FRAGILE', 0, 4, 15, K.red), { r: -7 }); p.at(4, 12, () => sheet(p, 126, 66, 1.6, () => { p.text('TO:', -56, -18, 8, '#8c2a2c', { align: 'left', font: HAND }); write(p, 'The Biggest Toy Store in New York', -56, -2, 94, 12.4, { color: K.navy, gap: 1.1 }); p.text('FROM: a friend', -56, 27, 7.4, FAINT, { align: 'left', font: HAND }).fill(rect(44, -28, 14, 17), K.red).fill(starpath(51, -19.5, 5), K.cream); }, '#fff6de')); } }),
+  post: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), K.night).spray([-400, -300, 400, 0], 't', 0.6, K.black); const r = rnd(7); let d = ''; for (let i = 0; i < 70; i++) d += el(+(-160 + r() * 320).toFixed(1), +(-90 + r() * 120).toFixed(1), +(0.7 + r()).toFixed(1)); p.fill(d, K.cream).fill('M-400 40Q-200 26 0 38Q200 26 400 40L400 300L-400 300Z', K.cream); p.sh(rect(-88, -52, 176, 20), K.red, 'l', 0.4).text('LAST MAIL: MIDNIGHT', 0, -37, 13, K.cream).fill(rect(-80, -32, 5, 78) + rect(75, -32, 5, 78), K.brown); for (const [x, s, c] of [[-52, 1, K.tan], [50, 0.92, '#b97f43']]) p.at(x, 44, () => p.sh('M-9 -48Q-34 -30 -28 -4Q0 8 28 -4Q34 -30 9 -48L14 -58L-14 -58Z', c, 'l', 0.6, K.brown).line('M-12 -48Q0 -44 12 -48', 2.4, K.red), { s }); p.sh(rect(-30, -14, 62, 62), K.tan, 'l', 0.5, K.brown).line('M-30 16L32 16M-24 -14L-24 48M26 -14L26 48', 1.8, K.brown).fill(rect(-20, -8, 42, 17), K.cream).text('NEW YORK', 1, 3.6, 8, K.red, { fit: 36 }); } }),
+  sign: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), K.rust); p.at(0, 0, () => { for (let j = -8; j < 9; j++) for (let i = -8; i < 9; i++) p.line(rect(i * 36 + (j % 2) * 18, j * 16, 36, 16), 1.4, K.cream); }, { a: 0.35 }); p.spray([-400, -300, 400, 300], 'b', 0.6, K.black, 0.6); p.line('M-50 -80L-50 -36M50 -80L50 -36', 3, K.black).sh(round(-92, -38, 184, 78, 8), K.pine, 'l', 0.6).line(round(-86, -32, 172, 66, 6), 1.6, K.must).text('DOYLE & SON', 0, 4, 25, K.cream, { fit: 156 }).text('BOOKS', 0, 25, 14, K.must); } }),
+  window: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), K.plum).fill(rect(-97, -60, 194, 124), K.cream).spray([-97, -60, 97, 64], 'l', 0.3, K.plum).fill(rect(-97, 50, 194, 14), '#cbb98e'); for (const x of [-62, 62]) p.sh(`M${x - 17} 18Q${x - 14} 0 ${x - 14} -14Q${x - 14} -24 ${x - 5} -26L${x + 5} -26Q${x + 14} -24 ${x + 14} -14Q${x + 14} 0 ${x + 17} 18Z`, '#e3d6b4', 'l', 0.5, K.brown).fill(el(x, -38, 9, 11), '#e3d6b4').fill(rect(x - 2, 18, 4, 32) + el(x, 50, 14, 3), K.night); p.sh(round(-21, -8, 42, 58, 4), K.plum, 'l', 0.6).fill(rect(-7, -24, 14, 16), K.must).text('MOOD', 0, 27, 12, K.cream); windowframe(p); } }),
+  chair: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), K.brown).fill(rect(-97, -60, 194, 124), K.navy).spray([-97, -60, 97, 64], 't', 0.5, K.black).fill(rect(-97, 48, 194, 16), K.rust); p.fill(poly(44, -34, 86, 48, 2, 48), '#f4e7c93a').line('M44 -32L44 48', 2.4, K.must).fill(poly(30, -22, 58, -22, 50, -42, 38, -42), K.must).sh('M-60 -14Q-58 -34 -30 -34Q-2 -34 0 -14L2 40L-62 40Z', K.red, 'l', 0.55).fill(round(-70, 6, 20, 36, 7) + round(-10, 6, 20, 36, 7), '#8c2a2c').fill(round(-52, 12, 44, 14, 5), K.coral).fill(rect(-62, 40, 6, 10) + rect(-6, 40, 6, 10), K.dark).fill(rect(24, 22, 40, 4) + rect(42, 26, 4, 24), K.tan).fill('M32 12L54 12Q52 22 43 22Q34 22 32 12Z', K.cream).fill(el(43, 12, 11, 2.6), '#e8842c').line('M38 6Q35 2 38 -2M46 6Q43 2 46 -2', 1, K.cream); windowframe(p); } }),
+  shelf: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), K.steel).spray([-400, -300, 400, 300], 'l', 0.6, K.night, 0.7); p.fill(rect(-120, -8, 240, 5) + rect(-120, 48, 240, 5), K.cream); for (let i = 0; i < 5; i++) { bear(p, -72 + i * 36, 48, 1.15, [K.tan, K.cream, K.rust][i % 3]); p.fill(rect(-65 + i * 36, 34, 11, 7), '#fff6de'); } horse(p, 0.6, -58, -8); giftbox(p, 0, -8, 34, 28, K.green); giftbox(p, 54, -8, 28, 34, K.red); p.fill(rect(-64, -9, 128, 14), K.red).text('TOY DRIVE  NOVEMBER', 0, 2, 9.6, K.cream); } }),
+  blocks: () => ({ back(p) { desk(p, '#5a3527', K.black); for (const [t, c, x, y, r] of [['D', K.red, -52, 44, -5], ['A', K.teal, 0, 46, 3], ['D', K.must, 52, 44, -3], ['1', K.green, 22, -1, 8]]) p.at(x, y, () => p.sh(round(-21, -42, 42, 42, 3), K.cream, 'l', 0.4, K.brown).fill(round(-16, -37, 32, 32, 2), c).text(t, 0, -10, 30, K.cream), { r }); p.sh(el(92, 32, 13), K.red, 'l', 0.5); } }),
+  scatter: () => ({ back(p) { p.fill(rect(-400, -300, 800, 600), '#8c4a5a').spray([-400, -300, 400, -10], 'b', 0.6, K.must).fill('M-400 -6Q-200 -22 0 -8Q200 -24 400 -6L400 300L-400 300Z', K.cream).spray([-400, 10, 400, 80], 'b', 0.5, K.pale); let d = ''; for (let i = 0; i < 36; i++) d += `M${-150 + i * 9} -2L${-150 + i * 9 + ((i * 5) % 7) - 3} ${-20 - ((i * 7) % 14)}`; p.line(d, 1.8, K.must); const r = rnd(31); for (let i = 0; i < 9; i++) p.at(-96 + i * 24, 18 + (i % 3) * 15, () => giftbox(p, 0, 0, 24 + r() * 14, 18 + r() * 14, [K.red, K.green, K.must, K.teal][i % 4]), { r: (r() - 0.5) * 60 }); p.at(20, 58, () => horse(p, 0.6), { r: -64 }); } }),
+  photo: () => photo(104, 80, K.must, (p, b) => { stripe(p, '#d99a28'); someone(p, 'YOUNG', -24, b + 64, 0.78, { mood: 'joy' }); someone(p, 'ANNA', 24, b + 62, 0.8, { mood: 'joy', side: -1 }); }, 'Tiny’s mom and dad', -3),
+  photo2: () => photo(112, 80, '#8c2a2c', (p, b) => { stripe(p, '#a83a32'); xtree(p, 46, b + 6, 74); someone(p, 'FRANK', -30, b + 62, 0.74, { mood: 'warm' }); someone(p, 'TINY', 16, b + 78, 0.72, { mood: 'joy', side: -1 }); }, 'Same time next year', 3, K.teal),
+  firstphoto: () => photo(104, 80, K.pine, (p, b) => { stripe(p, '#1f463f'); someone(p, 'SANTA', 0, b + 56, 0.86, { mood: 'shock', pose: 'carry' }); baby(p, 18, b - 20, 1.05); }, 'The first morning', -3),
+  album: () => photo(126, 80, K.tan, (p, b) => { stripe(p, '#b97f43'); for (let i = 0; i < 9; i++) p.line(`M-60 ${b - i * 9}L-54 ${b - i * 9}`, 1, K.brown); [[-42, 0.24], [-6, 0.34], [38, 0.43]].forEach(([x, s], i) => someone(p, 'TINY', x, b - 3, s, { mood: ['joy', 'warm', 'joy'][i], pose: i === 1 ? 'up' : 'stand', side: i === 2 ? -1 : 1 })); }, 'Four. Nine. Fifteen. Too tall for the door', 2, K.navy),
 };
-const still = (o) => (o.traverse((x) => (x.castShadow = false)), o);
-function eraser(s) { return put(group(box(0.86, 0.36, 0.34, felt('#e8909c', 0.5), 0.06, 0, 0), box(0.4, 0.375, 0.355, paint('#3a5a8a', 0.7), 0.3, 0, 0), put(sign('ERASER', 0.34, 0.12, { fg: '#f6ecd4' }), 0.3, 0, 0.183), ball(0.17, felt('#d47e8c', 0.5), -0.36, -0.04, 0, 0.5, 0.95, 0.95)), 0, 0, 0, 0, s); }
-
-// The table they are shown on: one set, whatever the thing is
-export function table(name, args) {
-  const root = group(box(9, 0.1, 5, wood('#5c3b26'), 0, -0.1, 0), plane(12, 7, '#24493a', 0, 1.6, -1.6));
-  const it = PROPS[name](...args), rig = group(it);
-  root.add(rig);
-  const own = it.userData;
-  return { root, bg: '#1c3a2e', wide: [0, 0.53, 3.05], prop: 1, light: { hemi: ['#e8d4b4', '#5c4030', 1.15], key: ['#ffe2b4', 2.3, [2.4, 4.5, 5]], rim: ['#9ab4e8', 0.9, [-4, 3, -1]] }, tick(dt, t) { this.age = (this.age || 0) + dt; if (own.live) own.live(this.age); if (!own.wide) rig.rotation.y = Math.sin(this.age * 0.7) * 0.05; } };
-}
+export const prop = (name, args) => ({ kind: 'prop', prop: 1, h: 1.36, cy: 0, ...PROPS[name](...args) });

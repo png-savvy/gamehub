@@ -45,7 +45,7 @@ def shoot(i):
     t0 = time.time(); d = FILM / i; d.mkdir(exist_ok=True); tmp = d / 'tmp.png'; sh = X.stage(i); lens(SPP, X.BEATS.get(i, {}).get('shot') == 'glass' or 'taken' in i or i == 'ask_open'); F.finish(sh); n = max(1, round(sh.T * P.FPS)); order = []; made = {}; plates = {}; settled = set(); bodies = {}; shots = 0
     for p, pf in sh.still: P.put(p, pf.state(0))
     movers = [q for o in sh.movers for q in ([o] + list(o.children_recursive)) if q.type != 'EMPTY']; light = sh.tick is not None and not sh.movers; hidden = {o: o.hide_render for o in movers}
-    def save(im): k = len(made); f = f'{k:03}.jpg'; Image.fromarray(np.clip(im + .5, 0, 255).astype(np.uint8)).save(d / f, quality=96, subsampling=0); return f
+    def save(im): k = len(made); f = f'{k:03}.jpg'; Image.fromarray(np.clip(im + .5, 0, 255).astype(np.uint8)).save(d / f, quality=92, subsampling=2); return f
     for fr in range(n):
         st, x = s = sh.frame(fr); mouths = tuple(q['m'] for q in st); key = repr(([{k: v for k, v in q.items() if k != 'm'} for q in st], x)); full = repr((key, mouths))
         if full in made: order.append(made[full]); continue

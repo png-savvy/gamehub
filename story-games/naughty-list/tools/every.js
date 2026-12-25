@@ -42,7 +42,7 @@ function walk(each) {
 }
 function every() {
   const clips = {};
-  const note = (l, node) => l.who && (clips[l.clip] ||= { who: l.who, text: l.text, say: l.say, mood: l.mood, node });
+  const note = (l, node) => l.who && (clips[l.clip] ||= { who: l.who, text: l.text, say: l.say, mood: l.mood, how: l.how || '', radio: !!l.radio, node });
   walk(({ id, lines }) => lines.forEach((l) => note(l, id)));
   // what they say to the players afterwards
   for (const [who, c] of Object.entries(CHARACTER.cast)) for (const [text, mood] of c.says) note(STORY.say(who, text, mood), 'profile');

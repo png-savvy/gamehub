@@ -1,87 +1,145 @@
 #!/usr/bin/env python3
-"""Record every line that has no clip yet: python3 tools/voices.py [--again WHO]   (Edge neural voices, free; needs edge-tts, ffmpeg)
+"""Record every line that has no clip yet, with Gemini's voices.
 
-One fixed voice per character, so nobody's accent ever changes. Each part of a line between "|" beats is its own take.
+    GEMINI_KEY_FILE=/path/to/key python3 tools/voices.py             the lines that are missing
+    ... tools/voices.py --again WHO                                  everything WHO says, once more
+    ... tools/voices.py --retake KEY KEY                             these clips, once more
+    ... tools/voices.py --timing                                     only write timing.json again (needs no key)
+    ... tools/voices.py design                                       make the voices in cast.py that cast.json hasn't got
+
+Google's first paid tier allows 100 requests a day, so a request holds ten lines of one person (LINES=1 for one), and cut.py cuts the recording
+apart where the words end (run it with a python that has faster-whisper). A line it can't hear clearly is left out: run it again with LINES=1.
+
+The key (aistudio.google.com) is read from that file, and never kept here. Only the lines and the voice descriptions are sent.
+One fixed voice per character, so nobody's accent ever changes, and one take per line, so it is spoken as a person would say it.
+How a line is said is its mood, or the note in brackets in the script: WHO sad (very quietly): text. A note is never spoken.
 Afterwards: python3 tools/audio/build.py voices (evens the levels), and restart the server (it reads timing.json at start).
 """
-import asyncio, json, re, subprocess, sys, tempfile
+import base64, hashlib, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import edge_tts
+from cast import CAST, LIBRARY
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'public' / 'voice'
-# voice, rate %, pitch Hz
-CAST = {
-    'TINY': ('en-GB-OliverNeural', 4, 14),
-    'HAZEL': ('en-IE-EmilyNeural', -2, -6),
-    'SANTA': ('en-IE-ConnorNeural', -9, -20),
-    'FRANK': ('en-US-RogerNeural', 5, -6),
-    'MO': ('en-US-AnaNeural', 5, -6),
-    'KROLL': ('en-GB-HollieNeural', -7, -16),
-    'DEE': ('en-US-MichelleNeural', 4, -16),
-    'PELL': ('en-US-GuyNeural', 0, -4),
-    'CAROL': ('en-US-AvaNeural', 0, 0),
-    'ELF': ('en-NZ-MitchellNeural', 8, 32),
-    'KID': ('en-NZ-MollyNeural', 4, 48),
-    'INGRID': ('nb-NO-PernilleNeural', 0, 40),
-    'ROBBER': ('en-US-ChristopherNeural', 0, -8),
-    'PETRA': ('en-ZA-LeahNeural', -2, -14),
-    'GUARD': ('en-CA-ClaraNeural', -2, -8),
-    'BARB': ('en-US-JennyNeural', -6, -14),
-}
-MOOD = {'angry': (6, 4), 'afraid': (11, 9), 'shock': (4, 7), 'sad': (-10, -5), 'tired': (-10, -6), 'warm': (-1, 3), 'worry': (1, 2), 'stern': (-3, -4), 'sly': (-4, 3), 'calm': (-2, 0), 'joy': (6, 9)}
-BEAT = 0.42  # seconds of silence for a "|"
+OUT = Path(os.environ.get('VOICE_DIR') or ROOT / 'public' / 'voice')  # VOICE_DIR: record somewhere else until all of them are there
+RAW = Path.home() / '.cache' / 'naughty' / 'raw'  # recordings of several lines, before they are cut
+IDS = Path(__file__).with_name('cast.json')
+API, MODEL = 'https://generativelanguage.googleapis.com/v1beta/', 'gemini-3.8-flash-tts'
+MOOD = {'angry': 'angry, raised voice', 'afraid': 'frightened, nervous', 'shock': 'astonished', 'sad': 'sad, quiet, heartfelt', 'tired': 'tired, weary', 'warm': 'warm, smiling',
+        'worry': 'worried', 'stern': 'firm, serious', 'sly': 'sly, amused', 'calm': 'relaxed, conversational', 'joy': 'delighted, excited'}
+enough = threading.Event()  # the day's quota is used up
+PACE = 60 / float(os.environ.get('PER_MINUTE', 6))  # Google's first paid tier allows ten requests a minute, and 100 a day
+turn, last = threading.Lock(), [0.0]
 
 
-# Names, spelled so that every voice says them the same way. Never shown.
-SAY = {'Beatrix': 'Bee-a-tricks'}
+def wait_turn():
+    with turn:
+        time.sleep(max(0, last[0] + PACE + 0.15 - time.time()))
+        last[0] = time.time()
 
 
 def script():
     return json.loads(subprocess.run(['node', 'tools/every.js'], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 
 
-async def take(text, voice, rate, pitch, path):
-    for attempt in range(4):
+def post(path, body):
+    key = Path(os.environ['GEMINI_KEY_FILE']).read_text().strip()
+    for attempt in range(8):
+        if enough.is_set():
+            raise RuntimeError('stopped')
+        wait_turn()
         try:
-            return await edge_tts.Communicate(text, voice, rate=f'{rate:+d}%', pitch=f'{pitch:+d}Hz').save(str(path))
-        except Exception:
-            if attempt == 3:
-                raise
-            await asyncio.sleep(2 + attempt * 3)
+            q = urllib.request.Request(API + path, json.dumps(body).encode(), {'x-goog-api-key': key, 'Content-Type': 'application/json'})
+            with urllib.request.urlopen(q, timeout=120) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            why = e.read().decode(errors='replace')
+            if e.code == 429 and re.search(r'per ?day|PerDay|billing', why):
+                enough.set()
+                print(why[:600], file=sys.stderr)
+            if e.code not in (429, 500, 502, 503, 504):
+                raise RuntimeError(f'{e.code} {why[:300]}')
+        except (TimeoutError, urllib.error.URLError):
+            pass
+        time.sleep(min(60, 3 * 2 ** attempt))
+    raise RuntimeError('no answer')
 
 
-async def record(key, line, gate, tmp):
-    voice, rate, pitch = CAST[line['who']]
-    r, p = MOOD[line['mood']]
-    parts = [t.strip() for t in line['say'].split('|')]
-    async with gate:
-        for i, t in enumerate(parts):
-            await take(re.sub('|'.join(SAY), lambda m: SAY[m[0]], t), voice, rate + r, pitch + p, tmp / f'{key}_{i}.mp3')
+def speak(who, lines):
+    """One request: a few lines of one person, each with its own way of being said."""
+    said = [{'type': 'text', 'text': re.sub(r'\s*\|\s*', ' <short pause> ', l['say']) + (' <long pause>' if l is not lines[-1] else ''),
+             'annotations': [{'type': 'speech_metadata', 'style': l['how'] or MOOD[l['mood']]}]} for l in lines]
+    r = post('interactions', {'model': MODEL, 'input': [{'type': 'user_input', 'content': said}], 'response_format': {'type': 'audio'},
+                              'generation_config': {'speech_config': [{'voice': LIBRARY.get(who) or json.loads(IDS.read_text())[who]}]}})
+    return base64.b64decode(next(c['data'] for s in r['steps'] for c in s.get('content', []) if c['type'] == 'audio'))
+
+
+def save(key, wav):
     trim = 'silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.04'
-    graph = ''.join(f'[{i}:a]{trim},areverse,{trim},areverse,aresample=44100,apad=pad_dur={BEAT if i < len(parts) - 1 else 0.05},asetpts=N/SR/TB[p{i}];' for i in range(len(parts)))
-    graph += ''.join(f'[p{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1,asetpts=N/SR/TB,loudnorm=I=-17:TP=-1.5:LRA=9[o]'
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *sum((['-i', str(tmp / f'{key}_{i}.mp3')] for i in range(len(parts))), []), '-filter_complex', graph, '-map', '[o]',
-                    '-ar', '44100', '-ac', '1', '-b:a', '112k', str(OUT / f'{key}.mp3')], check=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '-', '-af', f'{trim},areverse,{trim},areverse,aresample=44100,apad=pad_dur=0.06,loudnorm=I=-17:TP=-1.5:LRA=9',
+                    '-ar', '44100', '-ac', '1', '-b:a', '112k', str(OUT / f'{key}.mp3')], input=wav, check=True)
 
 
-async def main():
+def record(batch):
+    """batch: [(key, line)], all of one person. Returns what went wrong, if anything."""
+    who = batch[0][1]['who']
+    raw = RAW / (hashlib.sha1(' '.join(k for k, _ in batch).encode()).hexdigest()[:12] + '.wav')
+    try:
+        if not raw.exists():  # what has been paid for is kept, and never asked for twice
+            RAW.mkdir(parents=True, exist_ok=True)
+            raw.write_bytes(speak(who, [l for _, l in batch]))
+    except (RuntimeError, StopIteration) as e:
+        return [f'{who}, {len(batch)} lines: {e!r}']
+    if len(batch) == 1:
+        save(batch[0][0], raw.read_bytes())
+        raw.unlink()
+        return []
+    import cut
+    clips, bad = cut.cut(raw, [l['say'] for _, l in batch]), []
+    for (k, l), wav in zip(batch, clips):
+        if wav:
+            save(k, wav)
+        else:
+            bad.append(f'{who} "{l["text"]}": not heard clearly in {raw}')
+    return bad
+
+
+def design():
+    ids = json.loads(IDS.read_text()) if IDS.exists() else {}
+    for who, (gender, language, words) in CAST.items():
+        if who not in ids:
+            v = post('voices', {'store': True, 'voice': {'model': MODEL, 'type': 'prompted', 'display_name': who.title(), 'gender': gender, 'language_code': language, 'prompted': {'input': words}}})
+            ids[who] = (v.get('voice') or v)['id']
+            IDS.write_text(json.dumps(ids, indent=1))
+
+
+def main(args):
+    if args[:1] == ['design']:
+        return design()
     lines = script()
-    again = sys.argv[sys.argv.index('--again') + 1] if '--again' in sys.argv else ''
+    again = args[1] if args[:1] == ['--again'] else ''
+    keys = set(args[1:]) if args[:1] == ['--retake'] else set()
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob('*.mp3'):
-        if old.stem not in lines or lines[old.stem]['who'] == again:
+        if old.stem not in lines or lines[old.stem]['who'] == again or old.stem in keys:
             old.unlink()
-    gate = asyncio.Semaphore(4)
-    with tempfile.TemporaryDirectory() as t:
-        await asyncio.gather(*(record(k, l, gate, Path(t)) for k, l in lines.items() if not (OUT / f'{k}.mp3').exists()))
+    todo = [] if args[:1] == ['--timing'] else [(k, l) for k, l in lines.items() if not (OUT / f'{k}.mp3').exists()]
+    size, by = int(os.environ.get('LINES', 1 if keys else 10)), {}
+    for x in todo:
+        by.setdefault(x[1]['who'], []).append(x)
+    batches = [v[i:i + size] for v in by.values() for i in range(0, len(v), size)]
+    with ThreadPoolExecutor(3) as pool:
+        failed = [x for bad in pool.map(record, batches) for x in bad]
     timing = {}
     for k in sorted(lines):
-        r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(OUT / f'{k}.mp3')], capture_output=True, text=True, check=True)
-        timing[k] = round(float(r.stdout) * 1000)
+        if (OUT / f'{k}.mp3').exists():
+            r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(OUT / f'{k}.mp3')], capture_output=True, text=True, check=True)
+            timing[k] = round(float(r.stdout) * 1000)
     (OUT / 'timing.json').write_text(json.dumps(timing, indent=0))
-    print(len(timing), 'clips,', round(sum(timing.values()) / 60000, 1), 'minutes')
+    print(len(timing), 'of', len(lines), 'clips,', round(sum(timing.values()) / 60000, 1), 'minutes')
+    if failed:
+        sys.exit(f'{len(failed)} failed, for example:\n' + '\n'.join(failed[:5]))
 
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    main(sys.argv[1:])
